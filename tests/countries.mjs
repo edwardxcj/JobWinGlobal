@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import {jobCountries} from '../modules/countries.js';
 
 const cases = [
+  ['内蒙古自治区，中国大陆', 'CN'],
+  ['Inner Mongolia, China', 'CN'],
+  ['蒙古国', 'MN'],
   ['上海，深圳，中国', 'CN'],
   ['深圳市/北京', 'CN'],
   ['Beijing, CH', 'CN'],

@@ -128,7 +128,7 @@ def standalone(data):
 
 
 if __name__ == '__main__':
-    data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent')}
+    data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent', 'companies')}
     validate(data)
     geo=data['world']
     require(len({g['id'] for g in geo})==len(geo) and len(geo)>200, '底图缺失或重复')
@@ -138,5 +138,18 @@ if __name__ == '__main__':
     for key, rows in groups.items():
         require(len(rows)==len({r[0] for r in rows}), '重复职位')
         require(all(len(r)==6 and isinstance(r[0],int) and r[0]>0 and r[1] and r[2] for r in rows), '缺失职位信息')
-    print(len(groups)+1, '个招聘站点，',sum(map(len,groups.values()))+len(data['tencent']),'条职位信息')
+    companies=data['companies']['boards']
+    tokens=set(groups)|{'tencent'}
+    total=sum(map(len,groups.values()))+len(data['tencent'])
+    for board in companies:
+        token, rows = board['token'], board['rows']
+        require(token not in tokens and re.fullmatch('[a-z0-9]+',token), '无效的招聘站点')
+        tokens.add(token)
+        url, template = urlparse(board['url']), urlparse(board['template'])
+        require(url.scheme==template.scheme=='https' and url.hostname and url.netloc==template.netloc
+                and board['template'].count('{id}')==1, '无效的职位链接')
+        require(rows and len(rows)==len({r[0] for r in rows}), '职位重复或为空')
+        require(all(len(r)==6 and re.fullmatch('[A-Za-z0-9_-]{1,180}',r[0]) and r[1] and r[2] for r in rows), '职位字段无效')
+        total+=len(rows)
+    print(len(tokens), '个招聘站点，',total,'条职位信息')
     (ROOT / 'preview.html').write_text(standalone(data), encoding='utf-8')

@@ -809,10 +809,13 @@ function navigate(focus = true) {
 
 async function init() {
   try {
-    const [chinese, foreign, recruiting, english, world, positions, translations, tencent] = await Promise.all([
-      getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"),
+    const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies] = await Promise.all([
+      getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"), getData("companies"),
     ]);
     setTitles(translations);
+    setTitles(companies.titles);
+    positions.companies=companies.boards;
+    for(const b of companies.boards)positions.groups[b.token]=b.rows;
     if(tencent.length)positions.groups.tencent=tencent;
     phrases = english;
     const withMarket = (bank, market) => ({

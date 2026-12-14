@@ -58,7 +58,7 @@ assert(all('.question').every(q=>q.querySelector('.answer-block p')&&q.querySele
 await go('#foreign/foreign-b-dashboard-stale');assert.equal(qs('.question[open]').dataset.id,'foreign-b-dashboard-stale');assert(qs('.question[open] .answer-content'));
 await go('#resume/foreign');assert.equal(qs('#jw-resume-market').value,'foreign');
 set('#jw-resume-role','数据');set('#jw-resume-text','目标岗位：Data Analyst\n工作经历：整理客户数据\n项目经验：分析用户数据'); click('整理简历事实');click('#jw-resume-facts-confirm'); click('生成练习提纲');assert(qs('.jw-tool-practice a').getAttribute('href').startsWith('#foreign/'));assert(!w.localStorage.getItem('jobwin.phase1.resumeDraft'));
-await go('#recruitment/chinese');assert.equal(all('.jw-tool-channel').length,5);
+await go('#recruitment/chinese');assert.equal(all('.jw-tool-channel').length,require('../data/recruiting.json').channels.filter(c=>c.market==='chinese').length);
 await go('#recruitment/foreign');assert.equal(all('.jw-tool-channel').length,7);
 await go('#english');assert.equal(all('.phrase-card').length,8);
 click('职场词汇');assert.equal(all('.phrase-card').length,12);

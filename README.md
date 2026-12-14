@@ -12,12 +12,20 @@
 
 回归测试见 [测试说明](tests/README.md)。底图来源和授权见 vendor/world，PDF.js 及字体授权见 vendor/pdfjs。
 
-## 正式版
+## 账号服务
 
-[JobWin 正式站](https://www.jobwinglobal.com/) 运行在 ChatGPT Sites，访客可浏览，使用独立用户名或邮箱作为账号名和密码登录。我的进度需要登录。在 Resend 验证 jobwinglobal.com 后，将仅限发信的 RESEND_API_KEY 配置为正式站密钥。在我的进度验证邮箱后，登录框可通过邮箱验证码重置密码。验证码有效期 10 分钟，最多尝试 5 次，重置成功撤销旧会话。未配置发信服务时隐藏邮件入口。旧平台记录保留，不自动合并。会话有效期七天。运行 `python3 production/build.py` 生成 production/worker/index.js。服务端接口位于 production/handler.js，D1 数据库绑定名为 DB，建表语句位于 production/drizzle。仓库不包含用户数据、托管凭据或站点标识。
+[JobWin 正式站](https://www.jobwinglobal.com/) 的账号服务运行在 ChatGPT Sites，访客可浏览，使用独立用户名或邮箱作为账号名和密码登录。我的进度需要登录。在 Resend 验证 jobwinglobal.com 后，将仅限发信的 RESEND_API_KEY 配置为正式站密钥。在我的进度验证邮箱后，登录框可通过邮箱验证码重置密码。验证码有效期 10 分钟，最多尝试 5 次，重置成功撤销旧会话。未配置发信服务时隐藏邮件入口。旧平台记录保留，不自动合并。会话有效期七天。运行 `python3 production/build.py` 生成 production/worker/index.js。服务端接口位于 production/handler.js，D1 数据库绑定名为 DB，建表语句位于 production/drizzle。仓库不包含用户数据、托管凭据或站点标识。
 
-正式站发布需要在已有 Sites 项目中使用相应的托管配置和授权，保留原有身份服务及数据库。向 GitHub 提交不会自动更新正式站。Netlify 构建只发布访问测试版，请勿直接覆盖生产域名。
+账号服务变更需要单独发布到原有 Sites 项目。Netlify 从 GitHub 主分支构建正式站前端和职位查询函数。
 
 ## 职位译名和腾讯招聘
 
 英文职衔保留原文。data/titles.json 使用本地 Argos Translate 英中 1.9（OPUS-MT，Jörg Tiedemann 与 Santhosh Thottingal，CC BY 4.0）辅助生成，经术语表与人工修订；新职位优先复用已知译名及 modules/titles.js 术语。公司、产品、团队专名可能保留原文。腾讯职位来自 https://careers.tencent.com/ 公开招聘目录，保留字符串编号，排除非标准投递链接。快照日期 2026-12-14。
+
+## 中国企业职位
+
+[中国企业职位列表](https://www.jobwinglobal.com/#recruitment/chinese)支持按企业、招聘类型和地区筛选。首次打开使用随站发布的 `data/companies.json`，每个来源单独记录采集时间。站点仅展示部分公开岗位，具体要求与可投递状态以职位详情页为准。
+
+点击刷新时，Netlify 函数 `/jobs/china/:token` 只读取 `feeds/catalog.mjs` 中列出的来源。函数不接收用户的搜索条件或简历。正常结果在 CDN 缓存 30 分钟，源站无法更新时页面保留上次有效数据并提示。招聘官网入口不计入岗位数。
+
+在仓库根目录用 Node 22 或更高版本运行 `node feeds/update.mjs` 可以重新生成这些来源的快照。可在命令后加一个或多个站点编号，例如 `node feeds/update.mjs xhssocial xhscampus`。检查变化并为新英文标题补充中文译名后，运行 `node tests/companies.mjs` 和 `python3 netlify_build.py`。

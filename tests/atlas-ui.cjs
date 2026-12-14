@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const data = require('../data/positions.json');
 data.groups.tencent=require('../data/tencent.json');
+const extra=require('../data/companies.json').boards;
+for(const b of extra)data.groups[b.token]=b.rows;
 const world = require('../data/world.json');
 const html = fs.readFileSync(require('node:path').join(__dirname, '../preview.html'),'utf8');
 const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
@@ -11,7 +13,7 @@ const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
   const {jobCountries}=await import('../modules/countries.js');
   const {jobBoards}=await import('../modules/live.js');
   const urls=new Set(), groups=new Map(), problems=[];
-  for(const b of jobBoards) {
+  for(const b of [...jobBoards,...extra.map(b=>({...b,postingTemplate:b.template}))]) {
     for(const [id,title,location] of data.groups[b.token]){
       const url=b.postingTemplate.replaceAll('{id}',String(id));
       assert(!urls.has(url));urls.add(url);
@@ -94,6 +96,40 @@ const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
   q('.atlas-actions button[type=reset]').click();
   input('#jw-jobs-limit','all','change');assert.equal(links().length,200);
   q('.live-pagination button').click();assert.equal(links().length,400);
+  assert.deepEqual(problems,[]);
+  input('#jw-jobs-limit','20','change');
+  input('#jw-jobs-keyword','故意无匹配记录');
+  q('button[aria-label="小红书 · 查看岗位"]').click();
+  assert.equal(q('#jw-jobs-keyword').value,'');
+  assert.equal(q('#jw-jobs-board').value,'company:小红书');
+  assert.equal(num(q('.live-head h2')),data.groups.xhscampus.length+data.groups.xhssocial.length);
+  assert(links().every(url=>url.startsWith('https://job.xiaohongshu.com/')));
+  assert.equal(q('.atlas-employers').hidden,false);
+  const chip=name=>all('.atlas-employers button').find(b=>b.textContent.startsWith(name));
+  assert.equal(chip('小红书').getAttribute('aria-pressed'),'true');
+  chip('京东').click();
+  assert.equal(num(q('.live-head h2')),data.groups.jdcn.length);
+  assert(links().every(url=>url.startsWith('https://zhaopin.jd.com/web/job-info-detail?requementId=')));
+  for(const b of extra){
+    input('#jw-jobs-board',b.token,'change');
+    assert.equal(num(q('.live-head h2')),b.rows.length);
+    const expected=new Set(b.rows.map(r=>b.template.replace('{id}',r[0])));
+    assert(links().length>0&&links().every(u=>expected.has(u)),b.name);
+  }
+  assert.deepEqual(problems,[]);
+  input('#jw-jobs-board','mihoyo','change');
+  const query=q('.atlas-refresh button');
+  w.fetch=async(url,options)=>{
+    assert.equal(url,'/jobs/china/mihoyo');
+    assert.equal(options.credentials,'omit');
+    return {ok:true,json:async()=>({token:'mihoyo',rows:[['999','测试用职位','上海，中国大陆','','','']]})};
+  };
+  query.click();await wait(80);
+  assert.deepEqual(links(),['https://jobs.mihoyo.com/position/999']);
+  w.fetch=async()=>({ok:false});
+  query.click();await wait(80);
+  assert.match(q('.live-summary').textContent,/保留上次结果/);
+  assert.equal(links().length,1);
   assert.deepEqual(problems,[]);
   w.close();
   console.log('Map counts, snapshot links, AU pages, country switching, search, zoom, empty state, reset and offline mode passed.',urls.size,groups.size-1);

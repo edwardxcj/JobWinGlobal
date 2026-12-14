@@ -270,7 +270,8 @@
       "market": "chinese",
       "name": "百度",
       "regionsZh": [
-        "中国大陆"
+        "中国大陆",
+        "海外"
       ],
       "tagsZh": [
         "搜索",
@@ -286,7 +287,8 @@
       "market": "chinese",
       "name": "华为",
       "regionsZh": [
-        "中国大陆"
+        "中国大陆",
+        "海外"
       ],
       "tagsZh": [
         "通信",
@@ -334,7 +336,8 @@
       "market": "chinese",
       "name": "美团",
       "regionsZh": [
-        "中国大陆"
+        "中国大陆",
+        "海外"
       ],
       "tagsZh": [
         "本地生活",
@@ -350,7 +353,8 @@
       "market": "chinese",
       "name": "网易",
       "regionsZh": [
-        "中国大陆"
+        "中国大陆",
+        "海外"
       ],
       "tagsZh": [
         "游戏",
@@ -430,7 +434,8 @@
       "market": "chinese",
       "name": "比亚迪",
       "regionsZh": [
-        "中国大陆"
+        "中国大陆",
+        "海外"
       ],
       "tagsZh": [
         "汽车",
@@ -446,7 +451,8 @@
       "market": "chinese",
       "name": "携程",
       "regionsZh": [
-        "中国大陆"
+        "中国大陆",
+        "海外"
       ],
       "tagsZh": [
         "旅游",
@@ -504,6 +510,22 @@
       "descriptionZh": "招商银行官方招聘入口，关注银行、金融科技、校招等方向的招聘信息。",
       "url": "https://career.cmbchina.com/",
       "referenceUrl": "https://career.cmbchina.com/"
+    },
+    {
+      "id": "cn-kuaishou",
+      "market": "chinese",
+      "name": "快手",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "校招",
+        "实习",
+        "短视频"
+      ],
+      "descriptionZh": "快手校园招聘，涵盖研发、产品、运营与职能类岗位。",
+      "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/index/",
+      "referenceUrl": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/index/"
     }
   ]
 }

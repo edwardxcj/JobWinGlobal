@@ -184,6 +184,7 @@ function inferAbbr(code, previous, next) {
 function infer(text) {
   const result = new Set();
   const cleaned = ascii(text)
+    .replace(/内蒙古(?:自治区)?|內蒙古(?:自治區)?|\bInner Mongolia\b/gi,'中国大陆')
     .replace(/\b(?:except|excluding|not available in|not in|excludes|excluding locations)\b[^;|]*/gi, ' ')
     .replace(/\b(?:US|USA)\s*\/\s*CA\b/gi, 'US / Canada')
     .replace(/\b(?:Hong Kong|Macau|Macao|Taiwan)(?: SAR)?\s*,\s*(?:mainland )?China\b/gi, m=>m.split(',')[0])

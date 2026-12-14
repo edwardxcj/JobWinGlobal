@@ -9,13 +9,14 @@ const toolJS=bundle('titles','titleZh,setTitles')+bundle('countries','jobCountri
 w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions;window.ex=extractFacts');
 const main=w.document.querySelector('main'),banks=['foreign','chinese'].flatMap(market=>json(market).questions.map(q=>({...q,market})));
 const directory=json('recruiting').channels;
+const chinese=directory.filter(c=>c.market==='chinese');
 const state={get:(k,d)=>JSON.parse(w.localStorage.getItem(k))||d,set:(k,v)=>w.localStorage.setItem(k,JSON.stringify(v)),remove:(k)=>w.localStorage.removeItem(k)};
 const prep=mode=>w.prep(main,state,banks,mode),jobs=(mode='chinese')=>w.jobs(main,directory,state,mode)
 const all=s=>Array.from(main.querySelectorAll(s)),qs=s=>main.querySelector(s), get=id=>qs('#jw-'+id),j=id=>get('jobs-'+id),r=id=>get('resume-'+id),btn=name=>all('button').find(b=>b.textContent===name||b.getAttribute('aria-label')===name),submit=name=>btn(name).click()
 const val=(el,v)=>{el.value=v;assert.equal(el.value,v);for(let e of ['input','change'])el.dispatchEvent(new w.Event(e,{bubbles:true}))}
 ;(async()=>{
  jobs()
- assert.equal(all('.jw-tool-channel').length,5)
+ assert.equal(all('.jw-tool-channel').length,chinese.length)
  val(j('channel-search'),'国聘');assert.equal(all('.jw-tool-channel').length,1)
  submit('收藏 国聘')
  val(j('channel-search'),''); j('bookmarks').click();assert.equal(all('.jw-tool-channel').length,1)
@@ -26,7 +27,7 @@ const val=(el,v)=>{el.value=v;assert.equal(el.value,v);for(let e of ['input','ch
  val(j('role'),'销售')
  submit('生成搜索词')
  assert.equal(j('search-text').value,'销售专员 上海 混合办公')
- assert.equal(all('.jw-tool-channel').length,4)
+ assert.equal(all('.jw-tool-channel').length,chinese.filter(c=>!c.cities||c.cities.includes('上海')).length)
  submit('重置条件');submit('外企与国际')
  assert.equal(all('.jw-tool-channel').length,7)
  val(j('keyword'),'Data Analyst')
