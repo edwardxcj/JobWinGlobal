@@ -4,9 +4,10 @@ for(const f of fs.readdirSync(__dirname+'/drizzle').sort())db.exec(fs.readFileSy
 const DB={prepare(sql){const st=db.prepare(sql);return {bind(...args){return {first:()=>st.get(...args),run:()=>({meta:st.run(...args)})}}}}};
 const site=Function(fs.readFileSync(__dirname+'/worker/index.js','utf8').replace('\nexport default {async fetch','\nreturn {async fetch'))();
 const url='https://www.jobwinglobal.com';
-let cookie='';
+let cookie='',code;
+global.fetch=async(url,options)=>{assert.equal(url,'https://api.resend.com/emails');code=JSON.parse(options.body).text.match(/[0-9]{8}/)[0];return {ok:true}};
 async function call(path,obj={},status=200,origin=url){
- const r=await site.fetch(new Request(url+'/api/'+path,{method:'POST',headers:{origin,cookie,'Content-Type':'application/json'},body:JSON.stringify(obj)}),{DB});
+ const r=await site.fetch(new Request(url+'/api/'+path,{method:'POST',headers:{origin,cookie,'Content-Type':'application/json'},body:JSON.stringify(obj)}),{DB,RESEND_API_KEY:"mock"});
  assert.equal(r.status,status,path);
  if(r.headers.has('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];
  return r.json();
@@ -14,7 +15,7 @@ async function call(path,obj={},status=200,origin=url){
 (async()=>{
  const a={name:'测试甲',password:'sample-password'},b={...a,name:'second@example.org'};
  await call('register',a,403,'https://example.org');
- const first=await call('register',a);assert(first.recovery);
+ const first=await call('register',a);assert(!first.recovery);
  const {owner}=await call('me'),old=cookie;
  assert(owner);
  const record={owner,key:'savedJobs',value:['job'],rev:0};
@@ -27,30 +28,38 @@ async function call(path,obj={},status=200,origin=url){
  await call('login',a);assert.deepEqual((await call('me')).data.savedJobs,['job']);
  await call('logout');
  const active=await call('login',a);assert(!active.recovery);
- const change={...a,password:'updated-password',code:first.recovery};
+ const email='tester@example.org';
+ await call('request',{email});assert(!code);
+ await call('request',{email,bind:true,password:a.password});
+ await call('verify',{email,code});assert((await call('me')).verified);
+ await call('request',{email});
+ const change={email,password:'updated-password',code};
  await call('reset',{...change,code:'invalid'},400);
- const replacement=await call('reset',change);assert(replacement.recovery!==first.recovery);
+ await call('reset',change);
  assert(!(await call('me')).owner);
  await call('reset',change,400);await call('login',a,401);
- await call('login',change);assert.deepEqual((await call('me')).data.savedJobs,['job']);
+ await call('login',{name:a.name,password:change.password});assert.deepEqual((await call('me')).data.savedJobs,['job']);
  await call('logout');
- db.exec('UPDATE jw_users SET recovery_hash=NULL');
- assert((await call('login',change)).recovery);await call('logout');
  console.log('API passed');
  const {JSDOM}=require('jsdom');
  const html=await (await site.fetch(new Request(url),{DB})).text();
  assert(!html.includes('signin-with-chatgpt'));
- const w=new JSDOM(html,{url,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+ const w=new JSDOM(html.replace('panel.remove();notifyChange();location.reload()','panel.remove();notifyChange();window.testReload=true'),{url,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
  w.fetch=async(route,o)=>Response.json(await call(route.slice(5),JSON.parse(o.body)));
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
  w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
  }}).window;
  await new Promise(r=>setTimeout(r,300));
  const q=s=>w.document.querySelector(s);
- q('.account-bar button').click();q('.forgot').click();assert(q('[name=recovery]'));
+ w.location.hash='progress';await new Promise(r=>setTimeout(r,100));
+ assert(q('dialog[open]'));assert(!q('.progress-grid'));q('.forgot').click();assert(q('[name=code]'));
  q('.switch-account').click();q('.switch-account').click();
  assert.equal(q('dialog h1').textContent,'创建账号');const f=q('dialog form');
  f.elements.username.value='demo';f.elements.password.value=f.elements.repeat.value='temporary-password';
  await f.onsubmit({preventDefault(){}});
- assert(q('dialog code'));w.close();console.log('UI passed');
+ assert((await call('me')).owner);assert(w.testReload);assert.equal(w.location.hash,'#progress');w.close();
+ const next=new JSDOM(html,{url:url+'/#progress',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+ w.fetch=async(route,o)=>Response.json(await call(route.slice(5),JSON.parse(o.body)));w.scrollTo=()=>{};
+ }}).window;
+ await new Promise(r=>setTimeout(r,300));assert(next.document.querySelector('.progress-grid'));next.close();console.log('UI passed');
 })().catch(e=>{console.error(e);process.exit(1)});

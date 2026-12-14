@@ -29,7 +29,7 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
    if(!account.owner)return showLogin();
    if(!confirm('退出当前账号？未同步的内容将丢失。'))return;
    link.disabled=true;await queue;
-   try{await api('logout');notifyChange();failed=false;document.body.replaceChildren();location.reload()}
+   try{await api('logout');if(location.hash.startsWith('#progress'))history.replaceState(null,'','/');notifyChange();failed=false;document.body.replaceChildren();location.reload()}
    catch{bar.classList.add('sync-error');sync.textContent='退出失败，请检查网络后重试';link.disabled=false}
  });
  window.addEventListener('storage',e=>{if(e.key==='jw-auth-change'&&!busy&&!failed)location.reload()});
@@ -43,5 +43,14 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
 s=s.replace('header class="site-header"', 'header class="site-header"').replace('草稿已保存到当前账号。','草稿已更新，请查看顶部同步状态。').replace('文件只在当前浏览器解析，不会上传。','文件只在浏览器解析。登录后手动保存草稿会同步简历文字到线上账号。')
 s=s.replace('  footer.textContent = persistent','  if(!account.owner){footer.textContent="访客记录仅保留在本页，登录后才可同步。";return}\n  footer.textContent = persistent')
 s=s.replace('</head>','<style>'+Path('login.css').read_text()+'</style></head>').replace('草稿已更新，请查看顶部同步状态。','草稿已更新。')
+s=s.replace('  if (route === "progress") showProgress(mode);','''  if (route === "progress") {
+    if(!account.owner){
+      showHome();
+      if(!document.querySelector('.jw-access'))showLogin();
+      return;
+    }
+    showProgress(mode);
+    if(account.configured&&!account.verified)root.append(button('验证邮箱，方便找回密码','secondary',()=>showLogin('verify')));
+  }''')
 assert '127.0.0.1:8765' not in s and '/Users/changjianxiong' not in s
 Path('worker/index.js').write_text("const page="+json.dumps(s,ensure_ascii=False)+";\n"+Path('handler.js').read_text())
