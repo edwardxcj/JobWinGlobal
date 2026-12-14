@@ -1,3 +1,4 @@
+import { cityNames } from './cityNames.js';
 // 只解析招聘站点的工作地点。ISO 3166-1 两位代码用于与本地底图关联。
 // 国家、地区名取自本机 Intl，另兼容站点常见别名。地区范围、时区和公司地址不能代替工作地点。
 const iso = new Set((
@@ -116,6 +117,13 @@ addGroup('city', {
   ET:'Addis Ababa',UG:'Kampala',TN:'Tunis',TZ:'Dar es Salaam',SN:'Dakar',CI:'Abidjan',RW:'Kigali',
 });
 
+// Preserve explicit country names and existing regional conventions.
+for (const [id,...keys] of cityNames) {
+  for (const key of keys) {
+    const normalized=words(key);
+    if (!names.has(normalized) && !ideograms.has(normalized)) alias(id,'city',key);
+  }
+}
 // 单独出现的 Georgia 可能是国家也可能是美国州。省、州缩写必须结合邻近地名解读。
 names.delete('georgia');
 const eastAsian = new RegExp([...ideograms.keys()].sort((a,b) => b.length-a.length).join('|'), 'gu');
@@ -184,6 +192,7 @@ function inferAbbr(code, previous, next) {
 function infer(text) {
   const result = new Set();
   const cleaned = ascii(text)
+    .replace(/新北区/g,'常州市').replace(/格里尔/g,'Greer').replace(/臺/g,'台').replace(/園/g,'园').replace(/蓮/g,'莲').replace(/義/g,'义')
     .replace(/内蒙古(?:自治区)?|內蒙古(?:自治區)?|\bInner Mongolia\b/gi,'中国大陆')
     .replace(/\b(?:except|excluding|not available in|not in|excludes|excluding locations)\b[^;|]*/gi, ' ')
     .replace(/\b(?:US|USA)\s*\/\s*CA\b/gi, 'US / Canada')

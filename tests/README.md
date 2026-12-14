@@ -15,6 +15,8 @@
     node tests/atlas-ui.cjs
     node tests/geolocate.mjs
     node tests/nearby.mjs
+    node tests/intl-cities.mjs
+    node tests/city-coverage.mjs
     node tests/location-ui.cjs
     node tests/applications.cjs
 

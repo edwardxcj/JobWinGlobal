@@ -27,14 +27,15 @@ for (const [id, lat, lon, name, location] of fixtures) {
   assert(matchesJob({title:'Designer', location}, {city}), name);
 }
 
-assert.equal(find('CN',23.0895,113.2205), ''); // Guangzhou/Foshan midpoint
+assert.equal(find('CN',23.0895,113.2205), '广州'); // Within Guangzhou despite similar distances to both centers
 assert.equal(find('CN',23.100,113.241,50), '广州');
 assert.equal(find('CN',23.100,113.241,3000), ''); // accuracy overlaps the midpoint
-assert.equal(find('US',37.338,-121.886), ''); // San Jose, outside smaller search radii
+assert.equal(find('US',37.338,-121.886), '圣何塞');
+assert.equal(find('CN',33.638,116.976), '宿州');
 assert.equal(find('CN',40.19,116.386,50), '北京');
-assert.equal(find('CN',40.19,116.386,2000), ''); // uncertainty extends past 30 km
+assert.equal(find('CN',40.19,116.386,2000), '北京'); // Within the city even beyond 30 km
 for (const args of [
-  ['FR',46.204,6.143], ['CN',33.638,116.976], ['AU',0,0], ['NZ',-33.869,151.209],
+  ['FR',46.204,6.143], ['CN',0,0], ['AU',0,0], ['NZ',-33.869,151.209],
   ['constructor',39.904,116.407], [null,39.904,116.407], ['CN',39.904,116.407,5001],
   ['CN',39.904,116.407,-1], ['CN',39.904,116.407,null], ['CN',39.904,116.407,Infinity],
   ['CN','39.904',116.407], ['CN',NaN,116.407], ['CN',39.904,116.407-360],

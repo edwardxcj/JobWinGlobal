@@ -1,3 +1,5 @@
+import { mainlandCities } from './mainland.js';
+
 // Same Natural Earth I projection and viewport as data/world.json.
 // Rotation places the longitude seam at 168.5° W, not the date line.
 const DEGREE = Math.PI / 180;
@@ -24,9 +26,9 @@ function rings(feature) {
 // Positive outside, negative inside. Even-odd parity preserves enclaves and holes.
 // A local linear change of axes accounts for the projection's varying scale and
 // tilt when measuring short distances to coasts or competing regions.
-function distance(feature, x, y, scaleX, scaleY, skew) {
+function distance(parts, x, y, scaleX, scaleY, skew) {
   let inside = false, nearest = Infinity;
-  for (const ring of rings(feature)) {
+  for (const ring of parts) {
     let ax = ring[ring.length-2] - x, ay = ring[ring.length-1] - y;
     for (let i=0; i<ring.length; i+=2) {
       const bx = ring[i] - x, by = ring[i+1] - y;
@@ -40,6 +42,43 @@ function distance(feature, x, y, scaleX, scaleY, skew) {
     }
   }
   return (inside ? -1 : 1)*Math.sqrt(nearest);
+}
+
+// Decode the public city boundaries only on first use. Each ring is a
+// polyline with 3 decimal places. The coordinates are stored as lon, lat.
+let cityShapes;
+function decodeRing(text) {
+  const ring=[];
+  let pos=0, lat=0, lon=0;
+  function delta() {
+    let n=0, shift=0, digit;
+    do {
+      digit=text.charCodeAt(pos++)-63;
+      n|=(digit&31)<<shift;
+      shift+=5;
+    } while (digit>=32);
+    return (n&1)?~(n>>1):n>>1;
+  }
+  while(pos<text.length) {
+    lat+=delta();lon+=delta();
+    ring.push(lon/1000,lat/1000);
+  }
+  return ring;
+}
+export function mainlandCity(latitude, longitude, accuracy) {
+  if(![latitude,longitude,accuracy].every(Number.isFinite) || accuracy<0 || accuracy>5000 ||
+     latitude<3 || latitude>54 || longitude<73 || longitude>136)return '';
+  cityShapes ??= mainlandCities.map(([name,,,,,data])=>[name,data.split(',').map(decodeRing)]);
+  const scaleX=111.2*Math.cos(latitude*DEGREE);
+  let city='', first=Infinity, second=Infinity;
+  for(const [name,parts] of cityShapes){
+    const d=distance(parts,longitude,latitude,scaleX,111.2,0);
+    if(d<first){second=first;first=d;city=name;}
+    else if(d<second)second=d;
+  }
+  // Include a margin for rounding and simplification. Near a shared border
+  // with an uncertain fix, let the visitor pick a city instead.
+  return first<=0.45 && second>Math.max(0,first)+accuracy/1000+0.45 ? city : '';
 }
 
 export function locateRegion(world, coords) {
@@ -61,7 +100,7 @@ export function locateRegion(world, coords) {
   let id, first=Infinity, second=Infinity;
   for (const feature of world) {
     const shape = inset?.shapes[feature.id] || feature;
-    const km = distance(shape,x,y,scaleX,scaleY,skew);
+    const km = distance(rings(shape),x,y,scaleX,scaleY,skew);
     if (km < first) {
       second=first;
       first=km;
@@ -70,6 +109,10 @@ export function locateRegion(world, coords) {
   }
   // A simplified coastline can cut through a coastal city. Limit the allowance
   // and decline a match when another region is within the area of uncertainty.
+  if (first>6.5 && world.some(g=>g.id==='CN') && mainlandCity(latitude,longitude,accuracy)) {
+    // A few small islands are omitted entirely from the world overview.
+    return {id:'CN',x,y};
+  }
   if (!id || first > (inset ? 2.5 : 6.5) || second <= Math.max(0,first) + accuracy/1000) return null;
   return {id,x,y};
 }

@@ -86,6 +86,9 @@
 .atlas-label b{color:#1d53c1;font-weight:730;letter-spacing:-.015em}
 .atlas-label:hover,.atlas-label.is-current{color:white;background:#026557}
 .atlas-label:hover b,.atlas-label.is-current b{color:white}
+.atlas-label.is-city{pointer-events:none;background:#1349b3}
+.atlas-label.is-city b{display:inline}
+.atlas-focus{gap:6px;flex-wrap:wrap}
 .atlas-tooltip{position:absolute;z-index:3;pointer-events:none;display:flex;gap:7px;align-items:center;box-shadow:0 5px 12px #10284823;padding:7px 11px;border-radius:9px;font-size:.82rem;line-height:1.5;background:#0f2848f5;color:#fff}
 .atlas-tooltip span{color:#cae2ff}
 .atlas-side{border-left:1px solid #dbe5f1;position:relative;min-height:360px}

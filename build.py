@@ -146,14 +146,16 @@ def standalone(data):
     blocks.append(f'<script type="application/json" id="pdf-tables">{tables}</script>')
     license_text = '\n\n'.join(f.name + '\n' + f.read_text(encoding='utf-8') for f in sorted(folder.iterdir())
                                  if f.name.startswith('LICENSE') or f.name == 'README.md')
-    license_text += '\n\n' + '\n\n'.join(read('vendor/world/' + f) for f in ('README.md','LICENSE'))
+    license_text += '\n\n' + '\n\n'.join(read('vendor/world/' + f) for f in ('README.md','LICENSE','AreaCity-LICENSE'))
     require('</script' not in license_text.lower(), '许可文件有误')
     blocks.append(f'<script type="text/plain" id="third-party-notices">{license_text}</script>')
     code = []
     for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
+                          ('mainland','mainlandCities'), ('intlCities','intlCities'),
+                          ('cityNames','cityNames, indexedCityMatch, placeArea'), ('countries', 'jobCountries'),
                           ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
-                          ('applications', 'createApplications'), ('countries', 'jobCountries'),
-                          ('geolocate', 'locateRegion'), ('nearby', 'nearbyCity'), ('atlas', 'createJobAtlas'),
+                          ('applications', 'createApplications'), ('geolocate', 'locateRegion, mainlandCity'),
+                          ('nearby', 'nearbyCity'), ('atlas', 'createJobAtlas'),
                           ('civil', 'createCivilPanel'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)

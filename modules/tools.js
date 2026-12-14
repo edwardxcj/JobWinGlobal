@@ -5,14 +5,16 @@ import { createApplications } from "./applications.js";
 import { parseDocx, parseReceipts } from "./docx.js";
 import { parsePdf } from "./pdf.js";
 import { jobBoards, fetchBoard, matchesJob } from "./live.js";
+import { mainlandCities } from './mainland.js';
+import { intlCities } from './intlCities.js';
+import { placeArea } from './cityNames.js';
 
 const MARKET_LABELS = {
   chinese: '中国企业',
   foreign: '外企与国际',
 };
 
-const MAINLAND_CITIES = ['北京', '上海', '广州', '深圳', '杭州', '成都', '南京', '武汉', '苏州', '西安',
-  '重庆', '天津', '长沙', '郑州', '青岛', '厦门', '宁波', '合肥', '大连', '无锡'];
+const MAINLAND_CITIES = mainlandCities.map(([name])=>name);
 
 const PLACE_OPTIONS = {
   chinese: {
@@ -922,12 +924,42 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     directoryCard.focus({preventScroll:true});
     directoryCard.scrollIntoView({block:'start'});
   });
+  const groupsByProvince = new Map();
+  for (const [name,,province] of mainlandCities) {
+    const key=name===province?'直辖市':province;
+    if (!groupsByProvince.has(key)) groupsByProvince.set(key,el('optgroup',{attrs:{label:key}}));
+    groupsByProvince.get(key).append(el('option',{attrs:{value:name},text:name}));
+  }
+  const labels=typeof Intl.DisplayNames==='function' && new Intl.DisplayNames('zh-CN',{type:'region'});
+  const extraGroups=Object.entries(intlCities).map(([id,rows])=>{
+    const label=id==='TW'?'中国台湾':labels?labels.of(id):id;
+    const group=el('optgroup',{attrs:{label}});
+    for(const [name,,,english] of rows){
+      group.append(el('option',{attrs:{value:name},text:name+' · '+english.replace(/\b[a-z]/g,s=>s.toUpperCase())}));
+    }
+    return {group,area:placeArea(id)};
+  }).sort((a,b)=>a.group.label.localeCompare(b.group.label,'zh-CN'));
+  let lastOptionGroup='';
   function updateCity() {
-    const selected = city.value;
-    const places = PLACE_OPTIONS[market][region.value] ?? Object.values(PLACE_OPTIONS[market]).flat();
-    const options = [['', '不限城市'], ...places, ['other', '其他城市'], ['remote', '远程'], ['overseas', '海外']];
-    city.replaceChildren(...selectControl(options, '').children);
-    city.value = options.some(item => (Array.isArray(item) ? item[0] : item) === selected) ? selected : '';
+    const optionGroup=market+'-'+region.value;
+    if(optionGroup!==lastOptionGroup){
+      lastOptionGroup=optionGroup;
+      const selected = city.value;
+      const places = PLACE_OPTIONS[market];
+      const options = [['', '不限城市'], ['other', '其他城市'], ['remote', '远程'], ['overseas', '海外']];
+      const contents = [...selectControl(options, '').children];
+      for(const [area,items] of Object.entries(places)) {
+        if(region.value && region.value!==area)continue;
+        if(area==='中国大陆')contents.push(...groupsByProvince.values());
+        else if(items.length)contents.push(el('optgroup',{attrs:{label:area}},...selectControl(items,'').children));
+      }
+      for(const {group,area} of extraGroups){
+        if(!region.value || region.value===area || (region.value==='海外'&&area!=='港澳台'))contents.push(group);
+      }
+      city.replaceChildren(...contents);
+      city.value=selected;
+      if(city.selectedIndex<0)city.value='';
+    }
     otherCityField.hidden = city.value !== 'other';
   }
 

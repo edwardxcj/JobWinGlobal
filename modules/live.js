@@ -1,4 +1,6 @@
 import { titleZh } from './titles.js';
+import { indexedCityMatch, placeArea } from './cityNames.js';
+import { jobCountries } from './countries.js';
 // Greenhouse Job Board API — https://docs.greenhouse.io/job-board
 // 网页只在用户刷新时请求公开列表，表单和地点筛选留在本机。
 // 每个自定义投递地址均来自该站公开职位的 absolute_url 字段，模板由开发时逐站核对。
@@ -304,12 +306,7 @@ function normalize(value) {
 
 // 只匹配地点文本。不把未提供地点的远程岗位默认为海外，也不依据公司总部推断工作地点。
 const areas = {
-  中国大陆: [
-    '北京 beijing', '上海 shanghai', '广州 guangzhou', '深圳 shenzhen', '杭州 hangzhou', '成都 chengdu',
-    '南京 nanjing', '武汉 wuhan', '苏州 suzhou', '西安 xian', '重庆 chongqing', '天津 tianjin',
-    '长沙 changsha', '郑州 zhengzhou', '青岛 qingdao', '厦门 xiamen', '宁波 ningbo', '合肥 hefei',
-    '大连 dalian', '无锡 wuxi', '东莞 dongguan', '珠海 zhuhai', '佛山 foshan', '福州 fuzhou',
-  ],
+  中国大陆: [],
   澳大利亚: ['悉尼 sydney', '墨尔本 melbourne', '布里斯班 brisbane', '珀斯 perth', '阿德莱德 adelaide', '堪培拉 canberra', '霍巴特 hobart'],
   新加坡: ['新加坡 singapore'],
   美国: ['纽约 new york', '旧金山 san francisco', '西雅图 seattle', '奥斯汀 austin', '波士顿 boston', '洛杉矶 los angeles',
@@ -353,13 +350,17 @@ cities.set('三藩市', cities.get('旧金山'));
 cities.set('雪梨', cities.get('悉尼'));
 
 function normalizeLocation(value) {
-  return normalize(value).replace(/\bu\.s\.a?\b\.?/g, 'us').replace(/\bu\.k\./g, 'uk')
+  return normalize(value).replace(/ł/g,'l').replace(/ø/g,'o').replace(/đ/g,'d')
+    .replace(/\bu\.s\.a?\b\.?/g, 'us').replace(/\bu\.k\./g, 'uk')
     .replace(/\blos angels\b/g, 'los angeles').replace(/\bnyc\b/g, 'new york city')
     .replace(/\bwashington, dc\b/g, 'washington dc').replace(/\bbengaluru\b/g, 'bangalore');
 }
 
 function inRegion(location, area) {
+  const ids=jobCountries({location});
+  if(ids.some(id=>placeArea(id)===area))return true;
   if (area === '海外' || area === 'overseas') {
+    if(ids.some(id=>id!=='CN' && placeArea(id)!=='港澳台'))return true;
     return Object.keys(regions).some(key => key !== '中国大陆' && key !== '港澳台' &&
       (regions[key].test(location) || cityRegions[key].some(pattern => pattern.test(location))));
   }
@@ -369,6 +370,9 @@ function inRegion(location, area) {
 }
 
 function cityMatches(location, city) {
+  const mapped=indexedCityMatch(location,city);
+  if(mapped!==undefined)return mapped;
+  if(city==='台北'||city==='taipei')return /台北|臺北|\btaipei\b/.test(location.replace(/\bnew taipei\b/g,''));
   const pattern = cities.get(city.replace(/市$/, ''));
   return pattern ? pattern.test(location) : location.includes(city);
 }

@@ -1,3 +1,6 @@
+import { mainlandCity } from './geolocate.js';
+import { intlCities } from './intlCities.js';
+
 // Approximate search anchors, rounded to 0.001°. Names match live.js city filters.
 // Natural Earth Populated Places 1:10m v5.1.2 (public domain)
 // https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
@@ -5,16 +8,6 @@
 // Mountain View Q486860 (downtown ZIP 94041), Sunnyvale Q208459, Cupertino Q189471.
 // [name, latitude, longitude, optional smaller radius in km for close Silicon Valley towns]
 const nearbyCenters = {
-  CN: [
-    ['北京',39.931,116.386], ['上海',31.218,121.435], ['广州',23.147,113.323],
-    ['深圳',22.554,114.120], ['杭州',30.252,120.168], ['成都',30.672,104.068],
-    ['南京',32.052,118.778], ['武汉',30.582,114.268], ['苏州',31.302,120.618],
-    ['西安',34.277,108.893], ['重庆',29.567,106.593], ['天津',39.132,117.198],
-    ['长沙',28.202,112.968], ['郑州',34.757,113.663], ['青岛',36.092,120.328],
-    ['厦门',24.452,118.078], ['宁波',29.882,121.548], ['合肥',31.852,117.278],
-    ['大连',38.925,121.628], ['无锡',31.582,120.298], ['东莞',23.051,113.743],
-    ['珠海',22.279,113.566], ['佛山',23.032,113.118], ['福州',26.082,119.298],
-  ],
   AU: [
     ['悉尼',-33.918,151.183], ['墨尔本',-37.818,144.973], ['布里斯班',-27.453,153.033],
     ['珀斯',-31.953,115.838], ['阿德莱德',-34.933,138.598], ['堪培拉',-35.283,149.129],
@@ -59,9 +52,15 @@ const nearbyCenters = {
   MO: [['澳门',22.203,113.545]],
 };
 
-// Only suggest a filter within the region already resolved by locateRegion.
+for(const [id,rows] of Object.entries(intlCities)) {
+  const centers=nearbyCenters[id]??=[];
+  for(const [name,lat,lon,,,radius] of rows)centers.push([name,lat,lon,radius]);
+}
+
+// Only look for cities in the country/region already resolved by locateRegion.
 export function nearbyCity(id, coords) {
   const {latitude, longitude, accuracy} = coords || {};
+  if(id==='CN') return mainlandCity(latitude,longitude,accuracy);
   if (typeof id !== 'string' || !Object.hasOwn(nearbyCenters, id) ||
       ![latitude, longitude, accuracy].every(Number.isFinite) ||
       Math.abs(latitude) >= 90 || Math.abs(longitude) > 180 ||
