@@ -1,0 +1,120 @@
+[
+  {
+    "key": "national2027",
+    "label": "2027 国考",
+    "title": "中央机关及其直属机构 2027 年度考试录用公务员",
+    "notice": "https://shanghai.chinatax.gov.cn/tax/xxgk/rsxx/202610/t481763.html",
+    "source": "https://kaoweilai.cn/guokao2027.html#dl-jianzhang",
+    "sourceLabel": "招考简章转载页",
+    "start": "2026-10-15T08:00:00+08:00",
+    "end": "2026-10-24T18:00:00+08:00",
+    "count": 19426,
+    "seats": 35691,
+    "digest": "b786b210e69a2c6f"
+  },
+  {
+    "key": "beijing2027",
+    "label": "2027 北京",
+    "title": "北京市各级机关2027年度考试录用公务员",
+    "notice": "https://www.beijing.gov.cn/gongkai/rsxx/gwyzk/202611/t20261109_4938196.html",
+    "source": "https://ks3-cn-beijing.ksyun.com/zgw/article/3000213524/content/20261109100727_658.xls",
+    "sourceLabel": "原始职位表",
+    "note": "依据机构性质字段区分公务员和参公，含定向招录等五张工作表。",
+    "start": "2026-11-12T09:00:00+08:00",
+    "end": "2026-11-18T18:00:00+08:00",
+    "count": 1446,
+    "seats": 3054,
+    "digest": "9c75b3e0d43f88d9"
+  },
+  {
+    "key": "guangdong2027",
+    "label": "2027 广东",
+    "title": "广东省2027年考试录用公务员",
+    "notice": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/rsj/zwgk/tzgg/content/post_2242975.html",
+    "source": "https://www.gdzz.gov.cn/public/%E5%B9%BF%E4%B8%9C%E7%9C%812027%E5%B9%B4%E8%80%83%E8%AF%95%E5%BD%95%E7%94%A8%E5%85%AC%E5%8A%A1%E5%91%98%E5%85%AC%E5%91%8A%E9%99%84%E4%BB%B6.zip",
+    "sourceLabel": "原始职位表",
+    "note": "附件1含六张工作表。县级以上机关表未逐项标明是否参公，按公务员及参公合并列示。地区根据招考单位和职位确定，不使用考区推测工作地。",
+    "start": "2026-11-02T09:00:00+08:00",
+    "end": "2026-11-06T16:00:00+08:00",
+    "count": 8211,
+    "seats": 10293,
+    "digest": "562f4269a107ccf2"
+  },
+  {
+    "key": "xizang2027",
+    "label": "2027 西藏",
+    "title": "西藏自治区2027年度高校毕业生公开考录公务员",
+    "notice": "https://hrss.xizang.gov.cn/xwzx/tzgg/202612/t20261203_571894.html",
+    "source": "https://ncstatic.clewm.net/rsrc/2026/1202/20/9cc2bcdad3da4312a767f69f7e6c4b45.pdf",
+    "sourceLabel": "原始职位表",
+    "note": "公告所附二维码指向的附件1，职位性质按表内公务员、人民警察列示。",
+    "start": "2026-12-07T09:30:00+08:00",
+    "end": "2026-12-11T18:00:00+08:00",
+    "count": 432,
+    "seats": 437,
+    "digest": "77f49b62f8937bd5"
+  },
+  {
+    "key": "hongkong2026",
+    "label": "香港特区",
+    "title": "香港特别行政区政府公务员招聘",
+    "count": 4,
+    "source": "https://www.csb.gov.hk/tc_chi/recruit/application/330.html",
+    "sourceLabel": "官方申请办法",
+    "note": "香港特区实行独立的公务员招录制度。除另有指明外，获聘时须为香港特别行政区永久性居民。须满足语言及《基本法及香港国安法》测试等要求，具体资格以职位公告为准。",
+    "listings": [
+      {
+        "region": "香港",
+        "code": "50495",
+        "name": "验船主任（船舶）",
+        "department": "海事处",
+        "location": "香港特别行政区",
+        "kind": "香港特区政府公务员",
+        "education": "学士学位或同等学历",
+        "major": "造船或相关科技，另须相应的专业会员资格和经验。",
+        "announcement": "https://csboa2.csb.gov.hk/csboa/jve/JVE_003_text.action?jobid=50495&languageType=1",
+        "published": "2026-12-04",
+        "end": "2026-12-18T23:59:00+08:00"
+      },
+      {
+        "region": "香港",
+        "code": "50493",
+        "name": "验船主任（轮机及船舶）",
+        "department": "海事处",
+        "location": "香港特别行政区",
+        "kind": "香港特区政府公务员",
+        "education": "相关学士学位、同等学历或符合指定条件的专业资格",
+        "major": "机械、轮机工程等，另有适任证书与相关经验要求。",
+        "announcement": "https://csboa2.csb.gov.hk/csboa/jve/JVE_003_text.action?jobid=50493&languageType=1",
+        "published": "2026-12-04",
+        "end": "2026-12-18T23:59:00+08:00"
+      },
+      {
+        "region": "香港",
+        "code": "50518",
+        "name": "二级监工",
+        "department": "民政事务总署",
+        "location": "香港特别行政区",
+        "kind": "香港特区政府公务员",
+        "education": "相关证书或同等学历，也可凭符合条件的技工经验或学徒训练申请",
+        "major": "土木工程或建筑",
+        "announcement": "https://csboa1.csb.gov.hk/csboa/jve/JVE_003_text.action?jobid=50518&languageType=1",
+        "published": "2026-12-11",
+        "end": "2026-12-24T17:00:00+08:00"
+      },
+      {
+        "region": "香港",
+        "code": "50517",
+        "name": "二级工人",
+        "department": "政府物流服务署",
+        "location": "香港特别行政区",
+        "kind": "香港特区政府公务员",
+        "education": "小学六年级或同等学历",
+        "major": "需要符合公告列明的中英文沟通、读写等要求。",
+        "announcement": "https://csboa1.csb.gov.hk/csboa/jve/JVE_003_text.action?jobid=50517&languageType=1",
+        "published": "2026-12-11",
+        "end": "2026-12-24T23:59:00+08:00"
+      }
+    ]
+  }
+]

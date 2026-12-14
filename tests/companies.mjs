@@ -13,6 +13,11 @@ for(const b of boards){
     if(/[a-z]/i.test(title)&&!/[一-龥]/.test(title))assert(titleZh(title),title);
   }
 }
+const campaign=boards.find(b=>b.sector==='central');
+assert.throws(()=>prepare({...campaign,template:'https://other.zhaopin.com/job/{id}'}));
+assert.throws(()=>prepare({...campaign,url:'https://other.zhaopin.com/jobs/'}));
+assert.throws(()=>prepare({...boards.find(b=>b.sector==='local'),template:campaign.template}));
+assert.throws(()=>prepare({...campaign,rows:[campaign.rows[0].slice(0,6).concat('invalid')]}));
 const call=(token,method='GET')=>handler(new Request('https://example.com/jobs/china/'+token,{method}),{params:{token}});
 const original=global.fetch;
 try{

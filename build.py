@@ -1,10 +1,12 @@
 """校验两套题库，生成含本地文档解析库的单文件体验版。"""
 import base64
+import gzip
+import hashlib
 import json
 import re
 import unicodedata
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -91,6 +93,26 @@ def standalone(data):
     for name, obj in data.items():
         js = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
         blocks.append(f'<script type="application/json" id="data-{name}">{js}</script>')
+    for batch in data['civil']:
+        key = batch['key']
+        require(re.fullmatch('[a-z]+[0-9]{4}',key), '无效批次')
+        check_url(batch['source'])
+        if 'listings' in batch:
+            positions=batch['listings']
+            require(len(positions)==batch['count']==len({r['code'] for r in positions}), '职位编号无效')
+            for r in positions:
+                check_url(r['announcement'])
+                require(r['name'] and r['department'] and r['location']
+                        and datetime.fromisoformat(r['end']).tzinfo, '缺少招录信息')
+            continue
+        check_url(batch['notice'])
+        raw=read('data/civil/'+key+'.b64').strip()
+        payload=gzip.decompress(base64.b64decode(raw,validate=True))
+        require(hashlib.sha256(payload).hexdigest()[:16]==batch['digest'],'招录表校验失败')
+        record=json.loads(payload)
+        i=record['fields'].index('headcount')
+        require(len(record['rows'])==batch['count'] and sum(r[i] for r in record['rows'])==batch['seats'],'招录统计不符')
+        blocks.append(f'<script type="text/plain" id="civil-{key}">{raw}</script>')
     for path in sorted((ROOT / 'assets').glob('*.svg')):
         src = 'data:image/svg+xml;base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
         if path.stem == 'brand':
@@ -114,7 +136,7 @@ def standalone(data):
     for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
                           ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
                           ('applications', 'createApplications'), ('countries', 'jobCountries'), ('atlas', 'createJobAtlas'),
-                          ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
+                          ('civil', 'createCivilPanel'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)
         code += ['const {' + exports + '} = (() => {', module, 'return {' + exports + '};})();']
@@ -129,6 +151,7 @@ def standalone(data):
 
 if __name__ == '__main__':
     data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent', 'companies')}
+    data['civil']=json.loads(read('data/civil/index.json'))
     validate(data)
     geo=data['world']
     require(len({g['id'] for g in geo})==len(geo) and len(geo)>200, '底图缺失或重复')
@@ -146,10 +169,18 @@ if __name__ == '__main__':
         require(token not in tokens and re.fullmatch('[a-z0-9]+',token), '无效的招聘站点')
         tokens.add(token)
         url, template = urlparse(board['url']), urlparse(board['template'])
-        require(url.scheme==template.scheme=='https' and url.hostname and url.netloc==template.netloc
+        sector=board.get('sector')
+        require(sector in (None,'central','local'), '未知企业类型')
+        if sector=='central':
+            require(re.fullmatch(r'[a-z0-9]+\.zhaopin\.com',url.netloc)
+                    and board['template'] in ('https://xiaoyuan.zhaopin.com/job/{id}',
+                                              'https://xiaoyuan.zhaopin.com/job/{id}?srccode=448002')
+                    and all(re.fullmatch(r'CC[A-Z0-9]+J[0-9]+',r[0]) for r in rows), '无效的校招链接')
+        require(url.scheme==template.scheme=='https' and url.hostname and (url.netloc==template.netloc or sector=='central')
                 and board['template'].count('{id}')==1, '无效的职位链接')
         require(rows and len(rows)==len({r[0] for r in rows}), '职位重复或为空')
-        require(all(len(r)==6 and re.fullmatch('[A-Za-z0-9_-]{1,180}',r[0]) and r[1] and r[2] for r in rows), '职位字段无效')
+        require(all((len(r)==6 or (sector and len(r)==7 and datetime.fromisoformat(r[6]).tzinfo))
+                    and isinstance(r[5],str) and re.fullmatch('[A-Za-z0-9_-]{1,180}',r[0]) and r[1] and r[2] for r in rows), '职位字段无效')
         total+=len(rows)
     print(len(tokens), '个招聘站点，',total,'条职位信息')
     (ROOT / 'preview.html').write_text(standalone(data), encoding='utf-8')

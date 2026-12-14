@@ -374,6 +374,8 @@ function cityMatches(location, city) {
 }
 
 function keywordMatches(job, word, title, location) {
+  if (job.sector && (word==='国企'||word==='国有企业'||normalize(job.channel).includes(word)||
+      (job.sector==='central'?word==='央企'||word==='中央企业':word==='地方国企'))) return true;
   if (title.includes(word) || normalize(titleZh(job.title)).includes(word) || normalize(job.company).includes(word) || cityMatches(location, word)) return true;
   if (word === '远程' || word === '混合办公' || word === '现场办公') {
     return job.mode === ({远程: 'remote', 混合办公: 'hybrid', 现场办公: 'onsite'})[word];

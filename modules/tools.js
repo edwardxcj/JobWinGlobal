@@ -1,3 +1,4 @@
+import { createCivilPanel } from './civil.js';
 import { titleZh } from './titles.js';
 import { createJobAtlas } from "./atlas.js";
 import { createApplications } from "./applications.js";
@@ -244,8 +245,8 @@ function makeChannelCard(channel, saved, toggle, vacancies) {
 
 // 只有用户主动查询时才联网。只请求公开列表，岗位、城市和关键词在内存中匹配。
 function createLiveResults(getFilters, state, routeSignal, applications, world, snapshot) {
-  const boards=[...jobBoards,...(snapshot.companies||[]).map(({token,name,url,template,company,asOf,snapshotOnly})=>({
-    token, name, url, postingTemplate:template, company, asOf, snapshotOnly, provider:'company', market:'chinese'
+  const boards=[...jobBoards,...(snapshot.companies||[]).map(({token,name,url,template,company,asOf,snapshotOnly,sector})=>({
+    token, name, url, postingTemplate:template, company, asOf, snapshotOnly, sector, provider:'company', market:'chinese'
   }))];
   const byToken=new Map(boards.map(b=>[b.token,b]));
   const capturedAt=b=>b.asOf||(b.token==='tencent'?'2026-12-14T11:59:39Z':snapshot.asOf);
@@ -262,6 +263,8 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   if(domesticHuawei.length)employers.set('华为国内',domesticHuawei);
   const employerLabel=name=>scope[name]?name+' · '+scope[name]:name;
   const employerValue=name=>employers.get(name).length===1?employers.get(name)[0].token:'company:'+name;
+  const sectors=new Map([['sector:state','全部国企'],['sector:central','央企'],['sector:local','地方国企']]);
+  const sectorStrip=el('div',{className:'atlas-sectors',attrs:{role:'group','aria-label':'按国企类型筛选，数字为该类型岗位总数'}});
   const companyStrip=el('div',{className:'atlas-employers',attrs:{role:'group','aria-label':'按中国企业筛选，数字为企业岗位总数'}});
   const submit = action('查询实时职位', 'primary', {type:'submit'});
   const cancel = action('取消查询');
@@ -325,7 +328,9 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     feedback.textContent='已请求下载 '+matching.length.toLocaleString('zh-CN')+' 条职位，包含所有符合条件的页面。';
   });
   function toJobs(b,values){
-    return values.map(([id,title,location,updatedAt,mode,company])=>({
+    const current=b.sector?values.filter(r=>!r[6]||Date.parse(r[6])>Date.now()):values;
+    return current.map(([id,title,location,updatedAt,mode,company,deadline])=>({
+      sector:b.sector, channel:b.name, deadline,
       id:b.token+'-'+id, token:b.token, company:company||b.name, title, location, mode, updatedAt,
       stamp:Date.parse(updatedAt)||0, url:b.postingTemplate.replaceAll('{id}',String(id))
     }));
@@ -345,8 +350,9 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
       if(!response.ok)throw Error('官网暂时无法访问');
       const data=await response.json();
       if(data.token!==b.token||!Array.isArray(data.rows)||!data.rows.length||
-         !data.rows.every(r=>Array.isArray(r)&&r.length===6&&typeof r[0]==='string'&&/^[-\w]{1,180}$/.test(r[0])
-          &&nonBlank(r[1])&&nonBlank(r[2])&&(!r[3]||Number.isFinite(Date.parse(r[3])))&&!r[5]))throw Error('职位数据不完整');
+         !data.rows.every(r=>Array.isArray(r)&&(r.length===6||(b.sector&&r.length===7&&Number.isFinite(Date.parse(r[6]))))
+          &&typeof r[0]==='string'&&/^[-\w]{1,180}$/.test(r[0])
+          &&nonBlank(r[1])&&nonBlank(r[2])&&(!r[3]||Number.isFinite(Date.parse(r[3])))&&(b.sector?typeof r[5]==='string':!r[5])))throw Error('职位数据不完整');
       return {jobs:toJobs(b,data.rows),checked:Date.parse(data.asOf)||Date.now()};
     }finally{
       clearTimeout(timer);
@@ -360,15 +366,16 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   const dateFormat = new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
   const external = (url,label,style='live-link') => el('a',{className:style,text:label,
     attrs:{href:url,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'}});
-  emptySaved.hidden=!saved.size;
+  const hasCompanySaved=()=>[...saved].some(id=>!id.startsWith('civil:'));
+  emptySaved.hidden=!hasCompanySaved();
   emptySaved.addEventListener('click',()=>{
-    if(!window.confirm('确定清空两个求职方向的全部职位收藏？不会影响招聘平台收藏。')) return;
-    saved.clear();
+    if(!window.confirm('确定清空企业职位收藏？公务员职位和招聘平台收藏将保留。')) return;
+    for(const id of saved)if(!id.startsWith('civil:'))saved.delete(id);
     for (const row of rows.values()) row.style();
-    const ok=state.remove(storageKey);
+    const ok=saved.size?state.set(storageKey,[...saved]):state.remove(storageKey);
     savedOnly.checked=false;
     emptySaved.hidden=true;
-    savedFeedback.textContent=ok===false?'浏览器限制了存储，请检查本机记录。':'已清空职位收藏。';
+    savedFeedback.textContent=ok===false?'浏览器限制了存储，请检查本机记录。':'已清空企业职位收藏。';
     refresh();
   });
   const savedFeedback=statusLine();
@@ -387,7 +394,25 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     board.disabled=submit.disabled=false;progress.hidden=true;
     list.removeAttribute('aria-busy');
   }
+  const sectorButtons=new Map();
+  function inSector(key){
+    return sources.filter(b=>b.sector&&(key==='sector:state'||key==='sector:'+b.sector));
+  }
+  function selectSector(key,focus=false){
+    board.value=key;
+    changeSource();
+    if(focus)browse();
+  }
+  for(const [key,name] of sectors){
+    const button=action(name,'secondary',{'data-sector':key.slice(7)});
+    const number=el('span');
+    button.append(number);
+    button.addEventListener('click',()=>selectSector(board.value===key?'':key,board.value!==key));
+    sectorButtons.set(key,{button,number});
+    sectorStrip.append(button);
+  }
   function selectedSources() {
+    if(sectors.has(board.value))return inSector(board.value);
     if(board.value.startsWith('company:'))return employers.get(board.value.slice(8))||[];
     return sources.filter(item=>!board.value||item.token===board.value);
   }
@@ -413,11 +438,13 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   }
   function setSources(market) {
     sources=boards.filter(item=>market==='all' || item.market===market);
+    const categories=[...sectors].filter(([key])=>inSector(key).length);
+    sectorStrip.hidden=!categories.length;
     companyStrip.hidden=market!=='chinese';
     const groups=market==='foreign'?[]:[...employers.keys()].filter(name=>employers.get(name).length>1)
       .map(name=>[employerValue(name),employerLabel(name)+' · 全部岗位']);
     savedOnly.checked=false;
-    board.replaceChildren(...selectControl([['','全部 '+sources.length+' 个招聘站点'],...groups,...sources.map(b=>[b.token,b.name+(b.snapshotOnly?' · 快照':'')])],'').children);
+    board.replaceChildren(...selectControl([['','全部 '+sources.length+' 个招聘站点'],...categories,...groups,...sources.map(b=>[b.token,b.name+(b.snapshotOnly?' · 快照':'')])],'').children);
     board.value='';
     sourceLinks.replaceChildren(...sources.map(b=>external(b.url,b.name+' ↗')));
     help.textContent='可刷新 '+sources.filter(b=>!b.snapshotOnly).length+' 个招聘站点。标为快照的岗位由官网公开页面整理，投递前请确认仍在招聘。多国岗位归入所有明确列出的国家，全球总数只计一次。无法确认国家的岗位可在「未明确国家」中查看。';
@@ -441,7 +468,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     favorite.addEventListener('click',()=>{
       if(saved.has(job.id))saved.delete(job.id); else saved.add(job.id);
       const stored=state.set(storageKey,[...saved]);
-      emptySaved.hidden=!saved.size; savedFeedback.textContent='';
+      emptySaved.hidden=!hasCompanySaved(); savedFeedback.textContent='';
       style();
       feedback.textContent=stored===false?'浏览器限制本地存储，本次收藏可能无法保留。':
         saved.has(job.id)?'已收藏此职位编号。':'已取消收藏。';
@@ -464,7 +491,10 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
       el('div',{className:'live-copy'},
         el('h3',{text:job.title}),
         titleZh(job.title)?el('span',{className:'job-zh',text:titleZh(job.title)}):undefined,
-        el('div',{className:'live-meta'}, external(source.url,job.company),
+        el('div',{className:'live-meta'}, job.sector?el('span',{className:'atlas-sector-tag',text:sectors.get('sector:'+job.sector)}):undefined,
+          external(source.url,job.company),
+          job.sector&&job.company!==source.name?el('span',{text:source.name}):undefined,
+          job.deadline?el('time',{attrs:{datetime:job.deadline},text:'截止 '+dateFormat.format(new Date(job.deadline))}):undefined,
           el('span',{text:job.location}),
           job.mode ? el('span',{className:'live-mode', text:WORK_MODES[job.mode][0]}) : undefined,
           updated)),
@@ -479,6 +509,12 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   }
   function render() {
     const filters=getFilters(), selected=selectedSources();
+    if(!sectorStrip.hidden)for(const [key,{button,number}] of sectorButtons){
+      const group=inSector(key);
+      button.hidden=!group.length;
+      button.setAttribute('aria-pressed',String(board.value===key));
+      number.textContent=group.reduce((n,b)=>n+(cache.get(b.token)?.jobs?.length||0),0).toLocaleString('zh-CN');
+    }
     if(!companyStrip.hidden)for(const [name,{button,number}] of employerButtons){
       button.setAttribute('aria-pressed',String(board.value===employerValue(name)));
       number.textContent=total(name).toLocaleString('zh-CN');
@@ -528,7 +564,9 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     const fallback=good.filter(b=>cache.get(b.token).fallback);
     if(fallback.length)summary.textContent+=' '+fallback.map(b=>b.name).join('、')+' 更新失败，已保留上次结果。';
     const regionName=atlas.name();
-    const label=board.value.startsWith('company:')?employerLabel(board.value.slice(8)):
+    if(selected.length&&selected.every(b=>b.sector))summary.textContent+=' 部分岗位未注明截止日期，请以招聘详情页的投递状态为准。';
+    const label=sectors.has(board.value)?sectors.get(board.value):board.value.startsWith('company:')?employerLabel(board.value.slice(8)):
+      board.value&&selected[0]?.sector==='central'?selected[0].company+'校招':
       board.value&&selected[0]?.market==='chinese'?selected[0].name:'';
     heading.textContent=[label,regionName||(!label?'全部地点':''),matching.length.toLocaleString('zh-CN')+' 个职位'].filter(Boolean).join(' · ');
     showRows();
@@ -639,7 +677,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     for(const [token,entry] of received)cache.set(token,entry);
     previousIndex=null;rows.clear();stop();refresh();
   }
-  return {board,panel,help,about,companyStrip,selectCompany,employers,scope,submit,cancel,progress,setSources,query,onFilter,applicationChanged,
+  return {saved,board,panel,help,about,companyStrip,sectorStrip,selectSector,selectCompany,employers,scope,submit,cancel,progress,setSources,query,onFilter,applicationChanged,
     atlas:atlas.shell,resetCountry:()=>{savedOnly.checked=false;atlas.reset();}};
 }
 
@@ -797,8 +835,11 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   const mine = action('我的申请', 'secondary', {id:'jw-my-applications','aria-controls':'jw-application-list'});
   const receipts = action('邮箱回执', 'secondary', {id:'jw-receipts','aria-controls':'jw-receipt-panel'});
   const receiptPanel = createReceiptPanel(routeSignal);
+  const civilButton=action('公务员','secondary',{id:'jw-civil','aria-controls':'jw-civil-panel'});
+  const civilPanel=el('section',{className:'civil-panel',attrs:{id:'jw-civil-panel','aria-label':'公务员招录职位'}});
+  let civilReady=false;
   const switcher = el('div', {className:'jw-posting-tabs',attrs:{role:'group','aria-label':'职位和申请记录'}},
-    available, mine, receipts);
+    available, civilButton, mine, receipts);
   function setCount() {
     mine.textContent = '我的申请 (' + applications.count() + ')';
   }
@@ -855,7 +896,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
       el('div',{className:'atlas-refresh'},live.submit,live.cancel)),
     live.progress,
     el('div',{className:'atlas-actions'},tabs,more,clearAll),
-    live.companyStrip,
+    live.sectorStrip,live.companyStrip,
     el('div',{className:'atlas-helper'},
       el('div',{className:'jw-tool-actions'},generate,seeDirectory),queryPanel),
   );
@@ -1060,8 +1101,14 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   });
 
   const vacancies = el('div', {className:'jw-vacancies',attrs:{id:'jw-vacancies'}}, searchCard, live.atlas, live.panel, live.about, directoryCard);
-  const views = [[available,vacancies], [mine,applications.panel], [receipts,receiptPanel]];
+  const views = [[available,vacancies], [civilButton,civilPanel], [mine,applications.panel], [receipts,receiptPanel]];
   function showView(active) {
+    if(active===civilButton&&!civilReady){
+      civilReady=true;
+      createCivilPanel(civilPanel,state,live.saved,routeSignal,employerRoute);
+    }
+    const title=container.querySelector('.atlas-hero h1');
+    if(title)title.textContent=active===civilButton?'公务员招录':'全球职位地图';
     for (const [button, page] of views) {
       page.hidden = active !== button;
       button.setAttribute('aria-pressed', String(active === button));
@@ -1071,13 +1118,14 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   container.replaceChildren(el('div', {className: 'jw-tool atlas-page'},
     el('div', {className:'jw-tool-search-head atlas-hero'},
       el('header',{className:'jw-tool-heading'},el('h1',{text:'全球职位地图'})),switcher),
-    vacancies, applications.panel, receiptPanel,
+    vacancies, civilPanel, applications.panel, receiptPanel,
   ));
   setMarket(market);
   const companies=new Map([['alibaba','阿里巴巴'],['bytedance','字节跳动'],['huaweicn','华为国内']]);
   const selected=companies.get(employerRoute);
+  if(market==='chinese'&&['central','local','state'].includes(employerRoute))live.selectSector('sector:'+employerRoute);
   if(market==='chinese'&&live.employers.has(selected))live.selectCompany(selected);
-  showView(defaultMarket === 'applications' ? mine : defaultMarket === 'receipts' ? receipts : available);
+  showView(defaultMarket === 'civil' ? civilButton : defaultMarket === 'applications' ? mine : defaultMarket === 'receipts' ? receipts : available);
 }
 
 function roleGuidance(language, role, market) {

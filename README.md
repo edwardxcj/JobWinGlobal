@@ -37,3 +37,13 @@
 - [华为国内](https://www.jobwinglobal.com/#recruitment/chinese/huaweicn) 包含华为国内社招及校园招聘的部分职位，欧洲研发中心的职位仍可在招聘站点中查看。
 
 人工核对的条目标记为 `snapshotOnly`。在 `data/companies.json` 中按官方职位编号维护，并在重新核对时更新该组的 `asOf`。日常联网刷新会跳过这些来源，保留原采集时间。岗位状态以官网为准。
+
+### 国企和公务员
+
+[国企](https://www.jobwinglobal.com/#recruitment/chinese/state)在地图中可按[央企及所属企业](https://www.jobwinglobal.com/#recruitment/chinese/central)与[地方国企](https://www.jobwinglobal.com/#recruitment/chinese/local)筛选。类别按已核实的集团招聘渠道标注，覆盖部分单位。央企校招来源为智联招聘企业专区，具体用人单位以岗位页为准。[央企名录](https://wap.sasac.gov.cn/n2588045/n27271785/n27271792/c14159097/content.html)可用于复核所属集团。
+
+央企专区支持页面刷新。地方国企目录需逐条读取详情，维护者运行 `node feeds/update.mjs gdhjobs gdhcampus bgigjobs bgigcampus zjseaport behcjobs` 更新后重新发布。企业职位第六列保留招聘单位，可选第七列为带时区的截止时间。没有公布期限的岗位以招聘方是否仍接受申请为准。
+
+[公务员招录](https://www.jobwinglobal.com/#recruitment/civil)按批次查阅，独立于企业地图和可申请职位统计。每批的公告、表格来源和报名时间见 `data/civil/index.json`。国考简章来自转载页，报考信息以主管部门公告为准。广东部分表格合并列示公务员及参公岗位。香港特区按各职位独立公告显示期限，未公布的人数留空。
+
+使用 `python3 feeds/civil.py metadata.json rows.json` 导入新批次。批次元数据参照现有 index.json 中的字段，行数据参照 feeds/civil.py 的 FIELDS。国考原始 XLS 需要 xlrd，省考表格需按当地原表转换为 JSON。构建时核对摘要、职位数和计划人数。单文件预览内嵌压缩表，Netlify 版按选中的批次加载，搜索和筛选都在浏览器内完成。

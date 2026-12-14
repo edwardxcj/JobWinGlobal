@@ -1,16 +1,18 @@
 // Offline snapshot maintenance, never invoked by a visitor or during a build.
 import {readFile,writeFile,rename} from 'node:fs/promises';
-import {catalog,query} from './catalog.mjs';
+import {collect,localCompanies} from './localsoe.mjs';
+import {catalog,query,prepare} from './catalog.mjs';
 import {titleZh,setTitles} from '../modules/titles.js';
 const file=new URL('../data/companies.json',import.meta.url);
 const data=JSON.parse(await readFile(file,'utf8'));
 const boards=new Map(data.boards.map(b=>[b.token,b]));
 const selection=process.argv.slice(2);
-const tokens=selection.length?new Set(selection):catalog.keys();
+const tokens=new Set(selection.length?selection:[...catalog.keys(),...Object.keys(localCompanies)]);
 for(const token of tokens){
-  if(!catalog.has(token))throw Error('未知来源 '+token);
+  const local=Object.hasOwn(localCompanies,token);
+  if(!local&&!catalog.has(token))throw Error('未知来源 '+token);
   try{
-    const result=await query(token);
+    const result=local?prepare((await collect(token))[0]):await query(token);
     boards.set(token,{...result,asOf:new Date().toISOString()});
     console.log(result.name,result.rows.length);
   }catch{
