@@ -14,7 +14,7 @@ async function call(path,obj={},status=200,origin=url){
 (async()=>{
  const a={name:'测试甲',password:'sample-password'},b={...a,name:'second@example.org'};
  await call('register',a,403,'https://example.org');
- await call('register',a);
+ const first=await call('register',a);assert(first.recovery);
  const {owner}=await call('me'),old=cookie;
  assert(owner);
  const record={owner,key:'savedJobs',value:['job'],rev:0};
@@ -26,6 +26,16 @@ async function call(path,obj={},status=200,origin=url){
  await call('login',{...a,password:'wrong-password'},401);
  await call('login',a);assert.deepEqual((await call('me')).data.savedJobs,['job']);
  await call('logout');
+ const active=await call('login',a);assert(!active.recovery);
+ const change={...a,password:'updated-password',code:first.recovery};
+ await call('reset',{...change,code:'invalid'},400);
+ const replacement=await call('reset',change);assert(replacement.recovery!==first.recovery);
+ assert(!(await call('me')).owner);
+ await call('reset',change,400);await call('login',a,401);
+ await call('login',change);assert.deepEqual((await call('me')).data.savedJobs,['job']);
+ await call('logout');
+ db.exec('UPDATE jw_users SET recovery_hash=NULL');
+ assert((await call('login',change)).recovery);await call('logout');
  console.log('API passed');
  const {JSDOM}=require('jsdom');
  const html=await (await site.fetch(new Request(url),{DB})).text();
@@ -37,6 +47,10 @@ async function call(path,obj={},status=200,origin=url){
  }}).window;
  await new Promise(r=>setTimeout(r,300));
  const q=s=>w.document.querySelector(s);
- q('.account-bar button').click();q('.switch-account').click();
- assert.equal(q('dialog h1').textContent,'创建账号');w.close();console.log('UI passed');
+ q('.account-bar button').click();q('.forgot').click();assert(q('[name=recovery]'));
+ q('.switch-account').click();q('.switch-account').click();
+ assert.equal(q('dialog h1').textContent,'创建账号');const f=q('dialog form');
+ f.elements.username.value='demo';f.elements.password.value=f.elements.repeat.value='temporary-password';
+ await f.onsubmit({preventDefault(){}});
+ assert(q('dialog code'));w.close();console.log('UI passed');
 })().catch(e=>{console.error(e);process.exit(1)});

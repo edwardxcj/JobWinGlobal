@@ -12,8 +12,8 @@ export default {async fetch(req,env){
  const now=Date.now();
  const token=req.headers.get('cookie')?.match(/(?:^|; *)__Host-jobwin=([a-f0-9]{64})(?:;|$)/)?.[1];
  const key=token&&await hash(token);
- const setCookie=(value,age)=>{
-   const res=reply({ok:true});
+ const setCookie=(value,age,recovery)=>{
+   const res=reply({ok:true,recovery});
    res.headers.set('Set-Cookie','__Host-jobwin='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+age);
    return res;
  };
@@ -21,7 +21,8 @@ export default {async fetch(req,env){
    if(key)await query('DELETE FROM jw_sessions WHERE token_hash=?',key).run();
    return setCookie('',0);
  }
- if(['/api/register','/api/login'].includes(u.pathname)){
+ if(['/api/register','/api/login','/api/reset'].includes(u.pathname)){
+   const reset=u.pathname==='/api/reset';
    const signup=u.pathname==='/api/register';
    const input=await req.json().catch(()=>null);
    const name=typeof input?.name==='string'?input.name.normalize('NFKC').trim().toLowerCase():'';
@@ -35,26 +36,39 @@ export default {async fetch(req,env){
      if(count.hits>max)return reply({error:'尝试次数过多，请十分钟后再试'},429);
    }
    const user=signup?null:await query('SELECT * FROM jw_users WHERE login=?',name).first();
-   const salt=user?.salt||randomKey();
+   const salt=reset?randomKey():user?.salt||randomKey();
    const material=await crypto.subtle.importKey('raw',encoder.encode(pass),'PBKDF2',false,['deriveBits']);
    const digest=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encoder.encode(salt),iterations:100000},material,256));
    const uid=user?.uid||'jw:'+crypto.randomUUID();
+   const recovery=randomKey().slice(0,32).match(/.{4}/g).join('-');
+   const recoveryHash=await hash(recovery.replaceAll('-',''));
+   if(reset){
+     const code=typeof input.code==='string'?input.code.toLowerCase().replace(/[-\s]/g,''):'';
+     const changed=await query('UPDATE jw_users SET salt=?,digest=?,recovery_hash=?,generation=generation+1 WHERE login=? AND recovery_hash=?',salt,digest,recoveryHash,name,await hash(code)).run();
+     if(!changed.meta.changes)return reply({error:'账号或恢复码无效，请检查是否使用了最新的恢复码'},400);
+     return reply({ok:true,recovery});
+   }
+   let issue=signup;
    if(signup){
-     const created=await query('INSERT OR IGNORE INTO jw_users VALUES(?,?,?,?)',uid,name,salt,digest).run();
+     const created=await query('INSERT OR IGNORE INTO jw_users(uid,login,salt,digest,recovery_hash) VALUES(?,?,?,?,?)',uid,name,salt,digest,recoveryHash).run();
      if(!created.meta.changes)return reply({error:'账号已被使用，请登录或更换账号'},409);
    }else{
      let diff=0;
      const expected=user?.digest||salt;
      for(let i=0;i<64;i++)diff|=expected.charCodeAt(i)^digest.charCodeAt(i);
      if(!user||diff)return reply({error:'账号或密码错误'},401);
+     if(!user.recovery_hash||input.rotate===true){
+       const result=await query('UPDATE jw_users SET recovery_hash=? WHERE uid=? AND digest=? AND recovery_hash IS ?',recoveryHash,uid,digest,user.recovery_hash).run();
+       issue=!!result.meta.changes;
+     }
    }
    await query('DELETE FROM jw_limits WHERE expires<=?',now).run();
    await query('DELETE FROM jw_sessions WHERE expires<=? OR token_hash=?',now,key||'').run();
    const fresh=randomKey(),age=604800;
-   await query('INSERT INTO jw_sessions VALUES(?,?,?)',await hash(fresh),uid,now+age*1000).run();
-   return setCookie(fresh,age);
+   await query('INSERT INTO jw_sessions VALUES(?,?,?,?)',await hash(fresh),uid,now+age*1000,user?.generation||0).run();
+   return setCookie(fresh,age,issue?recovery:undefined);
  }
- const session=key&&await query('SELECT u.uid,u.login FROM jw_sessions s JOIN jw_users u ON u.uid=s.uid WHERE token_hash=? AND expires>?',key,now).first();
+ const session=key&&await query('SELECT u.uid,u.login FROM jw_sessions s JOIN jw_users u ON u.uid=s.uid AND u.generation=s.generation WHERE token_hash=? AND expires>?',key,now).first();
  const owner=session?.uid;
  if(u.pathname==='/api/me'){
  if(!owner)return reply({data:{},rev:0});
@@ -65,7 +79,7 @@ export default {async fetch(req,env){
  const x=await req.json();
  if(x.owner!==owner||!['savedJobs','applications','recruitingBookmarks','receipts','resumeDraft','notes','lastQuestion','speechVoice','speechRate','vocabulary','learned','favorite'].includes(x.key))return reply({},403);
  const row=await env.DB.prepare('SELECT rev,payload FROM profiles WHERE owner=?').bind(owner).first();
- const conflict=()=>reply({error:'其他窗口有更新，请重新同步'},409);
+ const conflict=()=>reply({error:'其他窗口有更新，请刷新页面'},409);
  if((row?.rev||0)!==x.rev)return conflict();
  const data=row?JSON.parse(row.payload):{};data[x.key]=x.value;
  const payload=JSON.stringify(data);

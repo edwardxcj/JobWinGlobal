@@ -20,24 +20,21 @@ const bar=document.createElement('div');
 bar.className='account-bar';
 const sync=document.createElement('span');sync.role='status';
 """+s[b:]
-s=s.replace("  busy++;sync", """  if(!account.owner){sync.textContent='仅本页暂存，刷新或登录后清空';return true}
+s=s.replace("  busy++;sync", """  if(!account.owner){bar.classList.add('guest-change');sync.textContent='访客记录仅保留在本页';return true}
   busy++;sync""")
 s=s[:s.index('function resetSession()')]+"""async function startAccount(){
  try{account=await api('me')}catch{root.textContent='暂时无法读取账号，请刷新重试。';return}
  revision=account.rev;
- const who=document.createElement('strong');who.textContent=account.owner?'个人空间 · '+account.name:'访客模式';
- sync.textContent=account.owner?'已同步':'仅本页暂存，登录后可跨设备保存';
- const link=button(account.owner?'退出登录':'登录 / 注册','secondary',async()=>{
+ const link=button(account.owner?'退出登录':'登录',account.owner?'secondary':'primary',async()=>{
    if(!account.owner)return showLogin();
    if(!confirm('退出当前账号？未同步的内容将丢失。'))return;
    link.disabled=true;await queue;
    try{await api('logout');notifyChange();failed=false;document.body.replaceChildren();location.reload()}
-   catch{sync.textContent='退出失败，请检查网络后重试';link.disabled=false}
+   catch{bar.classList.add('sync-error');sync.textContent='退出失败，请检查网络后重试';link.disabled=false}
  });
  window.addEventListener('storage',e=>{if(e.key==='jw-auth-change'&&!busy&&!failed)location.reload()});
- bar.append(who,sync);
- if(account.owner)bar.append(button('重新同步','secondary',()=>{if(!busy&&confirm('重新载入账号记录？未同步内容将丢失。')){failed=false;location.reload()}}));
- bar.append(link);
+ bar.append(sync,link);
+ if(!account.owner)bar.append(button('注册','secondary',()=>showLogin('register')));
  document.querySelector('.site-header').after(bar);
  await init();
  if(!account.owner)document.querySelector('.footer-inner span:last-child').textContent='访客记录仅保留在本页，登录后才可同步。';
@@ -45,5 +42,6 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
 """+Path("login.js").read_text()+s[s.index('function renderNode(',a):]
 s=s.replace('header class="site-header"', 'header class="site-header"').replace('草稿已保存到当前账号。','草稿已更新，请查看顶部同步状态。').replace('文件只在当前浏览器解析，不会上传。','文件只在浏览器解析。登录后手动保存草稿会同步简历文字到线上账号。')
 s=s.replace('  footer.textContent = persistent','  if(!account.owner){footer.textContent="访客记录仅保留在本页，登录后才可同步。";return}\n  footer.textContent = persistent')
+s=s.replace('</head>','<style>'+Path('login.css').read_text()+'</style></head>').replace('草稿已更新，请查看顶部同步状态。','草稿已更新。')
 assert '127.0.0.1:8765' not in s and '/Users/changjianxiong' not in s
 Path('worker/index.js').write_text("const page="+json.dumps(s,ensure_ascii=False)+";\n"+Path('handler.js').read_text())

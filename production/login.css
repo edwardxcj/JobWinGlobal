@@ -1,0 +1,24 @@
+.account-bar{background:white;border-bottom:1px solid #e1e8f2;padding-block:10px;gap:10px}
+.account-bar:not(.sync-error) span{display:none}
+.account-bar button.primary,.account-bar button.secondary{min-height:44px;font-size:16px;font-weight:650;padding:9px 25px;border-radius:12px}
+.jw-access{border:0;border-radius:24px;padding:clamp(22px,5vw,42px);width:min(504px,94vw);max-height:92dvh;margin:auto;color:#132c50;background:white;box-shadow:0 24px 90px #0b20444a;text-align:left}
+.jw-access::backdrop{background:#0c234b88;backdrop-filter:blur(5px)}
+.jw-access .brandline{display:flex;justify-content:space-between;align-items:center;color:#2054c8;font-weight:800;font-size:20px}
+.jw-access h1{font-size:28px;letter-spacing:0;margin:22px 0 6px;line-height:1.35}
+.jw-access p{color:#526681;line-height:1.65;font-size:15px;margin:0 0 20px}
+.jw-access form{display:grid;gap:16px}
+.jw-access label{display:block;font-size:15px;font-weight:600}
+.jw-access input:not([type=checkbox]){display:block;width:100%;min-height:50px;border:1px solid #b9c9df;border-radius:11px;font-size:16px;font-weight:400;padding:10px 14px;margin-top:6px;background:white;color:#132c50}
+.jw-access :focus-visible{outline:3px solid #779ef5;outline-offset:2px}
+.jw-access .plain{color:#154fc1;background:transparent;border:0;font-weight:600;font-size:15px;padding:5px 0;cursor:pointer}
+.jw-access .close{font-size:24px;width:38px;height:38px;padding:0;border-radius:50%;background:#edf3fa;color:#294263}
+.jw-access .primary{width:100%;font-size:17px;min-height:50px;border-radius:12px}
+.jw-access .options{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.jw-access .check{font-weight:400;color:#425877;display:flex;align-items:center;gap:8px;font-size:14px}
+.jw-access input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:#2054c8}
+.jw-access .switch-account{display:block;margin:16px auto 0}
+.jw-access small{color:#526681;display:block;font-size:13px;line-height:1.55}
+.jw-access [role=alert]{color:#ac3422;font-size:14px}
+.jw-access [role=alert]:empty{display:none}
+.jw-access code{display:block;font:600 18px/1.7 monospace;overflow-wrap:anywhere;padding:18px;border-radius:12px;background:#edf4ff;margin-bottom:16px;user-select:all}
+.account-bar.guest-change span{display:inline}
