@@ -779,7 +779,7 @@ function showProgress(mode, message = "") {
 
 function navigate(focus = true) {
   const [sectionName, mode, group] = location.hash.slice(1).split("/");
-  const route = sectionName ? (Object.hasOwn(routes, sectionName) ? sectionName : "home") : "recruitment";
+  const route = Object.hasOwn(routes, sectionName) ? sectionName : "home";
   if (sectionName === "main" && data && root.querySelector("h1")) return;
   openRoute.controller?.abort();
   openRoute.controller = new AbortController();
