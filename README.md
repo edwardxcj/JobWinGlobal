@@ -14,6 +14,6 @@
 
 ## 正式版
 
-[JobWin 正式站](https://www.jobwinglobal.com/) 运行在 ChatGPT Sites，访客可浏览，登录依赖平台身份。运行 `python3 production/build.py` 生成 production/worker/index.js。服务端接口位于 production/handler.js，D1 数据库绑定名为 DB，建表语句位于 production/drizzle。仓库不包含用户数据、托管凭据或站点标识。
+[JobWin 正式站](https://www.jobwinglobal.com/) 运行在 ChatGPT Sites，访客可浏览，使用独立用户名或邮箱作为账号名和密码登录。邮箱未验证，不支持密码找回。旧平台记录保留，不自动合并。会话有效期七天。运行 `python3 production/build.py` 生成 production/worker/index.js。服务端接口位于 production/handler.js，D1 数据库绑定名为 DB，建表语句位于 production/drizzle。仓库不包含用户数据、托管凭据或站点标识。
 
 正式站发布需要在已有 Sites 项目中使用相应的托管配置和授权，保留原有身份服务及数据库。向 GitHub 提交不会自动更新正式站。Netlify 构建只发布访问测试版，请勿直接覆盖生产域名。

@@ -27,10 +27,14 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
  revision=account.rev;
  const who=document.createElement('strong');who.textContent=account.owner?'个人空间 · '+account.name:'访客模式';
  sync.textContent=account.owner?'已同步':'仅本页暂存，登录后可跨设备保存';
- const link=document.createElement('a');link.className='secondary';link.target='_top';
- link.href=(account.owner?'/signout-with-chatgpt':'/signin-with-chatgpt')+'?return_to=/';
- link.textContent=account.owner?'退出登录':'使用 ChatGPT 登录 / 注册';
- link.onclick=e=>{if(busy||!confirm('离开当前页面？未同步的输入和访客记录会清空。'))e.preventDefault()};
+ const link=button(account.owner?'退出登录':'登录 / 注册','secondary',async()=>{
+   if(!account.owner)return showLogin();
+   if(!confirm('退出当前账号？未同步的内容将丢失。'))return;
+   link.disabled=true;await queue;
+   try{await api('logout');notifyChange();failed=false;document.body.replaceChildren();location.reload()}
+   catch{sync.textContent='退出失败，请检查网络后重试';link.disabled=false}
+ });
+ window.addEventListener('storage',e=>{if(e.key==='jw-auth-change'&&!busy&&!failed)location.reload()});
  bar.append(who,sync);
  if(account.owner)bar.append(button('重新同步','secondary',()=>{if(!busy&&confirm('重新载入账号记录？未同步内容将丢失。')){failed=false;location.reload()}}));
  bar.append(link);
@@ -38,7 +42,7 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
  await init();
  if(!account.owner)document.querySelector('.footer-inner span:last-child').textContent='访客记录仅保留在本页，登录后才可同步。';
 }
-"""+s[s.index('function renderNode(',a):]
+"""+Path("login.js").read_text()+s[s.index('function renderNode(',a):]
 s=s.replace('header class="site-header"', 'header class="site-header"').replace('草稿已保存到当前账号。','草稿已更新，请查看顶部同步状态。').replace('文件只在当前浏览器解析，不会上传。','文件只在浏览器解析。登录后手动保存草稿会同步简历文字到线上账号。')
 s=s.replace('  footer.textContent = persistent','  if(!account.owner){footer.textContent="访客记录仅保留在本页，登录后才可同步。";return}\n  footer.textContent = persistent')
 assert '127.0.0.1:8765' not in s and '/Users/changjianxiong' not in s
