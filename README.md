@@ -16,7 +16,9 @@
 
 [外企双语题库](https://www.jobwinglobal.com/#foreign)和[中文题库](https://www.jobwinglobal.com/#chinese)分别统计独立主问题和延伸追问。独立题分为带完整示范和背景资料的精讲题，以及带参考短答的岗位快练。追问可单独打开，练习时可查看原题背景和思路。两种语言的同一题只计一次。内容为模拟练习，不能视为某家单位的真实考题。
 
-数据位于 `data/foreign.json` 与 `data/chinese.json`。旧题号关联历史收藏、笔记和学习记录。增加精讲题时请将追问追加到末尾，保留已有顺序。快练题使用 `kind: quick`。设置新增日期和最新批次后执行 `python3 netlify_build.py`，再运行 `node tests/integration.cjs` 检查题目和答题页。
+数据位于 `data/foreign.json` 与 `data/chinese.json`。旧题号关联历史收藏、笔记和学习记录。增加精讲题时请将追问追加到末尾，保留已有顺序。快练题使用 `kind: quick`。同一天发布多批时，为最新一组主问题填写相同的 `batch`，并将题库的 `latestSet` 更新为对应值。设置新增日期和最新批次后执行 `python3 netlify_build.py`，再运行 `node tests/integration.cjs` 检查题目和答题页。
+
+[本次新增外企题](https://www.jobwinglobal.com/#foreign/latest)和[本次新增中文题](https://www.jobwinglobal.com/#chinese/latest)会随最新批次更新。在题库或首页「开始准备」中选择岗位方向和具体岗位即可针对该岗位练习。
 
 可直接访问[国企央企](https://www.jobwinglobal.com/#chinese/soe)、[公务员](https://www.jobwinglobal.com/#chinese/civil)、[外企快练](https://www.jobwinglobal.com/#foreign/quick)与[外企追问](https://www.jobwinglobal.com/#foreign/follow)。
 

@@ -41,6 +41,9 @@ def validate(data):
         require(bank['market'] == market and bank['questions'], '题库标识错误或内容为空')
         date.fromisoformat(bank['latestBatch'])
         require(bank['latestBatch'] == max(q['addedOn'] for q in bank['questions']), '最新批次时间不一致')
+        if bank.get('latestSet'):
+            latest = [q for q in bank['questions'] if q.get('batch')==bank['latestSet']]
+            require(latest and all(q['addedOn']==bank['latestBatch'] for q in latest), '本次新增题目标识不符')
         unique(bank['sources'], 'id')
         ids = {s['id'] for s in bank['sources']}
         for s in bank['sources']:

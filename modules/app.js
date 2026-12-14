@@ -241,6 +241,7 @@ function choosePractice(defaultMarket, pool) {
     return h("label", {}, input, h("span", {}, icon(paths[m].icon), m === "foreign" ? "外企" : "中国企业"));
   });
   const [roleField,role] = selectOptions("岗位方向", "role", []);
+  const [positionField,position] = selectOptions("具体岗位","position",[]);
   const [typeField,type] = selectOptions("练习类型","kind",["full","quick","follow"],
     key=>({full:"精讲题",quick:"快练题",follow:"追问"})[key]);
   type.firstChild.textContent="精讲题和快练题";
@@ -250,7 +251,7 @@ function choosePractice(defaultMarket, pool) {
   const go = h("button",{type:"submit",class:"primary"});
   const form = h("form",{},
     !defaultMarket && h("fieldset", {},h("legend",{}, "求职方向"), h("div",{class:"market-choices"},markets)),
-    !pool && roleField, !pool && typeField, sizeField, summary, go);
+    !pool && roleField, !pool && positionField, !pool && typeField, sizeField, summary, go);
   let choices=[], market=defaultMarket;
   function update() {
     const selected = defaultMarket || form.querySelector("input:checked").value;
@@ -264,6 +265,10 @@ function choosePractice(defaultMarket, pool) {
       role.dataset.ready = "true";
     }
     choices = bank.filter(q => !role.value || q.roleFamily === role.value);
+    if(!pool){
+      setPositions(position,choices);
+      if(position.value)choices=choices.filter(q=>q.position===position.value);
+    }
     const n = Math.min(Number(size.value), choices.length);
     for (const opt of size.options) opt.textContent = Number(opt.value) > choices.length
       ? opt.value + " 题（可练 " + choices.length + " 题）" : opt.value + " 题";
@@ -472,6 +477,14 @@ function sortedValues(items, key) {
   return [...new Set(items.map((item) => item[key]))].filter(Boolean).sort((a, b) => a.localeCompare(b, "zh-CN"));
 }
 
+function setPositions(select,items){
+  const selected=select.value;
+  const values=sortedValues(items,"position");
+  select.replaceChildren(h("option",{value:""},"全部具体岗位"),
+    ...values.map(value=>h("option",{value},value)));
+  if(values.includes(selected))select.value=selected;
+}
+
 function section(title, ...content) {
   return renderNode("section", {}, renderNode("h3", {}, title), content);
 }
@@ -618,19 +631,19 @@ function showBank(market, mode, signal) {
   const kinds={all:"全部",full:"精讲题",quick:"快练题",follow:"追问"};
   let kind=Object.hasOwn(kinds,mode)?mode:"all";
   const kindButtons=Object.entries(kinds).map(([key,title])=>{
-    const n=key==="all"?items.length:items.filter(q=>q.kind===key).length;
-    const b=button([title,h("span",{},n)],"mode",()=>{kind=key;refresh();});
+    const b=button([title,h("span",{})],"mode",()=>{kind=key;refresh();});
     b.dataset.kind=key;
     return b;
   });
-  const extra=[position,industry,format,round,tier];
-  const filters=[role,topic,company,...extra];
+  const extra=[topic,industry,format,round,tier];
+  const filters=[role,position,company,...extra];
   const indicator=h("span");
   const recentOnly=h("input",{type:"checkbox",name:"recent"});
-  const isNew = q => Boolean(bank.latestBatch && q.addedOn === bank.latestBatch);
+  recentOnly.checked=mode==="latest";
+  const isNew = q => bank.latestSet ? q.batch===bank.latestSet : q.addedOn===bank.latestBatch;
   const added=items.filter(isNew).length;
   const moreFilters=h("details",{class:"more-filters"},h("summary",{},icon("filter",16),"更多筛选",indicator),
-    h("div",{class:"filter-grid"},positionField,industryField,formatField,roundField,tierField),
+    h("div",{class:"filter-grid"},moduleField,industryField,formatField,roundField,tierField),
 
     h("p",{class:"muted"},"练习阶段是选题建议，实际面试轮次以招聘单位通知为准。找不到目标岗位时，可选相近方向或搜索工作内容。"));
   const stats=h("p");
@@ -662,9 +675,9 @@ function showBank(market, mode, signal) {
   const form=h("form",{class:"bank-controls"},
     h("div",{class:"bank-types"},
       h("div",{class:"modes",role:"group","aria-label":"练习类型"},kindButtons),
-      added>0 && h("label",{class:"vocabulary-filter"},recentOnly,"只看本次新增")),
+      added>0 && h("label",{class:"vocabulary-filter"},recentOnly,"只看本次新增 "+added+" 题")),
     h("div",{class:"filter-grid main-filters"}, h("label",{class:"search-field"},icon("search",19),search),
-      typeField,roleField,moduleField),
+      typeField,roleField,positionField),
     h("div",{class:"filter-row"},h("div",{class:"modes",role:"group","aria-label":"学习状态"},modeButtons),
       h("div",{class:"filter-actions"},moreFilters,reset)));
   function updateStats(){
@@ -673,22 +686,29 @@ function showBank(market, mode, signal) {
   function populate() {
     const queries = normalize(search.value).split(/\s+/).filter(Boolean);
     const saved=storedIds("favorite"),learned=storedIds("learned"),notes=state.get("notes",{})||{};
-    matches=searchIndex.filter(({question:q,terms})=>{
-      if (kind!=="all"&&q.kind!==kind) return false;
-      if (recentOnly.checked && !isNew(q)) return false;
+    const selected=filters.filter(f=>f.value).map(f=>[f.name,f.value]);
+    const recent=recentOnly.checked;
+    const eligible=searchIndex.filter(({question:q,terms})=>{
+      if (recent && !isNew(q)) return false;
       if (!queries.every(word=>terms.includes(word))) return false;
-      if (!filters.every(f=>!f.value || f.value===q[f.name])) return false;
+      if (!selected.every(([field,value])=>q[field]===value)) return false;
       if (active==="favorite") return saved.has(q.id);
       if (active==="learned") return learned.has(q.id);
       if (active==="unlearned") return !learned.has(q.id);
       if (active==="notes") return !!notes[q.id];
       return true;
     }).map(entry=>entry.question);
+    const counts={all:eligible.length,full:0,quick:0,follow:0};
+    for(const q of eligible)counts[q.kind]++;
+    matches=kind==="all"?eligible:eligible.filter(q=>q.kind===kind);
     if(pinned && matches.includes(pinned)) matches=[pinned,...matches.filter(q=>q!==pinned)];
     for (const control of modeButtons) {
       control.setAttribute("aria-pressed", String(control.dataset.key===active));
     }
-    for(const b of kindButtons)b.setAttribute("aria-pressed",String(b.dataset.kind===kind));
+    for(const b of kindButtons){
+      b.setAttribute("aria-pressed",String(b.dataset.kind===kind));
+      b.querySelector("span").textContent=counts[b.dataset.kind];
+    }
     const num=extra.filter(f=>f.value).length;
     indicator.textContent=num?"("+num+")":"";
     reset.hidden=kind==="all"&&!recentOnly.checked&&!filters.some(f=>f.value)&&!search.value&&active==="all";
@@ -731,10 +751,8 @@ function showBank(market, mode, signal) {
     }
   }
   function updatePositions() {
-    const selection=position.value;
-    const options=sortedValues(role.value? items.filter(q=>q.roleFamily===role.value):items,"position");
-    position.replaceChildren(h("option",{value:""},"全部具体岗位"),...options.map(v=>h("option",{value:v},v)));
-    if (options.includes(selection))position.value=selection;
+    setPositions(position,items.filter(q=>(!role.value||q.roleFamily===role.value)&&
+      (!company.value||q.companyType===company.value)&&(!recentOnly.checked||isNew(q))));
   }
   function refresh() {pinned=null;page=0;speech?.stop(false);populate();}
   function resetFilters() {
@@ -744,10 +762,12 @@ function showBank(market, mode, signal) {
   search.addEventListener("input",refresh);
   form.addEventListener("change",event=>{
     if(event.target===search)return;
-    if(event.target===role) updatePositions();
+    if(event.target===recentOnly&&recentOnly.checked&&!items.some(q=>isNew(q)&&q.kind===kind))kind="all";
+    if([role,company,recentOnly].includes(event.target)) updatePositions();
     refresh();
   });
 
+  updatePositions();
   root.replaceChildren(heading,form,h("div",{class:"result-head"},
     h("div",{class:"title-count"},listHeading,count),
     h("div",{class:"button-row"},speech?.panel || "",practice)),results,moreResults);
@@ -895,9 +915,9 @@ async function init() {
         questionEn:parent.followUpsEn?.[index],title:questionZh,
         roleFamily:parent.roleFamily,position:parent.position,companyType:parent.companyType,
         industry:parent.industry,round:parent.round,module:parent.module,
-        addedOn:parent.addedOn,tier:"追问题",format:"延伸追问"
+        addedOn:parent.addedOn,batch:parent.batch,tier:"追问题",format:"延伸追问"
       })));
-      return {notice:bank.contentNoticeZh,latestBatch:bank.latestBatch,primary,
+      return {notice:bank.contentNoticeZh,latestBatch:bank.latestBatch,latestSet:bank.latestSet,primary,
         questions:[...primary,...prompts],sources:new Map(bank.sources.map(s=>[s.id,s]))};
     };
     const banks = { chinese: withMarket(chinese, "chinese"), foreign: withMarket(foreign, "foreign") };

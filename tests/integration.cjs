@@ -36,7 +36,16 @@ for(const [market,{questions}] of Object.entries(banks)){
 assert(all('img').every(i=>i.src.startsWith('data:image/svg+xml')));
 
 click('.start');assert.equal(qs('dialog select[name=role]').children.length,new Set(banks.foreign.questions.map(q=>q.roleFamily)).size+1); set('dialog select[name=kind]','follow');assert(qs('dialog [role=status]').textContent.includes(String(size(banks.foreign.questions)-banks.foreign.questions.length)));
-set('dialog select[name=kind]','');click('input[value=chinese]');set('dialog select[name=role]','公共服务');click('dialog button[type=submit]');await delay();
+set('dialog select[name=kind]','');
+click('input[value=chinese]');
+set('dialog select[name=role]','公共服务');
+const target='图书馆读者服务岗';
+set('dialog select[name=position]',target);
+const choices=banks.chinese.questions.filter(item=>item.position===target);
+assert(choices.length>=3);
+assert(qs('dialog [role=status]').textContent.includes('匹配 '+choices.length+' 题'));
+click('dialog button[type=submit]');await delay();
+for(const id of w.location.hash.split('/').pop().split(','))assert(choices.some(item=>item.id===id));
 
 assert(w.location.hash.startsWith('#practice/chinese/'));assert.equal(w.location.hash.split(',').length,3);assert(qs('.practice-frame'));
 set('.practice-body textarea','我的笔记 <script>测试</script>');assert(!w.localStorage.getItem('jobwin.phase1.notes'));
@@ -49,9 +58,9 @@ await go('#foreign/favorite');assert.equal(all('.question').length,0);
 click('查看全部题目');
 const countMatches=(items,n)=>assert(qs('.title-count p').textContent.includes(n+' / '+size(items)),qs('.title-count p').textContent);
 for(const market of ['foreign','chinese']){
- const {questions,latestBatch}=banks[market];
+ const {questions,latestBatch,latestSet}=banks[market];
  if(market==='chinese')await go('#chinese');
- click('[name=recent]');countMatches(questions,size(questions.filter(q=>q.addedOn===latestBatch)));
+ click('[name=recent]');countMatches(questions,size(questions.filter(q=>latestSet ? q.batch===latestSet : q.addedOn===latestBatch)));
  click('.filter-actions .text-button');assert.equal(all('.question').length,10);
  if(market==='foreign'){
    set('[name=query]','client');assert(all('.question').length>0);
@@ -93,6 +102,22 @@ for(const market of ['foreign','chinese']){
  assert.equal(seen.size,size(questions));
  assert(questions.every(q=>seen.has(q.id)));
  if(market==='foreign'){click('朗读问题');assert(qs('.question-body').textContent.includes('不支持朗读'));}
+}
+for(const [market,bank] of Object.entries(banks)){
+  await go('#'+market+'/latest');
+  const recent=bank.questions.filter(q=>q.batch===bank.latestSet);
+  assert(qs('[name=recent]').checked);
+  countMatches(bank.questions,size(recent));
+  assert(qs('.main-filters [name=position]'));
+  assert(all('.question').every(card=>recent.some(q=>q.id===card.dataset.id)));
+  const sample=recent.find(q=>q.roleFamily==='数据');
+  set('[name=roleFamily]',sample.roleFamily);
+  set('[name=position]',sample.position);
+  const subset=recent.filter(q=>q.roleFamily===sample.roleFamily&&q.position===sample.position);
+  countMatches(bank.questions,size(subset));
+  assert(subset.length>=2);
+  click('.filter-actions .text-button');
+  assert(!qs('[name=recent]').checked&&qs('[name=position]').value==='');
 }
 const oldId='foreign-b-dashboard-stale';
 const returning=page('#foreign/notes',{'jobwin.phase1.notes':JSON.stringify({[oldId]:'保留我的旧稿'}),'jobwin.phase1.favorite':JSON.stringify([oldId]),'jobwin.phase1.learned':JSON.stringify([oldId])});
