@@ -20,6 +20,11 @@ try {
   // 每个站点都应接受自己模板生成的职位链接，并拦截伪造域名和错误的职位编号。
   for (const b of jobBoards) {
     assert.match(b.token, /^[a-z0-9_-]+$/i);
+    if(b.token==='tencent'){
+      global.fetch=async url=>{assert.equal(url,'/jobs/tencent/list');return fakeResponse({jobs:[{id:'2109837871568564224',title:'开发',location:'广州，中国大陆'}]})};
+      assert.equal((await fetchBoard(b))[0].url,'https://careers.tencent.com/jobdesc.html?postId=2109837871568564224');
+      continue;
+    }
     assert.match(b.url, /^https:\/\/job-boards\.(?:eu\.)?greenhouse\.io\/[a-z0-9_-]+$/i);
     assert.equal(new URL(b.url).pathname, '/' + b.token);
     assert.ok(b.postingTemplate.includes('{id}'));

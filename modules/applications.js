@@ -1,3 +1,4 @@
+import { titleZh } from './titles.js';
 // “我的申请”只保存主动填写的记录。招聘页的浏览、收藏和查询都不会创建记录。
 const stages = ['准备投递', '已申请', '面试中', '已录用', '未通过', '已撤回'];
 const key = 'applications';
@@ -34,6 +35,8 @@ function safeUrl(value) {
 
 // 手动补录时也认出同一招聘页面，避免与实时职位重复。
 function boardId(url) {
+  const tencent=/^https:\/\/careers\.tencent\.com\/jobdesc\.html\?postId=(\d+)$/.exec(url);
+  if(tencent)return 'tencent-'+tencent[1];
   const match = /^https:\/\/job-boards\.greenhouse\.io\/([\w-]+)\/jobs\/(\d+)\/?(?:[?#]|$)/i.exec(url);
   return match ? match[1].toLowerCase() + '-' + match[2] : '';
 }
@@ -60,9 +63,9 @@ function readRecords(state) {
 }
 
 function toCsv(records) {
-  const rows = [['职位', '公司', '地点', '申请进度', '申请日期', '职位链接', '备注']];
+  const rows = [['职位', '中文译名', '公司', '地点', '申请进度', '申请日期', '职位链接', '备注']];
   for (const item of records) {
-    rows.push([item.title, item.company, item.location, item.status, item.appliedOn, item.url, item.notes]);
+    rows.push([item.title, titleZh(item.title), item.company, item.location, item.status, item.appliedOn, item.url, item.notes]);
   }
   function cell(value) {
     // 包住多行备注、转义引号，并避免电子表格将外部职位名或备注识别为公式。
@@ -127,7 +130,7 @@ export function createApplications(state, onChange) {
     edit.addEventListener('click', () => open(item));
     const date = item.appliedOn ? node('time', {datetime: item.appliedOn}, item.appliedOn) : '—';
     return node('tr', {},
-      node('td', {class: 'jw-app-job'}, label, company),
+      node('td', {class: 'jw-app-job'}, label, titleZh(item.title)?node('span',{class:'job-zh'},titleZh(item.title)):'', company),
       node('td', {class: 'jw-app-progress'}, stage),
       node('td', {class: 'jw-app-date'}, node('span', {}, '申请日期 '), date),
       node('td', {class: 'jw-app-notes'}, item.notes || node('span', {}, '—')),
@@ -139,7 +142,7 @@ export function createApplications(state, onChange) {
     const all = ordered();
     const matching = all.filter(item => {
       if (filter && item.status !== filter) return false;
-      const text = normalize([item.title, item.company, item.location, item.notes].join(' '));
+      const text = normalize([item.title,titleZh(item.title), item.company, item.location, item.notes].join(' '));
       return terms.every(term => text.includes(term));
     });
     for (const {stage, count, pill} of pills) {
@@ -226,7 +229,7 @@ export function createApplications(state, onChange) {
         node('div', {class: 'jw-app-pair'}, input('company', '公司名称', 200, true),
           input('location', '地点（选填）', 180)), url);
     } else {
-      form.append(node('div', {class: 'jw-app-brief'}, node('strong', {}, source.title),
+      form.append(node('div', {class: 'jw-app-brief'}, node('strong', {}, source.title),titleZh(source.title)?node('span',{class:'job-zh'},titleZh(source.title)):'',
         node('p', {}, [source.company, source.location].filter(Boolean).join(' · '))));
     }
     const status = node('select', {}, ...stages.map(stage => node('option', {value: stage}, stage)));

@@ -1,3 +1,4 @@
+import { titleZh } from './titles.js';
 // Greenhouse Job Board API — https://docs.greenhouse.io/job-board
 // 网页只在用户刷新时请求公开列表，表单和地点筛选留在本机。
 // 每个自定义投递地址均来自该站公开职位的 absolute_url 字段，模板由开发时逐站核对。
@@ -7,6 +8,7 @@ export const jobBoards = Object.freeze([
   ['byd', '比亚迪北美 BYD', 'chinese'],
   ['baidu', '百度美国 Baidu USA', 'chinese'],
   ['casetify', 'CASETiFY 中国香港', 'chinese'],
+  ['tencent', '腾讯 Tencent', 'chinese','https://careers.tencent.com/jobdesc.html?postId={id}'],
   ['hipagesgroup', 'hipages Group', 'foreign'],
   ['ogilvyaus', 'Ogilvy Australia', 'foreign'],
   ['miqdigital', 'MiQ Digital', 'foreign'],
@@ -125,7 +127,7 @@ export const jobBoards = Object.freeze([
 ].map(([token, name, market, template]) => {
   const host = template?.startsWith('https://job-boards.eu.greenhouse.io/') ?
     'https://job-boards.eu.greenhouse.io/' : 'https://job-boards.greenhouse.io/';
-  const url = host + token;
+  const url = token==='tencent'?'https://careers.tencent.com/':host + token;
   return Object.freeze({token, name, market, url, postingTemplate: template || url + '/jobs/{id}'});
 }));
 
@@ -205,7 +207,7 @@ export async function fetchBoard(board, signal) {
   const timer = setTimeout(cancel, 12000);
   let failure = '暂时无法连接，请稍后再试。';
   try {
-    const response = await fetch('https://boards-api.greenhouse.io/v1/boards/' + source.token + '/jobs', {
+    const response = await fetch(source.token==='tencent'?'/jobs/tencent/list':'https://boards-api.greenhouse.io/v1/boards/' + source.token + '/jobs', {
       method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
       redirect: 'error', signal: controller.signal,
     });
@@ -216,6 +218,15 @@ export async function fetchBoard(board, signal) {
     failure = '职位数据格式异常，请前往招聘官网查看。';
     const payload = await response.json();
     if (controller.signal.aborted || !Array.isArray(payload?.jobs)) throw new Error(failure);
+    if(source.token==='tencent'){
+      const result=payload.jobs.filter(r=>typeof r.id==='string'&&/^\d{15,22}$/.test(r.id)&&text(r.title)&&text(r.location)).map(r=>({
+        id:'tencent-'+r.id,token:'tencent',company:source.name,title:text(r.title),location:text(r.location),mode:'',
+        updatedAt:/^\d{4}-\d{2}-\d{2}$/.test(r.updatedAt)?r.updatedAt:'',
+        url:source.postingTemplate.replace('{id}',r.id)
+      }));
+      if(!result.length)throw Error(failure);
+      return result;
+    }
     const jobs = new Map();
     const now = Date.now();
     // 同一公司同一内部编号仍可能有多个城市的独立入口。只合并完全一致的发布。
@@ -363,7 +374,7 @@ function cityMatches(location, city) {
 }
 
 function keywordMatches(job, word, title, location) {
-  if (title.includes(word) || normalize(job.company).includes(word) || cityMatches(location, word)) return true;
+  if (title.includes(word) || normalize(titleZh(job.title)).includes(word) || normalize(job.company).includes(word) || cityMatches(location, word)) return true;
   if (word === '远程' || word === '混合办公' || word === '现场办公') {
     return job.mode === ({远程: 'remote', 混合办公: 'hybrid', 现场办公: 'onsite'})[word];
   }

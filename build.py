@@ -112,7 +112,7 @@ def standalone(data):
     blocks.append(f'<script type="text/plain" id="third-party-notices">{license_text}</script>')
     code = []
     for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
-                          ('live', 'jobBoards, fetchBoard, matchesJob'),
+                          ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
                           ('applications', 'createApplications'), ('countries', 'jobCountries'), ('atlas', 'createJobAtlas'),
                           ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
@@ -128,7 +128,7 @@ def standalone(data):
 
 
 if __name__ == '__main__':
-    data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions')}
+    data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent')}
     validate(data)
     geo=data['world']
     require(len({g['id'] for g in geo})==len(geo) and len(geo)>200, '底图缺失或重复')
@@ -138,5 +138,5 @@ if __name__ == '__main__':
     for key, rows in groups.items():
         require(len(rows)==len({r[0] for r in rows}), '重复职位')
         require(all(len(r)==6 and isinstance(r[0],int) and r[0]>0 and r[1] and r[2] for r in rows), '缺失职位信息')
-    print(len(groups), '个招聘站点，',sum(map(len,groups.values())),'条职位信息')
+    print(len(groups)+1, '个招聘站点，',sum(map(len,groups.values()))+len(data['tencent']),'条职位信息')
     (ROOT / 'preview.html').write_text(standalone(data), encoding='utf-8')

@@ -3,6 +3,7 @@ const { JSDOM } = require('jsdom');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const data = require('../data/positions.json');
+data.groups.tencent=require('../data/tencent.json');
 const world = require('../data/world.json');
 const html = fs.readFileSync(require('node:path').join(__dirname, '../preview.html'),'utf8');
 const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
@@ -22,7 +23,7 @@ const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
     }
   }
   let csv, name;
-  const dom=new JSDOM(html,{url:'https://localhost/index.html',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+  const dom=new JSDOM(html,{url:'https://localhost/index.html#recruitment',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
     w.Blob=Blob;
     w.URL.createObjectURL=blob=>{csv=blob;return 'blob:test';};
     w.HTMLAnchorElement.prototype.click=function(){name=this.download;};
@@ -86,6 +87,11 @@ const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
   q('.atlas-actions button[type=reset]').click();
   assert.equal(num(q('.live-head h2')),urls.size);
   assert.equal(q('.atlas-detail').hidden,true);
+  input('#jw-jobs-keyword','运营基础平台方向');await wait(360);
+  assert(all('.live-row').some(n=>n.querySelector('h3').textContent==='Senior Software Engineer, Operations Foundations' && n.querySelector('.job-zh')?.textContent==='高级软件工程师（运营基础平台方向）'));
+  input('#jw-jobs-keyword','腾讯');await wait(360);
+  assert(links().some(url=>/^https:\/\/careers.tencent.com\/jobdesc.html\?postId=\d{19}$/.test(url)));
+  q('.atlas-actions button[type=reset]').click();
   input('#jw-jobs-limit','all','change');assert.equal(links().length,200);
   q('.live-pagination button').click();assert.equal(links().length,400);
   assert.deepEqual(problems,[]);

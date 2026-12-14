@@ -1,3 +1,4 @@
+import { setTitles } from "./titles.js";
 import { publicQuestions } from "./access.js";
 import { renderRecruitment, renderResume } from "./tools.js";
 
@@ -808,9 +809,11 @@ function navigate(focus = true) {
 
 async function init() {
   try {
-    const [chinese, foreign, recruiting, english, world, positions] = await Promise.all([
-      getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"),
+    const [chinese, foreign, recruiting, english, world, positions, translations, tencent] = await Promise.all([
+      getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"),
     ]);
+    setTitles(translations);
+    if(tencent.length)positions.groups.tencent=tencent;
     phrases = english;
     const withMarket = (bank, market) => ({
       notice: bank.contentNoticeZh,

@@ -33,7 +33,7 @@ function change(k, value) {
   input.dispatchEvent(new w.Event(input.tagName === 'SELECT' ? 'change' : 'input', {bubbles:true}));
 }
 const boot = () => {
-  w.eval(src.replace('export function createApplications', 'window.createApplications = function'));
+  w.eval(fs.readFileSync(path.join(__dirname,'../modules/titles.js'),'utf8').replaceAll('export ','')+'\n'+src.replace(/^import .*?;/,'').replace('export function createApplications', 'window.createApplications = function'));
   const tracker = w.createApplications(state, info => changes.push(info));
   get('main').replaceChildren(tracker.panel);
   return tracker;

@@ -17,3 +17,7 @@
 [JobWin 正式站](https://www.jobwinglobal.com/) 运行在 ChatGPT Sites，访客可浏览，使用独立用户名或邮箱作为账号名和密码登录。我的进度需要登录。在 Resend 验证 jobwinglobal.com 后，将仅限发信的 RESEND_API_KEY 配置为正式站密钥。在我的进度验证邮箱后，登录框可通过邮箱验证码重置密码。验证码有效期 10 分钟，最多尝试 5 次，重置成功撤销旧会话。未配置发信服务时隐藏邮件入口。旧平台记录保留，不自动合并。会话有效期七天。运行 `python3 production/build.py` 生成 production/worker/index.js。服务端接口位于 production/handler.js，D1 数据库绑定名为 DB，建表语句位于 production/drizzle。仓库不包含用户数据、托管凭据或站点标识。
 
 正式站发布需要在已有 Sites 项目中使用相应的托管配置和授权，保留原有身份服务及数据库。向 GitHub 提交不会自动更新正式站。Netlify 构建只发布访问测试版，请勿直接覆盖生产域名。
+
+## 职位译名和腾讯招聘
+
+英文职衔保留原文。data/titles.json 使用本地 Argos Translate 英中 1.9（OPUS-MT，Jörg Tiedemann 与 Santhosh Thottingal，CC BY 4.0）辅助生成，经术语表与人工修订；新职位优先复用已知译名及 modules/titles.js 术语。公司、产品、团队专名可能保留原文。腾讯职位来自 https://careers.tencent.com/ 公开招聘目录，保留字符串编号，排除非标准投递链接。快照日期 2026-12-14。

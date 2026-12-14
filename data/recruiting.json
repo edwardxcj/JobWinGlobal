@@ -1,7 +1,7 @@
 {
   "labelZh": "外部招聘入口",
   "descriptionZh": "打开招聘平台后可搜索和查看职位，职位状态以发布方页面为准。",
-  "checkedOn": "2026-12-13",
+  "checkedOn": "2026-12-14",
   "channels": [
     {
       "id": "cn-ncss",
@@ -200,6 +200,310 @@
       "descriptionZh": "提供英格兰、苏格兰和威尔士的招聘入口。北爱尔兰职位另有专门链接。",
       "url": "https://www.gov.uk/find-a-job",
       "referenceUrl": "https://www.gov.uk/find-a-job"
+    },
+    {
+      "id": "cn-careers-tencent",
+      "market": "chinese",
+      "name": "腾讯社会招聘",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "游戏",
+        "微信",
+        "云计算"
+      ],
+      "descriptionZh": "腾讯社会招聘官方招聘入口，关注游戏、微信、云计算等方向的招聘信息。",
+      "url": "https://careers.tencent.com/",
+      "referenceUrl": "https://careers.tencent.com/"
+    },
+    {
+      "id": "cn-join-qq",
+      "market": "chinese",
+      "name": "腾讯校园招聘",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "校招",
+        "实习",
+        "技术"
+      ],
+      "descriptionZh": "腾讯校园招聘官方招聘入口，关注校招、实习、技术等方向的招聘信息。",
+      "url": "https://join.qq.com/",
+      "referenceUrl": "https://join.qq.com/"
+    },
+    {
+      "id": "cn-jobs-bytedance",
+      "market": "chinese",
+      "name": "字节跳动",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "短视频",
+        "人工智能",
+        "产品"
+      ],
+      "descriptionZh": "字节跳动官方招聘入口，关注短视频、人工智能、产品等方向的招聘信息。",
+      "url": "https://jobs.bytedance.com/",
+      "referenceUrl": "https://jobs.bytedance.com/"
+    },
+    {
+      "id": "cn-talent-alibaba",
+      "market": "chinese",
+      "name": "阿里巴巴",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "电商",
+        "云计算",
+        "技术"
+      ],
+      "descriptionZh": "阿里巴巴官方招聘入口，关注电商、云计算、技术等方向的招聘信息。",
+      "url": "https://talent.alibaba.com/",
+      "referenceUrl": "https://talent.alibaba.com/"
+    },
+    {
+      "id": "cn-talent-baidu",
+      "market": "chinese",
+      "name": "百度",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "搜索",
+        "自动驾驶",
+        "人工智能"
+      ],
+      "descriptionZh": "百度官方招聘入口，关注搜索、自动驾驶、人工智能等方向的招聘信息。",
+      "url": "https://talent.baidu.com/",
+      "referenceUrl": "https://talent.baidu.com/"
+    },
+    {
+      "id": "cn-career-huawei",
+      "market": "chinese",
+      "name": "华为",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "通信",
+        "芯片",
+        "研发"
+      ],
+      "descriptionZh": "华为官方招聘入口，关注通信、芯片、研发等方向的招聘信息。",
+      "url": "https://career.huawei.com/",
+      "referenceUrl": "https://career.huawei.com/"
+    },
+    {
+      "id": "cn-hr-xiaomi",
+      "market": "chinese",
+      "name": "小米",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "智能硬件",
+        "汽车",
+        "研发"
+      ],
+      "descriptionZh": "小米官方招聘入口，关注智能硬件、汽车、研发等方向的招聘信息。",
+      "url": "https://hr.xiaomi.com/",
+      "referenceUrl": "https://hr.xiaomi.com/"
+    },
+    {
+      "id": "cn-zhaopin-jd",
+      "market": "chinese",
+      "name": "京东",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "电商",
+        "供应链",
+        "物流"
+      ],
+      "descriptionZh": "京东官方招聘入口，关注电商、供应链、物流等方向的招聘信息。",
+      "url": "https://zhaopin.jd.com/",
+      "referenceUrl": "https://zhaopin.jd.com/"
+    },
+    {
+      "id": "cn-zhaopin-meituan",
+      "market": "chinese",
+      "name": "美团",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "本地生活",
+        "配送",
+        "运营"
+      ],
+      "descriptionZh": "美团官方招聘入口，关注本地生活、配送、运营等方向的招聘信息。",
+      "url": "https://zhaopin.meituan.com/",
+      "referenceUrl": "https://zhaopin.meituan.com/"
+    },
+    {
+      "id": "cn-hr-163",
+      "market": "chinese",
+      "name": "网易",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "游戏",
+        "音乐",
+        "技术"
+      ],
+      "descriptionZh": "网易官方招聘入口，关注游戏、音乐、技术等方向的招聘信息。",
+      "url": "https://hr.163.com/",
+      "referenceUrl": "https://hr.163.com/"
+    },
+    {
+      "id": "cn-career-oppo",
+      "market": "chinese",
+      "name": "OPPO",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "手机",
+        "影像",
+        "研发"
+      ],
+      "descriptionZh": "OPPO官方招聘入口，关注手机、影像、研发等方向的招聘信息。",
+      "url": "https://career.oppo.com/",
+      "referenceUrl": "https://career.oppo.com/"
+    },
+    {
+      "id": "cn-jobs-bilibili",
+      "market": "chinese",
+      "name": "哔哩哔哩",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "视频",
+        "内容",
+        "社区"
+      ],
+      "descriptionZh": "哔哩哔哩官方招聘入口，关注视频、内容、社区等方向的招聘信息。",
+      "url": "https://jobs.bilibili.com/",
+      "referenceUrl": "https://jobs.bilibili.com/"
+    },
+    {
+      "id": "cn-jobs-xiaohongshu",
+      "market": "chinese",
+      "name": "小红书",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "社区",
+        "电商",
+        "运营"
+      ],
+      "descriptionZh": "小红书官方招聘入口，关注社区、电商、运营等方向的招聘信息。",
+      "url": "https://jobs.xiaohongshu.com/",
+      "referenceUrl": "https://jobs.xiaohongshu.com/"
+    },
+    {
+      "id": "cn-we-dji",
+      "market": "chinese",
+      "name": "大疆",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "无人机",
+        "机器人",
+        "研发"
+      ],
+      "descriptionZh": "大疆官方招聘入口，关注无人机、机器人、研发等方向的招聘信息。",
+      "url": "https://we.dji.com/",
+      "referenceUrl": "https://we.dji.com/"
+    },
+    {
+      "id": "cn-job-byd",
+      "market": "chinese",
+      "name": "比亚迪",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "汽车",
+        "电池",
+        "制造"
+      ],
+      "descriptionZh": "比亚迪官方招聘入口，关注汽车、电池、制造等方向的招聘信息。",
+      "url": "https://job.byd.com/",
+      "referenceUrl": "https://job.byd.com/"
+    },
+    {
+      "id": "cn-careers-trip",
+      "market": "chinese",
+      "name": "携程",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "旅游",
+        "酒店",
+        "国际业务"
+      ],
+      "descriptionZh": "携程官方招聘入口，关注旅游、酒店、国际业务等方向的招聘信息。",
+      "url": "https://careers.trip.com/",
+      "referenceUrl": "https://careers.trip.com/"
+    },
+    {
+      "id": "cn-jobs-mihoyo",
+      "market": "chinese",
+      "name": "米哈游",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "游戏",
+        "美术",
+        "研发"
+      ],
+      "descriptionZh": "米哈游官方招聘入口，关注游戏、美术、研发等方向的招聘信息。",
+      "url": "https://jobs.mihoyo.com/",
+      "referenceUrl": "https://jobs.mihoyo.com/"
+    },
+    {
+      "id": "cn-job-10086",
+      "market": "chinese",
+      "name": "中国移动",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "通信",
+        "云计算",
+        "运营"
+      ],
+      "descriptionZh": "中国移动官方招聘入口，关注通信、云计算、运营等方向的招聘信息。",
+      "url": "https://job.10086.cn/",
+      "referenceUrl": "https://job.10086.cn/"
+    },
+    {
+      "id": "cn-career-cmbchina",
+      "market": "chinese",
+      "name": "招商银行",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "银行",
+        "金融科技",
+        "校招"
+      ],
+      "descriptionZh": "招商银行官方招聘入口，关注银行、金融科技、校招等方向的招聘信息。",
+      "url": "https://career.cmbchina.com/",
+      "referenceUrl": "https://career.cmbchina.com/"
     }
   ]
 }

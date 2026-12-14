@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 // 保留真实的企业配置、投递链接模板和地图形状。清空快照后测试首次联网查询。
 const source = fs.readFileSync(require('node:path').join(__dirname,'../preview.html'),'utf8')
+  .replace(/(<script [^>]*id="data-tencent"[^>]*>)[\s\S]*?(<\/script>)/,'$1[]$2')
   .replace(/(<script [^>]*id="data-positions"[^>]*>)[\s\S]*?(<\/script>)/,'$1{"groups":{},"asOf":""}$2');
 const channels = require('../data/recruiting.json').channels;
 const boards = new Map();
@@ -32,6 +33,7 @@ const {window:w} = new JSDOM(source,{url:'https://localhost/preview.html#recruit
       requests.push({url,options,token});
       if (token===hold) await new Promise(resolve => {release = resolve});
       if (offline || token===failed) throw new Error('Test failure');
+      if(token==='tencent')return {ok:true,json:async()=>({jobs:[1,2,3].map(n=>({id:'210983787156856422'+n,title:n===1?'Test Data Analyst':'Test Role '+n,location:n===1?'Shenzhen, China':'Sydney, Australia',updatedAt:'2025-01-0'+n}))})};
       return {ok:true,json:async()=>({jobs:[1,2,3].map(n=>({
         id:n,title:n===1?'Test Data Analyst':'Test Role '+n,location:{name:n===1?'Shenzhen, China':'Sydney, Australia'},
         updated_at:'2025-01-0'+n+'T00:00:00Z',absolute_url:boards.get(token).postingTemplate.replaceAll('{id}',String(n))
@@ -87,7 +89,7 @@ const requestDone=()=>!get('#jw-jobs-board').disabled;
  assert.equal(requests.length,jobBoards.length);
  assert.equal(new Set(requests.map(r=>r.token)).size,jobBoards.length);
  assert(requests.every(({token,url,options})=>boards.has(token)
-   && url==='https://boards-api.greenhouse.io/v1/boards/'+token+'/jobs'
+   && url===(token==='tencent'?'/jobs/tencent/list':'https://boards-api.greenhouse.io/v1/boards/'+token+'/jobs')
    && options.method==='GET' && options.credentials==='omit' && !options.body));
  hold=null;
  release();

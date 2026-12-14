@@ -1,3 +1,4 @@
+import { titleZh } from './titles.js';
 import { createJobAtlas } from "./atlas.js";
 import { createApplications } from "./applications.js";
 import { parseDocx, parseReceipts } from "./docx.js";
@@ -285,12 +286,12 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   const atlas=createJobAtlas(world,refresh,browse,routeSignal);
   download.addEventListener('click',()=>{
     if(!matching.length || controller)return;
-    const csv=[[ '国家或地区','职位','公司','工作地点','工作方式','职位更新时间','招聘官网链接','数据来源','采集时间' ]];
+    const csv=[[ '国家或地区','职位','中文译名','公司','工作地点','工作方式','职位更新时间','招聘官网链接','数据来源','采集时间' ]];
     for(const job of matching){
       const source=cache.get(job.token);
-      csv.push([atlas.countries(job),job.title,job.company,job.location,WORK_MODES[job.mode]?.[0],
+      csv.push([atlas.countries(job),job.title,titleZh(job.title),job.company,job.location,WORK_MODES[job.mode]?.[0],
         job.updatedAt,job.url,source.snapshot?'内置快照':'联网查询',
-        source.snapshot?snapshot.asOf:new Date(source.checked).toISOString()]);
+        source.snapshot?(job.token==='tencent'?'2026-12-14T11:59:39Z':snapshot.asOf):new Date(source.checked).toISOString()]);
     }
     function quote(value){
       const s=String(value??'');
@@ -339,7 +340,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     el('summary',{text:'查看招聘来源与查询说明'}),
     sourceLinks,
     el('p',{},'通过 ',external('https://docs.greenhouse.io/job-board','Greenhouse 公开招聘接口'),
-      ' 查询。只向 Greenhouse 请求所选企业的公开列表，搜索条件和简历内容留在设备上。'),
+      ' 和腾讯招聘官网查询。英文职位附中文参考译名，具体职责与职级以招聘原文为准。搜索条件和简历内容留在设备上。'),
     el('p',{text:'岗位方向根据职位名称匹配。仅在原文能明确判断时标注工作方式，地区与远程资格请以原职位要求为准。更新时间和查询时间均按本机时区显示。收藏仅保存职位编号，重新查询时只显示仍在结果中的收藏。'}),emptySaved,savedFeedback);
   function stop() {
     clearTimeout(inputTimer);
@@ -394,13 +395,14 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     }
     record.addEventListener('click', () => applications.open(job));
     sync();
-    const updated=job.updatedAt?el('time',{attrs:{datetime:job.updatedAt},text:'更新于 '+dateFormat.format(new Date(job.updatedAt))}):
+    const updated=job.updatedAt?el('time',{attrs:{datetime:job.updatedAt},text:'更新于 '+(job.updatedAt.length===10?job.updatedAt:dateFormat.format(new Date(job.updatedAt)))}):
       el('span',{text:'来源未提供更新时间'});
     const open=external(job.url,'查看与申请 ↗','jw-tool-button jw-tool-button--primary');
     open.setAttribute('aria-label','在招聘官网查看与申请 '+job.title+'（新标签页）');
     const item = el('article', {className:'live-row'},
       el('div',{className:'live-copy'},
         el('h3',{text:job.title}),
+        titleZh(job.title)?el('span',{className:'job-zh',text:titleZh(job.title)}):undefined,
         el('div',{className:'live-meta'}, external(source.url,job.company),
           el('span',{text:job.location}),
           job.mode ? el('span',{className:'live-mode', text:WORK_MODES[job.mode][0]}) : undefined,
@@ -430,7 +432,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     const hasFilters=Object.values(filters).some(v=>!!v);
     const available=missingCity?[]:!hasFilters&&!savedOnly.checked ? sorted :
       sorted.filter(j=>(!savedOnly.checked||saved.has(j.id)) && (!hasFilters||matchesJob(j,filters)));
-    const snapshotTime=snapshot.asOf ? dateFormat.format(new Date(snapshot.asOf)) : '';
+    const snapshotTime=[good.some(b=>b.token!=='tencent'&&cache.get(b.token).snapshot)&&snapshot.asOf?dateFormat.format(new Date(snapshot.asOf)):'',good.some(b=>b.token==='tencent'&&cache.get(b.token).snapshot)?'腾讯 2026/12/14':''].filter(Boolean).join(' · ');
     const age = stored ? (online ? '混合来源 · 含快照 ' : '职位快照 · ')+snapshotTime :
       online ? '已联网 · '+dateFormat.format(new Date(Math.min(...good.map(b=>cache.get(b.token).checked)))) :
       '等待查询';
@@ -453,6 +455,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
         '已更新 '+online+' / '+selected.length+' 个站点，时间为本机时区。';
       progress.hidden=true;
     }
+    if(good.some(b=>cache.get(b.token).fallback))summary.textContent+=' 腾讯招聘更新失败，已保留上次结果。';
     const regionName=atlas.name();
     heading.textContent=(regionName || '全部地点')+' · '+matching.length.toLocaleString('zh-CN')+' 个职位';
     showRows();
@@ -546,6 +549,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
           received.set(source.token,{jobs,checked:Date.now()});
         } catch(error) {
           if(current.signal.aborted)return;
+          if(source.token==='tencent'&&snapshot.groups?.tencent?.length&&cache.get(source.token)?.jobs){received.set(source.token,{...cache.get(source.token),fallback:true});continue}
           received.set(source.token,{source,reason:error.message});
         }
         report();
@@ -603,6 +607,7 @@ function createReceiptPanel(routeSignal) {
     return el('article',{className:'jw-receipt-row'},
       el('div',{className:'jw-receipt-job'},
         el('h3',{text:item.title || '职位未注明'}),
+        titleZh(item.title)?el('span',{className:'job-zh',text:titleZh(item.title)}):undefined,
         el('p',{text:item.company || '企业未注明'})),
       el('div',{className:'jw-receipt-first'},
         el('span',{text:'首封 '+(item.date || '日期不详')}),
@@ -661,7 +666,7 @@ function createReceiptPanel(routeSignal) {
       const data = await parseReceipts(input);
       if (now !== version || routeSignal?.aborted) return;
       const index = item => ({item, year:nonBlank(item.date).match(/(?:19|20)\d{2}/)?.[0] || '',
-        search:normalized([item.company,item.title,item.channel,item.note,item.status].filter(Boolean).join(' '))});
+        search:normalized([item.company,item.title,titleZh(item.title),item.channel,item.note,item.status].filter(Boolean).join(' '))});
       records = {confirmed:data.confirmed.map(index), uncertain:data.uncertain.map(index)};
       const all = [...records.confirmed,...records.uncertain];
       const years = [...new Set(all.map(row => row.year).filter(Boolean))].sort().reverse();

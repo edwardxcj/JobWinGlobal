@@ -4,7 +4,7 @@ const read=pth=>fs.readFileSync(pth,'utf8'),json=pth=>JSON.parse(read('data/'+pt
 const {window:w}=new JSDOM('<main/>',{url:'http://localhost/',runScripts:'outside-only'});
 const errors=[]; w.addEventListener('error',e=>{console.error(e.error);errors.push(e.error)});w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true;w.TextDecoder=TextDecoder
 const bundle=(name,bindings)=>'const {'+bindings+'}=(()=>{'+read('modules/'+name+'.js').replace(/^import .*?;$/gm,'').replaceAll('export ','')+';return {'+bindings+'};})();'
-const toolJS=bundle('countries','jobCountries')+bundle('atlas','createJobAtlas')+bundle('applications','createApplications')+bundle('live','jobBoards,fetchBoard,matchesJob')+bundle('docx','parseDocx,parseReceipts')+bundle('pdf','parsePdf')+
+const toolJS=bundle('titles','titleZh,setTitles')+bundle('countries','jobCountries')+bundle('atlas','createJobAtlas')+bundle('applications','createApplications')+bundle('live','jobBoards,fetchBoard,matchesJob')+bundle('docx','parseDocx,parseReceipts')+bundle('pdf','parsePdf')+
   read('modules/tools.js').replace(/^import .*?;$/gm,'').replaceAll('export function ','function ')
 w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions;window.ex=extractFacts');
 const main=w.document.querySelector('main'),banks=['foreign','chinese'].flatMap(market=>json(market).questions.map(q=>({...q,market})));
