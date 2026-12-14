@@ -1,0 +1,45 @@
+from pathlib import Path
+import json, subprocess, sys, os
+base=Path(__file__).resolve().parent
+os.chdir(base)
+subprocess.run([sys.executable,'build.py'],cwd=base.parent,check=True)
+subprocess.run([sys.executable,'accounts/package.py'],cwd=base.parent,check=True)
+Path('worker').mkdir(exist_ok=True)
+s=Path('../accounts/account.html').read_text()
+a=s.index("const sessionKey='jobwin-session'")
+b=s.index('function save(key,value)',a)
+s=s[:a]+"""let account=null,revision=0,busy=0,failed=false;
+let queue=Promise.resolve();
+async function api(route,payload={}){
+ const r=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,owner:account?.owner})});
+ const v=await r.json();
+ if(!r.ok){const e=new Error(v.error||'同步失败');e.code=r.status;throw e}
+ return v;
+}
+const bar=document.createElement('div');
+bar.className='account-bar';
+const sync=document.createElement('span');sync.role='status';
+"""+s[b:]
+s=s.replace("  busy++;sync", """  if(!account.owner){sync.textContent='仅本页暂存，刷新或登录后清空';return true}
+  busy++;sync""")
+s=s[:s.index('function resetSession()')]+"""async function startAccount(){
+ try{account=await api('me')}catch{root.textContent='暂时无法读取账号，请刷新重试。';return}
+ revision=account.rev;
+ const who=document.createElement('strong');who.textContent=account.owner?'个人空间 · '+account.name:'访客模式';
+ sync.textContent=account.owner?'已同步':'仅本页暂存，登录后可跨设备保存';
+ const link=document.createElement('a');link.className='secondary';link.target='_top';
+ link.href=(account.owner?'/signout-with-chatgpt':'/signin-with-chatgpt')+'?return_to=/';
+ link.textContent=account.owner?'退出登录':'使用 ChatGPT 登录 / 注册';
+ link.onclick=e=>{if(busy||!confirm('离开当前页面？未同步的输入和访客记录会清空。'))e.preventDefault()};
+ bar.append(who,sync);
+ if(account.owner)bar.append(button('重新同步','secondary',()=>{if(!busy&&confirm('重新载入账号记录？未同步内容将丢失。')){failed=false;location.reload()}}));
+ bar.append(link);
+ document.querySelector('.site-header').after(bar);
+ await init();
+ if(!account.owner)document.querySelector('.footer-inner span:last-child').textContent='访客记录仅保留在本页，登录后才可同步。';
+}
+"""+s[s.index('function renderNode(',a):]
+s=s.replace('header class="site-header"', 'header class="site-header"').replace('草稿已保存到当前账号。','草稿已更新，请查看顶部同步状态。').replace('文件只在当前浏览器解析，不会上传。','文件只在浏览器解析。登录后手动保存草稿会同步简历文字到线上账号。')
+s=s.replace('  footer.textContent = persistent','  if(!account.owner){footer.textContent="访客记录仅保留在本页，登录后才可同步。";return}\n  footer.textContent = persistent')
+assert '127.0.0.1:8765' not in s and '/Users/changjianxiong' not in s
+Path('worker/index.js').write_text("const page="+json.dumps(s,ensure_ascii=False)+";\n"+Path('handler.js').read_text())

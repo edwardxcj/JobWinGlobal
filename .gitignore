@@ -14,3 +14,5 @@ node_modules/
 dist/
 preview.html
 accounts/account.html
+production/worker/
+production/.openai/

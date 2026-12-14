@@ -1,0 +1,1 @@
+CREATE TABLE profiles (owner TEXT PRIMARY KEY, rev INTEGER NOT NULL, payload TEXT NOT NULL);
