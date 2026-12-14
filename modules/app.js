@@ -794,7 +794,7 @@ function navigate(focus = true) {
   if (route === "progress") showProgress(mode);
   if (route === "practice") showPractice(mode, group, openRoute.controller.signal);
   if (route === "english") showEnglish(openRoute.controller.signal);
-  if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions);
+  if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group);
   if (route === "resume") renderResume(root, state, data.questions, Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
   if (focus) {
     const title = root.querySelector("h1");

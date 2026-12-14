@@ -29,3 +29,11 @@
 点击刷新时，Netlify 函数 `/jobs/china/:token` 只读取 `feeds/catalog.mjs` 中列出的来源。函数不接收用户的搜索条件或简历。正常结果在 CDN 缓存 30 分钟，源站无法更新时页面保留上次有效数据并提示。招聘官网入口不计入岗位数。
 
 在仓库根目录用 Node 22 或更高版本运行 `node feeds/update.mjs` 可以重新生成这些来源的快照。可在命令后加一个或多个站点编号，例如 `node feeds/update.mjs xhssocial xhscampus`。检查变化并为新英文标题补充中文译名后，运行 `node tests/companies.mjs` 和 `python3 netlify_build.py`。
+
+### 企业直达链接与快照
+
+- [阿里巴巴](https://www.jobwinglobal.com/#recruitment/chinese/alibaba) 使用集团社会招聘公开表单。搜索会话临时创建，访客的账号和搜索内容不会发送至招聘网站。
+- [字节跳动](https://www.jobwinglobal.com/#recruitment/chinese/bytedance) 合并 Seed 公开招聘目录和部分已核验的校招、社招岗位。Seed 国内与海外目录可在页面刷新。
+- [华为国内](https://www.jobwinglobal.com/#recruitment/chinese/huaweicn) 包含华为国内社招及校园招聘的部分职位，欧洲研发中心的职位仍可在招聘站点中查看。
+
+人工核对的条目标记为 `snapshotOnly`。在 `data/companies.json` 中按官方职位编号维护，并在重新核对时更新该组的 `asOf`。日常联网刷新会跳过这些来源，保留原采集时间。岗位状态以官网为准。

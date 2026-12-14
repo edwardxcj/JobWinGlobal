@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import handler from '../netlify/functions/companies.mjs';
-import {catalog,prepare} from '../feeds/catalog.mjs';
+import {catalog,prepare,snapshotCompanies} from '../feeds/catalog.mjs';
 import {setTitles,titleZh} from '../modules/titles.js';
 
 const {boards,titles}=JSON.parse(readFileSync(new URL('../data/companies.json',import.meta.url)));
 setTitles(titles);
-assert.deepEqual(new Set(boards.map(b=>b.token)),new Set(catalog.keys()));
+assert.deepEqual(new Set(boards.map(b=>b.token)),new Set([...catalog.keys(),...snapshotCompanies.keys()]));
 for(const b of boards){
   assert.deepEqual({...prepare(b),asOf:b.asOf},b);
   for(const [,title] of b.rows){
@@ -27,6 +27,7 @@ try{
       {positionId:5432,recruitStatus:'expired',positionName:'运营',workplace:'北京市'}
     ],total:4}});
   };
+  for(const token of snapshotCompanies.keys())assert.equal((await call(token)).status,404);
   assert.equal((await call('user-query')).status,404);
   assert.equal((await call('xhssocial','POST')).status,404);
   assert.equal(forwarded.length,0);

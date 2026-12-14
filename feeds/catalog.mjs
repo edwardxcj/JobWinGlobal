@@ -5,7 +5,16 @@ import {collect as services} from './otherjobs.mjs';
 import {collect as europe} from './europe.mjs';
 import {collect as jd} from './jd.mjs';
 import {collect as meituan} from './meituan.mjs';
+import {collect as alibaba} from './alibaba.mjs';
+import {collect as byteDance} from './bytecn.mjs';
+// Direct jobs curated from public posting pages are kept out of the live API.
+export const snapshotCompanies=new Map([
+ ['hwcampus','华为'], ['hwsocial','华为'],
+ ['bytecampus','字节跳动'], ['bytebeijing','字节跳动'], ['bytetiktok','字节跳动']
+]);
 export const catalog = new Map([
+ ['alibaba',[alibaba,'阿里巴巴']],
+ ['bytecn',[byteDance,'字节跳动']], ['byteglobal',[byteDance,'字节跳动']],
  ['mtsocial',[meituan,'美团']], ['mtcampus',[meituan,'美团']],
  ['jdcn',[jd,'京东']], ['mihoyo',[services,'米哈游']], ['mihoyocampus',[services,'米哈游']],
  ['neteasecn',[technology,'网易']], ['oppocn',[technology,'OPPO']],
@@ -17,7 +26,8 @@ export const catalog = new Map([
 ]);
 export function prepare(source){
  const {token,name,url,template,rows}=source;
- const [,company]=catalog.get(token);
+ const company=snapshotCompanies.get(token)||catalog.get(token)?.[1];
+ if(!company)throw Error('Unknown career feed');
  const target=new URL(template);
  if(target.protocol!=='https:'||target.origin!==new URL(url).origin||template.split('{id}').length!==2)throw Error('Invalid job URL');
  const valid=new Map();
@@ -28,7 +38,7 @@ export function prepare(source){
    valid.set(id,[id,title.replaceAll('&nbsp;',' ').trim(),location.trim(),date,['onsite','hybrid','remote'].includes(mode)?mode:'','']);
  }
  if(!valid.size)throw Error('Empty career feed');
- return {token,name,url,template,company,rows:[...valid.values()]};
+ return {token,name,url,template,company,rows:[...valid.values()],...(snapshotCompanies.has(token)?{snapshotOnly:true}:{})};
 }
 export async function query(token){
  const [load]=catalog.get(token);

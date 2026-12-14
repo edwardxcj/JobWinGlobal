@@ -9,6 +9,7 @@
     node tests/live.mjs
     node tests/live-ui.cjs
     node tests/companies.mjs
+    node tests/company-routes.cjs
     node tests/countries.mjs
     node tests/atlas-ui.cjs
     node tests/applications.cjs

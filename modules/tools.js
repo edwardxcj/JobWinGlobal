@@ -244,20 +244,22 @@ function makeChannelCard(channel, saved, toggle, vacancies) {
 
 // 只有用户主动查询时才联网。只请求公开列表，岗位、城市和关键词在内存中匹配。
 function createLiveResults(getFilters, state, routeSignal, applications, world, snapshot) {
-  const boards=[...jobBoards,...(snapshot.companies||[]).map(({token,name,url,template,company,asOf})=>({
-    token, name, url, postingTemplate:template, company, asOf, provider:'company', market:'chinese'
+  const boards=[...jobBoards,...(snapshot.companies||[]).map(({token,name,url,template,company,asOf,snapshotOnly})=>({
+    token, name, url, postingTemplate:template, company, asOf, snapshotOnly, provider:'company', market:'chinese'
   }))];
   const byToken=new Map(boards.map(b=>[b.token,b]));
   const capturedAt=b=>b.asOf||(b.token==='tencent'?'2026-12-14T11:59:39Z':snapshot.asOf);
   const board = selectControl([], 'jw-jobs-board');
   const employers=new Map();
   const alias={tencent:'腾讯',neteasegames:'网易',byd:'比亚迪',xpengmotors:'小鹏汽车',baidu:'百度',casetify:'CASETiFY'};
-  const scope={华为:'欧洲研发',携程:'海外',比亚迪:'北美和欧洲',百度:'美国',快手:'校招'};
+  const scope={携程:'海外',比亚迪:'北美和欧洲',百度:'美国',快手:'校招'};
   for(const b of boards.filter(b=>b.market==='chinese')){
     const name=b.company||alias[b.token]||b.name;
     if(!employers.has(name))employers.set(name,[]);
     employers.get(name).push(b);
   }
+  const domesticHuawei=(employers.get('华为')||[]).filter(b=>['hwcampus','hwsocial'].includes(b.token));
+  if(domesticHuawei.length)employers.set('华为国内',domesticHuawei);
   const employerLabel=name=>scope[name]?name+' · '+scope[name]:name;
   const employerValue=name=>employers.get(name).length===1?employers.get(name)[0].token:'company:'+name;
   const companyStrip=el('div',{className:'atlas-employers',attrs:{role:'group','aria-label':'按中国企业筛选，数字为企业岗位总数'}});
@@ -395,7 +397,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     if(focus)browse();
   }
   const employerButtons=new Map();
-  for(const name of [...employers.keys()].sort((a,b)=>total(b)-total(a))){
+  for(const name of [...employers.keys()].filter(n=>n!=='华为'||!domesticHuawei.length).sort((a,b)=>total(b)-total(a))){
     const button=action(employerLabel(name));
     const number=el('span');
     button.append(number);
@@ -415,10 +417,10 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     const groups=market==='foreign'?[]:[...employers.keys()].filter(name=>employers.get(name).length>1)
       .map(name=>[employerValue(name),employerLabel(name)+' · 全部岗位']);
     savedOnly.checked=false;
-    board.replaceChildren(...selectControl([['','全部 '+sources.length+' 个招聘站点'],...groups,...sources.map(b=>[b.token,b.name])],'').children);
+    board.replaceChildren(...selectControl([['','全部 '+sources.length+' 个招聘站点'],...groups,...sources.map(b=>[b.token,b.name+(b.snapshotOnly?' · 快照':'')])],'').children);
     board.value='';
     sourceLinks.replaceChildren(...sources.map(b=>external(b.url,b.name+' ↗')));
-    help.textContent='可刷新 '+sources.length+' 个招聘站点。多国岗位归入所有明确列出的国家，全球总数只计一次。无法确认国家的岗位可在「未明确国家」中查看。';
+    help.textContent='可刷新 '+sources.filter(b=>!b.snapshotOnly).length+' 个招聘站点。标为快照的岗位由官网公开页面整理，投递前请确认仍在招聘。多国岗位归入所有明确列出的国家，全球总数只计一次。无法确认国家的岗位可在「未明确国家」中查看。';
     changeSource();
   }
   function changeSource() {
@@ -513,10 +515,14 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
       errors.append(why,restore);
     }
     if (!controller) {
-      submit.textContent=good.length?'刷新实时职位':bad.length?'重试查询':'查询实时职位';
+      const fixed=selected.filter(b=>b.snapshotOnly);
+      const onlySnapshot=fixed.length===selected.length&&fixed.length>0;
+      submit.textContent=onlySnapshot?'查看岗位':good.length?'刷新实时职位':bad.length?'重试查询':'查询实时职位';
       summary.textContent=!good.length ? (bad.length?'没有取得职位数据。请检查网络、重试查询或查看内置快照。':'点击查询实时职位，获取所选招聘站点的岗位。') :
         stored ? (online?'联网更新 '+online+' 个站点，另有 '+stored+' 个站点使用内置快照。':'当前为内置快照，职位可能变化，请到招聘官网确认。') :
         '已更新 '+online+' / '+selected.length+' 个站点，时间为本机时区。';
+      if(onlySnapshot)summary.textContent='官网职位快照 · '+snapshotTime+'。请在职位详情页确认招聘状态。';
+      else if(fixed.length)summary.textContent+=' 其中 '+fixed.length+' 个来源仅提供快照。';
       progress.hidden=true;
     }
     const fallback=good.filter(b=>cache.get(b.token).fallback);
@@ -594,8 +600,9 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   });
   async function query() {
     if(controller)return;
+    const requested=selectedSources().filter(b=>!b.snapshotOnly), received=new Map();
+    if(!requested.length){refresh();browse();return;}
     const current=new AbortController();controller=current;
-    const requested=selectedSources(), received=new Map();
     let index=0;
     board.disabled=submit.disabled=download.disabled=true;cancel.hidden=false;
     submit.textContent='更新中…';progress.hidden=false;
@@ -781,7 +788,7 @@ function createReceiptPanel(routeSignal) {
   return panel;
 }
 
-export function renderRecruitment(container, channels, state, defaultMarket = 'all', routeSignal, world=[], snapshot={}) {
+export function renderRecruitment(container, channels, state, defaultMarket = 'all', routeSignal, world=[], snapshot={}, employerRoute='') {
   const directory = (Array.isArray(channels) ? channels : []).filter(validChannel);
   const knownBookmarks = state.get('recruitingBookmarks', []);
   const bookmarks = new Set(Array.isArray(knownBookmarks) ? knownBookmarks : []);
@@ -957,10 +964,11 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     if (mode.value === 'remote') visible.sort((a, b) => Number(!!b.remoteOnly) - Number(!!a.remoteOnly));
     resultsStatus.textContent = visible.length ? visible.length + ' 个招聘平台' : '';
     results.replaceChildren(...visible.map(channel => {
-      const name=channel.name==='腾讯社会招聘'?'腾讯':channel.name;
+      const name=channel.name==='腾讯社会招聘'?'腾讯':
+        channel.name==='华为'&&live.employers.has('华为国内')?'华为国内':channel.name;
       let vacancies;
       if(channel.market==='chinese'&&live.employers.has(name)){
-        const label='查看'+(live.scope[name]||'')+'岗位';
+        const label='查看'+(name==='华为国内'?'国内':live.scope[name]||'')+'岗位';
         vacancies=action(label,'primary',{'aria-label':name+' · '+label});
         vacancies.addEventListener('click',()=>{
           keyword.value=otherCity.value=role.value=mode.value='';
@@ -1066,6 +1074,9 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     vacancies, applications.panel, receiptPanel,
   ));
   setMarket(market);
+  const companies=new Map([['alibaba','阿里巴巴'],['bytedance','字节跳动'],['huaweicn','华为国内']]);
+  const selected=companies.get(employerRoute);
+  if(market==='chinese'&&live.employers.has(selected))live.selectCompany(selected);
   showView(defaultMarket === 'applications' ? mine : defaultMarket === 'receipts' ? receipts : available);
 }
 
