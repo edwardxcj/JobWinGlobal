@@ -244,7 +244,7 @@ function makeChannelCard(channel, saved, toggle, vacancies) {
 }
 
 // 只有用户主动查询时才联网。只请求公开列表，岗位、城市和关键词在内存中匹配。
-function createLiveResults(getFilters, state, routeSignal, applications, world, snapshot) {
+function createLiveResults(getFilters, state, routeSignal, applications, world, snapshot, clearPlaceFilters) {
   const boards=[...jobBoards,...(snapshot.companies||[]).map(({token,name,url,template,company,asOf,snapshotOnly,sector})=>({
     token, name, url, postingTemplate:template, company, asOf, snapshotOnly, sector, provider:'company', market:'chinese'
   }))];
@@ -304,7 +304,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   const progress=statusLine('atlas-progress');progress.hidden=true;
   let controller,sources=[],sorted=[],matching=[],previousIndex=null,currentPage=0;
   const browse=()=>{panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});};
-  const atlas=createJobAtlas(world,refresh,browse,routeSignal);
+  const atlas=createJobAtlas(world,refresh,browse,routeSignal,clearPlaceFilters);
   download.addEventListener('click',()=>{
     if(!matching.length || controller)return;
     const csv=[[ '国家或地区','职位','中文译名','公司','工作地点','工作方式','职位更新时间','招聘官网链接','数据来源','采集时间' ]];
@@ -678,7 +678,8 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     previousIndex=null;rows.clear();stop();refresh();
   }
   return {saved,board,panel,help,about,companyStrip,sectorStrip,selectSector,selectCompany,employers,scope,submit,cancel,progress,setSources,query,onFilter,applicationChanged,
-    atlas:atlas.shell,resetCountry:()=>{savedOnly.checked=false;atlas.reset();}};
+    atlas:atlas.shell,cancelLocation:atlas.cancelLocation,dropLocation:atlas.dropLocation,
+    resetCountry:()=>{savedOnly.checked=false;atlas.reset();}};
 }
 
 function createReceiptPanel(routeSignal) {
@@ -861,7 +862,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   const mode = selectControl([['', '不限方式'], ...Object.entries(WORK_MODES).map(([key, labels]) => [key, labels[0]])], 'jw-jobs-mode');
   const live = createLiveResults(()=>({
     keyword:keyword.value, region:region.value, city:city.value, otherCity:otherCity.value, role:role.value, mode:mode.value,
-  }),state,routeSignal,applications,world,snapshot);
+  }),state,routeSignal,applications,world,snapshot,clearPlaceFilters);
   const more = el('details', {className: 'jw-tool-details atlas-more'},
     el('summary', {text: '更多筛选'}),
     el('div', {className: 'jw-tool-grid jw-tool-grid--two'}, field('地区',region), field('城市',city)),otherCityField,
@@ -930,7 +931,16 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     otherCityField.hidden = city.value !== 'other';
   }
 
+  function clearPlaceFilters() {
+    region.value = city.value = otherCity.value = '';
+    updateCity();
+    syncOptions();
+    if (!queryPanel.hidden) showQuery();
+    showDirectory();
+  }
+
   function setMarket(next) {
+    live.cancelLocation();
     market = next;
     for (const [key, button] of buttons) button.setAttribute('aria-pressed', String(key === market));
     keyword.placeholder = market === 'all' ? '如 数据分析 或 Sales' : market === 'chinese' ? '例如，数据分析师' : '例如，Business Analyst';
@@ -1035,12 +1045,14 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     tabs.append(button);
   }
   region.addEventListener('change', () => {
+    live.dropLocation();
     city.value = '';
     updateCity();
     if (!queryPanel.hidden) showQuery();
     showDirectory();
   });
   city.addEventListener('change', () => {
+    live.dropLocation();
     if (city.value === 'overseas') {
       region.value = '海外';
       updateCity();
@@ -1053,7 +1065,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     if (!queryPanel.hidden) showQuery();
     showDirectory();
   });
-  otherCity.addEventListener('input', showDirectory);
+  otherCity.addEventListener('input', () => {live.dropLocation();showDirectory();});
   mode.addEventListener('change', () => {
     if (mode.value !== 'remote' && city.value === 'remote') city.value = '';
     if (!queryPanel.hidden) showQuery();
@@ -1103,6 +1115,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   const vacancies = el('div', {className:'jw-vacancies',attrs:{id:'jw-vacancies'}}, searchCard, live.atlas, live.panel, live.about, directoryCard);
   const views = [[available,vacancies], [civilButton,civilPanel], [mine,applications.panel], [receipts,receiptPanel]];
   function showView(active) {
+    if (active !== available) live.cancelLocation();
     if(active===civilButton&&!civilReady){
       civilReady=true;
       createCivilPanel(civilPanel,state,live.saved,routeSignal,employerRoute);

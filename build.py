@@ -152,7 +152,8 @@ def standalone(data):
     code = []
     for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
                           ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
-                          ('applications', 'createApplications'), ('countries', 'jobCountries'), ('atlas', 'createJobAtlas'),
+                          ('applications', 'createApplications'), ('countries', 'jobCountries'),
+                          ('geolocate', 'locateRegion'), ('nearby', 'nearbyCity'), ('atlas', 'createJobAtlas'),
                           ('civil', 'createCivilPanel'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)

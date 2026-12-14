@@ -13,7 +13,12 @@
     node tests/public-jobs.cjs
     node tests/countries.mjs
     node tests/atlas-ui.cjs
+    node tests/geolocate.mjs
+    node tests/nearby.mjs
+    node tests/location-ui.cjs
     node tests/applications.cjs
+
+定位测试仅使用模拟坐标，覆盖国家边界、沿海地带、相邻城市、定位权限、延迟回调和城市职位分页。运行 `python3 netlify_build.py` 后，可用 `node tests/location-ui.cjs dist/index.html` 检查正式构建。
 
 测试覆盖两套题库、练习、学习记录、简历草稿和岗位匹配、DOCX 解压与正文提取、投递回执工作簿只读解析与链接检查、PDF 文本提取、职位来源与筛选、全量显示、分页收藏、添加与编辑申请、手动补录、敏感链接校验、CSV 导出、删除确认，以及部分来源失败和断网回退。地图交互测试使用内置的公开职位快照，其余测试使用合成文档和模拟响应，不使用真实简历。语音测试仅检查接口行为。
 

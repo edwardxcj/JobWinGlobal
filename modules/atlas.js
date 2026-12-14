@@ -1,6 +1,9 @@
 import { titleZh } from './titles.js';
 // 国家边界来自 Natural Earth，底图数据和许可见 data/world.json 与 vendor/world。
 import { jobCountries } from './countries.js';
+import { locateRegion } from './geolocate.js';
+import { nearbyCity } from './nearby.js';
+import { matchesJob } from './live.js';
 
 const number = value => Number(value).toLocaleString('zh-CN');
 const special = {CN:'中国大陆', HK:'中国香港', MO:'中国澳门', TW:'中国台湾', GB:'英国', US:'美国',
@@ -36,7 +39,7 @@ function icon(source) {
   const i=svg('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.85,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true});
   i.append(svg('path',{d:source}));return i;
 }
-export function createJobAtlas(world, onChange, browse, signal) {
+export function createJobAtlas(world, onChange, browse, signal, clearPlaceFilters) {
   const mapData = new Map(world.map(g=>[g.id,g]));
   const elements = new Map();
   let counts=new Map(), sorted=[], chosen='', zoom=1, panX=0, panY=0, grab=null, suppress=false, lastHit=null;
@@ -47,6 +50,26 @@ export function createJobAtlas(world, onChange, browse, signal) {
   const total=el('div','atlas-counts');
   const status=el('span','atlas-age');
   const upper=el('div','atlas-upper');
+  let fix=null, pending=null;
+  const locateText=el('span','','定位到我');
+  const locate=button('atlas-locate','',requestLocation);
+  locate.title='允许浏览器定位后，按所在地筛选职位。JobWin 不上传或保存坐标。';
+  locate.append(icon('M12 2v3m0 14v3M2 12h3m14 0h3M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z'),locateText);
+  const privacy=el('span','atlas-privacy','坐标仅在本页使用');
+  const locationRow=el('div','atlas-location');
+  const note=el('span','atlas-location-note');
+  note.setAttribute('role','status');
+  const nearby=button('atlas-nearby','',()=>{
+    if(!fix?.city)return;
+    cancelLocation();
+    fix.cityOnly=!fix.cityOnly;
+    onChange();
+  });
+  nearby.hidden=true;
+  locationRow.append(note,nearby);
+  const marker=el('span','atlas-marker');
+  marker.setAttribute('aria-hidden','true');
+  marker.hidden=true;
   const surface=el('div','atlas-surface');
   const canvas=svg('svg',{viewBox:'0 0 1000 490',class:'atlas-svg',role:'img','aria-label':'世界职位分布。点击地块或在国家列表中选择工作地点。'});
   const land=svg('g',{});canvas.append(land);
@@ -100,11 +123,69 @@ export function createJobAtlas(world, onChange, browse, signal) {
   const tips=el('div','atlas-instruction','点击国家查看当地职位');
   tips.prepend(icon('M5 4l4 16 3-7 7-3L5 4ZM14 14l5 5'));
   lower.append(legend,tips,picked,zoomers);
-  upper.append(total,status);
-  surface.append(canvas,captions,tooltip);
-  box.append(upper,surface,lower);
+  upper.append(total,locate,status,privacy);
+  surface.append(canvas,captions,marker,tooltip);
+  box.append(upper,locationRow,surface,lower);
   region.append(box,side);
   shell.append(region);
+  function locationStatus(message='') {
+    locateText.textContent=pending?'取消定位':fix?'重新定位':'定位到我';
+    locate.classList.toggle('is-locating',!!pending);
+    const area=fix?label(fix.id)+(fix.city?' · '+fix.city+'附近':''):'';
+    note.textContent=message || (area?'已定位到'+area:'');
+    note.classList.toggle('is-error',!!message&&!pending);
+  }
+  // getCurrentPosition has no abort handle. Invalidate its callbacks when
+  // the user cancels, navigates away, or makes a manual selection.
+  function cancelLocation() {
+    if(pending)clearTimeout(pending.timer);
+    pending=null;
+    locationStatus();
+  }
+  function dropLocation() {
+    if(fix){
+      fix=null;chosen='';nearby.hidden=true;
+      nearby.textContent='';
+      zoom=1;panX=panY=0;reposition(false);
+    }
+    cancelLocation();
+  }
+  function requestLocation() {
+    if(pending){cancelLocation();return;}
+    if(signal?.aborted)return;
+    const attempt={};
+    pending=attempt;
+    locationStatus('正在获取位置，请在浏览器中允许定位…');
+    function fail(error) {
+      if(pending!==attempt)return;
+      cancelLocation();
+      const reason={1:'未获得定位权限',2:'暂时无法获取位置',3:'定位超时',
+        unsupported:'当前浏览器不支持定位',insecure:'请通过 HTTPS 打开网站后定位',
+        uncertain:'无法准确判断所在地区'}[error?.code] || '暂时无法获取位置';
+      locationStatus(reason+'，可重试或手动选择国家和地区。');
+    }
+    function success(position) {
+      if(pending!==attempt)return;
+      const point=locateRegion(world,position?.coords);
+      if(!point){fail({code:'uncertain'});return;}
+      const {id,x,y}=point;
+      const city=nearbyCity(id,position.coords);
+      // Keep only an approximate map point and filter names in this view.
+      fix={id,x:Math.round(x*10)/10,y:Math.round(y*10)/10,
+        city:['HK','MO','SG'].includes(id)?'':city,cityOnly:false};
+      cancelLocation();
+      clearPlaceFilters?.();
+      zoom=3;panX=500-fix.x*zoom;panY=245-fix.y*zoom;
+      reposition(false);
+      selectCountry(id);
+    }
+    try {
+      if(window.isSecureContext===false){fail({code:'insecure'});return;}
+      if(!navigator.geolocation?.getCurrentPosition){fail({code:'unsupported'});return;}
+      attempt.timer=setTimeout(()=>fail({code:3}),20000);
+      navigator.geolocation.getCurrentPosition(success,fail,{enableHighAccuracy:false,timeout:10000,maximumAge:0});
+    } catch {fail({code:2});}
+  }
   function changeHover(id, ev) {
     if (lastHit && lastHit!==id) elements.get(lastHit)?.classList.remove('is-hover');
     lastHit=id;
@@ -167,6 +248,11 @@ export function createJobAtlas(world, onChange, browse, signal) {
     panX=Math.min(0,Math.max(1000*(1-zoom),panX));panY=Math.min(0,Math.max(490*(1-zoom),panY));
     land.setAttribute('transform','translate('+panX+' '+panY+') scale('+zoom+')');
     surface.classList.toggle('is-zoomed',zoom>1);
+    marker.hidden=!fix;
+    if(fix){
+      marker.style.left=(fix.x*zoom+panX)/10+'%';
+      marker.style.top=(fix.y*zoom+panY)/4.9+'%';
+    }else marker.removeAttribute('style');
     minus.disabled=home.disabled=zoom===1;plus.disabled=zoom===10;
     if(draw) drawLabels();
   }
@@ -175,6 +261,7 @@ export function createJobAtlas(world, onChange, browse, signal) {
     const limit=slim?6:zoom>1.05?18:12;
     const ids=[...new Set([chosen,...sorted.filter(id=>landmark.has(id)),...sorted])];
     const placed=[], fragment=document.createDocumentFragment();
+    if(fix)placed.push({x:(fix.x*zoom+panX)*width/1000,y:(fix.y*zoom+panY)*height/490,w:20});
     for (const id of ids) {
       if (!id || !mapData.has(id) || (id!==chosen && !counts.has(id))) continue;
       const geo=mapData.get(id);
@@ -200,10 +287,15 @@ export function createJobAtlas(world, onChange, browse, signal) {
     captions.replaceChildren(fragment);
   }
   function choose(id) {
-    chosen=chosen===id?'':id;
+    const next=chosen===id?'':id;
+    dropLocation();
+    selectCountry(next);
+  }
+  function selectCountry(id) {
+    chosen=id;
     changeHover(null);search.value='';
     onChange();
-    if (chosen && window.matchMedia?.('(max-width: 780px)').matches) {
+    if (!fix && chosen && window.matchMedia?.('(max-width: 780px)').matches) {
       detail.scrollIntoView({block:'nearest',behavior:'auto'});
     }
   }
@@ -229,13 +321,16 @@ export function createJobAtlas(world, onChange, browse, signal) {
     extras.hidden=!!q || !counts.get('ZZ');
     extras.replaceChildren(...(extras.hidden?[]:[rankItem('ZZ')]));
   }
-  search.addEventListener('input', fillRanks);
+  search.addEventListener('input',()=>{cancelLocation();fillRanks();});
   search.addEventListener('keydown',e=>{
     if(e.key==='Enter'){e.preventDefault();ranked.querySelector('button')?.click();}
     if(e.key==='Escape'){search.value='';fillRanks();}
   });
+  function placeName() {
+    return chosen?label(chosen)+(fix?.cityOnly?' · '+fix.city:''):'';
+  }
   function fillDetail(jobs) {
-    const head=el('h2','',label(chosen));
+    const head=el('h2','',placeName());
     resultTitle.replaceChildren(head,el('span','atlas-n',number(jobs.length)+' 个职位'));
     const boards=new Set(jobs.map(j=>j.token));
     blurb.textContent=!jobs.length?'当前数据和筛选下暂无职位。':chosen==='ZZ'?'仅标明大区、远程或未能定位，请核对原文。':'来自 '+boards.size+' 个招聘站点，按更新时间排列';
@@ -251,7 +346,7 @@ export function createJobAtlas(world, onChange, browse, signal) {
   }
   const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>drawLabels()):null;
   observer?.observe(surface);
-  signal?.addEventListener('abort',()=>observer?.disconnect(),{once:true});
+  signal?.addEventListener('abort',()=>{observer?.disconnect();dropLocation();},{once:true});
   reposition();
   function update(jobs, sourceText) {
     counts=new Map();
@@ -277,14 +372,24 @@ export function createJobAtlas(world, onChange, browse, signal) {
     }
     drawLabels();options.hidden=!!chosen;detail.hidden=!chosen;
     tips.hidden=!!chosen;picked.hidden=!chosen;
-    if(chosen) {picked.textContent=label(chosen)+' ×';fillDetail(filtered);}
+    let results=filtered;
+    nearby.hidden=!fix?.city;
+    if(fix?.city){
+      const local=filtered.filter(job=>matchesJob(job,{city:fix.city}));
+      nearby.textContent=fix.cityOnly?'查看'+label(chosen)+'全部职位':'只看'+fix.city+' · '+number(local.length);
+      nearby.setAttribute('aria-pressed',String(fix.cityOnly));
+      nearby.disabled=!local.length&&!fix.cityOnly;
+      if(fix.cityOnly)results=local;
+    }
+    if(chosen) {picked.textContent=(fix?'清除定位':label(chosen))+' ×';fillDetail(results);}
     else fillRanks();
-    return filtered;
+    return results;
   }
   function countries(job) {
     return jobCountries(job).map(label).join(' / ') || label('ZZ');
   }
-  return {shell,update,countries,name:()=>chosen?label(chosen):'',reset:()=>{
+  return {shell,update,countries,name:placeName,cancelLocation,dropLocation,reset:()=>{
+    dropLocation();
     chosen='';search.value='';captions.hidden=false;visibility.textContent='隐藏标签';scaleTo(1);
   }};
 }
