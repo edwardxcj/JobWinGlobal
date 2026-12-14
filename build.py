@@ -1,0 +1,142 @@
+"""校验两套题库，生成含本地文档解析库的单文件体验版。"""
+import base64
+import json
+import re
+import unicodedata
+from collections import Counter
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding='utf-8')
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def unique(items, key):
+    norm = lambda s: re.sub(r'[^一-鿿a-z0-9]', '', unicodedata.normalize('NFKC', s).lower())
+    seen = Counter(norm(item[key]) for item in items)
+    repeats = [k[:50] for k, n in seen.items() if n > 1]
+    require(not repeats, f'{key} 重复 {repeats}')
+
+
+def check_url(url):
+    parsed = urlparse(url)
+    require(parsed.scheme in ('http', 'https') and parsed.hostname, '无效的网址 ' + url)
+
+
+def validate(data):
+    all_items = []
+    for market in ('foreign', 'chinese'):
+        bank = data[market]
+        require(bank['market'] == market and bank['questions'], '题库标识错误或内容为空')
+        date.fromisoformat(bank['latestBatch'])
+        require(bank['latestBatch'] == max(q['addedOn'] for q in bank['questions']), '最新批次时间不一致')
+        unique(bank['sources'], 'id')
+        ids = {s['id'] for s in bank['sources']}
+        for s in bank['sources']:
+            check_url(s['url'])
+            date.fromisoformat(s['accessedOn'])
+            require(s['title'].strip() and s['usage'].strip(), '参考资料说明缺失')
+        keys = 'id title companyType roleFamily position format module tier questionZh assessesZh sampleAnswerZh industry round access addedOn'.split()
+        arrays = 'structureZh commonMistakesZh followUpsZh sourceIds'.split()
+        if market == 'foreign':
+            keys += 'questionEn sampleAnswerEn shortAnswerEn advancedAnswerEn'.split()
+            arrays += ['followUpsEn']
+            for key in ('questionEn', 'sampleAnswerEn', 'advancedAnswerEn', 'shortAnswerEn'):
+                unique(bank['questions'], key)
+        for q in bank['questions']:
+            for key in keys:
+                require(isinstance(q.get(key), str) and q[key].strip(), f"{q.get('id')} 缺失 {key}")
+            for key in arrays:
+                v = q.get(key)
+                require(isinstance(v, list) and v and all(isinstance(i, str) and i.strip() for i in v), f"{q['id']} 缺失 {key}")
+            require(re.fullmatch(r'[a-z0-9-]+', q['id']), '题号不能用于链接')
+            date.fromisoformat(q['addedOn'])
+            require(q['access'] == 'free', '离线版只允许打包公开题目')
+            require(set(q['sourceIds']) <= ids, '找不到资料 ' + q['id'])
+            if market == 'foreign':
+                require(len(q['followUpsEn']) == len(q['followUpsZh']), '追问中英文不匹配')
+        all_items += bank['questions']
+        print(market, len(bank['questions']), '道题', len(ids), '条背景资料')
+    for key in ('id', 'title', 'questionZh', 'sampleAnswerZh'):
+        unique(all_items, key)
+    english = data['english']
+    unique(english, 'id')
+    for item in english:
+        require(item['questionId'] in {q['id'] for q in data['foreign']['questions']}, '英语词条题号无效')
+        for key in ('kind', 'expression', 'example', 'meaning', 'translation'):
+            require(item[key].strip(), '英语词条不完整')
+    print(len(english), '条英语词汇和表达')
+    channels = data['recruiting']['channels']
+    unique(channels, 'id')
+    for c in channels:
+        check_url(c['url'])
+        check_url(c['referenceUrl'])
+    print('共', len(all_items), '道题，', len(channels), '个招聘入口')
+
+
+def standalone(data):
+    html = read('index.html')
+    html = re.sub(r'<link rel="stylesheet" href="(assets/[\w-]+.css)">',
+                  lambda match: '<style>\n' + read(match[1]) + '</style>', html)
+    blocks = []
+    for name, obj in data.items():
+        js = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+        blocks.append(f'<script type="application/json" id="data-{name}">{js}</script>')
+    for path in sorted((ROOT / 'assets').glob('*.svg')):
+        src = 'data:image/svg+xml;base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+        if path.stem == 'brand':
+            html = html.replace('assets/brand.svg', src)
+        else:
+            blocks.append(f'<script type="text/plain" data-art="{path.stem}">{src}</script>')
+    # 只有用户打开 PDF 时才会解码程序及字符映射，离线版不使用 CDN。
+    folder = ROOT / 'vendor' / 'pdfjs'
+    for kind, filename in [('library','pdf.min.mjs'), ('worker','pdf.worker.min.mjs')]:
+        raw = base64.b64encode((folder / filename).read_bytes()).decode('ascii')
+        blocks.append(f'<script type="text/plain" id="pdf-{kind}">{raw}</script>')
+    tables = (folder / 'tables.json').read_text(encoding='utf-8')
+    require('<' not in tables, '无效的字符映射表')
+    blocks.append(f'<script type="application/json" id="pdf-tables">{tables}</script>')
+    license_text = '\n\n'.join(f.name + '\n' + f.read_text(encoding='utf-8') for f in sorted(folder.iterdir())
+                                 if f.name.startswith('LICENSE') or f.name == 'README.md')
+    license_text += '\n\n' + '\n\n'.join(read('vendor/world/' + f) for f in ('README.md','LICENSE'))
+    require('</script' not in license_text.lower(), '许可文件有误')
+    blocks.append(f'<script type="text/plain" id="third-party-notices">{license_text}</script>')
+    code = []
+    for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
+                          ('live', 'jobBoards, fetchBoard, matchesJob'),
+                          ('applications', 'createApplications'), ('countries', 'jobCountries'), ('atlas', 'createJobAtlas'),
+                          ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
+        module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
+        module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)
+        code += ['const {' + exports + '} = (() => {', module, 'return {' + exports + '};})();']
+    code.append(re.sub(r'^import .*?;\s*', '', read('modules/app.js'), flags=re.M))
+    source = '\n'.join(code)
+    require(not re.search(r'</script', source, re.I), '脚本包含提前闭合标签')
+    tag = '<script type="module" src="modules/app.js"></script>'
+    require(tag in html, '找不到入口脚本')
+    html = html.replace(tag, '\n'.join(blocks))
+    return html.replace('</body>', '<script>\n(() => {\n' + source + '\n})();\n</script>\n</body>')
+
+
+if __name__ == '__main__':
+    data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions')}
+    validate(data)
+    geo=data['world']
+    require(len({g['id'] for g in geo})==len(geo) and len(geo)>200, '底图缺失或重复')
+    for g in geo:
+        require(re.fullmatch('[A-Z]{2}',g['id']) and g['d'].startswith('M') and 0<=g['x']<=1000 and 0<=g['y']<=490, '地图形状错误')
+    groups=data['positions']['groups']
+    for key, rows in groups.items():
+        require(len(rows)==len({r[0] for r in rows}), '重复职位')
+        require(all(len(r)==6 and isinstance(r[0],int) and r[0]>0 and r[1] and r[2] for r in rows), '缺失职位信息')
+    print(len(groups), '个招聘站点，',sum(map(len,groups.values())),'条职位信息')
+    (ROOT / 'preview.html').write_text(standalone(data), encoding='utf-8')

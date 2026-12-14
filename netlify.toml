@@ -1,0 +1,3 @@
+[build]
+command = "python3 netlify_build.py"
+publish = "dist"

@@ -1,0 +1,289 @@
+// 国家边界来自 Natural Earth，底图数据和许可见 data/world.json 与 vendor/world。
+import { jobCountries } from './countries.js';
+
+const number = value => Number(value).toLocaleString('zh-CN');
+const special = {CN:'中国大陆', HK:'中国香港', MO:'中国澳门', TW:'中国台湾', GB:'英国', US:'美国',
+  KR:'韩国', AE:'阿联酋', CZ:'捷克', PS:'巴勒斯坦', ZZ:'未明确国家', XK:'科索沃'};
+const aliases = {US:'USA United States of America 美利坚', GB:'UK Britain England 大不列颠 英格兰',
+  AU:'澳洲 澳洲本地', NZ:'纽西兰', SG:'新国', DE:'Deutschland', HK:'香港', JP:'Japan 日本', CN:'中国 内地 大陆',
+  KR:'South Korea', AE:'UAE', ZZ:'全球远程 未注明 区域 remote unknown 未指定'};
+const zh = typeof Intl.DisplayNames==='function' && new Intl.DisplayNames(['zh-CN'],{type:'region'});
+const en = typeof Intl.DisplayNames==='function' && new Intl.DisplayNames(['en'],{type:'region'});
+const label = id => special[id] || (zh && zh.of(id)) || id;
+const searchName = id => [label(id),id,en && en.of(id),aliases[id]].join(' ').toLowerCase();
+const color = n => n === 0 ? 0 : n < 10 ? 1 : n < 50 ? 2 : n < 200 ? 3 : n < 1000 ? 4 : 5;
+const landmark = new Set('US CA BR DE GB IN CN AU JP MX ZA SG AR PL AE ES FR ID TR KR NZ'.split(' '));
+
+function el(tag, cls='', text='') {
+  const n=document.createElement(tag);
+  if (cls) n.className=cls;
+  if (text) n.textContent=text;
+  return n;
+}
+function svg(tag, attrs) {
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [k,v] of Object.entries(attrs)) n.setAttribute(k,String(v));
+  return n;
+}
+function button(cls, text, click, title) {
+  const n=el('button',cls,text); n.type='button';
+  if (title) {n.title=title;n.setAttribute('aria-label',title);}
+  n.addEventListener('click',click);
+  return n;
+}
+function icon(source) {
+  const i=svg('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.85,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true});
+  i.append(svg('path',{d:source}));return i;
+}
+export function createJobAtlas(world, onChange, browse, signal) {
+  const mapData = new Map(world.map(g=>[g.id,g]));
+  const elements = new Map();
+  let counts=new Map(), sorted=[], chosen='', zoom=1, panX=0, panY=0, grab=null, suppress=false, lastHit=null;
+  const shell=el('div','atlas-shell');
+  const region=el('section','atlas-region');
+  region.setAttribute('aria-label','按工作地点浏览全球职位');
+  const box=el('div','atlas-box');
+  const total=el('div','atlas-counts');
+  const status=el('span','atlas-age');
+  const upper=el('div','atlas-upper');
+  const surface=el('div','atlas-surface');
+  const canvas=svg('svg',{viewBox:'0 0 1000 490',class:'atlas-svg',role:'img','aria-label':'世界职位分布。点击地块或在国家列表中选择工作地点。'});
+  const land=svg('g',{});canvas.append(land);
+  const captions=el('div','atlas-captions');
+  const tooltip=el('div','atlas-tooltip');tooltip.hidden=true;tooltip.setAttribute('aria-hidden','true');
+  const side=el('div','atlas-side');
+  const sideTitle=el('div','atlas-side-top');
+  const sideHead=el('h2','','国家和地区');
+  const searchWrap=el('label','atlas-search');
+  const search=el('input');
+  search.type='search';search.placeholder='搜索国家或地区';search.autocomplete='off';search.maxLength=65;
+  search.setAttribute('aria-label','搜索国家或地区，支持中文、英文或国家代码');
+  searchWrap.append(icon('M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6'),search);
+  const ranked=el('div','atlas-ranked');
+  const extras=el('div','atlas-extras');
+  const options=el('div','atlas-directory');
+  const counter=el('span');
+  sideTitle.append(sideHead,counter);
+  options.append(sideTitle,searchWrap,ranked,extras);
+  const detail=el('div','atlas-detail');detail.hidden=true;
+  side.append(options,detail);
+  const resultTitle=el('div','atlas-focus');
+  const back=button('atlas-back','全部国家',()=>choose(''));
+  back.prepend(icon('M20 12H4m6-6-6 6 6 6'));
+  const localList=el('div','atlas-local');
+  const seeAll=button('atlas-show','',browse);
+  const blurb=el('p','atlas-desc');
+  detail.append(back,resultTitle,blurb,localList,seeAll);
+  const lower=el('div','atlas-lower');
+  const legend=el('div','atlas-key');
+  const scale=el('div','atlas-scale');
+  for(let n=1;n<=5;n++){
+    const swatch=el('i');swatch.dataset.tone=n;
+    swatch.title=['','1–9 个职位','10–49 个职位','50–199 个职位','200–999 个职位','1,000 个职位以上'][n];
+    scale.append(swatch);
+  }
+  legend.append(el('span','','少'),scale,el('span','','多'),el('i','atlas-none'),el('span','','暂无职位'));
+  const zoomers=el('div','atlas-zoom');
+  const minus=button('','−',()=>scaleTo(zoom/1.6),'缩小地图');
+  const plus=button('','+',()=>scaleTo(zoom*1.6),'放大地图');
+  const home=button('','',()=>scaleTo(1),'恢复世界范围');
+  home.append(icon('M8 3H3v5m18 0V3h-5M3 16v5h5m8 0h5v-5'));
+  const visibility=button('atlas-visibility','隐藏标签',()=>{
+    captions.hidden=!captions.hidden;
+    visibility.textContent=captions.hidden?'显示标签':'隐藏标签';
+    changeHover(null);
+  });
+  zoomers.append(visibility,minus,plus,home);
+  const picked=button('atlas-reset','',()=>choose(''));
+  picked.hidden=true;
+  const tips=el('div','atlas-instruction','点击国家查看当地职位');
+  tips.prepend(icon('M5 4l4 16 3-7 7-3L5 4ZM14 14l5 5'));
+  lower.append(legend,tips,picked,zoomers);
+  upper.append(total,status);
+  surface.append(canvas,captions,tooltip);
+  box.append(upper,surface,lower);
+  region.append(box,side);
+  shell.append(region);
+  function changeHover(id, ev) {
+    if (lastHit && lastHit!==id) elements.get(lastHit)?.classList.remove('is-hover');
+    lastHit=id;
+    if (!id || grab) { tooltip.hidden=true;return; }
+    elements.get(id)?.classList.add('is-hover');
+    if (!ev || ev.pointerType==='touch') return;
+    const bounds=surface.getBoundingClientRect();
+    tooltip.replaceChildren(el('strong','',label(id)), el('span','',number(counts.get(id)||0)+' 个职位'));
+    tooltip.hidden=false;
+    const w=tooltip.offsetWidth;
+    tooltip.style.left=Math.max(6,Math.min(bounds.width-w-6,ev.clientX-bounds.left-w/2))+'px';
+    const y=ev.clientY-bounds.top;
+    tooltip.style.top=(y<58?y+19:y-51)+'px';
+  }
+  for (const geo of world) {
+    const path=svg('path',{d:geo.d,'data-iso':geo.id,'vector-effect':'non-scaling-stroke'});
+    land.append(path); elements.set(geo.id,path);
+  }
+  function hit(event) {return event.target.closest?.('[data-iso]')?.getAttribute('data-iso');}
+  surface.addEventListener('pointerleave',()=>changeHover(null));
+  surface.addEventListener('pointerdown',e=>{
+    suppress=false;
+    if (e.button!==0||zoom<=1||grab)return;
+    grab={x:e.clientX,y:e.clientY,id:e.pointerId,px:panX,py:panY};
+    surface.setPointerCapture?.(e.pointerId);
+    grab.hit=hit(e);
+    changeHover(null);surface.classList.add('is-moving');
+  });
+  surface.addEventListener('pointermove',e=>{
+    if(!grab){changeHover(hit(e),e);return;}
+    if (grab.id!==e.pointerId) return;
+    const dx=e.clientX-grab.x,dy=e.clientY-grab.y;
+    if (Math.hypot(dx,dy)>4) suppress=true;
+    if (!suppress) return;
+    panX=grab.px+dx*1000/surface.clientWidth;
+    panY=grab.py+dy*490/surface.clientHeight;
+    reposition(false);
+  });
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) surface.addEventListener(name,e=>{
+    if (!grab || grab.id!==e.pointerId)return;
+    const old=grab;grab=null;surface.classList.remove('is-moving');reposition();
+    if (name==='pointerup' && !suppress && old.hit) {suppress=true;choose(old.hit);}
+  });
+  surface.addEventListener('click',e=>{
+    if(suppress){suppress=false;return;}
+    const id=hit(e);if (id) choose(id);
+  });
+  surface.addEventListener('wheel',e=>{
+    if(!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const r=surface.getBoundingClientRect();
+    scaleTo(zoom*Math.exp(-e.deltaY/220), (e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*490);
+  },{passive:false});
+  function scaleTo(next,x=500,y=245){
+    next=Math.min(10,Math.max(1,next));
+    panX=x-(x-panX)*next/zoom;panY=y-(y-panY)*next/zoom;
+    zoom=next;reposition();
+  }
+  function reposition(draw=true) {
+    panX=Math.min(0,Math.max(1000*(1-zoom),panX));panY=Math.min(0,Math.max(490*(1-zoom),panY));
+    land.setAttribute('transform','translate('+panX+' '+panY+') scale('+zoom+')');
+    surface.classList.toggle('is-zoomed',zoom>1);
+    minus.disabled=home.disabled=zoom===1;plus.disabled=zoom===10;
+    if(draw) drawLabels();
+  }
+  function drawLabels() {
+    const width=surface.clientWidth || 760, height=width*.49, slim=width<530;
+    const limit=slim?6:zoom>1.05?18:12;
+    const ids=[...new Set([chosen,...sorted.filter(id=>landmark.has(id)),...sorted])];
+    const placed=[], fragment=document.createDocumentFragment();
+    for (const id of ids) {
+      if (!id || !mapData.has(id) || (id!==chosen && !counts.has(id))) continue;
+      const geo=mapData.get(id);
+      const x=(geo.x*zoom+panX)*width/1000, y=(geo.y*zoom+panY)*height/490;
+      const n=counts.get(id)||0;
+      if(x<0||x>width||y<0||y>height)continue;
+      const name=label(id), short=slim&&id!==chosen;
+      if (name.length>6 && id!==chosen)continue;
+      const txt=short?name:name+' '+number(n);
+      const w=(short?11:12)*name.length+(short?11:23+number(n).length*7);
+      const h=short?20:25;
+      const left=Math.min(width-w/2-3,Math.max(w/2+3,x)), top=Math.min(height-h/2-2,Math.max(h/2+2,y));
+      if(placed.some(b=>Math.abs(left-b.x)<(w+b.w)/2+9&&Math.abs(top-b.y)<h+9))continue;
+      if (id!==chosen && !landmark.has(id) && zoom===1 && n<40) continue;
+      const tag=el('span','atlas-label'+(id===chosen?' is-current':''),short?txt:name);
+      if (!short) tag.append(el('b','',number(n)));
+      tag.setAttribute('data-iso',id);
+      tag.style.left=left/width*100+'%';tag.style.top=top/height*100+'%';
+      if(id===chosen)tag.setAttribute('aria-current','true');
+      fragment.append(tag);placed.push({x:left,y:top,w});
+      if (placed.length>=limit)break;
+    }
+    captions.replaceChildren(fragment);
+  }
+  function choose(id) {
+    chosen=chosen===id?'':id;
+    changeHover(null);search.value='';
+    onChange();
+    if (chosen && window.matchMedia?.('(max-width: 780px)').matches) {
+      detail.scrollIntoView({block:'nearest',behavior:'auto'});
+    }
+  }
+  function rankItem(id) {
+    const n=counts.get(id)||0;
+    const b=button('atlas-country','',()=>choose(id));
+    b.dataset.country=id;
+    const code=el('span','atlas-code',id==='ZZ'?'···':id);
+    b.append(code,el('span','atlas-country-name',label(id)),el('b','',number(n)),icon('M9 5l7 7-7 7'));
+    b.setAttribute('aria-label',label(id)+'，'+n+' 个职位');
+    b.addEventListener('mouseenter',()=>changeHover(id));
+    b.addEventListener('mouseleave',()=>changeHover(null));
+    return b;
+  }
+  const names=new Map([...mapData.keys(),'ZZ'].map(id=>[id,searchName(id)]));
+  function fillRanks(){
+    const q=search.value.trim().toLowerCase();
+    const keys=q?[...new Set([...sorted,...mapData.keys(),'ZZ'])].filter(id=>(names.get(id)||searchName(id)).includes(q))
+      .sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q)):sorted;
+    ranked.replaceChildren(...keys.map(rankItem));
+    if (!keys.length) ranked.append(el('p','atlas-quiet',q?'没有匹配的国家或地区':'当前条件下没有可定位的职位'));
+    ranked.scrollTop=0;
+    extras.hidden=!!q || !counts.get('ZZ');
+    extras.replaceChildren(...(extras.hidden?[]:[rankItem('ZZ')]));
+  }
+  search.addEventListener('input', fillRanks);
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();ranked.querySelector('button')?.click();}
+    if(e.key==='Escape'){search.value='';fillRanks();}
+  });
+  function fillDetail(jobs) {
+    const head=el('h2','',label(chosen));
+    resultTitle.replaceChildren(head,el('span','atlas-n',number(jobs.length)+' 个职位'));
+    const boards=new Set(jobs.map(j=>j.token));
+    blurb.textContent=!jobs.length?'当前数据和筛选下暂无职位。':chosen==='ZZ'?'仅标明大区、远程或未能定位，请核对原文。':'来自 '+boards.size+' 个招聘站点，按更新时间排列';
+    localList.replaceChildren();
+    for(const j of jobs.slice(0,3)){
+      const a=el('a','atlas-post');
+      a.href=j.url;a.target='_blank';a.rel='noreferrer noopener';a.referrerPolicy='no-referrer';
+      a.append(el('b','',j.title+' ↗'),el('span','',j.company+' · '+j.location));localList.append(a);
+    }
+    if(!jobs.length)localList.append(el('p','atlas-quiet','可清除部分筛选条件，或选择其他国家。'));
+    seeAll.hidden=!jobs.length;
+    seeAll.textContent='查看全部 '+number(jobs.length)+' 个职位 ↓';
+  }
+  const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>drawLabels()):null;
+  observer?.observe(surface);
+  signal?.addEventListener('abort',()=>observer?.disconnect(),{once:true});
+  reposition();
+  function update(jobs, sourceText) {
+    counts=new Map();
+    const filtered=[], boards=new Set();
+    for (const j of jobs) {
+      const ids=jobCountries(j);
+      boards.add(j.token);
+      for(const id of ids.length?ids:['ZZ'])counts.set(id,(counts.get(id)||0)+1);
+      if (!chosen || (chosen==='ZZ'?!ids.length:ids.includes(chosen)))filtered.push(j);
+    }
+    sorted=[...counts.keys()].filter(id=>id!=='ZZ').sort((a,b)=>counts.get(b)-counts.get(a)||label(a).localeCompare(label(b),'zh-CN'));
+    total.replaceChildren();
+    for(const [v,key] of [[jobs.length,'个职位'],[sorted.length,'个国家和地区'],[boards.size,'个招聘站点']]){
+      const stat=el('span');stat.append(el('b','',number(v)),key);total.append(stat);
+    }
+    counter.textContent=String(sorted.length);
+    status.textContent=sourceText;
+    for(const [id,path] of elements) {
+      const n=counts.get(id)||0;
+      path.dataset.tone=color(n);
+      path.classList.toggle('is-selected',id===chosen);
+      path.setAttribute('aria-label',label(id)+'，'+n+' 个职位');
+    }
+    drawLabels();options.hidden=!!chosen;detail.hidden=!chosen;
+    tips.hidden=!!chosen;picked.hidden=!chosen;
+    if(chosen) {picked.textContent=label(chosen)+' ×';fillDetail(filtered);}
+    else fillRanks();
+    return filtered;
+  }
+  function countries(job) {
+    return jobCountries(job).map(label).join(' / ') || label('ZZ');
+  }
+  return {shell,update,countries,name:()=>chosen?label(chosen):'',reset:()=>{
+    chosen='';search.value='';captions.hidden=false;visibility.textContent='隐藏标签';scaleTo(1);
+  }};
+}

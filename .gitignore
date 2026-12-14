@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.sqlite*
+*.db
+*.xlsx
+*.csv
+*.eml
+*.pdf
+*.docx
+.env*
+.jobwin-private/
+.netlify/
+node_modules/
+dist/
+preview.html
+accounts/account.html

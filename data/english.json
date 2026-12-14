@@ -1,0 +1,182 @@
+[
+  {
+    "id": "scope",
+    "expression": "Let me clarify the scope.",
+    "meaning": "我先确认一下工作范围。",
+    "example": "Before I estimate the timeline, let me clarify the scope.",
+    "kind": "常用表达",
+    "translation": "在估算工期前，我想先确认工作范围。",
+    "questionId": "foreign-b-say-no-to-scope"
+  },
+  {
+    "id": "rephrase",
+    "expression": "Could you rephrase the question?",
+    "meaning": "您能换一种方式问吗？",
+    "example": "Could you rephrase the question? I want to make sure I understand.",
+    "kind": "常用表达",
+    "translation": "您能换种方式问吗？我想确认自己理解得对。",
+    "questionId": "foreign-b-panel-clarify-part"
+  },
+  {
+    "id": "contribution",
+    "expression": "My main contribution was…",
+    "meaning": "我主要负责的部分是……",
+    "example": "My main contribution was setting up the approval process.",
+    "kind": "常用表达",
+    "translation": "我主要的贡献是建立了审批流程。",
+    "questionId": "foreign-experience-sales-report-ownership"
+  },
+  {
+    "id": "trade-off",
+    "expression": "The trade-off was…",
+    "meaning": "这项决定需要权衡的是……",
+    "example": "The trade-off was between shipping sooner and collecting more feedback.",
+    "kind": "常用表达",
+    "translation": "我们需要在尽早上线和收集更多反馈之间作取舍。",
+    "questionId": "foreign-a-competing-deadlines"
+  },
+  {
+    "id": "confirm",
+    "expression": "Just to confirm…",
+    "meaning": "我想确认一下……",
+    "example": "Just to confirm, is Friday the deadline for the draft or for the final version?",
+    "kind": "常用表达",
+    "translation": "我想确认一下，周五要交的是初稿还是定稿？",
+    "questionId": "foreign-b-resolve-date-by-email"
+  },
+  {
+    "id": "hand-over",
+    "expression": "I'll hand this over to…",
+    "meaning": "我会把这项工作交接给……",
+    "example": "I'll hand this over to the next shift with the notes from today.",
+    "kind": "常用表达",
+    "translation": "我会把这项工作和今天的记录一起交给下一班同事。",
+    "questionId": "foreign-remote-handoff-release-blocker"
+  },
+  {
+    "id": "result",
+    "expression": "We measured the impact by…",
+    "meaning": "我们通过……衡量效果。",
+    "example": "We measured the impact by tracking how long onboarding took.",
+    "kind": "常用表达",
+    "translation": "我们跟踪了入职培训所需的时间，以此衡量成效。",
+    "questionId": "foreign-a-onboarding-access"
+  },
+  {
+    "id": "expectations",
+    "expression": "Could you share the budgeted range?",
+    "meaning": "可以了解一下这个岗位的预算薪资范围吗？",
+    "example": "Could you share the budgeted range for this role before we discuss expectations?",
+    "kind": "常用表达",
+    "translation": "在讨论我的薪资期望前，能否先介绍一下这个岗位的预算范围？",
+    "questionId": "foreign-compensation-recruiter-screen"
+  },
+  {
+    "id": "word-lead-time",
+    "kind": "职场词汇",
+    "expression": "lead time",
+    "meaning": "从下单到交付所需的时间",
+    "example": "The supplier cut the lead time from six weeks to four.",
+    "translation": "供应商把交货周期从六周缩短到了四周。",
+    "questionId": "foreign-a-supplier-cost-case"
+  },
+  {
+    "id": "word-handover",
+    "kind": "职场词汇",
+    "expression": "handover",
+    "meaning": "工作交接",
+    "example": "I can start in July once I finish the handover.",
+    "translation": "完成交接后，我可以在七月入职。",
+    "questionId": "foreign-agree-start-date"
+  },
+  {
+    "id": "word-prioritize",
+    "kind": "职场词汇",
+    "expression": "prioritize",
+    "meaning": "按重要性或紧急程度安排先后",
+    "example": "How would you prioritize the orders that came in this morning?",
+    "translation": "今天上午进来的订单，你会怎么安排处理顺序？",
+    "questionId": "foreign-ops-shift-gap"
+  },
+  {
+    "id": "word-forecast",
+    "kind": "职场词汇",
+    "expression": "forecast",
+    "meaning": "预测，常指销量或业绩预估",
+    "example": "I left that deal out of the forecast until the client confirmed the date.",
+    "translation": "在客户确认日期前，我没有把这笔交易计入业绩预测。",
+    "questionId": "foreign-sales-forecast-evidence"
+  },
+  {
+    "id": "word-take-ownership-of",
+    "kind": "职场词汇",
+    "expression": "take ownership of",
+    "meaning": "主动承担责任并跟进到底",
+    "example": "I took ownership of the weekly report and checked the figures with sales.",
+    "translation": "我接手了周报，并和销售团队核实了数字。",
+    "questionId": "foreign-experience-sales-report-ownership"
+  },
+  {
+    "id": "word-rollout",
+    "kind": "职场词汇",
+    "expression": "rollout",
+    "meaning": "新产品或流程的逐步推出",
+    "example": "We paused the rollout after two teams reported the same issue.",
+    "translation": "两个团队反映了同一问题后，我们暂停了推广。",
+    "questionId": "foreign-b-canary-file-format"
+  },
+  {
+    "id": "word-onboarding",
+    "kind": "职场词汇",
+    "expression": "onboarding",
+    "meaning": "新员工入职或新客户上手的过程",
+    "example": "I paired each new hire with a teammate during onboarding.",
+    "translation": "我在入职期间给每位新人安排了一名搭档。",
+    "questionId": "foreign-a-onboarding-access"
+  },
+  {
+    "id": "word-clarify",
+    "kind": "职场词汇",
+    "expression": "clarify",
+    "meaning": "澄清，说明白",
+    "example": "Could you clarify which dates you want us to compare?",
+    "translation": "您能说明一下希望我们比较哪几个日期吗？",
+    "questionId": "foreign-workplace-english-confirm-units"
+  },
+  {
+    "id": "word-escalate",
+    "kind": "职场词汇",
+    "expression": "escalate",
+    "meaning": "把超出权限的问题提交上级或相关团队处理",
+    "example": "I escalated the issue because the delay could affect a customer order.",
+    "translation": "这次延误可能影响客户订单，所以我向上级报告并请求处理。",
+    "questionId": "foreign-remote-handoff-release-blocker"
+  },
+  {
+    "id": "word-follow-up",
+    "kind": "职场词汇",
+    "expression": "follow up",
+    "meaning": "跟进，继续联系",
+    "example": "I'll follow up with the client tomorrow and send you an update.",
+    "translation": "我明天会再联系客户，然后把进展发给你。",
+    "questionId": "foreign-remote-email-handover"
+  },
+  {
+    "id": "word-notice-period",
+    "kind": "职场词汇",
+    "expression": "notice period",
+    "meaning": "离职前需提前通知的期限",
+    "example": "My notice period is four weeks, so I could start next month.",
+    "translation": "我的离职通知期是四周，因此我可以下个月入职。",
+    "questionId": "foreign-agree-start-date"
+  },
+  {
+    "id": "word-trade-off",
+    "kind": "职场词汇",
+    "expression": "trade-off",
+    "meaning": "两项难以兼顾的目标之间的取舍",
+    "example": "I explained the trade-off between a lower price and a longer wait.",
+    "translation": "我说明了价格更低与等待更久之间的取舍。",
+    "questionId": "foreign-a-supplier-cost-case"
+  }
+]

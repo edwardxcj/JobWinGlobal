@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="320" viewBox="0 0 750 320">
+ <defs>
+  <linearGradient id="wash" x2=".85" y2="1">
+   <stop stop-color="#eaf3ff"/><stop offset=".64" stop-color="#acd4ff"/><stop offset="1" stop-color="#dbf5ff"/>
+  </linearGradient>
+  <linearGradient id="fade">
+   <stop stop-color="white" stop-opacity="0"/><stop offset=".42" stop-color="white"/>
+  </linearGradient>
+  <mask id="blend"><rect width="750" height="320" fill="url(#fade)"/></mask>
+  <radialGradient id="sun">
+   <stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="far" x1="0" y1="0" x2=".25" y2="1">
+   <stop stop-color="#fff"/><stop offset="1" stop-color="#ecf7ff" stop-opacity=".28"/>
+  </linearGradient>
+  <linearGradient id="cloud" x1=".35" x2=".45" y2="1">
+   <stop stop-color="#fff"/><stop offset=".4" stop-color="#f4faff"/><stop offset="1" stop-color="#c9e5ff"/>
+  </linearGradient>
+  <linearGradient id="wing" x1=".05" y1=".65" x2=".86" y2=".23">
+   <stop stop-color="#3482ff"/><stop offset=".5" stop-color="#659dff"/><stop offset="1" stop-color="#377df9"/>
+  </linearGradient>
+  <linearGradient id="face" x1=".25" y1="1" x2=".75" y2=".04">
+   <stop stop-color="#063dcc"/><stop offset=".46" stop-color="#1960fe"/><stop offset="1" stop-color="#4a9aff"/>
+  </linearGradient>
+  <linearGradient id="flap" x1=".04" y1=".9" x2=".78" y2=".12">
+   <stop stop-color="#133faa"/><stop offset=".3" stop-color="#092798"/><stop offset="1" stop-color="#2963e4"/>
+  </linearGradient>
+  <linearGradient id="fold" x1=".3" y1=".65" x2=".9" y2=".1">
+   <stop stop-color="#88c4ff"/><stop offset=".7" stop-color="#e0f3ff"/><stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+  <filter id="haze" x="-50%" y="-50%" width="200%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+  <path id="star" d="M0-10C1-2 2-1 9 0 2 1 1 2 0 10-1 2-2 1-9 0-2-1-1-2 0-10"/>
+ </defs>
+ <g mask="url(#blend)">
+  <path fill="url(#wash)" d="M0 0h750v320H0z"/>
+  <ellipse cx="484" cy="238" rx="335" ry="159" fill="url(#sun)"/>
+  <g stroke="#fff" opacity=".5" fill="none">
+   <path d="M438 103 729 -10M609 89l160-58M419 32l115-42M23 252 298 156M631 196l161-66"/>
+   <path stroke-width="2" d="m196 150 87-31M562 262l92-41M351 44l86-36M701 42l51-22"/>
+  </g>
+  <path d="M-34 137q40-24 92 5c30-60 102-52 115-10 22-6 43 5 54 27 27-10 43-8 67 11l68 30H-34z" fill="url(#far)" opacity=".75"/>
+  <path d="M493 235q14-22 56-25c12-23 43-33 63-26 0-27 24-51 57-41 11-37 48-59 93-49v156z" fill="url(#far)"/>
+  <g fill="white">
+   <use href="#star" transform="translate(268 86) scale(.85)"/><use href="#star" transform="translate(291 67) scale(.45)"/>
+   <use href="#star" transform="translate(605 157) scale(.95)"/><use href="#star" transform="translate(653 71) scale(.68)"/>
+   <circle cx="522" cy="33" r="2.6"/><circle cx="255" cy="198" r="2.2"/><circle cx="459" cy="231" r="3.2"/>
+  </g>
+  <path d="M-10 327 263 283l154-36 99 11 58-17 136 4 48-21v125H-10" fill="#a0caff" opacity=".42"/>
+  <path d="M-15 262c69-58 159-30 172 4 33-6 49 6 58 16 50-29 96-21 117 3 51-32 122-45 181-5 15-28 43-41 77-40 13-32 32-46 71-40 9-39 51-71 101-50v201H-15Z" fill="url(#cloud)"/>
+  <path d="M335 320q59-53 141-20c9-21 35-33 57-19 16-23 64-36 101-19 13-42 45-55 84-45 5-18 25-25 42-26v143H335Z" fill="url(#cloud)"/>
+  <path d="M46 233C114 263 275 245 264 188 254 131 164 197 235 232 284 256 342 227 399 181" stroke="#508afb" stroke-width="2.6" stroke-dasharray="7 9" stroke-linecap="round" fill="none"/>
+  <path d="M620 61 362 161l63 13 1 59 57-36 50 26Z" fill="#276ee4" opacity=".24" filter="url(#haze)" transform="translate(-7 17)"/>
+  <g stroke-linejoin="round">
+   <path d="m313 111 309-72-201 111Z" fill="url(#wing)" stroke="#559cff" stroke-width="1.1"/>
+   <path d="m313 111 108 36 201-108-202 112Z" fill="#ade0ff"/>
+   <path d="m420 150 202-111-193 182Z" fill="url(#flap)" stroke="#1149ce"/>
+   <path d="m429 221 193-182-135 145Z" fill="#123fc4"/>
+   <path d="m429 221 23-60 170-122Z" fill="url(#fold)"/>
+   <path d="m452 161 170-122-91 187Z" fill="url(#face)" stroke="#357afa" stroke-width=".7"/>
+   <path d="m452 161 170-122-168 125Z" fill="#d4f3ff"/>
+   <path d="m531 226 91-187-87 184Z" fill="#77b2ff"/>
+   <path d="m313 111 309-72" fill="none" stroke="#e1f5ff" stroke-width="1.4"/>
+  </g>
+  <path d="M506 335q69-46 159-30 13-28 50-26 10-27 60-33v100H500Z" fill="url(#cloud)"/>
+  <path d="M0 334V206q24-4 59 28c53-40 96-9 103 17 39-10 69 10 77 30 38-15 84 6 99 24 52-15 94 10 111 32Z" fill="url(#cloud)"/>
+ </g>
+</svg>

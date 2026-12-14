@@ -1,0 +1,3654 @@
+{
+  "market": "foreign",
+  "contentNoticeZh": "以下题目和回答均为原创练习示范，人物、经历及数字为虚构。请用自己的真实经历和可核实结果替换示例细节。公开资料仅用于参考面试方法或职场场景。",
+  "sources": [
+    {
+      "id": "microsoft-interview-tips",
+      "title": "Microsoft Careers — Interview tips",
+      "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips",
+      "accessedOn": "2026-12-03",
+      "usage": "参考岗位匹配、具体经历、反馈反思及用澄清问题展开情景题的方法。练习情景为原创。"
+    },
+    {
+      "id": "harvard-job-offers",
+      "title": "Harvard Mignone Center for Career Success — GSAS: Evaluating and Negotiating Job Offers",
+      "url": "https://careerservices.fas.harvard.edu/resources/gsas-evaluating-and-negotiating-job-offers/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考招聘初期的薪资沟通、市场调研和考虑整体薪酬。没有引用具体地区或岗位的薪资数据。"
+    },
+    {
+      "id": "british-council-email-request",
+      "title": "British Council LearnEnglish — An email to ask a colleague to do something",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/writing/a2/email-ask-colleague-do-something",
+      "accessedOn": "2026-12-03",
+      "usage": "参考工作邮件交代请求理由、明确日期并使用礼貌语气的写作方法。题目与邮件为原创。"
+    },
+    {
+      "id": "british-council-understanding",
+      "title": "British Council LearnEnglish — Checking understanding",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding",
+      "accessedOn": "2026-12-03",
+      "usage": "参考请求重复和复述确认的口语功能。练习使用原创职场场景。"
+    },
+    {
+      "id": "british-council-remote-teams",
+      "title": "British Council LearnEnglish — Working in a remote team",
+      "url": "https://learnenglish.britishcouncil.org/sites/podcasts/files/LearnEnglish-Business-magazine-Working-in-a-remote-team.pdf#page=2",
+      "accessedOn": "2026-12-03",
+      "usage": "参考团队成员可能有不同沟通偏好，以及遇到沉默时主动核实理解和意见的做法。"
+    },
+    {
+      "id": "gitlab-async",
+      "title": "GitLab Handbook — The complete guide to asynchronous and non-linear working",
+      "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/non-linear-workday/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考跨时区异步沟通和文档交接。发布审批与升级情景由 JobWin 原创。"
+    },
+    {
+      "id": "onet-human-resources-specialists",
+      "title": "O*NET OnLine — Human Resources Specialists",
+      "url": "https://www.onetonline.org/link/summary/13-1071.00",
+      "accessedOn": "2026-12-03",
+      "usage": "参考岗位要求匹配、人事政策说明和新员工入职等职业任务。"
+    },
+    {
+      "id": "onet-executive-administrative-assistants",
+      "title": "O*NET OnLine — Executive Secretaries and Executive Administrative Assistants",
+      "url": "https://www.onetonline.org/link/summary/43-6011.00",
+      "accessedOn": "2026-12-03",
+      "usage": "参考日程与差旅安排、办公协调和简报准备等职业任务。"
+    },
+    {
+      "id": "onet-accountants-and-auditors",
+      "title": "O*NET OnLine — Accountants and Auditors",
+      "url": "https://www.onetonline.org/link/summary/13-2011.00",
+      "accessedOn": "2026-12-03",
+      "usage": "参考发票处理、会计记录核对、财务规划和审计发现汇报等职业任务。具体业务假设和流程由 JobWin 原创。"
+    },
+    {
+      "id": "onet-compliance-officers",
+      "title": "O*NET OnLine — Compliance Officers",
+      "url": "https://www.onetonline.org/link/summary/13-1041.00",
+      "accessedOn": "2026-12-03",
+      "usage": "参考识别需要调查的合规问题和支持复核的职业任务。礼品、披露和审批情景由 JobWin 原创。"
+    },
+    {
+      "id": "apple-global-sourcing-supply",
+      "title": "Apple Careers — Manager, Global Sourcing & Supply Management",
+      "url": "https://jobs.apple.com/en-gb/details/200669901-0836/manager-global-sourcing-supply-management-gssm?team=OPMFG",
+      "accessedOn": "2026-12-03",
+      "usage": "参考供应商管理、采购谈判、成本建模和风险识别岗位职责。"
+    },
+    {
+      "id": "onet-customer-service-representatives",
+      "title": "O*NET OnLine — Customer Service Representatives",
+      "url": "https://www.onetonline.org/link/summary/43-4051.00",
+      "accessedOn": "2026-12-03",
+      "usage": "参考客户问题调查、记录、转交和跟进等职业任务。"
+    },
+    {
+      "id": "onet-sales-services",
+      "title": "O*NET OnLine — Sales Representatives of Services",
+      "url": "https://www.onetonline.org/link/summary/41-3091.00",
+      "accessedOn": "2026-12-03",
+      "usage": "参考与客户讨论服务需求、价格、条款和后续安排等职业任务。"
+    },
+    {
+      "id": "aws-idempotent",
+      "title": "Amazon Builders’ Library — Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考调用者提供的请求标识和识别不同请求意图的方法，报表导出场景为原创。"
+    },
+    {
+      "id": "google-sre-monitoring",
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考分位延迟和面向用户的监控信号，午间定时任务与影响为虚构演练。"
+    },
+    {
+      "id": "microsoft-feature-filters",
+      "title": "Microsoft Learn — Enable conditional features with a custom filter",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/howto-feature-filters-aspnet-core",
+      "accessedOn": "2026-12-03",
+      "usage": "参考按条件启用功能的思路，试点与回退方案为原创场景。"
+    },
+    {
+      "id": "w3c-wai-design",
+      "title": "W3C WAI — Designing for Web Accessibility",
+      "url": "https://www.w3.org/WAI/tips/designing/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考键盘焦点可见性及界面状态反馈，用于设计场景的技术背景。"
+    },
+    {
+      "id": "microsoft-experiment-design",
+      "title": "Microsoft Research — Patterns of Trustworthy Experimentation: Pre-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考协作场景里对随机化单位和干扰的讨论，题目的工作区与实验指标为原创。"
+    },
+    {
+      "id": "gov-performance",
+      "title": "GOV.UK Service Manual — Using performance data to improve your service",
+      "url": "https://www.gov.uk/service-manual/measuring-success/using-data-to-improve-your-service-an-introduction",
+      "accessedOn": "2026-12-03",
+      "usage": "参考服务结果和指标衡量框架，产品与数据口径均为练习设定。"
+    },
+    {
+      "id": "google-ml-fairness",
+      "title": "Google Machine Learning Crash Course — Fairness: Evaluating for bias",
+      "url": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias",
+      "accessedOn": "2026-12-03",
+      "usage": "参考区分总体指标和分群表现的评估思想，工单和语种情景为原创。"
+    },
+    {
+      "id": "postgres-joins",
+      "title": "PostgreSQL documentation — Table Expressions",
+      "url": "https://www.postgresql.org/docs/17/queries-table-expressions.html",
+      "accessedOn": "2026-12-03",
+      "usage": "参考连接表中匹配行的组合规则，发票和联系人粒度案例为原创。"
+    },
+    {
+      "id": "gov-user-research",
+      "title": "GOV.UK Service Manual — Plan user research for your service",
+      "url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
+      "accessedOn": "2026-12-03",
+      "usage": "参考设定用户研究目标并按轮次开展验证，访谈与套餐研究题为原创。"
+    },
+    {
+      "id": "w3c-i18n-specs",
+      "title": "W3C — Internationalization Best Practices for Spec Developers",
+      "url": "https://www.w3.org/TR/international-specs/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考地区相关格式和时间类型定义，报表与项目邮件情景为原创。"
+    },
+    {
+      "id": "google-seo-guide",
+      "title": "Google Search Central — SEO Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "accessedOn": "2026-12-03",
+      "usage": "参考页面标题、内容组织和互链策略，搜索数据与页面为原创设定。"
+    },
+    {
+      "id": "google-ads-offline",
+      "title": "Google Ads Help — Set up offline conversions using Google Click ID",
+      "url": "https://support.google.com/google-ads/answer/7012522",
+      "accessedOn": "2026-12-03",
+      "usage": "参考广告点击之后的离线转化概念，练习未要求上传数据或使用特定投放工具。"
+    },
+    {
+      "id": "gov-content-writing",
+      "title": "GOV.UK Content and Publishing Guidance — Writing to GOV.UK standards",
+      "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/",
+      "accessedOn": "2026-12-03",
+      "usage": "参考对读者清楚表达规则和条件的编辑原则，产品案例和文案为原创。"
+    },
+    {
+      "id": "atlassian-incident-comms",
+      "title": "Atlassian — Incident Communication Best Practices & Channels",
+      "url": "https://www.atlassian.com/incident-management/incident-communication",
+      "accessedOn": "2026-12-03",
+      "usage": "参考说明影响、行动与下一次更新时间的沟通方法，故障为原创。"
+    },
+    {
+      "id": "google-analytics-campaign",
+      "title": "Google Analytics Help — URL builders: Collect campaign data with custom URLs",
+      "url": "https://support.google.com/analytics/answer/10917952",
+      "accessedOn": "2026-12-03",
+      "usage": "参考一致的活动来源与渠道标签策略，跨地区分类规则为原创场景。"
+    },
+    {
+      "id": "british-council-challenging",
+      "title": "British Council LearnEnglish — Challenging someone’s ideas",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/speaking/b2/challenging-someones-ideas",
+      "accessedOn": "2026-12-03",
+      "usage": "参考先承认对方观点、再说清分歧的口语功能，示例会话为原创。"
+    },
+    {
+      "id": "berkeley-negotiate",
+      "title": "UC Berkeley Career Engagement — Negotiate",
+      "url": "https://www.career.berkeley.edu/find-opportunities/negotiating-offers/negotiate/",
+      "accessedOn": "2026-12-13",
+      "usage": "参考入职日协商及书面确认变更的建议。具体交接时长由题目假设，须按个人情况调整。"
+    },
+    {
+      "id": "ms-how-we-hire",
+      "title": "Microsoft Careers — How we hire",
+      "url": "https://careers.microsoft.com/v2/global/en/hiring-tips.html",
+      "accessedOn": "2026-12-13",
+      "usage": "参考用过往事例解释技能迁移、说明如何处理新岗位任务的面试准备建议。"
+    },
+    {
+      "id": "onet-ops",
+      "title": "O*NET OnLine — General and Operations Managers",
+      "url": "https://www.onetonline.org/link/summary/11-1021.00",
+      "accessedOn": "2026-12-13",
+      "usage": "参考运营岗位对排班、任务分配、绩效数据分析与流程改善的职责描述。具体工作量和人员配置均为练习设定。"
+    },
+    {
+      "id": "salesforce-process",
+      "title": "Salesforce Trailhead — Learn About the Sales Process",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/build-a-sales-process/learn-about-the-sales-process",
+      "accessedOn": "2026-12-13",
+      "usage": "参考销售初谈中辨别实际需求、购买时限、决策人及产品适配度的方法。"
+    },
+    {
+      "id": "salesforce-review",
+      "title": "Salesforce Trailhead — Review Deal Health with Pipeline Inspection",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/introduction-to-revenue-intelligence-for-sales-cloud/review-deal-health-with-pipeline-inspection",
+      "accessedOn": "2026-12-13",
+      "usage": "参考商机复盘中对签约日期、销售阶段和预测分类变化的检查。各团队的预测标准可能不同。"
+    },
+    {
+      "id": "onet-document-management",
+      "title": "O*NET OnLine — Document Management Specialists",
+      "url": "https://www.onetonline.org/link/summary/15-1299.03",
+      "accessedOn": "2026-12-13",
+      "usage": "参考电子文件分类、检索、版本管理和流程维护等职责。文档编号、场景与审批安排为练习设定。"
+    },
+    {
+      "id": "atlassian-design-interviews",
+      "title": "Atlassian — Design Interview Guide",
+      "url": "https://www.atlassian.com/company/careers/resources/interviewing/design",
+      "accessedOn": "2026-12-13",
+      "usage": "参考作品集面试中对设计选择、协作和项目成效的追问方向。题目和作品案例均为原创。"
+    },
+    {
+      "id": "google-api-compatibility",
+      "title": "Google AIP-180 — Backwards compatibility",
+      "url": "https://google.aip.dev/180",
+      "accessedOn": "2026-12-13",
+      "usage": "参考接口兼容性设计中的字段新增和原字段含义保留。题目未假定所有客户端都有相同容错行为。"
+    },
+    {
+      "id": "google-calendar-events",
+      "title": "Google Calendar API — Events",
+      "url": "https://developers.google.com/workspace/calendar/api/v3/reference/events",
+      "accessedOn": "2026-12-13",
+      "usage": "参考重复事件的时区、单次实例和原开始时间等概念。测试预期应按产品自身的时间规则确定。"
+    },
+    {
+      "id": "ico-minimisation",
+      "title": "Information Commissioner’s Office — Data minimisation",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/",
+      "accessedOn": "2026-12-13",
+      "usage": "仅参考按明确用途控制所需数据范围的思路。该指南针对英国且页面提示正在复核，不能据此判断其他地区的合规要求。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "foreign-intro-operations-coordinator",
+      "title": "一分钟英文自我介绍",
+      "companyType": "外企中国区",
+      "roleFamily": "运营",
+      "position": "运营协调员",
+      "format": "英文面试",
+      "module": "自我介绍",
+      "tier": "核心题",
+      "questionZh": "请用一分钟介绍自己，说明哪段经历最能体现你适合这个运营协调岗位。",
+      "questionEn": "Could you tell me a little about yourself and highlight the experience that best prepares you for this operations coordinator role?",
+      "assessesZh": "能否简洁介绍职业背景，挑选一段与岗位直接相关的经历，并用可说明的成果支撑。",
+      "structureZh": [
+        "用一句话交代当前职责",
+        "选一个经历写清个人行动和结果",
+        "说明经历如何对应招聘岗位的具体要求"
+      ],
+      "sampleAnswerEn": "I coordinate order updates for a regional operations team. Last quarter, I noticed sales and logistics were tracking delivery dates in different files. I built a shared tracker and agreed with both teams on who would update each field. That gave our weekly planning meeting one reliable list to work from. I'm interested in this role because I'd like to apply that experience to a larger regional operation.",
+      "sampleAnswerZh": "我目前负责区域运营团队的订单进度协调。上个季度，我发现销售和物流团队分别用不同的文件记录交货日期。我建立了一份共享跟踪表，并与两边约定每个字段由谁更新。这样，周度计划会上大家就有了一份统一可靠的清单。我想将这段经验用在规模更大的区域运营工作中，因此对这个岗位感兴趣。",
+      "shortAnswerEn": "I coordinate order updates. I recently built a shared tracker for sales and logistics, and I'd like to bring that cross-team experience to this role.",
+      "advancedAnswerEn": "I work at the point where sales, logistics, and customer commitments meet. When two trackers were giving us different delivery dates, I brought the teams together to agree on a single owner for each update and a shared weekly review. That experience taught me how to make an operational process stick, which is what drew me to the regional coordination work in this role.",
+      "commonMistakesZh": [
+        "按时间顺序逐条背诵简历",
+        "只说自己擅长协调，未说明协调过什么"
+      ],
+      "followUpsZh": [
+        "共享表上线后，你如何让两边持续更新？",
+        "如果改用现有系统，你会优先保留哪项流程？"
+      ],
+      "followUpsEn": [
+        "How did you get both teams to keep the tracker up to date?",
+        "If you moved the process into an existing system, which step would you keep first?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "初筛",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-experience-sales-report-ownership",
+      "title": "讲清项目中的个人贡献",
+      "companyType": "跨国公司",
+      "roleFamily": "数据",
+      "position": "销售数据分析师",
+      "format": "行为面试",
+      "module": "工作经历",
+      "tier": "核心题",
+      "questionZh": "请讲一个你改进过的销售报告项目。哪些工作由你完成，你如何判断改进有效？",
+      "questionEn": "Walk me through a sales report you improved. What did you own, and how did you tell whether the changes helped?",
+      "assessesZh": "能否区分团队成果与个人贡献，并选择符合问题的指标验证改进。",
+      "structureZh": [
+        "说明原报告问题及受影响的人",
+        "说明自己负责的范围和验证方法",
+        "交代观察到的结果及其局限"
+      ],
+      "sampleAnswerEn": "Our weekly report counted reopened sales opportunities twice. I traced the duplicates to the way we joined the event history, revised the query, and checked a sample against the sales system. My manager approved the definition change before we published it. In the next four weekly runs, the report matched the sales system's count, and the team stopped doing a separate count before the review meeting.",
+      "sampleAnswerZh": "原来的周报会把重新开启的销售机会重复计算。我追查到原因是事件历史表的连接方式，于是修改了查询，并抽样和销售系统核对。发布前，我请经理批准了指标口径的变更。随后四周，周报和销售系统的数量一致，团队也不用在复盘会前另做一遍核算。",
+      "shortAnswerEn": "I found and fixed a counting error in our sales report. I checked the change against the source system, and the next four reports matched.",
+      "advancedAnswerEn": "I owned the investigation, the query change, and the validation. The key decision was to count each opportunity once using its latest status, which I confirmed with the sales lead before rollout. The next four weekly totals matched the source system. That showed the counting issue was fixed over that period, and I added a reconciliation check so the team could spot a repeat.",
+      "commonMistakesZh": [
+        "用团队业绩代替自己承担的工作",
+        "把少量观察说成长期效果"
+      ],
+      "followUpsZh": [
+        "除了核对汇总值，你会检查什么边界情况？",
+        "如果有人需要统计每次重新开启事件，你会怎么支持？"
+      ],
+      "followUpsEn": [
+        "What edge case would you check besides comparing totals?",
+        "How would you support a team that needs to count every reopening event?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-career-development-project-coordinator",
+      "title": "说明未来两年的成长目标",
+      "companyType": "海外企业",
+      "roleFamily": "项目管理",
+      "position": "项目协调员",
+      "format": "半结构化面试",
+      "module": "职业规划",
+      "tier": "核心题",
+      "questionZh": "未来两年，你希望通过这个项目协调岗位培养什么能力？第一步会怎么做？",
+      "questionEn": "Which skill would you like to develop over the next two years in this project coordinator role? What would you do first?",
+      "assessesZh": "能否将职业目标与岗位工作相连，提出由学习走向独立负责的具体行动。",
+      "structureZh": [
+        "说明想承担的具体责任",
+        "交代已有基础和要补的能力",
+        "提出入职后的早期行动和进展标准"
+      ],
+      "sampleAnswerEn": "In two years, I'd like to run a small project end to end. I already track milestones and follow up on overdue tasks. The next skill I want to build is spotting dependencies before they put delivery at risk. I'd start by learning how this team keeps its project plans, then offer to own the risk log and one workstream once I understand how decisions are made.",
+      "sampleAnswerZh": "两年后，我希望能从头到尾独立负责一个小型项目。我已经有跟进里程碑和逾期任务的经验，接下来想学习如何提前发现可能影响交付的依赖关系。我会先熟悉团队维护项目计划的方式，理解决策流程后，再主动承担风险记录和其中一条工作线。",
+      "shortAnswerEn": "I want to run a small project from start to finish. I'd start by learning your planning process and taking ownership of part of a project.",
+      "advancedAnswerEn": "I want to grow from tracking project activity to being accountable for delivery. In the first few months, I'd learn how decisions and changes are handled, and ask to own a short workstream. I'd review with the project lead whether I flagged risks early enough for the team to act, then use that feedback to take on more complex work.",
+      "commonMistakesZh": [
+        "只说目标职级，缺少具体工作目标",
+        "把短期承诺设在还不了解的岗位权限之外"
+      ],
+      "followUpsZh": [
+        "入职三个月后，你会如何判断自己在进步？",
+        "如果项目短期内没有独立负责的机会，你会怎么练习？"
+      ],
+      "followUpsEn": [
+        "How would you measure progress after your first three months?",
+        "How would you build that skill if there isn't an immediate chance to lead a project?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "初筛",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-english-interview-explain-technical-issue",
+      "title": "用英语向非技术同事解释问题",
+      "companyType": "外企中国区",
+      "roleFamily": "技术",
+      "position": "应用支持工程师",
+      "format": "英文面试",
+      "module": "英语面试",
+      "tier": "延伸题",
+      "questionZh": "今早看板刷新中断，财务团队看到的仍是昨天的数字。已确认账单系统交易记录完整且可导出。请用通俗英语说明影响、临时办法和后续安排。",
+      "questionEn": "This morning's dashboard update failed, so finance still sees yesterday's figures. You've verified that the billing records are complete and can be exported. In plain English, explain the impact, the workaround and what happens next.",
+      "assessesZh": "能否向非技术同事说明影响，把已核实的事实、临时做法和下一次更新时间讲清楚。",
+      "structureZh": [
+        "用一句话说出对听众的影响",
+        "区分已确认的事实和待查问题",
+        "给出临时做法、下一步和更新时间"
+      ],
+      "sampleAnswerEn": "The dashboard is still showing yesterday's figures because this morning's update didn't finish. The new transactions are in the billing system, so they haven't been lost. Please use the billing export for this morning's review. I'll check the dashboard against the source after we restart the update, and I'll let you know where we stand by noon.",
+      "sampleAnswerZh": "因为今天早上的刷新没有完成，仪表板还在显示昨天的数据。新交易已经记入账单系统，记录仍然完整。今天上午复核时，请先用账单系统导出的数据。我们重新启动刷新后，我会核对仪表板与源数据，并在中午前告诉你当前进展。",
+      "shortAnswerEn": "The dashboard hasn't updated yet. Please use the billing export for now. I'll check the dashboard after the update and get back to you by noon.",
+      "advancedAnswerEn": "The dashboard is one day behind. We've confirmed the new transactions are in the billing system, and we're still checking what caused the update to stop. The billing export is safe to use for today's review. Once we rerun the update, I'll compare the totals and the latest transaction time with the source. I'll send a noon update even if we're still working on it.",
+      "commonMistakesZh": [
+        "堆砌技术术语，遗漏业务影响",
+        "没核实就保证源数据完整或承诺恢复时间"
+      ],
+      "followUpsZh": [
+        "如果还不能确认哪些数据受影响，你怎么说明？",
+        "如果财务团队已经发出了旧数字，你会怎样协助？"
+      ],
+      "followUpsEn": [
+        "What would you say if you couldn't confirm which figures were affected?",
+        "How would you help if finance had already shared the old figures?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-behavioral-recruiting-missed-handoff",
+      "title": "复盘一次交接失误",
+      "companyType": "跨国公司",
+      "roleFamily": "招聘",
+      "position": "招聘协调员",
+      "format": "行为面试",
+      "module": "行为面试",
+      "tier": "核心题",
+      "questionZh": "请讲一次你负责的交接出了问题、给候选人或同事添了麻烦的经历。你怎么补救？",
+      "questionEn": "Tell me about a handoff you were responsible for that caused a problem for a candidate or colleague. How did you put it right?",
+      "assessesZh": "能否直面具体错误、修复对人的影响，并通过流程改进降低复发概率。",
+      "structureZh": [
+        "用 STAR 说明场景、职责和失误",
+        "按顺序说明补救动作与结果",
+        "说明后来改变了什么以及如何检查"
+      ],
+      "sampleAnswerEn": "I changed a candidate's interview time in the panel calendar but missed the candidate's invite. They joined at the original time. I contacted them right away, explained the mix-up, and found a new slot that worked for them. Afterward, I set up a rescheduling checklist that covers both calendars, the meeting link, and written confirmation. I used it for the next month and didn't see that issue again.",
+      "sampleAnswerZh": "我改了面试小组日历上的面试时间，却漏改了候选人的邀请。候选人按原时间加入了会议。我立即联系对方，解释时间更新出了差错，并找了一个对方方便的新时段。事后我制定了一份改期清单，涵盖双方日历、会议链接和书面确认。接下来的一个月我都用这份清单，没有再次遇到同类问题。",
+      "shortAnswerEn": "I updated just one of the two calendars. I contacted the candidate, found a new time, and added a checklist for future changes.",
+      "advancedAnswerEn": "The candidate waited because I treated the panel calendar update as the end of the handoff. I reached out first and worked around their availability. To prevent a repeat, I put the candidate confirmation at the end of our rescheduling checklist, so the change stays open until it reaches both sides. I also asked my backup coordinator to use the same process.",
+      "commonMistakesZh": [
+        "把责任全部推给系统或同事",
+        "只讲补救，没说明如何减少再次发生"
+      ],
+      "followUpsZh": [
+        "如果候选人不愿改期，你会怎么处理？",
+        "怎样让改期清单在你休假时也能执行？"
+      ],
+      "followUpsEn": [
+        "What would you do if the candidate didn't want to reschedule?",
+        "How would you make sure the checklist was followed while you were away?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-situational-supplier-delay",
+      "title": "供应商延期与交付取舍",
+      "companyType": "跨国公司",
+      "roleFamily": "供应链与采购",
+      "position": "采购专员",
+      "format": "情景面试",
+      "module": "情景面试",
+      "tier": "核心题",
+      "questionZh": "供应商说关键部件会晚两天到货，生产排期可能受影响。没有最终报价时，你会怎么推进？",
+      "questionEn": "A supplier says a critical component will arrive two days late, which could disrupt production. How would you move things forward before you have final quotes?",
+      "assessesZh": "在信息不完整时，能否核实供应与排产约束，比较应急方案并走合适的审批路径。",
+      "structureZh": [
+        "确认库存、到货时间和生产最晚用料时间",
+        "并行收集备选方案、成本和质量约束",
+        "说明建议、审批人和下一次更新"
+      ],
+      "sampleAnswerEn": "I'd confirm how much stock we have and when production will actually run out. At the same time, I'd ask the supplier about a partial shipment and check whether an approved backup supplier has stock. I'd share the likely delivery impact and a preliminary comparison with planning and procurement, mark the costs that are still estimates, and set a deadline for a decision.",
+      "sampleAnswerZh": "我会核实库存和生产实际会断料的时间。同时，我会问供应商能否先发一部分，并查验已经批准的备选供应商是否有货。我会把预计的交付影响和初步比较发给排产与采购团队，标清哪些费用仍是估算，并约好最迟决策时间。",
+      "shortAnswerEn": "I'd check when production runs out of stock, look at partial delivery and approved backup suppliers, and flag the latest time we can make a decision.",
+      "advancedAnswerEn": "I'd work back from the first production slot at risk and confirm usable inventory, not just the system total. Then I'd compare a partial expedited shipment, an approved alternate source, and a schedule change. I'd record the expected arrival, estimated cost, and any quality release requirements for each option. If quotes were still open, I'd give the approver a recommendation with a cost limit and a decision deadline.",
+      "commonMistakesZh": [
+        "未检查实际断料时间就加急下单",
+        "为了赶时间绕过供应商准入或质量要求"
+      ],
+      "followUpsZh": [
+        "如果加急费用超过你能批准的上限怎么办？",
+        "如果系统显示有库存，但质检尚未放行，你会怎么调整？"
+      ],
+      "followUpsEn": [
+        "What would you do if the expedited freight cost was above your approval limit?",
+        "How would you adjust if the inventory was still waiting for quality release?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "制造业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-compensation-recruiter-screen",
+      "title": "初筛时讨论薪资范围",
+      "companyType": "外企中国区",
+      "roleFamily": "通用",
+      "position": "各岗位",
+      "format": "招聘初筛",
+      "module": "薪资谈判",
+      "tier": "核心题",
+      "questionZh": "招聘人员初筛时问你的薪资期待，岗位介绍未公布范围。你会怎么回应？",
+      "questionEn": "A recruiter asks about your salary expectations on the first call, and the job posting doesn't list a range. How would you respond?",
+      "assessesZh": "能否用职业、清晰的方式确认预算、职责与薪酬口径，并在必要时提供有依据的个人区间。",
+      "structureZh": [
+        "表达对岗位的兴趣并了解预算及职责范围",
+        "确认币种、周期、税前口径和基本薪资与奖金的区别",
+        "需要报价时给出调研所得区间，并说明影响判断的条件"
+      ],
+      "sampleAnswerEn": "I'd like to understand the scope of the role and the overall package before settling on a number. Could you share the budgeted range for base salary and how the annual bonus works? If you need a range from me today, I can share the one I've researched for similar roles in this location.",
+      "sampleAnswerZh": "我想先了解岗位职责范围和整体薪酬，再确定具体数字。可以请您介绍一下基本薪资的预算区间，以及年度奖金是怎么计算的吗？如果今天需要我先提供区间，我可以分享我根据当地同类岗位调研得出的范围。",
+      "shortAnswerEn": "Could you share the base salary range? I can also give you the range I researched for comparable roles.",
+      "advancedAnswerEn": "I'm interested in the role, and I'd like to make sure we're comparing the same things. Is the budget an annual base salary, and are the bonus and other benefits separate? If you need my expectations now, I'm targeting [lower amount] to [upper amount] in annual gross base pay in [currency], based on comparable roles. The final scope and package would help me decide where within that range I'd be comfortable.",
+      "commonMistakesZh": [
+        "混用月薪与年薪或基本工资与总包",
+        "照抄示范里的占位符，或引用未经核实的市场价格"
+      ],
+      "followUpsZh": [
+        "招聘人员坚持要一个数字，你会如何说明口径？",
+        "如果基本薪资略低，但其他条件可谈，你会关注什么？"
+      ],
+      "followUpsEn": [
+        "If the recruiter insists on a single figure, how would you make its basis clear?",
+        "What would you consider if the base salary was lower but other terms were flexible?"
+      ],
+      "sourceIds": [
+        "harvard-job-offers"
+      ],
+      "industry": "跨行业",
+      "round": "初筛",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-culture-useful-feedback",
+      "title": "把直接反馈变成可执行改进",
+      "companyType": "海外企业",
+      "roleFamily": "市场",
+      "position": "市场专员",
+      "format": "行为面试",
+      "module": "外企职场文化",
+      "tier": "核心题",
+      "questionZh": "请描述一次你收到比较直接的工作反馈。你做了什么调整，又如何改变后续合作方式？",
+      "questionEn": "Tell me about a time you received direct feedback on your work. What did you change, and how did it affect the way you worked together afterward?",
+      "assessesZh": "能否理解反馈背后的工作目标、验证改进，并主动与同事沟通适合双方的协作方式。",
+      "structureZh": [
+        "说明具体反馈及对方的需求",
+        "确认改进标准并试做一个版本",
+        "说明可观察到的变化和协作规则"
+      ],
+      "sampleAnswerEn": "My manager said my campaign updates buried the decision she needed to make. I asked which decisions she tends to make from those updates and tried a new format: one recommendation at the top, followed by results and risks. She was able to approve the next test during our review, and we agreed to use that format for future campaign decisions.",
+      "sampleAnswerZh": "经理直言，我的活动进度汇报把她需要做的决定埋在了细节里。我请她说明通常需要根据汇报做哪些决定，然后试了一个新格式：把一条建议放在开头，再给出结果和风险。复盘会上，她当场批准了下一轮测试。我们之后约定，涉及活动决策的汇报都使用这一格式。",
+      "shortAnswerEn": "My manager needed the decision upfront. I moved my recommendation to the top and kept the supporting data below it.",
+      "advancedAnswerEn": "I first checked whether the problem was too much detail or the order in which I presented it. My manager wanted to see the decision and trade-off first. I kept the evidence, but moved it below a recommendation and a clear deadline. We reviewed the next update together and agreed when the shorter format was useful and when a fuller analysis was still needed.",
+      "commonMistakesZh": [
+        "将直接表达归因于某个国籍或整个企业群体",
+        "只说接受反馈，未说明调整和验证"
+      ],
+      "followUpsZh": [
+        "如果你不同意其中一条反馈，你会怎么沟通？",
+        "你会如何把反馈给到沟通偏好与你不同的同事？"
+      ],
+      "followUpsEn": [
+        "How would you respond if you disagreed with part of the feedback?",
+        "How would you give feedback to a colleague who prefers a different communication style?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-business-email-request-corrected-attachment",
+      "title": "英文邮件请求补交正确附件",
+      "companyType": "跨国公司",
+      "roleFamily": "财务会计",
+      "position": "应付会计",
+      "format": "书面英文练习",
+      "module": "英文邮件",
+      "tier": "延伸题",
+      "questionZh": "供应商发来了旧版对账单。请写一封英文短邮件，请对方在 6 月 12 日下午 3 点（上海时间）前发来更新后的五月对账单，并说明如果赶不上该怎么办。",
+      "questionEn": "A supplier sent an older version of its statement. Write a brief email requesting the updated May statement by 3 p.m. Shanghai time on 12 June, with a next step if that deadline is tight.",
+      "assessesZh": "能否在简短的英文邮件中明确请求版本、原因、带时区的期限，以及确实无法按时交付时的沟通方式。",
+      "structureZh": [
+        "用主题标明需要的文件和期限",
+        "礼貌说明目前文件与所需文件的差别",
+        "解释业务原因，确认具体日期、时间和延迟时的回复方式"
+      ],
+      "sampleAnswerEn": "Subject: Updated May statement needed by 12 June\n\nHi Maya,\n\nThanks for sending the statement. The attachment looks like an earlier version. Could you send the updated May statement by 3 p.m. Shanghai time on 12 June so we can finish our month-end reconciliation? If that timing is difficult, please reply with the earliest time you can send it.\n\nThanks,\nLin",
+      "sampleAnswerZh": "主题：请于 6 月 12 日下午 3 点前提供更新后的五月对账单\n\nMaya，你好！\n\n谢谢你发来对账单。附件看起来是较早的版本。能否请你在 6 月 12 日 15:00（上海时间）前发来最新的五月对账单，以便我们完成月末核对？如果这个时间来不及，请回复告诉我你最早何时可以发出。\n\n谢谢！\nLin",
+      "shortAnswerEn": "Could you send the updated May statement by 3 p.m. Shanghai time on 12 June? If you need more time, please let me know when you can send it.",
+      "advancedAnswerEn": "Subject: Replacement attachment for May reconciliation — due 12 June\n\nHi Maya,\n\nThanks for the quick reply. The attached statement appears to be the earlier version. Could you send the updated May statement by 3 p.m. Shanghai time on 12 June? We need it to reconcile the May balance before close. If the final version won't be ready by then, please let me know what is outstanding and when you expect to send it.\n\nBest,\nLin",
+      "commonMistakesZh": [
+        "只写 ASAP 或 EOD，未说明日期和时区",
+        "责备对方，或只说附件有误却未指出需要的版本"
+      ],
+      "followUpsZh": [
+        "如果对方发来新版但遗漏最后一页，你会怎样追问？",
+        "如果期限当天提前两小时，怎样更新请求并交代理由？"
+      ],
+      "followUpsEn": [
+        "How would you follow up if the corrected statement was missing the last page?",
+        "How would you explain that the deadline had moved two hours earlier?"
+      ],
+      "sourceIds": [
+        "british-council-email-request"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-workplace-english-confirm-units",
+      "title": "会议中澄清关键数字",
+      "companyType": "跨国公司",
+      "roleFamily": "客服",
+      "position": "客户支持专员",
+      "format": "口语情景练习",
+      "module": "职场英语",
+      "tier": "核心题",
+      "questionZh": "英文会议上，你没听清一项新服务目标是 15 分钟还是 50 分钟，也不确定它是否只适用于高优先级工单。请当场用英语核对。",
+      "questionEn": "In a meeting, you couldn't tell whether the new target was 15 or 50 minutes, or whether it applied only to high-priority tickets. What would you say?",
+      "assessesZh": "能否礼貌打断、针对容易混淆的数字和适用范围提问，并在确认后复述自己的理解。",
+      "structureZh": [
+        "礼貌打断并点出听不清的部分",
+        "分别问数字和适用范围",
+        "得到回答后，用一句话复述并记录"
+      ],
+      "sampleAnswerEn": "Can I quickly check two details? Was that one-five, 15 minutes, or five-zero, 50 minutes? And does the target apply only to high-priority tickets? Thanks. I'll note that high-priority tickets have a 15-minute response target.",
+      "sampleAnswerZh": "我可以快速确认两个细节吗？刚才说的是一五，也就是 15 分钟，还是五零，也就是 50 分钟？这个目标只适用于高优先级工单吗？谢谢。我会记下，高优先级工单的响应目标是 15 分钟。",
+      "shortAnswerEn": "Could you confirm the number and which tickets it applies to? Did I hear 15 minutes for high-priority tickets?",
+      "advancedAnswerEn": "Before I update the team, can I confirm I've got this right? I heard 15 minutes for a first response on high-priority tickets. Is that 15 or 50, and are we measuring time to first response or time to resolution? Once confirmed, I'll put the numbers and scope in the meeting notes.",
+      "commonMistakesZh": [
+        "会后按猜测更新团队流程",
+        "确认了数字却没确认适用范围或指标定义"
+      ],
+      "followUpsZh": [
+        "如果还听不清，你怎么请对方把数字发到聊天区？",
+        "如何进一步确认目标何时生效？"
+      ],
+      "followUpsEn": [
+        "How would you ask the speaker to put the number in the chat if you still couldn't hear it?",
+        "How would you confirm when the target takes effect?"
+      ],
+      "sourceIds": [
+        "british-council-understanding"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-cross-cultural-local-launch-concerns",
+      "title": "确认跨地区团队的真实反馈",
+      "companyType": "外企中国区",
+      "roleFamily": "产品",
+      "position": "产品经理",
+      "format": "情景面试",
+      "module": "跨文化协作",
+      "tier": "延伸题",
+      "questionZh": "总部准备决定一个功能的上线范围。区域会议上，有个团队没表态，事后却提出需要本地培训。你怎么让这条信息进入决策？",
+      "questionEn": "Head office is about to decide where to launch a feature. One regional team stayed quiet in the meeting but later raised a need for local training. How would you bring that into the decision?",
+      "assessesZh": "能否核实沉默背后的具体问题，避免给团队贴标签，让区域证据及上线选项进入正式决策。",
+      "structureZh": [
+        "私下了解障碍、影响和最低上线条件",
+        "经对方确认后，将事实和选项写入决策记录",
+        "邀请区域方确认表达，落实拍板人、期限和通知"
+      ],
+      "sampleAnswerEn": "I'd ask the regional lead what training is needed and what would happen if we launched before it was ready. With their agreement, I'd put the concern and two options in the decision note: delay that region or start with a trained pilot group. I'd ask the launch owner to choose by the agreed deadline and share the outcome with everyone affected.",
+      "sampleAnswerZh": "我会先问区域负责人需要什么培训，以及培训没到位就上线会有什么后果。经对方同意，我会把顾虑和两个选项写进决策记录：推迟该地区的上线，或先让接受过培训的小组试用。然后我会请上线负责人在约定时间内决定，并将结果同步给所有受影响的人。",
+      "shortAnswerEn": "I'd clarify the training need, put the risk and options in writing, and ask the launch owner to decide with the regional team involved.",
+      "advancedAnswerEn": "I'd check whether the training is a launch requirement or a preference and ask the local lead to describe who would be affected. I'd share a short comparison of the pilot and delay options, with owners and dates. I'd give regional participants time to review it in writing, and record the decision and what would trigger a change before rollout.",
+      "commonMistakesZh": [
+        "把会上的沉默当作同意",
+        "代表区域团队猜测其立场，或只在私聊中处理影响全局的决定"
+      ],
+      "followUpsZh": [
+        "如果其他区域团队也提出类似顾虑，你会如何调整上线计划？",
+        "如何防止下次评审会上再次漏收地区反馈？"
+      ],
+      "followUpsEn": [
+        "How would you change the rollout if other regions raised the same concern?",
+        "How would you collect regional input earlier in the next review?"
+      ],
+      "sourceIds": [
+        "british-council-remote-teams"
+      ],
+      "industry": "软件与信息服务",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-remote-handoff-release-blocker",
+      "title": "跨时区交接发布阻塞",
+      "companyType": "国际远程企业",
+      "roleFamily": "技术",
+      "position": "测试工程师",
+      "format": "情景面试",
+      "module": "远程协作",
+      "tier": "延伸题",
+      "questionZh": "你下班前发现一个可能阻塞发布的缺陷。下个时区的团队尚未上线。你会如何交接，让他们可以直接判断和处理？",
+      "questionEn": "Just before you sign off, you find a bug that could block a release. The next team is in a different time zone and hasn't come online. How do you hand it over so they can act?",
+      "assessesZh": "能否用异步记录交付足够的证据、明示影响与决策责任，并在紧急程度需要时按既定值班机制升级。",
+      "structureZh": [
+        "在共享工单记录环境、复现步骤、证据和已排除因素",
+        "明确风险状态、决策截止时间和负责人",
+        "按值班规则升级有时限的风险，再检查交接记录是否完整"
+      ],
+      "sampleAnswerEn": "I'd file a ticket with the affected build, steps to reproduce the issue, who might be affected, and what I'd already checked. I'd link it from the release checklist and tag the next release owner with the decision deadline in UTC. If that deadline falls before the team comes online, I'd contact the on-call release lead through the escalation channel.",
+      "sampleAnswerZh": "我会建工单，注明受影响的构建版本、复现步骤、可能受影响的用户以及已完成的检查。我会在发布清单中链接工单，标记下一班发布负责人，并写明 UTC 决策截止时间。如果这个时间早于下个团队上线，我会通过升级渠道联系当值的发布负责人。",
+      "shortAnswerEn": "I'd log the evidence and release risk in the shared ticket, tag the next owner, and escalate if a decision can't wait for their shift.",
+      "advancedAnswerEn": "I'd put the current release recommendation at the top of the ticket, then add the build, reproduction steps, expected and actual behavior, and the open checks. I'd state what evidence would clear the blocker and who can make the decision. If the release window could pass before the next shift starts, I'd follow the on-call procedure and log the outcome in the same ticket.",
+      "commonMistakesZh": [
+        "只发私聊或只留一个模糊标题",
+        "不给接手人提供重试入口、决策时限或升级条件"
+      ],
+      "followUpsZh": [
+        "如果缺陷只能偶发复现，你会提供哪些额外信息？",
+        "如果没人及时确认接手，你怎样避免发布风险无人处理？"
+      ],
+      "followUpsEn": [
+        "What else would you include if the bug only happened occasionally?",
+        "What would you do if nobody acknowledged the handoff before the deadline?"
+      ],
+      "sourceIds": [
+        "gitlab-async"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-role-motivation",
+      "title": "把岗位动机讲具体",
+      "companyType": "外企中国区",
+      "roleFamily": "通用",
+      "position": "综合岗位",
+      "format": "半结构化面试",
+      "module": "求职动机",
+      "tier": "核心题",
+      "questionZh": "你为什么对这个岗位感兴趣？请说出一项吸引你的具体职责及其与你以往工作的关系。",
+      "questionEn": "Why are you interested in this role? Pick one responsibility that appeals to you and connect it to work you've done.",
+      "assessesZh": "能否通过岗位职责说明双向匹配，并区分已有能力和想进一步发展的能力。",
+      "structureZh": [
+        "选择一项明确职责",
+        "用过往事例建立联系",
+        "说明入职后想承担的工作"
+      ],
+      "sampleAnswerEn": "The part that caught my attention was improving how new customers get started. In my last role, I reviewed where users stopped during setup and worked with support to rewrite two confusing steps. I'd like to take more ownership of that process, from spotting friction to checking whether a change actually helps.",
+      "sampleAnswerZh": "我留意到岗位需要改善新客户上手流程。上一份工作中，我查看了用户在哪些设置步骤停下来，并与客服一起重写了两个难懂的步骤。我希望更完整地负责这段流程，从发现障碍到验证修改是否有效。",
+      "shortAnswerEn": "I'm interested in improving customer onboarding. I've worked with support to simplify confusing setup steps, and I'd like to own more of that process.",
+      "advancedAnswerEn": "I was drawn to the mix of customer contact and process improvement. I've seen how a small wording change can help, and I'd like to learn how this team decides when to fix the instructions, change the workflow, or involve a different team.",
+      "commonMistakesZh": [
+        "只夸公司名气",
+        "对职责说不出对应经历"
+      ],
+      "followUpsZh": [
+        "如果这项职责只占工作的一小部分，你怎么看？",
+        "你想向面试官确认什么？"
+      ],
+      "followUpsEn": [
+        "What if that responsibility is only a small part of the job?",
+        "What would you want to clarify with the interviewer?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "初筛",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-career-break",
+      "title": "说明一段职业空档",
+      "companyType": "海外企业",
+      "roleFamily": "通用",
+      "position": "综合岗位",
+      "format": "招聘初筛",
+      "module": "简历深挖",
+      "tier": "核心题",
+      "questionZh": "简历上有几个月没有正式工作，你想怎样简明说明这段时间并交代现在的求职准备？",
+      "questionEn": "There are a few months without formal employment on your résumé. How would you explain that period and where you are in your job search now?",
+      "assessesZh": "能否诚实说明时间线并回到当前匹配度，避免披露与岗位无关的私人细节。",
+      "structureZh": [
+        "简要说明时间和允许分享的原因",
+        "说清与目标岗位有关的准备",
+        "确认当前可入职情况"
+      ],
+      "sampleAnswerEn": "I took four months away from full-time work for family responsibilities. Before returning to my search, I refreshed my spreadsheet skills and built a small reporting sample from public data. I'm ready to return to full-time work, and I can walk you through the sample if it would help.",
+      "sampleAnswerZh": "我因家庭事务暂离全职工作四个月。重新求职前，我复习了电子表格技能，并用公开数据制作了一份小型报告样例。我现在可以恢复全职工作，也可以介绍这个样例。",
+      "shortAnswerEn": "I took a short break for family responsibilities. I've prepared to return to full-time work and refreshed the reporting skills this role needs.",
+      "advancedAnswerEn": "That period is shown as a break on my résumé because I wasn't employed. Since then, I've practiced the type of reconciliation this role involves and prepared a sample that shows how I work today. I can share my availability and discuss the example.",
+      "commonMistakesZh": [
+        "编造空档期的雇佣经历",
+        "过度解释个人隐私"
+      ],
+      "followUpsZh": [
+        "你制作的样例最能说明哪项能力？",
+        "你什么时候可以开始？"
+      ],
+      "followUpsEn": [
+        "Which skill does your sample demonstrate best?",
+        "When would you be available to start?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "初筛",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-leaving",
+      "title": "解释换工作原因",
+      "companyType": "跨国公司",
+      "roleFamily": "通用",
+      "position": "综合岗位",
+      "format": "招聘初筛",
+      "module": "求职动机",
+      "tier": "核心题",
+      "questionZh": "为什么考虑离开你目前的工作？你在下一份工作中想承担什么不同的职责？",
+      "questionEn": "Why are you considering leaving your current job, and what would you like to do differently in your next role?",
+      "assessesZh": "能否说清换工作的实际动因与岗位选择标准，保持对前雇主的职业表达。",
+      "structureZh": [
+        "肯定当前岗位积累",
+        "说明希望获得的具体职责",
+        "联系招聘岗位并交代交接意愿"
+      ],
+      "sampleAnswerEn": "I've learned a lot about reporting and keeping projects on track in my current role. Most decisions happen before the work reaches me, though. I'm looking for a role where I can help define the problem and agree on success measures before delivery begins. The planning responsibilities you described are what drew me here.",
+      "sampleAnswerZh": "我现在的岗位让我积累了报告和项目跟踪经验，但大多数决策是在工作交到我手上之前做好的。我想参与前期问题定义，并在交付开始前一起确定成功指标。您提到的规划职责吸引了我。",
+      "shortAnswerEn": "I'd like to build on my delivery experience by getting involved earlier, when the team defines the problem and decides how to measure success.",
+      "advancedAnswerEn": "I'm looking for a change in scope. I still value delivery work, and I'd like the next role to include regular opportunities to frame a problem and test assumptions before implementation. Could you tell me how this team divides planning and delivery?",
+      "commonMistakesZh": [
+        "批评现任同事",
+        "说想要成长却没有明确职责方向"
+      ],
+      "followUpsZh": [
+        "你在现岗位尝试过哪些调整？",
+        "如果新岗位也有大量执行工作，你如何判断是否合适？"
+      ],
+      "followUpsEn": [
+        "What have you tried changing in your current role?",
+        "If this role also includes a lot of execution, how would you decide whether it's right for you?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "初筛",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-disagreement",
+      "title": "与同事意见不一致",
+      "companyType": "跨国公司",
+      "roleFamily": "通用",
+      "position": "综合岗位",
+      "format": "行为面试",
+      "module": "沟通协作",
+      "tier": "核心题",
+      "questionZh": "讲讲你和同事在一个实际决定上意见不一致的经历。你们如何推进工作？",
+      "questionEn": "Tell me about a time you and a coworker disagreed on a real decision. How did you move the work forward?",
+      "assessesZh": "能否澄清分歧背后的不同约束，提出可检验的选择并支持最终决定。",
+      "structureZh": [
+        "交代共同目标和双方顾虑",
+        "说明你如何验证方案",
+        "给出结果和反思"
+      ],
+      "sampleAnswerEn": "A colleague wanted to process requests in order of arrival. I was worried that urgent cases would miss their deadlines. We looked at a week's requests together and agreed to flag only cases with a fixed external deadline. The rest kept their place in the queue. We reviewed the flagged cases the next week to see whether the rule was being applied consistently.",
+      "sampleAnswerZh": "同事希望按收到的顺序处理申请，我担心紧急事项会错过截止日。我们一起检查了一周的申请，只标记有固定外部截止日的事项，其余保留原顺序。下一周我们复查了带标记的事项，确认规则是否一致执行。",
+      "shortAnswerEn": "We reviewed actual requests and agreed on one narrow exception to the queue: cases with a fixed external deadline.",
+      "advancedAnswerEn": "I asked what the first-come rule protected, and my colleague pointed to fairness. We preserved that benefit and made the exception explicit and reviewable. If the flagged queue had grown too large, we had agreed to revisit the threshold together.",
+      "commonMistakesZh": [
+        "把让别人服从当成协作成果",
+        "忽略同事观点中的合理部分"
+      ],
+      "followUpsZh": [
+        "如果你的方案最后未被采纳，你会怎么做？",
+        "如何发现例外规则被滥用？"
+      ],
+      "followUpsEn": [
+        "What would you do if your proposal wasn't adopted?",
+        "How would you tell if people were overusing the exception?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-competing-deadlines",
+      "title": "两项优先任务撞期",
+      "companyType": "外企中国区",
+      "roleFamily": "项目管理",
+      "position": "项目协调员",
+      "format": "情景面试",
+      "module": "压力与优先级",
+      "tier": "核心题",
+      "questionZh": "两个内部团队要求你周五中午前完成各自的交付，而你只有时间完成一项。你会怎么决定？",
+      "questionEn": "Two internal teams need separate deliverables from you by noon on Friday, and you have time to finish only one. How would you decide what to do?",
+      "assessesZh": "能否辨别真实依赖与截止日，争取可用的最小交付，并及时明确取舍。",
+      "structureZh": [
+        "确认双方依赖和延期影响",
+        "提出分批或替代方案",
+        "落实优先级、责任人和更新时间"
+      ],
+      "sampleAnswerEn": "I'd ask each team what happens at noon and which part they actually need by then. If one deliverable blocks an external commitment, I'd suggest doing that first and give the other team a smaller usable version if possible. If both carry similar risk, I'd bring the trade-off to the person who owns both priorities.",
+      "sampleAnswerZh": "我会请双方说明中午会发生什么，以及届时实际需要交付的部分。如果其中一项影响对外承诺，我会建议优先完成，并尽可能给另一方先交一份可用的简版。如果风险相近，我会请对两项优先级都有决策权的人做取舍。",
+      "shortAnswerEn": "I'd check the downstream impact, propose a partial delivery where useful, and get a decision before both deadlines are at risk.",
+      "advancedAnswerEn": "I'd separate the decision deadline from the delivery deadline and message both teams early. I'd give the decision owner two realistic options with the impact of each, then confirm the chosen scope and timestamp in writing.",
+      "commonMistakesZh": [
+        "按发消息先后排序",
+        "拖到截止当天才说明冲突"
+      ],
+      "followUpsZh": [
+        "你怎样判断简版确实可用？",
+        "如果双方都不接受调整，你会向谁升级？"
+      ],
+      "followUpsEn": [
+        "How would you tell whether a partial version is actually usable?",
+        "Who would you escalate to if neither team accepted a change?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-influence-without-authority",
+      "title": "没有汇报关系也能推动改进",
+      "companyType": "国际远程企业",
+      "roleFamily": "综合管理",
+      "position": "业务协调员",
+      "format": "行为面试",
+      "module": "沟通协作",
+      "tier": "核心题",
+      "questionZh": "请举例说明你如何在没有直接管理权的情况下，说服其他团队尝试一项小改进。",
+      "questionEn": "Tell me about a time you persuaded another team to try a small improvement when you had no authority over their work.",
+      "assessesZh": "能否理解合作方成本、缩小试点范围并让对方参与衡量结果。",
+      "structureZh": [
+        "描述需要合作的改变",
+        "解释如何降低对方成本",
+        "用试点证据说明后续"
+      ],
+      "sampleAnswerEn": "Our handoff forms were often missing a contact name. The team filling them out already had a long checklist, so I asked them to suggest the least disruptive place for one required field. We tried it for one intake cycle and counted how many requests had to be sent back. The team kept the change after seeing the rework drop.",
+      "sampleAnswerZh": "我们的交接表经常缺少联系人。填表团队已经有一张很长的清单，我便请他们提出最不打扰流程的位置来加一个必填字段。我们试行了一个接收周期，统计退回的申请数量。看到返工减少后，团队保留了这项改动。",
+      "shortAnswerEn": "I asked the other team to help design a small pilot, then used rework counts to decide together whether to keep it.",
+      "advancedAnswerEn": "I made the pilot easy to reverse and asked the affected team what would count as a win for them. That gave us a shared decision rule, and the change continued without me having to chase it.",
+      "commonMistakesZh": [
+        "只强调自己发现问题",
+        "把试运行当成已验证的长期效果"
+      ],
+      "followUpsZh": [
+        "如果试点数据不明显，你会怎么复查？",
+        "对方明确表示没时间参加试点时，你怎么办？"
+      ],
+      "followUpsEn": [
+        "What would you check if the pilot results were inconclusive?",
+        "What would you do if the team said they had no time for a pilot?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-questions-to-manager",
+      "title": "向用人经理了解成功标准",
+      "companyType": "海外企业",
+      "roleFamily": "通用",
+      "position": "综合岗位",
+      "format": "英文面试",
+      "module": "反向提问",
+      "tier": "延伸题",
+      "questionZh": "面试快结束时，用人经理请你提问。你想弄清入职前三个月的成功标准，会怎么问？",
+      "questionEn": "At the end of your interview, the hiring manager asks if you have questions. How would you ask what success would look like in the first three months?",
+      "assessesZh": "能否提出对方可以具体回答的问题，并根据答案追问成果、资源和决策范围。",
+      "structureZh": [
+        "回扣面试提到的优先事项",
+        "询问前三个月交付",
+        "追问依赖团队或已有资源"
+      ],
+      "sampleAnswerEn": "You mentioned that handoffs are a priority. By the end of my first three months, what change would you most like to see in that process? I'd also like to understand which teams I'd be working with and who would help decide whether the change is ready to roll out.",
+      "sampleAnswerZh": "您提到交接流程是优先事项。到入职第三个月结束时，您最希望看到流程有哪一项变化？我也想了解需要与哪些团队合作，以及谁会参与判断调整能否实施。",
+      "shortAnswerEn": "What would you most like the person in this role to have accomplished after three months?",
+      "advancedAnswerEn": "If the new hire were on track after 90 days, what would the team be able to do more reliably? And which part would you expect them to own directly?",
+      "commonMistakesZh": [
+        "问在面试中已经回答的问题",
+        "一口气抛出多个不相关话题"
+      ],
+      "followUpsZh": [
+        "如果经理只说尽快上手，你会怎样问得更具体？",
+        "什么时候适合跟进工作权限？"
+      ],
+      "followUpsEn": [
+        "How would you follow up if the manager only said they'd like you to ramp up quickly?",
+        "When would you ask about decision-making authority?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-panel-rubric",
+      "title": "让面试官给出可比反馈",
+      "companyType": "跨国公司",
+      "roleFamily": "招聘",
+      "position": "招聘专员",
+      "format": "情景面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "三位面试官用不同标准评价同一候选人，有人只写了“不错”。你如何组织复盘？",
+      "questionEn": "Three interviewers assessed the same candidate against different criteria, and one only wrote “good.” How would you run the debrief?",
+      "assessesZh": "能否把印象换成岗位标准与行为证据，识别未被评估的项目。",
+      "structureZh": [
+        "回到已约定的岗位能力",
+        "请各自补充具体答复",
+        "记录分歧和是否需要追加评估"
+      ],
+      "sampleAnswerEn": "I'd start with the requirements we agreed on before interviewing. I'd ask each person to connect their rating to something the candidate said or did. If nobody assessed a critical skill, I'd mark it as missing evidence and decide with the panel whether a targeted follow-up is warranted.",
+      "sampleAnswerZh": "我会先重看面试前约定的岗位要求，请每位面试官把评分与候选人的具体表达或行为对应起来。如果关键能力没有被评估，我会记录证据缺口，并和面试组判断是否需要定向追问。",
+      "shortAnswerEn": "I'd bring the panel back to job criteria, ask for examples behind each rating, and record gaps that still need evidence.",
+      "advancedAnswerEn": "I'd get interviewers to write their evidence before the group discussion so the first opinion doesn't anchor the room. Then we'd review each criterion, keep disagreements visible, and record who will resolve any remaining gap.",
+      "commonMistakesZh": [
+        "直接平均不可比较的结论",
+        "把喜好视为岗位胜任力证据"
+      ],
+      "followUpsZh": [
+        "如果资深面试官坚持只给直觉判断，你怎么追问？",
+        "何时应对所有候选人补问同一能力？"
+      ],
+      "followUpsEn": [
+        "How would you respond if the most senior interviewer relied on intuition?",
+        "When would it be appropriate to assess the same missing skill for all candidates?"
+      ],
+      "sourceIds": [
+        "onet-human-resources-specialists"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-candidate-job-terms",
+      "title": "澄清候选人听到的用工信息",
+      "companyType": "外企中国区",
+      "roleFamily": "招聘",
+      "position": "招聘专员",
+      "format": "情景面试",
+      "module": "沟通协作",
+      "tier": "延伸题",
+      "questionZh": "候选人以为岗位可以每周远程四天，但招聘信息只写了“混合办公”。在约下一轮面试前，你会怎么沟通？",
+      "questionEn": "A candidate expects to work remotely four days a week, but the posting only says “hybrid.” What would you do before scheduling the next round?",
+      "assessesZh": "能否核实招聘信息的有效口径，管理双方期望并及时澄清模糊表述。",
+      "structureZh": [
+        "核对授权口径",
+        "询问候选人的固定条件",
+        "用明确书面信息确认是否继续"
+      ],
+      "sampleAnswerEn": "I'd check the current arrangement and how much flexibility the hiring manager can actually authorize. Then I'd tell the candidate what's confirmed, acknowledge that the posting was unclear, and ask whether the arrangement works for them. I'd have the posting clarified for future applicants.",
+      "sampleAnswerZh": "我会核实当前安排和用人经理实际可以批准的灵活范围，再把确认过的信息告知候选人，说明招聘信息不够清楚，并询问对方能否接受。我也会推动把后续岗位说明写清楚。",
+      "shortAnswerEn": "I'd verify the arrangement, share what's confirmed, and find out whether it meets the candidate's needs before moving forward.",
+      "advancedAnswerEn": "I'd treat required office attendance and occasional exceptions as separate topics. If an exception had not been approved, I'd mark it as open, give a clear time for confirmation, and hold scheduling until we knew whether there was a workable match.",
+      "commonMistakesZh": [
+        "为了推进流程先口头承诺",
+        "把可能的个案例外写成常规福利"
+      ],
+      "followUpsZh": [
+        "如果经理的说法与书面的政策不同，你会怎样处理？",
+        "如果候选人只接受确定的远程比例，你会怎么回？"
+      ],
+      "followUpsEn": [
+        "What if the manager's description differs from written policy?",
+        "How would you reply if the candidate needed a firm remote-work arrangement?"
+      ],
+      "sourceIds": [
+        "onet-human-resources-specialists"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-onboarding-access",
+      "title": "入职首日无法使用关键系统",
+      "companyType": "国际远程企业",
+      "roleFamily": "行政人事",
+      "position": "人事运营专员",
+      "format": "情景面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "远程新员工入职第一天尚未获得关键系统的使用权限，直属经理也在休假。你如何让入职安排继续？",
+      "questionEn": "On a remote hire's first day, they lack access to a critical system and their manager is away. How would you keep onboarding moving?",
+      "assessesZh": "能否明确权限交付责任，安排可开展任务并及时回报恢复时间。",
+      "structureZh": [
+        "核对入职清单和权限申请状态",
+        "联络授权替代负责人",
+        "提供可先完成事项并追踪"
+      ],
+      "sampleAnswerEn": "I'd check whether the access request was submitted and identify the manager's named backup. I'd give IT the request reference and a clear description of what is blocked. In the meantime, I'd arrange introductions and any approved training the new hire can access, then give them a specific time for the next update.",
+      "sampleAnswerZh": "我会确认权限申请是否提交并找到经理指定的替代负责人。我会把单号和被阻塞的事项交给 IT，同时安排新同事参加介绍会或可访问的培训，并给出下一次更新时间。",
+      "shortAnswerEn": "I'd route the access request to the right approver and give the new hire a useful plan while we wait.",
+      "advancedAnswerEn": "I'd track which tasks are blocked, which can proceed, and who owns each. If the access delay affected the whole first week, I'd ask the manager's backup to reset onboarding milestones and confirm them with the new hire.",
+      "commonMistakesZh": [
+        "让新员工借用同事账号",
+        "只给出“稍后看看”的回复"
+      ],
+      "followUpsZh": [
+        "如果系统故障导致所有申请延迟，你会怎么改本周计划？",
+        "之后如何验证新员工的实际权限？"
+      ],
+      "followUpsEn": [
+        "How would you revise the first week's plan if a system issue delayed every request?",
+        "How would you verify the new hire's actual access afterward?"
+      ],
+      "sourceIds": [
+        "onet-human-resources-specialists"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-policy-uncertainty",
+      "title": "解释一项不明确的人事规定",
+      "companyType": "海外企业",
+      "roleFamily": "行政人事",
+      "position": "人事专员",
+      "format": "情景面试",
+      "module": "合规与制度执行",
+      "tier": "延伸题",
+      "questionZh": "员工问某类休假能否结转，地区手册与公司站内的旧说明不一致。你会怎样答复和跟进？",
+      "questionEn": "An employee asks whether a category of leave carries over. The local handbook differs from an older page on the company intranet. How would you respond?",
+      "assessesZh": "能否区分暂待核实的信息、正式依据和员工所需的下一步。",
+      "structureZh": [
+        "确认员工所在地区和适用日期",
+        "向制度负责人核实有效版本",
+        "反馈结论并推动修正旧说明"
+      ],
+      "sampleAnswerEn": "I'd acknowledge the conflicting guidance and ask which location and leave period the employee means. I'd check the effective version with the local policy owner and give the employee a time for the next update. Once confirmed, I'd point them to the applicable rule and ask that the older page be corrected or retired.",
+      "sampleAnswerZh": "我会说明两处信息存在冲突，并确认员工所在地区和休假所属期间。我会向本地制度负责人核实当时生效的版本，告知下次更新时间。确认后，我会提供适用规则，并请相关负责人修订或撤下旧页面。",
+      "shortAnswerEn": "I'd verify the effective policy with its owner, give the employee an update time, and flag the outdated page.",
+      "advancedAnswerEn": "I'd check what decision the employee has to make and when. If a deadline were close, I'd raise the urgency with the policy owner and explain any confirmed steps the employee can take while the carryover question is being resolved.",
+      "commonMistakesZh": [
+        "用旧页面直接答复",
+        "承诺未经授权的例外"
+      ],
+      "followUpsZh": [
+        "如果适用版本因员工转岗而变化，你会核对哪些资料？",
+        "员工今天必须提交申请，你怎么协助？"
+      ],
+      "followUpsEn": [
+        "What would you check if an internal transfer changed which policy applies?",
+        "How would you help if the employee had to file a request today?"
+      ],
+      "sourceIds": [
+        "onet-human-resources-specialists"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-calendar-conflict",
+      "title": "高管日程两会冲突",
+      "companyType": "外企中国区",
+      "roleFamily": "行政人事",
+      "position": "高管助理",
+      "format": "情景面试",
+      "module": "压力与优先级",
+      "tier": "核心题",
+      "questionZh": "两场高管会议撞期，其中一场需要本人拍板，另一场参加人很难再次约齐。你怎么安排？",
+      "questionEn": "Two executive meetings conflict. One needs the executive's decision, and the other has attendees who are difficult to bring together again. How would you handle it?",
+      "assessesZh": "能否识别高管参与的真正目的，提出可执行的时间或授权替代方案。",
+      "structureZh": [
+        "确认议程和必须参加的时段",
+        "给出拆段、代理或调整选项",
+        "通知参与方并明确决定记录"
+      ],
+      "sampleAnswerEn": "I'd confirm when the executive is needed and whether either decision can be made in advance. If the decision meeting needs only a short slot, I'd protect that slot and see whether the executive can join the other meeting for the key discussion. I'd confirm the arrangement with both organizers and update the calendar with the exact handoff times.",
+      "sampleAnswerZh": "我会确认高管参与的具体时段，以及是否可以提前完成某项决定。如果决策会只需要一小段时间，我会留出该时段，并看能否让高管出席另一场会议的关键讨论。我会请双方组织者确认，并把具体衔接时间更新到日历中。",
+      "shortAnswerEn": "I'd find out which parts require the executive and protect those before deciding what should move.",
+      "advancedAnswerEn": "I'd give the executive a concise choice with the impact on each meeting, including whether a delegate has authority. Once confirmed, I would update calendars and ask each owner to capture any decisions or unanswered items.",
+      "commonMistakesZh": [
+        "直接取消较晚预约的会议",
+        "未经确认指定替代决策人"
+      ],
+      "followUpsZh": [
+        "如果高管只允许参加其中一场，你会提交哪些信息？",
+        "如果决策会临时延长，你怎样通知另一场？"
+      ],
+      "followUpsEn": [
+        "What information would you provide if the executive could attend only one?",
+        "How would you notify the other meeting if the decision ran over?"
+      ],
+      "sourceIds": [
+        "onet-executive-administrative-assistants"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-visitor-contingency",
+      "title": "客户到场但预订会议室不可用",
+      "companyType": "跨国公司",
+      "roleFamily": "行政人事",
+      "position": "办公室协调员",
+      "format": "情景面试",
+      "module": "服务与应急处理",
+      "tier": "延伸题",
+      "questionZh": "客户代表团已到楼下，你才得知预订的会议室无法使用。你先做什么，怎样让接待和会议继续？",
+      "questionEn": "A visiting client group is already downstairs when you learn the booked meeting room is out of service. What do you do first, and how do you keep the visit moving?",
+      "assessesZh": "能否在时间压力下同步处理接待、安全通行和会议转移并测试设备。",
+      "structureZh": [
+        "安排接待和临时等待点",
+        "核实替代房间与接入条件",
+        "更新参会方和会议设备"
+      ],
+      "sampleAnswerEn": "I'd ask reception to greet the group and make sure the visitors have a comfortable place to wait. While a colleague checks an alternative room for capacity, accessibility, and display equipment, I'd tell the meeting owner what happened. Once the room is ready, I'd escort the group and update the remote participants.",
+      "sampleAnswerZh": "我会请前台接待来访方并安排合适的等候地点，同时请同事检查备用会议室的容量、无障碍条件和显示设备，并告知会议负责人。场地就绪后，我会带客户过去，并通知远程参会者。",
+      "shortAnswerEn": "I'd arrange a proper welcome, verify a backup room, and update the meeting owner and remote attendees.",
+      "advancedAnswerEn": "I'd assign one person to stay with the guests and another to test the backup room, including the video link. If the room wouldn't be ready promptly, I'd ask the meeting owner to start introductions in the waiting area and move the presentation back.",
+      "commonMistakesZh": [
+        "让客户自行寻找楼层",
+        "只关注房间忽略远程参与方"
+      ],
+      "followUpsZh": [
+        "如果替代房间有访客权限限制，你如何处理？",
+        "你会做什么防止下次遇到同样情况？"
+      ],
+      "followUpsEn": [
+        "What if visitors aren't authorized to enter the backup room?",
+        "What would you do to prevent a repeat?"
+      ],
+      "sourceIds": [
+        "onet-executive-administrative-assistants"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-executive-brief",
+      "title": "把复杂材料压缩成决策简报",
+      "companyType": "海外企业",
+      "roleFamily": "综合管理",
+      "position": "行政助理",
+      "format": "行为面试",
+      "module": "岗位能力",
+      "tier": "核心题",
+      "questionZh": "描述一次你把多份文件整理成一页决策简报的经历。你如何决定哪些内容保留？",
+      "questionEn": "Tell me about a time you turned several documents into a one-page decision brief. How did you decide what to keep?",
+      "assessesZh": "能否抓住待定事项、可选方案和关键风险，保留原始证据链接。",
+      "structureZh": [
+        "指出简报读者和具体决定",
+        "保留影响选择的证据与不确定性",
+        "叙述用途或反馈"
+      ],
+      "sampleAnswerEn": "Our director had to choose a venue for a training day. I put the decision at the top, then compared the options on capacity, cancellation cost, and access from the office. I linked the original quotes and marked one fee that still needed confirmation. The director could choose a preferred venue and see the one condition we needed to check before booking.",
+      "sampleAnswerZh": "主管要为培训日选择场地。我先写明待决事项，再按容量、取消费用和从办公室出发的交通比较各选项。我链接了原始报价，并标记一项待确认费用。主管可以选出首选场地，也清楚预订前还要查什么。",
+      "shortAnswerEn": "I led with the decision, compared the few factors that changed the choice, and linked the supporting documents.",
+      "advancedAnswerEn": "I separated verified figures from assumptions and showed which assumption could change the recommendation. That let the director approve a next step without treating a provisional number as settled.",
+      "commonMistakesZh": [
+        "照搬各份材料的摘要",
+        "把待核实数据写成已确认事实"
+      ],
+      "followUpsZh": [
+        "两位负责人给出的成本数字不同，如何在简报上呈现？",
+        "你怎么知道简报被正确理解？"
+      ],
+      "followUpsEn": [
+        "How would you present conflicting cost figures from two owners?",
+        "How would you know whether the brief was understood correctly?"
+      ],
+      "sourceIds": [
+        "onet-executive-administrative-assistants",
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-travel-policy",
+      "title": "核对超出差旅标准的支出",
+      "companyType": "外企中国区",
+      "roleFamily": "行政人事",
+      "position": "行政专员",
+      "format": "情景面试",
+      "module": "合规与制度执行",
+      "tier": "延伸题",
+      "questionZh": "员工提交的住宿费超过差旅标准，理由是原航班取消导致临时入住。你会核对哪些信息、如何回应？",
+      "questionEn": "An employee submits a hotel expense over the travel limit after a canceled flight forced a last-minute stay. What would you check, and how would you respond?",
+      "assessesZh": "能否核实费用事实和适用的例外流程，在权限范围内推进报销。",
+      "structureZh": [
+        "核对票据、取消证明和政策",
+        "查找负责例外批准的人",
+        "说明材料和后续处理时点"
+      ],
+      "sampleAnswerEn": "I'd check the hotel receipt, the carrier's cancellation notice, and the travel policy's exception process. If the evidence fits an exception, I'd send it to the authorized reviewer with the reason for the expense. I'd tell the employee which items are still needed and when we expect a decision.",
+      "sampleAnswerZh": "我会核对酒店发票、承运方的取消通知和差旅政策的例外流程。如果证据符合例外情形，我会把材料和支出原因交给有权限的审核人，并告知员工还需要什么以及预计决定时间。",
+      "shortAnswerEn": "I'd verify the receipts and cancellation, then route the exception to the proper approver.",
+      "advancedAnswerEn": "I'd keep the standard reimbursement and the requested exception clear in the record, with supporting dates and amounts. If the employee is still traveling, I'd also point them to the approved way to handle any further unexpected costs.",
+      "commonMistakesZh": [
+        "看到超标直接退回却不给处理路径",
+        "以紧急为由替有权人员做决定"
+      ],
+      "followUpsZh": [
+        "如果没有承运方取消证明，有哪些材料可能帮助核实？",
+        "同类情况频繁发生说明什么？"
+      ],
+      "followUpsEn": [
+        "What alternative records might help if the carrier didn't issue a cancellation notice?",
+        "What could repeated requests like this tell you?"
+      ],
+      "sourceIds": [
+        "onet-executive-administrative-assistants"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-fx-variance",
+      "title": "区分销量与汇率造成的差异",
+      "companyType": "跨国公司",
+      "roleFamily": "财务会计",
+      "position": "财务分析师",
+      "format": "案例面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "海外业务按当地币种实现收入目标，但合并报表显示低于预算。你如何检查差异并向业务负责人解释？",
+      "questionEn": "An overseas unit met its revenue target in local currency, but consolidated revenue is below budget. How would you investigate and explain the gap to the business lead?",
+      "assessesZh": "能否先验证数据口径，再将业务表现与汇率换算影响分别展示。",
+      "structureZh": [
+        "核对期间、实体与币种",
+        "用统一汇率做差异桥",
+        "说明经营动作和报告影响"
+      ],
+      "sampleAnswerEn": "I'd confirm that the local and group reports cover the same period and entities. Then I'd translate actual local revenue at the budget rate and compare it with the reported figure. That would show how much of the gap comes from translation and whether there's a remaining operating difference to investigate.",
+      "sampleAnswerZh": "我会确认当地报表和集团报表覆盖同一期间和实体，再用预算汇率换算实际当地收入并与已报告金额比较。这样可以看出多少差异来自换算，以及是否仍有需要追查的经营差异。",
+      "shortAnswerEn": "I'd check the reporting scope, use the budget exchange rate for a like-for-like comparison, and show the translation impact separately.",
+      "advancedAnswerEn": "I'd prepare a bridge from budget to reported revenue, showing the local operating gap and the rate effect as separate steps. I'd reconcile the bridge to the group number and explain which drivers the local team can actually influence.",
+      "commonMistakesZh": [
+        "把合并差额直接归因于销售执行",
+        "混用月平均和期末汇率却不交代口径"
+      ],
+      "followUpsZh": [
+        "如果两个地区的汇率影响相互抵消，你怎样展示？",
+        "如何查证是否还有实体范围变化？"
+      ],
+      "followUpsEn": [
+        "How would you show it if currency effects in two regions partly offset each other?",
+        "How would you verify whether the entities included in the report changed?"
+      ],
+      "sourceIds": [
+        "onet-accountants-and-auditors"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-duplicate-invoice",
+      "title": "可疑的重复付款申请",
+      "companyType": "外企中国区",
+      "roleFamily": "财务会计",
+      "position": "应付会计",
+      "format": "情景面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "同一供应商提交两张金额和日期相同的发票，但编号不同。付款批次即将关闭，你如何处理？",
+      "questionEn": "A supplier submitted two invoices with the same amount and date but different invoice numbers. The payment run is about to close. What would you do?",
+      "assessesZh": "能否及时控制重复付款风险，并通过订单、验收和历史记录查证。",
+      "structureZh": [
+        "标记疑似重复并挂起待查款项",
+        "核对订单、收货与历史记录",
+        "按查证结果处理并留痕"
+      ],
+      "sampleAnswerEn": "I'd flag the invoices for review before the run closes. I'd compare the purchase orders, delivery evidence, and prior payments to see if the invoices relate to separate deliveries or a resubmission. I'd document what I found and have the relevant items released or corrected through the normal approval process.",
+      "sampleAnswerZh": "我会在付款批次关闭前标记发票待查，比较采购订单、交付凭证和历史付款，确认是两次独立交付还是重复提交。我会记录查证结果，再按正常审批流程放行或更正对应款项。",
+      "shortAnswerEn": "I'd pause the questionable items, compare the supporting records, and release only the invoices we can verify.",
+      "advancedAnswerEn": "I would hold the affected items so the rest of the payment run can proceed. After matching the receiving records, I'd confirm any ambiguity with the supplier through the documented contact and make sure the resolution is visible for future reviews.",
+      "commonMistakesZh": [
+        "仅凭金额相同就永久拒付",
+        "为了赶批次先付再查"
+      ],
+      "followUpsZh": [
+        "如果一张已经付款，你会查哪些记录？",
+        "如果供应商称两笔都涉及同一订单但分批交付，如何验证？"
+      ],
+      "followUpsEn": [
+        "What would you check if one invoice had already been paid?",
+        "How would you verify a supplier's claim that the invoices covered separate deliveries under one order?"
+      ],
+      "sourceIds": [
+        "onet-accountants-and-auditors"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-close-accrual",
+      "title": "月结时发票未到但服务已交付",
+      "companyType": "海外企业",
+      "roleFamily": "财务会计",
+      "position": "总账会计",
+      "format": "案例面试",
+      "module": "专业场景",
+      "tier": "延伸题",
+      "questionZh": "外部服务在本月完成，发票要下月才到。运营部门只能提供合同和部分完成凭证。你怎么支持月结处理？",
+      "questionEn": "An external service was completed this month, but its invoice is due next month. Operations can provide the contract and only partial proof of completion. How would you support the close?",
+      "assessesZh": "能否核实服务期间、估计依据与审批阈值，并追踪后续实际金额。",
+      "structureZh": [
+        "核实服务期间与交付证明",
+        "按会计政策评估可支持的估计",
+        "记录依据和次月核销或调整安排"
+      ],
+      "sampleAnswerEn": "I'd ask the service owner to confirm which work was accepted and when. I'd compare that evidence with the contract and document a supported estimate according to our close policy. Any entry would follow the review process. I'd track the invoice arrival so we can reconcile the estimate to the actual amount and explain any difference.",
+      "sampleAnswerZh": "我会请服务负责人确认验收了哪些工作以及验收时间，对照合同证据，按月结政策记录可支撑的估计。任何入账都走审核流程；我也会跟踪发票到达，以便核对估计与实际金额并说明差异。",
+      "shortAnswerEn": "I'd verify the service period and accepted work, document an estimate under the close policy, and reconcile it when the invoice arrives.",
+      "advancedAnswerEn": "I'd separate portions supported by acceptance evidence from unresolved items. I'd flag any material uncertainty for the controller before posting and keep a follow-up item with the basis, reversal date, and owner.",
+      "commonMistakesZh": [
+        "认为没有发票就一定不用处理",
+        "将整份合同额直接作为当月费用"
+      ],
+      "followUpsZh": [
+        "下月发票金额明显更高时，你从哪里查起？",
+        "如何处理跨两个月交付的工作？"
+      ],
+      "followUpsEn": [
+        "What would you check first if the invoice were materially higher than estimated?",
+        "How would you handle work delivered across two months?"
+      ],
+      "sourceIds": [
+        "onet-accountants-and-auditors"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-budget-tradeoffs",
+      "title": "总预算不变时安排追加需求",
+      "companyType": "跨国公司",
+      "roleFamily": "财务会计",
+      "position": "预算分析师",
+      "format": "案例面试",
+      "module": "岗位能力",
+      "tier": "延伸题",
+      "questionZh": "部门要求为培训追加预算，而年度总额不能变。你会怎么帮助部门负责人做选择？",
+      "questionEn": "A department requests extra training funds, but its annual budget cannot increase. How would you help the department lead decide?",
+      "assessesZh": "能否区分可调预算和已承诺费用，比较缩减或分期方案的影响。",
+      "structureZh": [
+        "核对已承诺、预测和可调整费用",
+        "比较分期、替代和重新分配",
+        "由预算负责人确认取舍"
+      ],
+      "sampleAnswerEn": "I'd review committed spend, the latest forecast, and items that can still be moved. Then I'd compare delaying part of the training with shifting funds from lower-priority activities. I'd show the impact on the annual forecast and on the teams being asked to give up spending, so the budget owner can make an informed choice.",
+      "sampleAnswerZh": "我会核查已承诺支出、最新预测和仍可调整的项目，再比较分期培训与从低优先级活动重分资金的方案。我会展示对年度预测和让出预算团队的影响，供预算负责人决策。",
+      "shortAnswerEn": "I'd identify flexible spending, compare options, and show how each choice affects the forecast and priorities.",
+      "advancedAnswerEn": "I'd stress-test whether the apparent savings are real or just delayed invoices. Then I'd present the options with the same assumptions, record the approved trade-off, and update the forecast so the annual picture reflects it.",
+      "commonMistakesZh": [
+        "把本月未花的金额都视为可挪用",
+        "只列金额不说明业务影响"
+      ],
+      "followUpsZh": [
+        "如果培训与必须完成的认证相关，方案会如何变？",
+        "如何避免其他团队被意外削减预算？"
+      ],
+      "followUpsEn": [
+        "How would required certification change your options?",
+        "How would you avoid surprising the teams whose budgets might be reduced?"
+      ],
+      "sourceIds": [
+        "onet-accountants-and-auditors"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-stale-access-audit",
+      "title": "离职账号仍然启用的审计发现",
+      "companyType": "跨国公司",
+      "roleFamily": "审计",
+      "position": "内部审计专员",
+      "format": "案例面试",
+      "module": "专业场景",
+      "tier": "延伸题",
+      "questionZh": "抽样发现数个已离职人员的业务系统账号仍显示启用。你会怎么调查、表达风险并确认整改？",
+      "questionEn": "An audit sample shows several former employees still have active accounts in a business system. How would you investigate, communicate the risk, and verify remediation?",
+      "assessesZh": "能否区分账号状态、实际使用和控制失效原因，设计可复核的补救验证。",
+      "structureZh": [
+        "核对离职时间、权限范围和日志",
+        "将事实和风险通知责任方",
+        "回测修复结果与流程控制"
+      ],
+      "sampleAnswerEn": "I'd reconcile the sampled accounts to the HR termination dates and verify their privilege and recent activity with the system owner. I'd report the confirmed exposure and ask the appropriate owner to address active access promptly. For follow-up, I'd retest the affected accounts and review a later sample to see whether offboarding works consistently.",
+      "sampleAnswerZh": "我会用人事离职日期核对抽样账号，并与系统负责人确认权限和近期使用记录，再报告已确认的暴露范围，请责任人及时处理。跟进时，我会复核受影响账号，并检查一批较新的离职样本，确认离职流程是否稳定执行。",
+      "shortAnswerEn": "I'd verify the accounts and privileges, flag any active exposure promptly, and retest both the fixes and the offboarding process.",
+      "advancedAnswerEn": "I'd report affected accounts, the time window, and what the available logs can establish. I'd also trace whether the gap starts in the HR feed, exception handling, or system ownership, so remediation targets the cause as well as the current accounts.",
+      "commonMistakesZh": [
+        "因显示启用就认定发生滥用",
+        "提醒关闭账号后不验证流程"
+      ],
+      "followUpsZh": [
+        "如果日志不完整，你怎样说明不确定性？",
+        "后续抽样应覆盖哪些系统或账号？"
+      ],
+      "followUpsEn": [
+        "How would you describe uncertainty if the logs were incomplete?",
+        "Which systems or accounts would you cover in follow-up testing?"
+      ],
+      "sourceIds": [
+        "onet-accountants-and-auditors"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-audit-evidence",
+      "title": "审计证据与流程口述不一致",
+      "companyType": "海外企业",
+      "roleFamily": "审计",
+      "position": "内控审计专员",
+      "format": "案例面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "流程负责人称每笔折扣都在发货前审批，但你抽到的两笔订单只有事后邮件。你怎么与对方核实并得出结论？",
+      "questionEn": "A process owner says every discount is approved before shipment, but two sampled orders have only emails sent after shipment. How would you verify the issue and reach a conclusion?",
+      "assessesZh": "能否依据控制标准和时间戳区分补录、替代控制与真实例外。",
+      "structureZh": [
+        "对齐控制定义和时间点",
+        "查原始记录及任何批准的例外",
+        "记录核实结果并判断范围"
+      ],
+      "sampleAnswerEn": "I'd confirm which timestamp the control requires and whether the formal process recognizes any alternative evidence. I'd compare order, shipment, and approval records with the owner. If we still couldn't show timely approval, I'd record the exceptions, explain the limits of the sample, and agree on the next testing step.",
+      "sampleAnswerZh": "我会确认控制要求的具体时间点，以及正式流程是否认可其他证据。然后与负责人核对订单、发货和审批记录。如果仍无法证明及时审批，我会记录例外、解释抽样的局限，并确定下一步测试。",
+      "shortAnswerEn": "I'd check the control definition and original timestamps, then record any cases where timely approval cannot be demonstrated.",
+      "advancedAnswerEn": "I'd distinguish a late approval from a timely approval documented late. I'd preserve the source records and agree on whether expanded testing should focus on a time period, a sales team, or a specific workflow before assessing the wider impact.",
+      "commonMistakesZh": [
+        "按流程负责人的口头解释消除例外",
+        "用两笔样本直接量化全体差错率"
+      ],
+      "followUpsZh": [
+        "如果有聊天记录但无审批系统记录，你会核对什么？",
+        "什么情况需要扩大抽样？"
+      ],
+      "followUpsEn": [
+        "What would you check if there were chat messages but no approval-system record?",
+        "What would prompt you to expand the sample?"
+      ],
+      "sourceIds": [
+        "onet-accountants-and-auditors"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-vendor-gift",
+      "title": "在竞标期间收到供应商赠礼",
+      "companyType": "外企中国区",
+      "roleFamily": "合规风控",
+      "position": "合规专员",
+      "format": "情景面试",
+      "module": "合规与制度执行",
+      "tier": "核心题",
+      "questionZh": "有潜在供应商在竞标期间给项目同事寄来礼品。对方说只是一份节日问候。你会怎样建议处理？",
+      "questionEn": "A potential vendor sends a gift to someone on the project team during an active bid and calls it a holiday gesture. How would you advise the team to handle it?",
+      "assessesZh": "能否识别竞标期间的利益风险，并按适用政策处理、登记和升级。",
+      "structureZh": [
+        "先避免接受或使用",
+        "核实礼品和竞标状态",
+        "按授权路径处理并记录"
+      ],
+      "sampleAnswerEn": "I'd ask the colleague not to use or distribute the gift while we check the policy. I'd record what was sent, by whom, and when, and let the designated procurement or compliance owner know. We'd follow the approved procedure for returning or handling it, and review whether the colleague's role in the bid needs to change.",
+      "sampleAnswerZh": "我会请同事在核查政策之前先不使用或分发礼品，记录礼品内容、发送方和时间，并告知指定的采购或合规负责人。随后按获准程序退还或处理，并检查该同事在竞标中的角色是否需要调整。",
+      "shortAnswerEn": "I'd document the gift and timing, refer it to the designated owner, and follow the approved procedure before anyone accepts it.",
+      "advancedAnswerEn": "I'd verify the applicable gift rules and the employee's role in the bid, and keep the vendor communication neutral and documented. I'd flag any decision on access or recusal to the authorized owner so the evaluation process remains defensible.",
+      "commonMistakesZh": [
+        "因礼品价值低就忽略竞标时点",
+        "在不了解企业流程时承诺处理结果"
+      ],
+      "followUpsZh": [
+        "如果礼品已经被拆封或分发，你先核实什么？",
+        "竞标团队会收到哪些必要信息？"
+      ],
+      "followUpsEn": [
+        "What would you verify first if the gift had already been opened or shared?",
+        "What information would the bid team need to receive?"
+      ],
+      "sourceIds": [
+        "onet-compliance-officers"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-reviewer-conflict",
+      "title": "审批人员与合作方存在亲属关系",
+      "companyType": "跨国公司",
+      "roleFamily": "合规风控",
+      "position": "风险管理专员",
+      "format": "案例面试",
+      "module": "合规与制度执行",
+      "tier": "延伸题",
+      "questionZh": "一名审批人主动说明自己与合作方的项目负责人是亲属。审批尚未完成，你怎么处理？",
+      "questionEn": "An approver discloses that they're related to the partner's project lead. The approval is still pending. How would you handle it?",
+      "assessesZh": "能否妥善接收披露，安排独立审查并保留决策记录。",
+      "structureZh": [
+        "限制披露传播范围",
+        "核对政策并安排授权替代审查",
+        "记录后续决定与已完成步骤"
+      ],
+      "sampleAnswerEn": "I'd thank the approver for disclosing the relationship and record it in the designated process. I'd ask the authorized owner to decide whether an independent reviewer should take over, and check which steps the original approver already completed. We'd keep the disclosure within the relevant group and record the final decision and rationale.",
+      "sampleAnswerZh": "我会感谢审批人主动披露，并在指定流程中记录信息，请有授权的负责人决定是否改由独立人员审核，同时核查原审批人已经完成哪些步骤。披露信息只在相关范围内流转，最后保留决定和依据。",
+      "shortAnswerEn": "I'd record the disclosure, route the decision to the authorized owner, and arrange an independent review if required.",
+      "advancedAnswerEn": "I'd identify which steps could have been influenced and whether any should be repeated by the replacement reviewer. I'd preserve the original record and show how the approval moved forward without the disclosed relationship affecting the decision.",
+      "commonMistakesZh": [
+        "在工作群传播私人关系",
+        "只更换签字人却忽略前序决策"
+      ],
+      "followUpsZh": [
+        "如果原审批人已经参与方案评分，你会怎么追溯？",
+        "如果可替代的负责人都不在，你会怎么升级？"
+      ],
+      "followUpsEn": [
+        "How would you review what happened if the original approver already scored the proposal?",
+        "How would you escalate if no authorized replacement were available?"
+      ],
+      "sourceIds": [
+        "onet-compliance-officers"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-supplier-quality",
+      "title": "批量生产前识别样件质量风险",
+      "companyType": "跨国公司",
+      "roleFamily": "供应链与采购",
+      "position": "供应商质量协调员",
+      "format": "案例面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "供应商送来的样件有一项关键尺寸接近容差上限，但纸面检测全部合格。你怎样决定是否建议进入批量生产？",
+      "questionEn": "A supplier's sample passes inspection, but a key dimension is close to the upper tolerance limit. How would you decide whether to recommend production?",
+      "assessesZh": "能否区分单批合格与过程稳定，提出验证计划并明确放行依据。",
+      "structureZh": [
+        "确认关键尺寸和测量可靠性",
+        "查看跨样本与批次的波动",
+        "由质量授权人据证据决定"
+      ],
+      "sampleAnswerEn": "I'd ask quality to confirm the measurement method and why the dimension matters. Then I'd review the measurement spread across samples rather than only the pass count. If we still didn't have enough evidence about variation, I'd recommend a controlled pilot and agree on release criteria before committing to volume.",
+      "sampleAnswerZh": "我会请质量团队确认测量方法和该尺寸的重要性，再查看各样件的测量分布，而不只看合格数量。如果仍缺少对波动情况的证据，我会建议先做受控试产，并在承诺批量前明确放行条件。",
+      "shortAnswerEn": "I'd check measurement reliability and variation, then suggest a controlled pilot if the evidence is too limited for full production.",
+      "advancedAnswerEn": "I'd ask which manufacturing settings may shift the dimension under normal conditions, then agree with quality on a pilot across representative runs. I'd document who can approve release and what result would trigger a hold.",
+      "commonMistakesZh": [
+        "检验合格就直接推断批量稳定",
+        "没有明确谁有放行权"
+      ],
+      "followUpsZh": [
+        "如果测量设备结果不一致，你怎么处理？",
+        "如果客户提前要求承诺交期，你会如何沟通？"
+      ],
+      "followUpsEn": [
+        "What would you do if two measurement methods gave different results?",
+        "What would you tell the customer if they needed an early delivery commitment?"
+      ],
+      "sourceIds": [
+        "apple-global-sourcing-supply"
+      ],
+      "industry": "制造业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-supplier-cost-case",
+      "title": "比较单价更低但风险更高的供应商",
+      "companyType": "外企中国区",
+      "roleFamily": "供应链与采购",
+      "position": "采购经理",
+      "format": "案例面试",
+      "module": "岗位能力",
+      "tier": "核心题",
+      "questionZh": "一个候选供应商比现有供应商便宜 8%，但最小订购量更高，交期也更不稳定。你会怎样比较？",
+      "questionEn": "A potential supplier is 8% cheaper than your current one but has a higher minimum order and less predictable lead times. How would you compare them?",
+      "assessesZh": "能否建模采购总成本和韧性，识别哪些假设影响选择。",
+      "structureZh": [
+        "统一报价条件",
+        "估算库存、运输、质量及缺货成本",
+        "比较试单、双供与全量切换"
+      ],
+      "sampleAnswerEn": "I'd compare quotes on the same terms and estimate the extra inventory and freight cost. I'd also ask planning to model what a late delivery would do to service and expediting costs. If the new offer still looked promising, I'd propose a limited trial rather than moving all volume before we'd seen real performance.",
+      "sampleAnswerZh": "我会按相同条件比较报价，估算额外库存和运输成本。我也会请计划团队测算延迟交付对服务和加急费用的影响。如果新报价仍有吸引力，我会建议先小范围试单，再依据实际表现决定是否转移更多采购量。",
+      "shortAnswerEn": "I'd model total cost and late-delivery risk, then test the new supplier on a small share of volume.",
+      "advancedAnswerEn": "I'd compare base, low-demand, and late-delivery scenarios and show which assumptions wipe out the unit-price savings. Then I'd recommend a trial with explicit service, quality, and inventory thresholds before any wider switch.",
+      "commonMistakesZh": [
+        "只比较发票单价",
+        "忽略最低订购量带来的现金占用"
+      ],
+      "followUpsZh": [
+        "如果需求下降一半，哪项成本最容易改变判断？",
+        "你会给试单设哪些通过条件？"
+      ],
+      "followUpsEn": [
+        "If demand fell by half, which cost would be most likely to change your recommendation?",
+        "What conditions would you set for passing the trial?"
+      ],
+      "sourceIds": [
+        "apple-global-sourcing-supply"
+      ],
+      "industry": "物流与供应链",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-inventory-demand",
+      "title": "促销尚未敲定时安排订货",
+      "companyType": "海外企业",
+      "roleFamily": "供应链与采购",
+      "position": "需求计划专员",
+      "format": "情景面试",
+      "module": "专业场景",
+      "tier": "延伸题",
+      "questionZh": "促销计划尚未批准，但供应商要求今天锁定六周后的订单量。你会怎么建议？",
+      "questionEn": "A promotion hasn't been approved, but the supplier needs an order quantity today for delivery in six weeks. What would you recommend?",
+      "assessesZh": "能否从保底需求和促销增量构造不同承诺，并管理资金及供货风险。",
+      "structureZh": [
+        "拆分基线需求与促销增量",
+        "比较缺货、积压和承诺弹性",
+        "提交数量和调整期限"
+      ],
+      "sampleAnswerEn": "I'd estimate demand without the promotion and model a reasonable range if it goes ahead. I'd ask the supplier what can be committed in stages or adjusted later. I'd recommend a base order for normal demand and, if possible, reserve optional capacity until the business makes the promotion decision.",
+      "sampleAnswerZh": "我会估算无促销情况下的需求，并为促销获批设一个合理区间，再问供应商哪些数量可以分阶段承诺或延后调整。我会建议先下基线需求的订单，如有可能保留弹性产能，等业务确认促销后再决定增量。",
+      "shortAnswerEn": "I'd commit against baseline demand and negotiate an option for the promotional volume while the decision is pending.",
+      "advancedAnswerEn": "I'd put a cost on each option: missed sales if we're short, write-down risk if we're long, and the fee for flexible capacity. I'd also specify the last responsible date for the promotion decision and who owns it.",
+      "commonMistakesZh": [
+        "把计划中的促销直接当作确定需求",
+        "只下最低量却不向业务说明缺货代价"
+      ],
+      "followUpsZh": [
+        "如果供应商不同意保留产能，你会给业务哪两个选项？",
+        "哪些领先信号会让你调整增量？"
+      ],
+      "followUpsEn": [
+        "What choices would you give the business if the supplier wouldn't reserve capacity?",
+        "Which early signals would lead you to change the incremental quantity?"
+      ],
+      "sourceIds": [
+        "apple-global-sourcing-supply"
+      ],
+      "industry": "零售与电商",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-client-discount",
+      "title": "在折扣压力下保留交易空间",
+      "companyType": "外企中国区",
+      "roleFamily": "销售",
+      "position": "客户经理",
+      "format": "情景面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "潜在客户表示竞争对手报价低，要求你当场给出额外折扣。你会怎么回应并继续务实推进？",
+      "questionEn": "A prospect says a competitor quoted less and asks for an additional discount on the spot. How would you respond and keep the discussion moving?",
+      "assessesZh": "能否厘清比较口径、客户重视因素和授权范围，并提出有条件的方案。",
+      "structureZh": [
+        "核对报价包含范围",
+        "了解预算或价值差距",
+        "在授权内讨论可交换条件和下一步"
+      ],
+      "sampleAnswerEn": "I'd ask what the competing offer includes and whether the biggest issue is budget, scope, or rollout timing. If our package is larger than they need, I'd discuss a more focused option. If a discount needs approval, I'd say when I can come back with an approved answer and what information I need in order to make the case.",
+      "sampleAnswerZh": "我会问竞争报价包含哪些项目，以及客户的主要问题是预算、范围还是上线时间。如果我们的方案超出需要，我会讨论更聚焦的选项。若折扣需要审批，我会告诉对方何时能给获批答复，以及申请需要哪些信息。",
+      "shortAnswerEn": "I'd clarify what they're comparing, offer a scope adjustment if useful, and commit to a time for a verified pricing response.",
+      "advancedAnswerEn": "I'd check which criteria matter besides price and compare the options on the same scope. If there's a genuine budget gap, I'd explore a change in volume, term, or rollout in exchange for movement on price, within the approved commercial process.",
+      "commonMistakesZh": [
+        "贬低竞争对手",
+        "超出授权即时承诺折扣"
+      ],
+      "followUpsZh": [
+        "如果客户不愿透露竞争方案范围，你怎样继续？",
+        "你会避免用什么条件交换折扣？"
+      ],
+      "followUpsEn": [
+        "How would you proceed if the prospect wouldn't share the competing scope?",
+        "What terms would you avoid trading away for a discount?"
+      ],
+      "sourceIds": [
+        "onet-sales-services"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-outage-customer-update",
+      "title": "服务中断时给客户明确更新时间",
+      "companyType": "国际远程企业",
+      "roleFamily": "客服",
+      "position": "客户支持专员",
+      "format": "口语情景练习",
+      "module": "客户沟通",
+      "tier": "核心题",
+      "questionZh": "客户在当天收尾时无法导出报表，但仍能查看已保存的报表。工程团队正在排查，尚无可靠的恢复时间。请用英语向客户简短说明当前进展。",
+      "questionEn": "A customer can't export reports for their end-of-day review, but you know they can still view saved reports. Engineering is investigating and has no reliable estimate yet. Give the customer a brief spoken update in English.",
+      "assessesZh": "能否承认业务影响，说明已知信息和下一次更新时间，避免编造恢复进度。",
+      "structureZh": [
+        "确认受影响功能",
+        "给出可核实的处置和替代方案",
+        "承诺下一次更新而非虚构恢复时点"
+      ],
+      "sampleAnswerEn": "I understand this is blocking your end-of-day work. Our team is investigating the issue with exports, and we don't have a confirmed recovery time yet. If it helps, your saved reports are still available to view. I'll send you another update by 4 p.m. your time, even if the estimate is still open.",
+      "sampleAnswerZh": "我知道这耽误了您今天的收尾工作。我们的团队正在排查导出问题，目前还无法确认恢复时间。您可以先查看已保存的报表。我会在您当地时间下午四点前再次联系您，即使到时仍没有明确的恢复时间。",
+      "shortAnswerEn": "We're investigating the export problem. I don't have a reliable recovery estimate yet, but I'll update you by 4 p.m. your time.",
+      "advancedAnswerEn": "I know the export is time-sensitive. We're checking which reports are affected and I'll verify whether a temporary workaround fits your case. I'll update you by 4 p.m. your time with what we've confirmed and the next step.",
+      "commonMistakesZh": [
+        "把下次更新时间说成修复时间",
+        "未经确认就保证所有数据安全"
+      ],
+      "followUpsZh": [
+        "如果客户说四点太晚，你可以如何回应？",
+        "什么时候适合报送更高优先级？"
+      ],
+      "followUpsEn": [
+        "What would you say if the customer said 4 p.m. was too late?",
+        "When would you escalate the case to a higher priority?"
+      ],
+      "sourceIds": [
+        "onet-customer-service-representatives"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-a-renewal-adoption",
+      "title": "续约前发现使用率下降",
+      "companyType": "跨国公司",
+      "roleFamily": "客服",
+      "position": "客户成功经理",
+      "format": "案例面试",
+      "module": "客户沟通",
+      "tier": "延伸题",
+      "questionZh": "客户将在六周后续约，使用率连续三个月下降，主要联系人还刚换岗。你会如何设计下一步？",
+      "questionEn": "A customer's renewal is six weeks away. Adoption has fallen for three months, and your main contact has just changed roles. What would you do next?",
+      "assessesZh": "能否区分使用下降原因、重建决策人关系，并定义能验证的短期结果。",
+      "structureZh": [
+        "核实使用数据及变化范围",
+        "约新负责人确认业务目标",
+        "约定短期行动和续约决策节点"
+      ],
+      "sampleAnswerEn": "I'd check whether the drop affects everyone or just one group and look for changes that line up with it. I'd ask the new contact what outcome matters most now, then agree on one practical action we can verify in the next two weeks. I'd also confirm the decision maker and renewal timeline rather than assuming the old process still holds.",
+      "sampleAnswerZh": "我会先确认使用率是全面下降还是只影响一部分人，并查看同期有哪些变化。我会询问新联系人现在最看重的业务结果，然后共同确定一项两周内能验证的行动。我也会重新确认决策人和续约时间，避免沿用旧流程的假设。",
+      "shortAnswerEn": "I'd verify where adoption fell, reconnect with the new owner, and agree on one measurable recovery step before the renewal decision.",
+      "advancedAnswerEn": "I'd distinguish an adoption problem from a change in the customer's business need. If the need has shifted, I'd discuss whether adjusting the scope makes sense. Either way I'd agree on the evidence we will review before the renewal decision and who needs to be part of it.",
+      "commonMistakesZh": [
+        "只给折扣不核实客户目标",
+        "把登录次数当作唯一价值证据"
+      ],
+      "followUpsZh": [
+        "如果客户确认已经停用某个业务流程，你如何调整方案？",
+        "哪种证据可以说明短期行动有效？"
+      ],
+      "followUpsEn": [
+        "How would you adapt if the customer confirmed that the workflow had been retired?",
+        "What evidence would show that the short-term action helped?"
+      ],
+      "sourceIds": [
+        "onet-customer-service-representatives",
+        "onet-sales-services"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-api-response-shape",
+      "title": "兼容旧版客户端的接口变更",
+      "companyType": "跨国公司",
+      "roleFamily": "技术",
+      "position": "后端工程师",
+      "format": "案例面试",
+      "module": "技术设计",
+      "tier": "核心题",
+      "questionZh": "移动端旧版本仍依赖接口返回的字符串状态，新功能需要更细的状态分类。你怎样发布变更，让旧版本继续正常工作？",
+      "questionEn": "Older app versions expect a text status from an API, but a new feature needs more detailed status categories. How would you ship the change without breaking those versions?",
+      "assessesZh": "能否把客户端兼容性纳入接口设计，并根据实际使用情况安排迁移和回退。",
+      "structureZh": [
+        "查清字段的使用方与更新周期",
+        "保留旧契约并测试新旧客户端",
+        "用访问数据和明确期限推进下线"
+      ],
+      "sampleAnswerEn": "I'd keep the existing status field and add a separate field for the detailed value. I'd check how old clients handle extra fields and test both versions against the same responses. Then I'd watch the share of requests from older clients before proposing a date to remove the old field.",
+      "sampleAnswerZh": "我会保留现有状态字段，另加一个字段承载细分状态。我会确认旧客户端如何处理额外字段，并用同一组响应测试新旧版本。随后我会观察旧客户端的请求占比，再建议何时移除旧字段。",
+      "shortAnswerEn": "I'd keep the existing field, add the new detail separately, and test both client versions before rollout.",
+      "advancedAnswerEn": "I'd map each client to the response fields it depends on and convert those expectations into contract tests. I'd keep the old status mapping stable, have the new client fall back when the detailed field is absent, and monitor incompatible responses during rollout. If a client rejects extra fields, I'd give it a separate compatible response until it upgrades.",
+      "commonMistakesZh": [
+        "只测试最新版本",
+        "默认所有旧客户端都能处理新增字段"
+      ],
+      "followUpsZh": [
+        "如果旧客户端拒绝任何新增字段，你如何调整方案？",
+        "你会用什么依据判断旧字段可以下线？"
+      ],
+      "followUpsEn": [
+        "What would you change if older clients rejected any additional fields?",
+        "What evidence would tell you it was safe to retire the old field?"
+      ],
+      "sourceIds": [
+        "google-api-compatibility"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-safe-export-retry",
+      "title": "让重试只创建一个导出任务",
+      "companyType": "海外企业",
+      "roleFamily": "技术",
+      "position": "平台工程师",
+      "format": "情景面试",
+      "module": "技术设计",
+      "tier": "延伸题",
+      "questionZh": "一个异步报表导出请求可能已成功入队，但客户端超时后再次点击。你怎样避免重复创建同一个导出任务？",
+      "questionEn": "A report export may already be queued when the client times out and retries. How would you keep the retry from creating a second export job?",
+      "assessesZh": "能否区分同一次请求的重试与用户主动开始的新任务，并考虑并发和状态查询。",
+      "structureZh": [
+        "定义请求标识与作用范围",
+        "原子登记任务与请求标识",
+        "对重试返回已有任务并记录冲突"
+      ],
+      "sampleAnswerEn": "I'd have the client send a request ID for each export action and reuse it on retry. On the server, I'd create the job and record that ID in one transaction. If the same request comes in again, I'd return the existing job ID so the client can check its status.",
+      "sampleAnswerZh": "我会让客户端为每次导出操作发送一个请求标识，并在重试时复用它。服务端在同一个事务中建立任务并记录该标识。同一请求再次到达时，我会返回已有任务的标识，让客户端查询状态。",
+      "shortAnswerEn": "I'd reuse a request ID across retries and return the original job instead of scheduling another one.",
+      "advancedAnswerEn": "I'd scope the request ID to the account, store the inputs with it, and enforce uniqueness at the database. A replay with the same inputs would return the existing job; a replay with different inputs would return a clear mismatch. I'd agree on how long to retain the mapping based on our retry window and test two requests arriving together.",
+      "commonMistakesZh": [
+        "只在浏览器端禁用按钮",
+        "忽略两个重试同时到达的情况"
+      ],
+      "followUpsZh": [
+        "如果重试请求使用相同标识却带了不同参数，你会如何响应？",
+        "请求标识要保留多久，你会考虑什么？"
+      ],
+      "followUpsEn": [
+        "How would you respond if a retry reused the ID with different inputs?",
+        "What would you consider when deciding how long to keep the request ID?"
+      ],
+      "sourceIds": [
+        "aws-idempotent"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-noon-latency",
+      "title": "定位午间少数请求的延迟",
+      "companyType": "跨国公司",
+      "roleFamily": "技术",
+      "position": "站点可靠性工程师",
+      "format": "案例面试",
+      "module": "故障排查",
+      "tier": "延伸题",
+      "questionZh": "一个服务每天午间的第 95 百分位响应时间飙升，但平均响应时间和错误率变化不大。你会先查什么？",
+      "questionEn": "A service's 95th-percentile response time spikes around noon, but its average response time and error rate barely move. What would you check first?",
+      "assessesZh": "能否区分全局与局部变化，用分层数据定位受影响请求并建立可验证的假设。",
+      "structureZh": [
+        "核对异常是否实际影响用户",
+        "按接口和上下游拆分延迟",
+        "用同一时窗的数据验证原因"
+      ],
+      "sampleAnswerEn": "I'd first check which requests are getting slower and how many users they affect. I'd break latency down by endpoint and compare queue time, database time, and calls to other services. Then I'd line that up with changes in traffic and scheduled work around noon.",
+      "sampleAnswerZh": "我会先查清哪些请求变慢，以及影响了多少用户。我会按接口拆解延迟，比较排队时间、数据库耗时和调用其他服务的时间。之后我会把这些数据和午间流量及定时任务的变化对起来。",
+      "shortAnswerEn": "I'd split the latency by endpoint and compare where requests spend time before and during the spike.",
+      "advancedAnswerEn": "I'd compare failed and successful requests separately and check whether the spike is limited to one region or request type. If time spent waiting for a database connection jumps during a scheduled export, I'd verify the timing across several days and test a limited change to the schedule while watching user-facing latency.",
+      "commonMistakesZh": [
+        "只盯平均值",
+        "看到时间重合就断定是定时任务导致"
+      ],
+      "followUpsZh": [
+        "如果异常只出现在一个地区，你会增加哪些对照？",
+        "你会把什么效果作为修复成功的依据？"
+      ],
+      "followUpsEn": [
+        "What else would you compare if the spike only appeared in one region?",
+        "What result would tell you the fix worked?"
+      ],
+      "sourceIds": [
+        "google-sre-monitoring"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-canary-file-format",
+      "title": "小范围试行新的批量导入格式",
+      "companyType": "外企中国区",
+      "roleFamily": "技术",
+      "position": "全栈工程师",
+      "format": "案例面试",
+      "module": "发布与回退",
+      "tier": "延伸题",
+      "questionZh": "客户的旧版模板仍要兼容。团队想先让少数客户使用新批量导入格式，你会怎么选试点、观测并回退？",
+      "questionEn": "Customers still need the old template, and your team wants a few of them to try a new bulk import format. How would you choose the pilot, monitor it, and roll it back if needed?",
+      "assessesZh": "能否定义透明的试点范围，覆盖成功、失败和数据完整性，并区分停止接收新任务与处理已提交任务。",
+      "structureZh": [
+        "明确试点客户和旧格式支持方式",
+        "监测各格式的成功率和错误",
+        "演练停用入口与在途任务处理"
+      ],
+      "sampleAnswerEn": "I'd invite a few customers with different file sizes and keep the old template available. I'd compare completion rates, validation errors, and missing records with what we see for the old format. If the pilot crosses an agreed threshold, I'd switch off access for new uploads and review the imports already in progress.",
+      "sampleAnswerZh": "我会邀请文件规模不同的几家客户，并保留旧式模板。我会把新格式的完成率、校验错误和缺失记录与旧格式对比。如果超过事先约定的阈值，我会关闭新上传的入口，检查正在处理的导入任务。",
+      "shortAnswerEn": "I'd keep the old format available, monitor a small pilot, and turn off new uploads if completeness or success rates fall.",
+      "advancedAnswerEn": "I'd define a pilot cohort before launch and tag the metrics by format and customer segment. I'd reconcile row counts for a sample of completed imports and agree in advance on who can pause the pilot. I'd rehearse how to drain or cancel pending jobs and tell participants where to find the old template.",
+      "commonMistakesZh": [
+        "只跟踪上传次数",
+        "关闭入口后忽略已经提交的导入任务"
+      ],
+      "followUpsZh": [
+        "如果仅有大文件的失败率升高，你会怎么处理？",
+        "已经导入部分记录的任务应该怎么核对？"
+      ],
+      "followUpsEn": [
+        "What would you do if failures only increased for large files?",
+        "How would you reconcile a job that had already imported some records?"
+      ],
+      "sourceIds": [
+        "microsoft-feature-filters"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-keyboard-filter-dialog",
+      "title": "用键盘完成筛选弹窗",
+      "companyType": "跨国公司",
+      "roleFamily": "设计",
+      "position": "用户体验设计师",
+      "format": "情景面试",
+      "module": "无障碍设计",
+      "tier": "核心题",
+      "questionZh": "设计稿里的筛选弹窗需要支持键盘操作。用户按回车打开后，应该如何完成筛选、关闭弹窗并继续浏览？",
+      "questionEn": "Your filter dialog needs to work entirely with a keyboard. Once a user opens it with Enter, how should they apply a filter, close the dialog, and continue browsing?",
+      "assessesZh": "能否设计可预测的焦点顺序、清晰的焦点样式和返回位置，并通过实际操作检查。",
+      "structureZh": [
+        "明确打开后的起始焦点",
+        "规划弹窗内部导航和退出方式",
+        "验证关闭后的焦点与结果反馈"
+      ],
+      "sampleAnswerEn": "I'd put focus on the first useful control when the dialog opens and keep the tab order within it while it's open. Users could apply the filters with the keyboard or press Escape to close it. After either action, I'd return focus to the button that opened it and make sure any updated result count can be announced.",
+      "sampleAnswerZh": "打开后我会把焦点移到第一个可用控件，弹窗打开期间焦点按顺序在其内部移动。用户可用键盘应用筛选，也可按 Esc 关闭。两种操作结束后都将焦点还给原来的按钮，并让辅助技术能播报更新后的结果数量。",
+      "shortAnswerEn": "I'd set a clear starting focus, support keyboard exit, and return focus to the opening button.",
+      "advancedAnswerEn": "I'd document the focus path for opening, applying, and canceling. I'd keep focus indicators visible, ensure background controls can't steal focus, and test with keyboard-only use and a screen reader. If applying a filter fails, I'd keep the dialog open and make the error associated with the relevant control.",
+      "commonMistakesZh": [
+        "只检查按 Tab 是否能移动",
+        "弹窗一关就把焦点移到页面开头"
+      ],
+      "followUpsZh": [
+        "应用筛选出错时，你希望焦点停在哪里？",
+        "怎样测试弹窗标题对读屏用户是否清楚？"
+      ],
+      "followUpsEn": [
+        "Where should focus go when applying a filter fails?",
+        "How would you test whether the dialog title is clear to a screen-reader user?"
+      ],
+      "sourceIds": [
+        "w3c-wai-design"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-recurrence-daylight",
+      "title": "验证跨时区的重复会议",
+      "companyType": "国际远程企业",
+      "roleFamily": "技术",
+      "position": "测试工程师",
+      "format": "案例面试",
+      "module": "测试设计",
+      "tier": "延伸题",
+      "questionZh": "日历新增每周重复会议功能，主办人与参会者分处不同时区，其中一个地区即将切换夏令时。你会如何设计测试？",
+      "questionEn": "A calendar tool adds weekly recurring meetings. The host and guests are in different time zones, and one region is about to switch to daylight saving time. How would you test it?",
+      "assessesZh": "能否先确定重复事件的时区语义，再覆盖特殊日期、编辑行为和不同端的展示。",
+      "structureZh": [
+        "确认按主办人当地时间还是固定时刻重复",
+        "挑选切换日前后的样本",
+        "核对邀请、修改和参会端的一致性"
+      ],
+      "sampleAnswerEn": "I'd confirm whether the meeting should stay at the same local time for the host. I'd create a series that crosses the clock change and check the host's view, the guest's view, and the invitation. I'd also test moving just one meeting and moving every future meeting.",
+      "sampleAnswerZh": "我会先确认会议是否应保持在主办人的同一当地时间。我会创建一组跨越换钟日期的重复会议，核对主办人界面、参会者界面和邀请通知。我也会测试只更改单次会议，以及更改之后全部会议的情况。",
+      "shortAnswerEn": "I'd agree on the recurrence rule and test both views across the clock change, including changes to one occurrence.",
+      "advancedAnswerEn": "I'd cover a host region that changes clocks and a guest region that doesn't. I'd include a time that repeats or disappears on the transition day and verify the expected behavior with the product team. I'd compare calendar views, invitations, and reminders, then add a regression case for edits to the series.",
+      "commonMistakesZh": [
+        "仅用相同时区的账号测试",
+        "没有定义预期就把显示有差异判为错误"
+      ],
+      "followUpsZh": [
+        "某个当地时间当天不存在时，你会怎样定义预期？",
+        "只取消一次会议后，下一次会议还需要检查什么？"
+      ],
+      "followUpsEn": [
+        "How would you define the expected behavior when a local time doesn't exist that day?",
+        "What would you check for the next occurrence after canceling one meeting?"
+      ],
+      "sourceIds": [
+        "google-calendar-events"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-workspace-randomization",
+      "title": "为共享工作区设计对照试验",
+      "companyType": "国际远程企业",
+      "roleFamily": "数据",
+      "position": "实验分析师",
+      "format": "案例面试",
+      "module": "实验设计",
+      "tier": "延伸题",
+      "questionZh": "协作功能会改变同一工作区所有成员看到的内容。用个人账号作为 A/B 分组单位会有什么问题？你怎样设计试验？",
+      "questionEn": "A collaboration feature changes what everyone in a shared workspace sees. What could go wrong if you assign variants by individual account, and how would you design the test?",
+      "assessesZh": "能否识别同组用户之间的干扰，选择合理的分组单位，并考虑样本量和跨工作区参与。",
+      "structureZh": [
+        "核对功能影响边界与主要指标",
+        "按工作区分组并评估试验能力",
+        "检查跨空间用户和分组失衡"
+      ],
+      "sampleAnswerEn": "I'd assign the variant at the workspace level so team members see the same experience. I'd agree on a primary outcome, then estimate how many workspaces we'd need given their different sizes. I'd also check how many members belong to more than one workspace before we start.",
+      "sampleAnswerZh": "我会按工作区分配版本，让同一团队成员看到一致的体验。我会先约定主要结果指标，再根据工作区规模差异估算需要多少工作区。开始前，我也会检查有多少成员加入了多个工作区。",
+      "shortAnswerEn": "I'd randomize by workspace and account for workspace size and cross-workspace membership in the design.",
+      "advancedAnswerEn": "I'd identify the smallest group within which one person's exposure can affect another's. If that's the workspace, I'd assign variants at that level, define a workspace-level or appropriately adjusted analysis, and use baseline variability to estimate the sample we need. With too few independent workspaces, I'd narrow the decision to a limited pilot.",
+      "commonMistakesZh": [
+        "按个人分组后忽略成员之间的影响",
+        "把一个大客户的许多账号当成独立试验单位"
+      ],
+      "followUpsZh": [
+        "如果用户同时加入对照组和试验组的工作区，你会怎样判断干扰是否严重？",
+        "工作区数量太少时，你怎么向产品团队解释能得到什么结论？"
+      ],
+      "followUpsEn": [
+        "How would you assess interference when someone belongs to both a treatment and a control workspace?",
+        "What conclusions would you share with product if you had too few workspaces?"
+      ],
+      "sourceIds": [
+        "microsoft-experiment-design"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-self-service-outcome",
+      "title": "判断自助导出的业务效果",
+      "companyType": "跨国公司",
+      "roleFamily": "数据",
+      "position": "产品分析师",
+      "format": "案例面试",
+      "module": "指标设计",
+      "tier": "核心题",
+      "questionZh": "自助导出上线后，导出点击量上升。团队想知道它是否让客户更快拿到可用文件，并减少了人工支持。你会怎样衡量？",
+      "questionEn": "Clicks on a new self-service export have increased. The team wants to know whether customers get usable files faster and need less help. How would you measure that?",
+      "assessesZh": "能否把界面操作与用户结果区分开，将过程、完成质量和客服成本联起来。",
+      "structureZh": [
+        "确定起点、成功条件和时间窗",
+        "为完成质量和人工支持加指标",
+        "分客户类型对比并核对其他变化"
+      ],
+      "sampleAnswerEn": "I'd measure the share of eligible requests that produce a usable file, and the time from the first request to successful download. I'd also look at export-related support contacts per active account. I'd compare similar account groups and check whether any other support changes happened at the same time.",
+      "sampleAnswerZh": "我会统计符合条件的请求中有多少生成可用文件，并测量从首次请求到成功下载的时间。我也会观察每个活跃账号的导出相关客服咨询量。我会比较相近的账号群体，并核对同期客服流程是否有其他变化。",
+      "shortAnswerEn": "I'd track usable downloads, time to completion, and export-related contacts per active account.",
+      "advancedAnswerEn": "I'd map the path from export intent through file creation and download, and add a sample check for whether the file meets the user's need. I'd report completion time for successful journeys alongside failure and abandonment rates. If rollout was staggered, I'd compare comparable cohorts over the same window.",
+      "commonMistakesZh": [
+        "用点击量直接代替完成量",
+        "只看成功用户耗时，遗漏了放弃的人"
+      ],
+      "followUpsZh": [
+        "如何发现用户拿到文件后依然不能使用？",
+        "如果咨询减少但失败率增加，你会如何解读？"
+      ],
+      "followUpsEn": [
+        "How would you tell whether users received files they still couldn't use?",
+        "How would you interpret fewer support contacts alongside a higher failure rate?"
+      ],
+      "sourceIds": [
+        "gov-performance"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-dashboard-stale",
+      "title": "向业务解释周报数据延迟",
+      "companyType": "外企中国区",
+      "roleFamily": "数据",
+      "position": "数据工程师",
+      "format": "情景面试",
+      "module": "数据质量",
+      "tier": "核心题",
+      "questionZh": "晨会前发现周报看板显示昨天的日期，但上游数据任务只完成了部分地区。你怎样处置看板，并建立长期预防？",
+      "questionEn": "Before a morning meeting, you find that the dashboard displays yesterday's date, but the upstream job completed for only some regions. What do you do now, and how do you prevent a repeat?",
+      "assessesZh": "能否区分界面日期与数据完整性，先阻止误读，再建立可观察的校验和发布条件。",
+      "structureZh": [
+        "确认缺失范围与受影响指标",
+        "标注部分数据并通知使用方",
+        "用分区完成信号校验发布"
+      ],
+      "sampleAnswerEn": "I'd check which regions are missing and flag the affected figures before the meeting. For an all-region comparison, I'd point readers to the last complete snapshot. After restoring the missing data, I'd make the dashboard show coverage and publish a new snapshot only when the expected regions are ready.",
+      "sampleAnswerZh": "我会在会议前核对缺失地区，并标记受影响的数字。涉及全地区比较时，我会引导使用者看上一版完整快照。补齐数据后，我会让看板显示覆盖范围，并在预期地区数据齐全后再发布新快照。",
+      "shortAnswerEn": "I'd flag the partial dashboard, use the last complete snapshot for comparisons, and add a completeness check before publication.",
+      "advancedAnswerEn": "I'd distinguish when the dashboard refreshed from the latest date covered by the source data. I'd put a visible status and a link to the last complete snapshot on the dashboard. I'd check expected regions and normal arrival windows at publication so a successful job with missing partitions still raises an alert.",
+      "commonMistakesZh": [
+        "为了不影响会议而继续展示合计",
+        "把任务成功当作数据齐全"
+      ],
+      "followUpsZh": [
+        "如果某地区本来就是零交易，你怎样和数据缺失区分？",
+        "数据补齐后如何让已看周报的人知道数字变了？"
+      ],
+      "followUpsEn": [
+        "How would you distinguish a region with zero transactions from one with missing data?",
+        "How would you tell people who already read the report that the figures changed?"
+      ],
+      "sourceIds": [
+        "gov-performance"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-sensitive-field-scope",
+      "title": "缩小跨地区报表的数据范围",
+      "companyType": "跨国公司",
+      "roleFamily": "数据",
+      "position": "数据产品经理",
+      "format": "情景面试",
+      "module": "信息使用与协作",
+      "tier": "延伸题",
+      "questionZh": "两个地区的团队想把客户级明细合并到全球看板，但评审时还没有人为字段用途和访问范围负责。你怎样推进？",
+      "questionEn": "Two regional teams want to combine customer-level records in a global dashboard, but nobody owns the purpose or access scope for the fields. How would you move the work forward?",
+      "assessesZh": "能否从具体业务决策出发，明确数据负责人和评审人员，在授权范围内使用必要的信息。",
+      "structureZh": [
+        "说清看板支持什么决策",
+        "列出字段、用途和需要访问的人",
+        "优先用汇总展示并请负责人确认规则"
+      ],
+      "sampleAnswerEn": "I'd ask which decisions actually require customer-level information. I'd start with regional totals for the global dashboard and keep detailed checks within each team's approved workspace. Before sharing more, I'd ask the data owners and the internal review team to confirm the fields, audience, and access conditions.",
+      "sampleAnswerZh": "我会先问清哪些决策确实需要客户级信息。全球看板先展示各地区的汇总数字，具体明细的核查留在各团队已获准的工作区。在扩大共享范围前，我会请数据负责人和内部评审团队确认字段、受众和访问条件。",
+      "shortAnswerEn": "I'd start with aggregated figures and ask the data owners to approve any essential sharing of detailed records.",
+      "advancedAnswerEn": "I'd document the audience, decision, and minimum detail that makes the report useful. I'd prototype with synthetic rows and make ownership explicit for any detailed view. If a regional issue still needs investigation, I'd propose a controlled request to the owning team before adding wider access.",
+      "commonMistakesZh": [
+        "为尽快上线先共享原始明细",
+        "用一句“数据已匿名”代替字段与权限评审"
+      ],
+      "followUpsZh": [
+        "如果确实要跨地区核对同一客户，你会先澄清哪些问题？",
+        "在只有汇总数据时，怎样设计异常下钻的工作流？"
+      ],
+      "followUpsEn": [
+        "What would you clarify if teams actually needed to reconcile the same customer across regions?",
+        "How would you design a workflow for investigating anomalies when only aggregate data is available?"
+      ],
+      "sourceIds": [
+        "ico-minimisation"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-model-language-misses",
+      "title": "发现工单模型对小语种的遗漏",
+      "companyType": "海外企业",
+      "roleFamily": "技术",
+      "position": "机器学习工程师",
+      "format": "案例面试",
+      "module": "模型评估",
+      "tier": "延伸题",
+      "questionZh": "工单分流模型总体准确率较高，但小语种团队说不少紧急工单被放到了普通队列。你会怎样核实和缓解？",
+      "questionEn": "A ticket-routing model has good overall accuracy, but teams supporting less common languages say urgent tickets often end up in the standard queue. How would you investigate and mitigate that?",
+      "assessesZh": "能否针对高代价的错分检查分组表现，区分标签和模型问题，并为不确定情况设计人工复核。",
+      "structureZh": [
+        "抽样复核紧急标签及语言分组",
+        "按语言衡量紧急工单漏分",
+        "为高风险或低置信样本提供人工转接"
+      ],
+      "sampleAnswerEn": "I'd review a sample with each language team and measure how often urgent tickets are missed by language. I'd check whether the training labels use the same definition of urgent. While we investigate, I'd route low-confidence cases in the affected queues to a human reviewer and track the resulting wait time.",
+      "sampleAnswerZh": "我会与各语言团队一起复核样本，并按语言衡量紧急工单的漏分比例。我会检查训练标签对“紧急”的定义是否一致。调查期间，我会把受影响队列里的低置信样本交给人工复核，并跟踪等待时间。",
+      "shortAnswerEn": "I'd review urgent-ticket misses by language and add human review for uncertain cases in the affected queues.",
+      "advancedAnswerEn": "I'd start with reviewed examples from the affected languages and report both sample sizes and urgent-ticket recall. I'd compare the model's misses with disagreement among reviewers to see where the labels need work. Any temporary routing change would have an owner, a review date, and a measure of the extra review workload.",
+      "commonMistakesZh": [
+        "只报总体准确率",
+        "直接调低所有队列的阈值，忽略人工处理能力"
+      ],
+      "followUpsZh": [
+        "如果某语种的样本极少，你会如何报告不确定性？",
+        "如何判断人工复核机制什么时候可以缩小？"
+      ],
+      "followUpsEn": [
+        "How would you report uncertainty for a language with very few examples?",
+        "When would you be comfortable scaling back human review?"
+      ],
+      "sourceIds": [
+        "google-ml-fairness"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-join-row-grain",
+      "title": "查清客户报表重复计数",
+      "companyType": "外企中国区",
+      "roleFamily": "数据",
+      "position": "商业智能分析师",
+      "format": "案例面试",
+      "module": "数据质量",
+      "tier": "核心题",
+      "questionZh": "在客户表里每个公司只有一行，但加入联系人和发票信息后，按公司汇总的总金额突然变高。你怎样定位和修复？",
+      "questionEn": "The customer table has one row per company, but totals increase after you join contact and invoice data. How would you find and fix the cause?",
+      "assessesZh": "能否识别不同数据表的记录粒度，并用对账检查证实一对多连接造成的放大。",
+      "structureZh": [
+        "记录各表的键及粒度",
+        "用样本比较连接前后的行数",
+        "分开汇总后再连接并做对账"
+      ],
+      "sampleAnswerEn": "I'd pick a company with two contacts and a few invoices and trace the joined rows. If each invoice is repeated once per contact, I'd sum the invoices by company before joining, and summarize the contact information separately. Then I'd reconcile the company totals with the original invoice table.",
+      "sampleAnswerZh": "我会挑一家有两个联系人和几张发票的公司，追查连接后的行。如果每张发票都按联系人重复，我会先按公司汇总发票，再进行连接，联系人信息则单独汇总。之后我会与原始发票表核对公司金额总计。",
+      "shortAnswerEn": "I'd check the grain of each table, aggregate invoices before joining, and reconcile the totals against the source.",
+      "advancedAnswerEn": "I'd trace a representative company from source to report and check key uniqueness at each step. I'd keep a company-level data set for totals and a separate contact-level view for contact analysis. I'd add a test comparing the sum of eligible invoices with the new report before replacing the existing view.",
+      "commonMistakesZh": [
+        "直接对金额列加去重求和，错删同金额发票",
+        "仅看公司行数而不核对明细金额"
+      ],
+      "followUpsZh": [
+        "如果发票行确实可以分配给多个联系人，你怎样定义汇总规则？",
+        "你会选择什么例子做回归验证？"
+      ],
+      "followUpsEn": [
+        "What aggregation rule would you use if an invoice could actually be allocated to several contacts?",
+        "What example would you use as a regression test?"
+      ],
+      "sourceIds": [
+        "postgres-joins"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-integration-roadmap",
+      "title": "给季度集成需求排优先级",
+      "companyType": "跨国公司",
+      "roleFamily": "产品",
+      "position": "B2B 产品经理",
+      "format": "案例面试",
+      "module": "产品决策",
+      "tier": "核心题",
+      "questionZh": "三家大客户分别要求不同的系统集成，但是团队这个季度只能做一个。你会怎样做决策并向其他客户沟通？",
+      "questionEn": "Three large customers want different integrations, and your team can only build one this quarter. How would you decide and communicate with the others?",
+      "assessesZh": "能否比较可复用价值、需求紧迫度和维持成本，并给延期请求留下可执行的后续。",
+      "structureZh": [
+        "弄清客户要完成的任务和期限",
+        "按影响、复用和维护成本比较",
+        "给客户解释决定和下一次评估时间"
+      ],
+      "sampleAnswerEn": "I'd ask each customer which workflow is blocked and what happens if we wait. I'd compare how many customers share that need, how much support the integration would take, and whether an existing workaround can help. I'd explain the trade-off to each customer and give them a date for our next review.",
+      "sampleAnswerZh": "我会问每家客户什么工作被阻断，以及延期会带来什么后果。我会比较有多少客户有同样的需求、集成需要多少维护，以及现有替代办法能否缓解。我会向每家客户解释取舍，并说明下一次评估的日期。",
+      "shortAnswerEn": "I'd compare the blocked workflows, potential reuse, and ongoing maintenance, then give each customer a clear update.",
+      "advancedAnswerEn": "I'd separate signed commitments from requests and validate the underlying workflow with each account team. I'd compare building a single integration with building a reusable connector if the latter can solve enough of the same problem. I'd document the decision, its assumptions, and what would make us revisit it.",
+      "commonMistakesZh": [
+        "只看客户体量",
+        "在工程评估之前答应交付日期"
+      ],
+      "followUpsZh": [
+        "如果最大客户明确表示续约取决于该集成，你会更新哪些信息？",
+        "什么时候一个临时方案会比长期开发更合适？"
+      ],
+      "followUpsEn": [
+        "What information would you revisit if the largest customer tied renewal to its integration?",
+        "When would a workaround be better than building the integration now?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-research-missing-segment",
+      "title": "补齐没出现在访谈里的用户",
+      "companyType": "海外企业",
+      "roleFamily": "产品",
+      "position": "用户研究员",
+      "format": "案例面试",
+      "module": "用户研究",
+      "tier": "核心题",
+      "questionZh": "团队访谈了八位热心客户，他们都支持一个新功能。使用频率低的客户没有参加。你会怎么回顾这次研究并设计下一轮？",
+      "questionEn": "Eight engaged customers liked an idea in interviews, but infrequent users didn't take part. How would you interpret what you heard and plan the next round?",
+      "assessesZh": "能否说明样本可以支持什么、不能支持什么，并招募缺失人群验证对决策最关键的问题。",
+      "structureZh": [
+        "明确现有样本与发现适用范围",
+        "找出未覆盖人群及招募方式",
+        "用同一核心任务比较实际行为"
+      ],
+      "sampleAnswerEn": "I'd treat the interviews as evidence about engaged customers and note the gap in our sample. For the next round, I'd invite people who rarely use the service, including people who recently tried it and stopped. I'd give both groups the same task and observe where the proposed feature helps or gets in their way.",
+      "sampleAnswerZh": "我会把这些访谈视为活跃客户的反馈，并说明样本缺口。下一轮我会邀请低频用户，包括近期尝试后不再使用的人。我会让两组完成同一个任务，观察这个功能在哪里帮助他们，又在哪里造成阻碍。",
+      "shortAnswerEn": "I'd report the sample gap and run the next round with infrequent users doing the same realistic task.",
+      "advancedAnswerEn": "I'd describe the original interviews as useful for hypotheses, then define which uncertainty matters to the launch decision. I'd recruit across usage patterns and accessibility needs, use neutral tasks, and compare observed behavior with what participants said they wanted. I'd keep any remaining gaps visible in the report.",
+      "commonMistakesZh": [
+        "直接说“所有客户都需要”",
+        "只用“你喜欢吗”来问低频用户"
+      ],
+      "followUpsZh": [
+        "哪些发现会让你建议修改功能设计？",
+        "如果低频用户招募很难，你会用什么辅助证据？"
+      ],
+      "followUpsEn": [
+        "What findings would make you suggest a design change?",
+        "What other evidence would you look for if infrequent users were hard to recruit?"
+      ],
+      "sourceIds": [
+        "gov-user-research"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-feature-retirement",
+      "title": "让旧版产品功能有序下线",
+      "companyType": "跨国公司",
+      "roleFamily": "产品",
+      "position": "平台产品经理",
+      "format": "情景面试",
+      "module": "产品生命周期",
+      "tier": "延伸题",
+      "questionZh": "一项旧功能维护成本很高，使用它的账号很少，但其中有团队每月依赖它完成一次重要交付。你怎样判断何时下线？",
+      "questionEn": "A legacy feature is expensive to maintain. Few accounts use it, but some depend on it to complete an important monthly task. How would you decide when to retire it?",
+      "assessesZh": "能否识别低频但高价值的工作，以迁移准备程度和关键场景验证制定下线条件。",
+      "structureZh": [
+        "核实名单、频率和依赖场景",
+        "验证替代流程和数据迁移",
+        "通知并分批切换，保留应对窗口"
+      ],
+      "sampleAnswerEn": "I'd review usage over several months and talk to the teams still using it so we understand the deadlines it supports. I'd test the replacement on their real workflow and give them time to complete at least one cycle. I'd set a retirement date once we have a reliable migration path and know who still needs help.",
+      "sampleAnswerZh": "我会回顾几个月的使用情况，并与仍在使用的团队沟通，弄清这个功能支撑哪些期限。我会用他们的真实工作来测试替代方案，并留出至少一个工作周期。我会在有可靠迁移方案、知道哪些用户仍需帮助之后再确定下线日期。",
+      "shortAnswerEn": "I'd identify monthly dependencies, test the replacement with those teams, and set the date after a successful transition cycle.",
+      "advancedAnswerEn": "I'd define the cutover criteria with support and engineering before sending notices. I'd identify affected accounts, verify that they can move their history if needed, and track whether each can complete the replacement workflow. I'd plan a short exception window for a specific blocked task with a named owner and expiry.",
+      "commonMistakesZh": [
+        "用最近一周的活跃度决定下线",
+        "只发一封通知就认为迁移完成"
+      ],
+      "followUpsZh": [
+        "如果替代方案暂时缺少一个关键导出能力，你会怎么处理？",
+        "如何确认有多少客户已成功迁移？"
+      ],
+      "followUpsEn": [
+        "What would you do if the replacement lacked a critical export feature?",
+        "How would you confirm how many customers had moved successfully?"
+      ],
+      "sourceIds": [
+        "gov-performance"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-bundle-prototype",
+      "title": "验证新套餐能否匹配使用需求",
+      "companyType": "海外企业",
+      "roleFamily": "产品",
+      "position": "商业化产品经理",
+      "format": "案例面试",
+      "module": "需求验证",
+      "tier": "延伸题",
+      "questionZh": "团队想把两个能力打包，但客户使用它们的频率和付费决策人不同。你怎样先验证套餐概念？",
+      "questionEn": "Your team wants to bundle two capabilities, but customers use them at different frequencies and different people approve purchases. How would you test the bundle concept first?",
+      "assessesZh": "能否区分实际使用者和预算决策者，并用清楚的方案原型探查价值理解。",
+      "structureZh": [
+        "比较两项能力的共同任务与使用频率",
+        "分别访谈使用者和决策者",
+        "验证套餐理解和偏好再评估试点"
+      ],
+      "sampleAnswerEn": "I'd talk to both users and buyers and ask what they do today, who approves the purchase, and when both capabilities are needed together. I'd show a plain-language mock-up of the bundle and the separate options. I'd ask people to explain what they'd choose and why, then note where the options were confusing.",
+      "sampleAnswerZh": "我会和实际使用者、采购决策者分别沟通，了解他们当前的工作方式、谁批准采购，以及两项能力何时会一起使用。我会展示用简单语言说明的套餐原型和单项选项，请他们说明会选择什么和为什么，并记录哪里容易误解。",
+      "shortAnswerEn": "I'd interview users and buyers separately, then test whether they understand and value a bundle compared with separate options.",
+      "advancedAnswerEn": "I'd start with a clear hypothesis about which customer segment does one job that needs both capabilities. I'd use comparable, plainly worded prototypes and ask participants to choose for a specific situation. If buyers like the concept but users rarely need both capabilities, I'd check the usage evidence before proposing a pilot.",
+      "commonMistakesZh": [
+        "只问“这个套餐划算吗”",
+        "把访谈兴趣当作确定购买意愿"
+      ],
+      "followUpsZh": [
+        "如果两类客户对同一个套餐理解不同，你会怎么改实验？",
+        "哪些信号会让你放弃打包方案？"
+      ],
+      "followUpsEn": [
+        "How would you change the test if two segments understood the same bundle differently?",
+        "What signals would make you drop the bundle idea?"
+      ],
+      "sourceIds": [
+        "gov-user-research"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-dependency-owner",
+      "title": "在跨团队版本中明确集成责任",
+      "companyType": "外企中国区",
+      "roleFamily": "项目管理",
+      "position": "技术项目经理",
+      "format": "情景面试",
+      "module": "项目推进",
+      "tier": "核心题",
+      "questionZh": "设计、工程和外部团队各有交付日期，却没人负责端到端的集成演练。距离上线只剩两周，你会怎么推进？",
+      "questionEn": "Design, engineering, and an external team each have a delivery date, but nobody owns the end-to-end integration rehearsal. Launch is two weeks away. What would you do?",
+      "assessesZh": "能否识别端到端交付的关键依赖，并为验收、风险反馈和决策设置清晰责任。",
+      "structureZh": [
+        "画出关键依赖与最迟完成时间",
+        "确认集成演练负责人和验收条件",
+        "明确降级与延期的触发条件"
+      ],
+      "sampleAnswerEn": "I'd map the dependencies and ask the teams to agree on one owner for the rehearsal. I'd schedule the rehearsal before the final launch decision and define a few tests that prove the whole flow works. I'd also agree on what can be postponed if a dependency slips.",
+      "sampleAnswerZh": "我会梳理关键依赖，并请团队共同确定一位集成演练负责人。我会把演练安排在最终上线决策之前，并明确几项能证明全流程可用的测试。我也会事先约定，如果某项依赖延期，哪些内容可以推迟。",
+      "shortAnswerEn": "I'd assign one rehearsal owner, test the critical path early, and agree on a fallback before launch.",
+      "advancedAnswerEn": "I'd ask each team for the latest safe date its dependency can be ready and make those dates visible. I'd name the rehearsal owner, contributors, and launch decision-maker, then run an early test with realistic inputs. If a dependency misses its cutoff, we'd use the agreed reduced scope or change the date.",
+      "commonMistakesZh": [
+        "所有人都写成负责人",
+        "直到上线前才验证全流程"
+      ],
+      "followUpsZh": [
+        "如果外部团队不能提前交付且无法使用测试环境，你会如何验证？",
+        "哪些条件会让你建议缩小上线范围？"
+      ],
+      "followUpsEn": [
+        "How would you validate the flow if the external team couldn't deliver early or use your test environment?",
+        "What conditions would make you recommend reducing launch scope?"
+      ],
+      "sourceIds": [
+        "microsoft-interview-tips"
+      ],
+      "industry": "软件与信息服务",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-locale-unit-display",
+      "title": "修正多地区界面的数量与日期",
+      "companyType": "跨国公司",
+      "roleFamily": "产品",
+      "position": "国际化产品经理",
+      "format": "案例面试",
+      "module": "国际化设计",
+      "tier": "延伸题",
+      "questionZh": "同一份报表服务日本、英国和德国客户。产品准备只替换文字，并沿用一套日期和数字格式。你会提出哪些修改？",
+      "questionEn": "One report serves customers in Japan, the UK, and Germany. The plan is to translate the labels but keep one date and number format. What would you change?",
+      "assessesZh": "能否区分底层数据与显示偏好，明确地区、时区和单位，并安排本地化验收。",
+      "structureZh": [
+        "定义数据和默认地区依据",
+        "按地区格式化并明确时区和单位",
+        "用本地区样例验证页面、导出与筛选"
+      ],
+      "sampleAnswerEn": "I'd keep one underlying value and format it for the user's selected locale. I'd label time zones and units where a different interpretation could change a decision. I'd ask reviewers in each market to check examples in the report, its exported file, and any date filters.",
+      "sampleAnswerZh": "我会保留同一份底层数据，并按用户选择的地区设置进行显示。如果理解不同会影响决策，我会明确标出时区和单位。我会请各市场的同事检查报表、导出文件和日期筛选中的实际示例。",
+      "shortAnswerEn": "I'd format display values by locale, label units and time zones, and test both the report and its exports.",
+      "advancedAnswerEn": "I'd agree on the source time zone and storage format with engineering before designing the display. I'd define whether the report follows an individual preference or a shared business calendar, and make that visible. I'd test dates where month and day can be swapped, representative decimals, and round trips through exported files.",
+      "commonMistakesZh": [
+        "只翻译按钮省略数字格式",
+        "把用户界面的时间格式直接当作数据存储格式"
+      ],
+      "followUpsZh": [
+        "当个人偏好和公司的业务时区不同时，你会怎么标示？",
+        "面向程序和人阅读的导出文件是否应采用同一种格式？"
+      ],
+      "followUpsEn": [
+        "What would you show when a user's preference differs from the company's reporting time zone?",
+        "Would machine-readable and human-readable exports use the same format?"
+      ],
+      "sourceIds": [
+        "w3c-i18n-specs"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-seo-search-intent",
+      "title": "为搜索读者区分两篇相似页面",
+      "companyType": "海外企业",
+      "roleFamily": "市场",
+      "position": "搜索内容专员",
+      "format": "案例面试",
+      "module": "内容与搜索",
+      "tier": "核心题",
+      "questionZh": "两篇帮助页面都在同一组搜索词获得展示，点击率却很低。一篇面向评估产品的新访客，另一篇是给现有客户的迁移步骤。你会怎么改？",
+      "questionEn": "Two help pages show up for the same searches but have low click-through rates. One is for people evaluating the product, and the other helps existing customers migrate. What would you change?",
+      "assessesZh": "能否根据搜索意图和真实内容调整页面结构与链接，并拆开衡量不同读者的成功。",
+      "structureZh": [
+        "按查询和页面核实展示与点击",
+        "区分两篇内容的读者和目的",
+        "改标题与链接，并对比上线后的指标"
+      ],
+      "sampleAnswerEn": "I'd look at which searches trigger each page and whether readers land on the one they need. I'd give each page a title and introduction that clearly match its purpose, then add links between them at points where readers commonly switch tasks. I'd monitor clicks and on-page outcomes for each audience separately.",
+      "sampleAnswerZh": "我会查看哪些搜索词带来各个页面的展示，以及读者是否进到了需要的页面。我会让每篇页面的标题和开头清楚对应它的用途，并在人们经常转换任务的位置加入相互链接。我会分别观察两类读者的点击和进页后的结果。",
+      "shortAnswerEn": "I'd clarify which page serves which need, improve the titles and links, then measure how the two pages perform separately.",
+      "advancedAnswerEn": "I'd check whether the overlap is genuinely confusing readers, using query intent and a sample of user journeys. If both pages solve different needs, I'd preserve both and differentiate them. If large sections are duplicative, I'd keep one authoritative explanation and link to it from the other page.",
+      "commonMistakesZh": [
+        "为提高点击滥用夸张标题",
+        "只凭搜索词重叠就删除已有客户文档"
+      ],
+      "followUpsZh": [
+        "如果标题调整后点击更多，但迁移完成率下降，你怎么看？",
+        "哪些情况适合把两页合并？"
+      ],
+      "followUpsEn": [
+        "How would you read an increase in clicks alongside a drop in completed migrations?",
+        "When would it make sense to merge the two pages?"
+      ],
+      "sourceIds": [
+        "google-seo-guide"
+      ],
+      "industry": "广告与营销",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-paid-lead-quality",
+      "title": "核查便宜线索是否有业务价值",
+      "companyType": "外企中国区",
+      "roleFamily": "市场",
+      "position": "效果营销经理",
+      "format": "案例面试",
+      "module": "营销归因",
+      "tier": "核心题",
+      "questionZh": "某渠道把线索成本降了一半，但销售团队认为这些线索很少进入有效商机。你怎样判断是否继续投放？",
+      "questionEn": "One channel cut cost per lead in half, but sales says very few of those leads turn into viable opportunities. How would you decide whether to keep spending?",
+      "assessesZh": "能否区分表单转化与后续商机质量，处理来源缺失和成交周期影响，并提出可验证的预算动作。",
+      "structureZh": [
+        "与销售确认合格标准和数据关联",
+        "按同一成熟周期比较漏斗质量",
+        "设定下一轮小规模投放与判定条件"
+      ],
+      "sampleAnswerEn": "I'd agree with sales on what counts as a qualified opportunity and check whether leads can be reliably linked to each channel. I'd compare cohorts old enough to have passed through qualification, using cost per qualified opportunity as well as lead volume. If the numbers are still uncertain, I'd keep a small budget while we fix the tracking.",
+      "sampleAnswerZh": "我会与销售统一有效商机的标准，并检查线索是否能可靠地关联到投放渠道。我会只对比已过足够资格评估时间的各批线索，同时看每个有效商机的成本和线索总量。如果数字仍不确定，我会保留小额预算并修正追踪。",
+      "shortAnswerEn": "I'd compare cost per qualified opportunity for mature lead cohorts before changing the budget.",
+      "advancedAnswerEn": "I'd check for duplicate leads, missing attribution, and differences in how fast sales teams follow up. Then I'd report each channel's qualified rate and cost using comparable windows. I'd agree on a limited spend test with a stop condition and use only the data flows approved for that campaign.",
+      "commonMistakesZh": [
+        "将新产生的线索与已跟进几个月的线索直接比较",
+        "为了填补来源缺失直接把客户数据上传"
+      ],
+      "followUpsZh": [
+        "如果近一半线索没有来源信息，你会如何展示结果？",
+        "销售跟进更慢时，你会怎样判断是渠道问题还是流程问题？"
+      ],
+      "followUpsEn": [
+        "How would you present the results if nearly half the leads had no source information?",
+        "If sales follows up more slowly, how would you separate a channel issue from a process issue?"
+      ],
+      "sourceIds": [
+        "google-ads-offline"
+      ],
+      "industry": "广告与营销",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-proof-before-claim",
+      "title": "改写缺少证据的营销承诺",
+      "companyType": "跨国公司",
+      "roleFamily": "市场",
+      "position": "产品营销经理",
+      "format": "情景面试",
+      "module": "价值表达",
+      "tier": "核心题",
+      "questionZh": "产品简报要求写“每位客户都能在 24 小时内完成上线”，团队仅有一家客户的上线记录。你怎样改写并处理证据缺口？",
+      "questionEn": "A product brief asks you to write that every customer can go live within 24 hours, but you have timing data from only one customer. How would you revise the claim and address the evidence gap?",
+      "assessesZh": "能否缩小承诺到可以核实的范围，并明确示例条件和如何补充证据。",
+      "structureZh": [
+        "识别承诺覆盖范围与已有记录之间的差距",
+        "用已确认的功能或有限案例表达价值",
+        "约定补充数据并复审"
+      ],
+      "sampleAnswerEn": "I'd remove the blanket timing claim and describe what the setup flow actually covers. If we have approval to use the example, I'd say that one customer went live within 24 hours and explain the conditions that made it possible. I'd collect more examples across different setup sizes before making a broader statement.",
+      "sampleAnswerZh": "我会删除通用的时间承诺，改为说明上线流程实际包含什么。如果获得使用案例的许可，我会说有一家客户在 24 小时内上线，并交代促成这一结果的条件。在作出更广泛的表述前，我会收集不同上线规模的案例。",
+      "shortAnswerEn": "I'd use a verified description of setup and keep any approved example clearly tied to that one customer.",
+      "advancedAnswerEn": "I'd identify what readers would reasonably infer from the headline and remove any promise the evidence can't support. I'd work with the implementation team to define when the clock starts, what counts as live, and which prerequisites to disclose. Until we have comparable data, the page would focus on the setup steps customers can actually expect.",
+      "commonMistakesZh": [
+        "把单个案例改成笼统的典型情况",
+        "保留夸张标题，只在脚注解释"
+      ],
+      "followUpsZh": [
+        "如果已获批的案例只适用于简化流程，你会如何标明？",
+        "以后可以用什么数据支撑上线时间范围？"
+      ],
+      "followUpsEn": [
+        "How would you clarify that the approved example only used a simplified setup?",
+        "What data could support a range of go-live times later?"
+      ],
+      "sourceIds": [
+        "gov-content-writing"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-regional-status-update",
+      "title": "起草跨地区故障首次通报",
+      "companyType": "跨国公司",
+      "roleFamily": "市场",
+      "position": "企业传播专员",
+      "format": "案例面试",
+      "module": "危机沟通",
+      "tier": "延伸题",
+      "questionZh": "一次文件预览故障只影响部分地区，技术团队还没确认恢复时间。你会如何准备第一次对外更新？",
+      "questionEn": "A file-preview outage affects only some regions, and engineering hasn't confirmed a recovery time. How would you prepare the first external update?",
+      "assessesZh": "能否用经确认的信息描述使用者影响，提供可靠的下一次更新时间，并协调各市场发布口径。",
+      "structureZh": [
+        "由事故负责人确认症状与影响范围",
+        "写明已知情况及可用替代方式",
+        "统一更新渠道、时间和翻译"
+      ],
+      "sampleAnswerEn": "I'd confirm which customers are affected and what they'll see. I'd say that file previews are unavailable for some users, give a workaround if engineering has verified it, and tell people when we'll post our next update. I'd use a single status page as the source for regional teams.",
+      "sampleAnswerZh": "我会确认哪些客户受影响，以及他们会看到什么。我会说明部分用户暂时无法预览文件，若工程团队已验证替代方法，我会一起公布，并告知下一次更新的时间。我会指定同一个状态页面作为地区团队的信息来源。",
+      "shortAnswerEn": "I'd communicate the confirmed impact, any verified workaround, and when users can expect the next update.",
+      "advancedAnswerEn": "I'd publish a brief update once the incident lead verifies the customer impact. It would separate confirmed facts from what we're still investigating, and it would commit to an update time we can meet. I'd give regional teams one approved message with a clear timestamp so corrections can reach every channel.",
+      "commonMistakesZh": [
+        "把猜测的恢复时间写成承诺",
+        "在地区渠道分别写可能冲突的结论"
+      ],
+      "followUpsZh": [
+        "如果下次更新时间到了但没有新进展，你会怎么写？",
+        "翻译发生延迟时，如何保证各地区仍可获得已确认信息？"
+      ],
+      "followUpsEn": [
+        "What would you say if there was no new information by the next update time?",
+        "How would you keep confirmed information available if a translation was delayed?"
+      ],
+      "sourceIds": [
+        "atlassian-incident-comms"
+      ],
+      "industry": "软件与信息服务",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-campaign-channel-map",
+      "title": "统一各市场的活动渠道口径",
+      "companyType": "外企中国区",
+      "roleFamily": "市场",
+      "position": "区域营销分析师",
+      "format": "案例面试",
+      "module": "衡量与复盘",
+      "tier": "延伸题",
+      "questionZh": "同一活动在三个市场开展，一个市场把合作伙伴邮件算作自有邮件，另一个把它记为外部推荐。你如何整理跨地区复盘数据？",
+      "questionEn": "The same campaign ran in three markets. One market classified partner emails as owned email; another listed them as referrals. How would you prepare a reliable regional review?",
+      "assessesZh": "能否建立可复查的统一归类，同时保留地方原口径，并说清缺失标签对比较的限制。",
+      "structureZh": [
+        "核对各市场原始渠道定义和活动标记",
+        "建立活动维度映射并保留原值",
+        "把灰区与未知值明示给读者"
+      ],
+      "sampleAnswerEn": "I'd ask each team for their original channel rules and a sample of links or reports. I'd create a shared mapping with a separate category for partner email and preserve the local labels. I'd show any unclassified traffic in the review so readers can see where the comparison is incomplete.",
+      "sampleAnswerZh": "我会请各市场提供原来的渠道分类规则及链接或报告样例。我会建立统一映射，为合作伙伴邮件设置单独的类别，并保留各地原有标签。我会在复盘里展示未分类流量，让读者知道比较存在哪些缺口。",
+      "shortAnswerEn": "I'd standardize the mapping, keep the original values, and show which records can't be confidently assigned.",
+      "advancedAnswerEn": "I'd create a mapping table that records each local label, its evidence, and the shared channel we agreed on. I'd check totals before and after mapping and avoid assigning unclear traffic without a rule. For the next campaign, I'd publish shared naming and validate tagged links before any emails go out.",
+      "commonMistakesZh": [
+        "静默重写原始数据",
+        "把未知流量都分给最大的渠道"
+      ],
+      "followUpsZh": [
+        "一个地区缺少活动标签时，你有哪些补救选项？",
+        "如何让下一轮活动发出前就发现标记不一致？"
+      ],
+      "followUpsEn": [
+        "What options do you have if one market is missing campaign tags?",
+        "How would you catch inconsistent tagging before the next campaign launches?"
+      ],
+      "sourceIds": [
+        "google-analytics-campaign"
+      ],
+      "industry": "广告与营销",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-resolve-date-by-email",
+      "title": "写邮件确认两处不一致的截止日",
+      "companyType": "外企中国区",
+      "roleFamily": "项目管理",
+      "position": "项目协调员",
+      "format": "书面英文练习",
+      "module": "英文邮件",
+      "tier": "核心题",
+      "questionZh": "项目群消息说周五提交，日程邀请却写周四。请写一封简短英文邮件确认正式截止日期、时区和暂时如何安排。",
+      "questionEn": "A project message says submissions are due Friday, but the calendar invitation says Thursday. Write a short email to confirm the deadline, time zone, and what the team should plan for meanwhile.",
+      "assessesZh": "能否在邮件中清楚并中立地说明差异、提出明确问题，并给团队临时行动依据。",
+      "structureZh": [
+        "引用两处文本的差异",
+        "请有权限的人确认日期和时区",
+        "说明临时执行安排并承诺更新共享信息"
+      ],
+      "sampleAnswerEn": "Hi Dana, the project message says Friday, but the calendar invitation shows Thursday. Could you confirm the final submission date, time, and time zone? We'll plan around the earlier deadline until we hear back. Once you've confirmed it, I'll update the shared schedule. Thanks!",
+      "sampleAnswerZh": "Dana，你好。项目群消息写的是周五，但日程邀请显示周四。可以请你确认最终提交日期、时间和时区吗？在收到回复前，我们会先按较早的期限安排。确认后我会更新共享日程。谢谢！",
+      "shortAnswerEn": "The two channels show different deadlines. Could you confirm the official date, time, and time zone?",
+      "advancedAnswerEn": "Hi Dana, I'm updating the submission schedule and noticed the project message and calendar invitation show different dates. Could you confirm the exact deadline, including the time zone, before today's planning meeting? We'll use the earlier date for planning until you confirm, and I'll update the shared record as soon as I have your reply.",
+      "commonMistakesZh": [
+        "用责备语气问谁写错了",
+        "收到回复后没有更新共享日程"
+      ],
+      "followUpsZh": [
+        "如果负责人还没回复而同事要对客户承诺日期，你会怎么写？",
+        "怎样在邮件主题里明确体现要对方做什么？"
+      ],
+      "followUpsEn": [
+        "What would you write if the owner hadn't replied and a colleague needed to give a client a date?",
+        "What subject line would make the request clear?"
+      ],
+      "sourceIds": [
+        "british-council-email-request",
+        "w3c-i18n-specs"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-say-no-to-scope",
+      "title": "用英文讨论当周新增需求的取舍",
+      "companyType": "国际远程企业",
+      "roleFamily": "项目管理",
+      "position": "交付经理",
+      "format": "英文面试",
+      "module": "职场英语",
+      "tier": "核心题",
+      "questionZh": "会上有人提出本周加一个新功能，而团队已经承诺交付另一项改动。请用英文回应，并给出可以继续决策的选项。",
+      "questionEn": "In a meeting, someone asks to add a feature this week, but your team has already committed to another change. Respond in English and offer options that help the group decide.",
+      "assessesZh": "能否先承认对方的目标，再说清资源冲突、影响和可比较的方案。",
+      "structureZh": [
+        "询问新增的目标和紧迫性",
+        "指出资源约束和既有承诺",
+        "给出两项取舍并邀请决定"
+      ],
+      "sampleAnswerEn": "I can see why that would help. With the time we have this week, adding it would push back the reporting change we've already committed to. We could keep this week's plan and scope the new feature on Monday, or pause the reporting work if this is the higher priority. Which outcome matters more for Friday?",
+      "sampleAnswerZh": "我理解这个功能能带来帮助。按本周剩余时间，加进去会推迟我们已经承诺的报表改动。我们可以按原计划执行，周一再讨论新功能范围；如果新功能优先级更高，也可以暂停报表工作。周五之前哪个结果更重要？",
+      "shortAnswerEn": "We can add it, but something else would have to move. Which outcome should we prioritize this week?",
+      "advancedAnswerEn": "I'd like to understand what the new feature needs to achieve by Friday. If a small first step gets us there, we can check whether it fits. Otherwise, I'd recommend either keeping the reporting commitment or explicitly changing the plan today so everyone can update their dependencies.",
+      "commonMistakesZh": [
+        "直接说不可能并结束讨论",
+        "同时答应两个请求，却不说明代价"
+      ],
+      "followUpsZh": [
+        "如果对方说两个都必须在周五完成，你会怎么回应？",
+        "如何在会后记下达成的决定？"
+      ],
+      "followUpsEn": [
+        "How would you respond if both were described as mandatory by Friday?",
+        "How would you document the decision after the meeting?"
+      ],
+      "sourceIds": [
+        "british-council-challenging"
+      ],
+      "industry": "软件与信息服务",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-sync-async-decision",
+      "title": "为跨地区决策兼顾实时讨论和文字反馈",
+      "companyType": "跨国公司",
+      "roleFamily": "项目管理",
+      "position": "全球项目协调员",
+      "format": "情景面试",
+      "module": "跨文化协作",
+      "tier": "延伸题",
+      "questionZh": "一组同事习惯在会议上做决定，另一组因时差很少参加，常在会议结束后提出当地要求。你怎样改变决策流程？",
+      "questionEn": "One regional team tends to make decisions in meetings. Another rarely attends because of the time difference and often raises local requirements afterwards. How would you change the process?",
+      "assessesZh": "能否区分沟通偏好与参与障碍，设计可预期的异步反馈窗口和例外机制。",
+      "structureZh": [
+        "提前共享决策问题和备选项",
+        "会后公布候选结论并留出反馈时段",
+        "由负责人记录最终决定，并明确紧急例外"
+      ],
+      "sampleAnswerEn": "I'd publish the question and options before the meeting and ask both teams to respond in the same document. In the meeting we'd discuss unresolved points, then post a proposed decision with a deadline that gives both teams a working window. The owner would record the final outcome and any local exceptions.",
+      "sampleAnswerZh": "我会提前发布决策问题和方案，请两组同事在同一份文档反馈。会议集中讨论尚未解决的点，之后发布拟定决策，并留出让两组都能在工作时间参与的期限。负责人会记录最后决定及当地例外。",
+      "shortAnswerEn": "I'd keep the meeting for discussion, share the proposal in writing, and give both teams a fair chance to respond before it becomes final.",
+      "advancedAnswerEn": "I'd agree on three things up front: who decides, what feedback is needed, and when the decision can close. I'd let written and spoken input carry the same weight. For urgent decisions I'd define a short exception route and record who couldn't contribute so we know what to revisit.",
+      "commonMistakesZh": [
+        "默认缺席人员没有意见",
+        "留出文字反馈渠道却没有截止时间和负责人"
+      ],
+      "followUpsZh": [
+        "如果这是次日强制生效的紧急决策，你会怎么做？",
+        "如何判断参与机会是否变得更公平？"
+      ],
+      "followUpsEn": [
+        "What would you do if the decision had to take effect the next day?",
+        "How would you tell whether both teams actually had a better chance to participate?"
+      ],
+      "sourceIds": [
+        "gitlab-async",
+        "british-council-remote-teams"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-estimate-vs-commit",
+      "title": "澄清英文会议中的预计与承诺",
+      "companyType": "海外企业",
+      "roleFamily": "技术",
+      "position": "解决方案工程师",
+      "format": "英文面试",
+      "module": "职场英语",
+      "tier": "核心题",
+      "questionZh": "同事在英文会议中说 “We should have it ready by Tuesday.” 你需要告诉客户能否把周二当成确定日期。你会怎么澄清并复述？",
+      "questionEn": "A colleague says, “We should have it ready by Tuesday.” You need to tell a customer whether Tuesday is firm. How would you clarify and summarize it?",
+      "assessesZh": "能否用自然的英文区分估计、条件与正式承诺，并把关键信息复述给对方确认。",
+      "structureZh": [
+        "确认日期性质",
+        "追问依赖和确认时间",
+        "复述目前可以对外表达的内容"
+      ],
+      "sampleAnswerEn": "Just to confirm, is Tuesday our current estimate or a date we can commit to? What still needs to happen before we can be sure? It sounds like we can tell the customer we're targeting Tuesday and will confirm after Monday's test. Have I got that right?",
+      "sampleAnswerZh": "我确认一下，周二是目前的预计日期，还是可以承诺的日期？还有什么事项完成后才能确定？听起来我们可以告诉客户目标是周二，并在周一测试后确认。我理解得对吗？",
+      "shortAnswerEn": "Is Tuesday a target or a firm date we can share? When will we be able to confirm it?",
+      "advancedAnswerEn": "Before I update the customer, can we pin down what Tuesday means? If it's contingent on Monday's test, I'll present it as a target and give the customer a time for our next update. If we're comfortable making a commitment now, I'll confirm the exact time and owner before sending it.",
+      "commonMistakesZh": [
+        "把 “should” 直接翻成“一定”",
+        "只问能不能交付，未问何时可以确认"
+      ],
+      "followUpsZh": [
+        "如果客户现在要求确定日期，你会怎么讲目前的进展？",
+        "如果同事说 “end of day”，应补问什么？"
+      ],
+      "followUpsEn": [
+        "What would you tell the customer if they wanted a firm date today?",
+        "What would you clarify if your colleague said “end of day”?"
+      ],
+      "sourceIds": [
+        "british-council-understanding"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-panel-clarify-part",
+      "title": "澄清英文面试中的复合问题",
+      "companyType": "外企中国区",
+      "roleFamily": "通用",
+      "position": "跨职能面试",
+      "format": "英文面试",
+      "module": "英语面试",
+      "tier": "核心题",
+      "questionZh": "面试官问了一个包含“案例、个人责任和改进点”的长问题，但你不能确定是要讲交付延期还是范围缩减。请用英文澄清并开始回答。",
+      "questionEn": "An interviewer asks for an example, your personal responsibility, and what you'd change, but you're unsure whether the example should be about a delay or a scope reduction. Clarify in English and begin your answer.",
+      "assessesZh": "能否针对关键歧义提出简洁问题，并以清楚的顺序开始回应多部分提问。",
+      "structureZh": [
+        "用一句话复述已经听懂的部分",
+        "在两种理解之间提出澄清",
+        "得到确认后交代案例和个人行动的顺序"
+      ],
+      "sampleAnswerEn": "I heard that you'd like an example, my role, and what I'd do differently. Would you prefer a project that missed its deadline or one where we reduced scope to stay on schedule? If scope is more useful, I can talk about a reporting release where I led the discussion on what to defer.",
+      "sampleAnswerZh": "我听到您希望我讲一个案例、我承担的责任，以及我下次会怎么做。您更希望听一个没有按期交付的项目，还是一个通过缩小范围按时交付的项目？如果后者更合适，我可以讲一次报表发布，当时我主持了关于推迟哪些内容的讨论。",
+      "shortAnswerEn": "Would you prefer an example of a missed deadline or of reducing scope to meet one? I can explain my role and what I'd change in either case.",
+      "advancedAnswerEn": "Let me check which example would be more useful. Are you primarily asking how I responded to a missed deadline, or how I negotiated the scope? If you'd like the scope example, I'll first explain the deadline and my responsibility, then cover the trade-off I recommended and what I learned.",
+      "commonMistakesZh": [
+        "假装理解后从无关经历讲起",
+        "请求重听整段，而未说出已听懂的部分"
+      ],
+      "followUpsZh": [
+        "如果面试官说两类例子都可以，你会怎样选？",
+        "回答前如何用一句话交代结构？"
+      ],
+      "followUpsEn": [
+        "How would you choose if the interviewer said either example was fine?",
+        "How could you outline your answer in one sentence before you start?"
+      ],
+      "sourceIds": [
+        "british-council-understanding",
+        "microsoft-interview-tips"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-b-decision-record-reopen",
+      "title": "写明远程项目决策何时可以重开",
+      "companyType": "国际远程企业",
+      "roleFamily": "通用",
+      "position": "跨职能项目成员",
+      "format": "案例面试",
+      "module": "远程协作",
+      "tier": "延伸题",
+      "questionZh": "远程团队已经决定推迟一个功能，但一位未参加讨论的负责人次日补充了新的客户信息。你会怎样让决策记录方便复查和必要时重开？",
+      "questionEn": "A remote team decided to delay a feature. The next day, a lead who wasn't in the discussion shares new customer information. How would you record decisions so they can be reviewed and reopened when needed?",
+      "assessesZh": "能否让决定、理由、假设、受影响方和重开条件清楚可追溯。",
+      "structureZh": [
+        "写下决定、负责人和日期",
+        "记录关键假设及被放弃方案",
+        "把新信息与重开条件关联并通知受影响方"
+      ],
+      "sampleAnswerEn": "I'd keep the original decision, date, owner, and reason in one shared record. I'd note the assumptions that would make us revisit it, such as a previously unknown customer obligation. I'd add the new information, ask the owner to review it, and record any change alongside the original decision.",
+      "sampleAnswerZh": "我会在同一份共享记录里留下原决定、日期、负责人和理由。我会注明哪些假设一旦变化就需要重新评估，例如先前未知的客户义务。我会加入新的信息，请负责人复查，并把任何变更记在原决定旁边。",
+      "shortAnswerEn": "I'd record the decision and assumptions, add the new evidence, and ask the decision owner whether it meets the agreed review criteria.",
+      "advancedAnswerEn": "I'd distinguish the decision from its rationale and list the alternatives we considered. The record would name the owner, affected teams, and the conditions for reopening. If the information changes the outcome, I'd add a dated revision and link it from the current plan so teams can see what changed.",
+      "commonMistakesZh": [
+        "直接覆盖旧决定和理由",
+        "任何新意见都重开讨论，缺少阈值"
+      ],
+      "followUpsZh": [
+        "如果新信息未经证实，但可能影响关键客户，你会怎样记录？",
+        "谁应该收到决定变化的通知？"
+      ],
+      "followUpsEn": [
+        "How would you record information that's unconfirmed but may affect a key customer?",
+        "Who should hear about a change to the decision?"
+      ],
+      "sourceIds": [
+        "gitlab-async"
+      ],
+      "industry": "软件与信息服务",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "foreign-agree-start-date",
+      "title": "协商可兑现的入职日期",
+      "companyType": "外企中国区",
+      "roleFamily": "通用",
+      "position": "各岗位",
+      "format": "招聘初筛",
+      "module": "入职沟通",
+      "tier": "核心题",
+      "questionZh": "招聘人员希望你两周后到岗。你预计需要四周交接，能否提前还未确定。请直接用英语回应。",
+      "questionEn": "We'd like you to start in two weeks. Would that work for you? Assume your handover will take four weeks unless you can agree on an earlier finish.",
+      "assessesZh": "能否给出可靠的入职时间，同时了解对方的关键节点，避免把有条件的可能性说成承诺。",
+      "structureZh": [
+        "积极回应并给出能确认的时间",
+        "简明解释交接安排，问清对方的时间限制",
+        "约定何时核实变动，并书面确认最终日期"
+      ],
+      "sampleAnswerEn": "I'm keen to join the team. The earliest I can commit to right now is four weeks after I accept an offer. That gives me time to hand over two client accounts. Is there a particular event in two weeks that you're hoping I'd be there for? If we agree on an offer, I can check whether an earlier handover is possible and update you within two working days.",
+      "sampleAnswerZh": "我很期待加入团队。目前我能承诺的最早入职时间是接受录用后的四周，这样我有时间交接两家客户的工作。两周后是否有什么特别希望我参加的活动？如果我们就录用条件达成一致，我可以核实能否提前交接，并在两个工作日内回复您。",
+      "shortAnswerEn": "I can commit to four weeks after acceptance. Is there a particular reason you need someone in two weeks?",
+      "advancedAnswerEn": "I understand the team would like someone in place quickly. Four weeks from acceptance is realistic for me. If the earlier date is tied to a training session, is there another session I could join? Once we've agreed on the terms, I'll check the handover schedule and follow up within two working days so we can confirm the start date in writing.",
+      "commonMistakesZh": [
+        "先答应两周到岗，再把能否兑现留给现单位决定",
+        "只说“尽快”，没有给出起算点或回复时间"
+      ],
+      "followUpsZh": [
+        "如果两周后有统一培训，你会问哪些问题？",
+        "如果确认无法提前离职，你会怎么跟进？"
+      ],
+      "followUpsEn": [
+        "What would you ask if the whole group starts training in two weeks?",
+        "How would you follow up if you learned you couldn't finish any earlier?"
+      ],
+      "sourceIds": [
+        "berkeley-negotiate"
+      ],
+      "industry": "跨行业",
+      "round": "录用沟通",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-retail-to-onboarding",
+      "title": "从门店带教转向企业客户培训",
+      "companyType": "跨国公司",
+      "roleFamily": "客服",
+      "position": "客户培训专员",
+      "format": "半结构化面试",
+      "module": "岗位匹配",
+      "tier": "核心题",
+      "questionZh": "你过去一直在门店带教，没有培训过企业软件客户。哪些经验用得上，还有什么需要补？",
+      "questionEn": "You've trained retail staff but haven't taught business customers how to use software. What carries over, and what would you need to learn?",
+      "assessesZh": "能否用一个具体任务解释可迁移的能力，同时说明新场景的差异和验证学习效果的办法。",
+      "structureZh": [
+        "挑选一个相似的学习任务",
+        "说明如何发现并解决学员的困难",
+        "指出新客户群体的不同，给出学习与验证办法"
+      ],
+      "sampleAnswerEn": "When I taught new cashiers how to handle returns, most could follow a demo but got stuck when the receipt was missing. I added a second practice case and asked them to explain their choice. I'd use that same approach here. I'd need to learn how permissions differ across customer roles, so I'd shadow a trainer and try each workflow in a practice account before leading a session.",
+      "sampleAnswerZh": "我教新收银员办理退货时，发现大多数人都能跟着演示操作，但遇到没有小票的情况就卡住了。我加了第二个练习情景，请他们解释自己的选择。这里也可以用同样的方法。我还需要弄清不同客户角色的权限差异，所以会先跟着培训师听课，再用练习账号逐个走完流程，之后才独立授课。",
+      "shortAnswerEn": "I know how to spot where learners get stuck. I'd learn the software by practicing each customer role's tasks before teaching them.",
+      "advancedAnswerEn": "In retail, my best test was to change one detail in a practice return and see if a trainee could still finish it independently. With a business customer, I'd first ask which task each person needs to do on Monday. I'd practice it with the same permissions they'll have, then give them a fresh example and see where they need help. I'd use those gaps to shape the follow-up.",
+      "commonMistakesZh": [
+        "只说自己擅长沟通，没有展示教会他人的过程",
+        "把门店带教直接说成企业软件培训经历"
+      ],
+      "followUpsZh": [
+        "如果管理员和普通使用者在同一节课上，你会怎么安排练习？",
+        "客户说听懂了，你会如何验证？"
+      ],
+      "followUpsEn": [
+        "How would you run practice tasks if admins and regular users were in the same session?",
+        "How would you check understanding if a customer said everything was clear?"
+      ],
+      "sourceIds": [
+        "ms-how-we-hire"
+      ],
+      "industry": "企业软件",
+      "round": "初筛",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-ops-measure-rework",
+      "title": "解释简历上的返工降幅",
+      "companyType": "外企中国区",
+      "roleFamily": "运营",
+      "position": "运营专员",
+      "format": "半结构化面试",
+      "module": "简历深挖",
+      "tier": "追问题",
+      "questionZh": "你说返工率降低了 25%。改动前 200 份申请中有 16 份返工，改动后 300 份中有 18 份返工。返工件数增加了，怎样解释你的结论？",
+      "questionEn": "You said the rework rate fell by 25%. Before the change, 16 of 200 applications needed rework. Afterward, it was 18 of 300. If more applications needed rework, how do you explain your claim?",
+      "assessesZh": "能否区分比例、数量和相对降幅，并如实说明数据支持哪些结论。",
+      "structureZh": [
+        "先承认绝对件数变化，写清分母",
+        "算出两期比率、百分点差和相对降幅",
+        "说明可比性限制和进一步核查方法"
+      ],
+      "sampleAnswerEn": "You're right that we had two more cases to fix. We also handled a hundred more applications. The rate went from 8% to 6%, a drop of two percentage points. Two divided by eight gives the 25% relative decline. I'd put both rates on my résumé and check whether the mix of applications changed before attributing the improvement to my checklist.",
+      "sampleAnswerZh": "确实多了两份需要返工的申请，同时我们也多处理了一百份申请。返工率从 8% 降到 6%，下降两个百分点。用下降的两个百分点除以原来的 8%，得到相对降幅 25%。我会在简历里写出前后两个比率，先核实申请类型的构成是否变化，再判断能否归功于我设计的清单。",
+      "shortAnswerEn": "We fixed two more cases, but the rate fell from 8% to 6%. That's two percentage points, or a 25% relative drop.",
+      "advancedAnswerEn": "The rate improved while the number of corrections rose. I'd show both because the team still had to handle 18 corrections. I'd check that both periods used the same definition of rework, compare similar application types and look at time spent per correction. If we took on simpler work, I'd narrow the claim on my résumé.",
+      "commonMistakesZh": [
+        "把下降两个百分点说成下降 2% 或 25 个百分点",
+        "只看比率就声称团队的返工工时减少了"
+      ],
+      "followUpsZh": [
+        "如果两期的复杂申请占比不同，你会怎么比较？",
+        "怎样把这条成果改写成一句不夸大的简历描述？"
+      ],
+      "followUpsEn": [
+        "How would you compare the periods if the proportion of complex applications changed?",
+        "How would you rewrite that résumé bullet without overstating the result?"
+      ],
+      "sourceIds": [
+        "onet-ops",
+        "ms-how-we-hire"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-ops-shift-gap",
+      "title": "估算截单前的排班缺口",
+      "companyType": "海外企业",
+      "roleFamily": "运营",
+      "position": "运营主管",
+      "format": "案例面试",
+      "module": "压力与优先级",
+      "tier": "核心题",
+      "questionZh": "离截单还有两小时，待审核订单 120 笔。三名审核员每人每小时平均完成 15 笔，预计不会再进单。你会怎么安排？",
+      "questionEn": "There's a two-hour window to review 120 orders before cutoff. Three reviewers average 15 orders each per hour. No more orders are expected. How would you plan the shift?",
+      "assessesZh": "能否估算实际产能、识别没有缓冲的方案，并在不降低审核标准的前提下及时预警。",
+      "structureZh": [
+        "算出预计完成量和缺口",
+        "核实订单复杂度、合格人手和优先次序",
+        "安排中途复查并提前告知可能延误的范围"
+      ],
+      "sampleAnswerEn": "At that pace, the team can review about 90 orders, leaving 30 at risk. A fourth trained reviewer for the full two hours would just cover the gap. I'd request that help now and have the team start with the earliest shipping deadlines. After 30 minutes I'd compare completions with the plan and alert dispatch if we were falling behind.",
+      "sampleAnswerZh": "按这个速度，团队预计能审核 90 笔，有 30 笔可能赶不上。如果再来一名受过培训的审核员，完整工作两小时，刚好能补上缺口。我会马上申请支援，并让团队先处理发货期限最早的订单。半小时后，我会对照计划检查完成量，进度落后就提醒发货团队。",
+      "shortAnswerEn": "We're about 30 orders short. I'd ask for a trained reviewer, prioritize by shipping deadline and check progress in half an hour.",
+      "advancedAnswerEn": "We need eight reviewer-hours at the usual pace and have six. Even with a fourth reviewer there's no margin for difficult cases. I'd check for exceptions up front, ask whether another shift can cover them and agree with dispatch on the last point at which we can change the shipping plan. I'd flag the risk now and update the estimate after the first half hour.",
+      "commonMistakesZh": [
+        "把平均处理速度当成保证，忽略支援到岗时间",
+        "为赶数量让未受训人员审核或跳过检查"
+      ],
+      "followUpsZh": [
+        "如果支援人员一小时后才能到，预计还差多少笔？",
+        "如果不能增加人手，你会向发货团队提供哪些信息？"
+      ],
+      "followUpsEn": [
+        "How many orders would still be at risk if help arrived an hour later?",
+        "What would you tell dispatch if no additional reviewer was available?"
+      ],
+      "sourceIds": [
+        "onet-ops"
+      ],
+      "industry": "物流与供应链",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-ops-batch-pilot",
+      "title": "复盘一次让客户等得更久的流程改动",
+      "companyType": "跨国公司",
+      "roleFamily": "运营",
+      "position": "运营协调员",
+      "format": "行为面试",
+      "module": "失败复盘",
+      "tier": "核心题",
+      "questionZh": "说说你主导的一次流程改动。哪项指标变好了，但客户体验反而变差了？你什么时候决定调整？",
+      "questionEn": "Tell me about a process change you led that improved one metric but made things worse for customers. When did you decide to change course?",
+      "assessesZh": "能否承认自己选错了衡量标准，找到客户真正受影响的环节并及时纠正。",
+      "structureZh": [
+        "说明原本想改善什么和你做的改动",
+        "用具体记录解释客户的损失",
+        "描述何时停止试行、如何修正和复查"
+      ],
+      "sampleAnswerEn": "I grouped address changes into two daily batches so our team could process more requests per hour. We got faster, but one customer who wrote in before lunch still had a parcel sent to the old address. I traced the request and saw it had sat in our queue past dispatch. I stopped batching orders due to ship that day and added missed changes to our weekly review.",
+      "sampleAnswerZh": "我把改地址的请求集中到每天两个时段处理，想提高团队每小时的处理量。我们的速度确实快了，但有位客户午饭前就提交了请求，包裹还是寄到了旧地址。我查了记录，发现请求一直排在队列里，错过了发货时间。我随即把当天发货的订单移出批处理流程，并在周会上检查未能及时完成的地址变更。",
+      "shortAnswerEn": "Batching made us faster, but we missed a shipping deadline. I moved same-day orders out of the batch and started tracking missed changes.",
+      "advancedAnswerEn": "I'd optimized for time spent processing a request and ignored time spent waiting. Once the first parcel went to an old address, I called dispatch to see whether we could redirect it and reviewed the other orders in the queue. We kept batching future shipments and flagged same-day changes for immediate review. I'd now test both throughput and deadline misses before expanding a pilot.",
+      "commonMistakesZh": [
+        "把责任全推给发货团队，回避自己设定的处理规则",
+        "说已经改进，却没有说明如何检查是否再次发生"
+      ],
+      "followUpsZh": [
+        "如果系统里看不到发货时间，你会怎么识别紧急请求？",
+        "重新试行前，你会设定什么停止条件？"
+      ],
+      "followUpsEn": [
+        "How would you spot urgent requests if the system didn't show dispatch times?",
+        "What would make you stop a second pilot?"
+      ],
+      "sourceIds": [
+        "onet-ops",
+        "ms-how-we-hire"
+      ],
+      "industry": "物流与供应链",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-sales-discovery-opener",
+      "title": "用三个问题了解客户的真实需求",
+      "companyType": "外企中国区",
+      "roleFamily": "销售",
+      "position": "商务拓展专员",
+      "format": "口语情景练习",
+      "module": "客户沟通",
+      "tier": "核心题",
+      "questionZh": "一位潜在客户只说想要“更好的报表”，希望你马上演示产品。请用英语回应，问三个问题，让演示对客户更有用。",
+      "questionEn": "A prospect says, “We need better reports. Can you show me the product?” Respond in English and ask three questions that would help you tailor the demo.",
+      "assessesZh": "能否顺着客户的演示请求，用简短自然的问题问出使用者、具体困难和期望结果。",
+      "structureZh": [
+        "先回应演示请求并说明提问目的",
+        "围绕最近的一次报表工作逐步提问，给对方留回答时间",
+        "根据回答选一个值得演示的任务"
+      ],
+      "sampleAnswerEn": "Absolutely. I'd like to show you something your team would actually use. Who relied on the last report you put together? Which part took the most effort? If we could improve just one thing before your next meeting, what would make the biggest difference? I'll use that example to walk you through the product.",
+      "sampleAnswerZh": "当然可以。我想给您演示一个团队实际用得上的场景。上次您做的报表主要给谁用？哪一步最费力？如果下次开会前只能改进一件事，哪项改进最有帮助？我会用您举的例子来演示产品。",
+      "shortAnswerEn": "Of course. Who uses the report? What's difficult today? What would you most like to change? Let's use that as our demo.",
+      "advancedAnswerEn": "Happy to. Let's take the last report you shared. What decision was it meant to support? Where did the team have to step in and do something by hand? How would you know the new process was working better? I'll focus the demo on that step and leave time for you to try it.",
+      "commonMistakesZh": [
+        "连问三句却没有停下来听对方回答",
+        "还不了解需要，就许诺产品可以自动生成任何报表"
+      ],
+      "followUpsZh": [
+        "如果客户只剩五分钟，你会先问哪一个问题？",
+        "如果听到“每周都要手工合并文件”，你会如何继续追问？"
+      ],
+      "followUpsEn": [
+        "Which question would you ask first if the prospect had only five minutes?",
+        "How would you follow up if they said they merged files by hand every week?"
+      ],
+      "sourceIds": [
+        "salesforce-process"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-sales-forecast-evidence",
+      "title": "区分客户口头意向与本月签约预测",
+      "companyType": "跨国公司",
+      "roleFamily": "销售",
+      "position": "客户经理",
+      "format": "案例面试",
+      "module": "专业场景",
+      "tier": "核心题",
+      "questionZh": "业务负责人说很想购买，销售系统里的预计签约日是本周五。但采购部门还没看过条款。经理问你本月预测里能否算上这一单，你怎么回答？",
+      "questionEn": "Your business contact wants to buy, and the deal is set to close this Friday in your sales system. Procurement hasn't reviewed the terms. Your manager asks whether to count it in this month's forecast. What do you say?",
+      "assessesZh": "能否给出明确判断，区分采购意愿与签约条件，并说明哪些证据会改变预测。",
+      "structureZh": [
+        "先说明对本月签约的把握",
+        "列出未经证实的审批人和时间",
+        "约好核实动作，更新商机记录与预测"
+      ],
+      "sampleAnswerEn": "I'd keep it on our list of possible deals, but I wouldn't count on it this month yet. Friday is the date in our system. The buyer hasn't confirmed it. I'll ask our contact to introduce me to procurement today so I can check the review time and find out who signs. I'll update the forecast after that call, or flag the gap tomorrow if I haven't heard back.",
+      "sampleAnswerZh": "我会把它保留在可能签约的商机里，但暂时不会把它算作本月稳妥的订单。周五是系统中的日期，买方还没确认。我今天会请联系人把我介绍给采购部门，了解审核时长并确认谁能签字。沟通后我会更新预测，如果还没有回音，明天也会说明缺少哪些信息。",
+      "shortAnswerEn": "We have a willing buyer but no confirmed signing date. I'll check the approval steps with procurement before counting it in this month's forecast.",
+      "advancedAnswerEn": "I'd show this month's forecast with and without the deal so the team can see the exposure. I'd work back from the customer's target date and check which reviews can happen in parallel, who can sign and whether that person is available. I'd only move the deal into our committed forecast once the evidence met our team's criteria.",
+      "commonMistakesZh": [
+        "把系统里的预计日期当成客户认可的签约日期",
+        "只说有风险，却没有提供下次复核的时间或依据"
+      ],
+      "followUpsZh": [
+        "如果采购确认了日期，但签字人正在休假，你会怎么调整预测？",
+        "什么信息会让你提高对本月签约的信心？"
+      ],
+      "followUpsEn": [
+        "How would you revise the forecast if procurement confirmed the date but the signer was on leave?",
+        "What would make you more confident about closing this month?"
+      ],
+      "sourceIds": [
+        "salesforce-review",
+        "salesforce-process"
+      ],
+      "industry": "跨行业",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-sales-pause-unfit-pilot",
+      "title": "客户坚持试用一项尚未支持的功能",
+      "companyType": "海外企业",
+      "roleFamily": "销售",
+      "position": "解决方案销售顾问",
+      "format": "情景面试",
+      "module": "客户沟通",
+      "tier": "追问题",
+      "questionZh": "你刚确认客户必须在断网时录入订单，而当前产品只能联网使用，也没有承诺支持离线的日期。客户还想下周试用。你会如何回应？",
+      "questionEn": "You've just confirmed that the customer needs to enter orders offline. Your product requires a connection, and there's no release date for offline use. The customer still wants a trial next week. What would you say?",
+      "assessesZh": "能否明确产品边界，判断试用是否还有独立价值，并在不合适时主动建议暂停。",
+      "structureZh": [
+        "如实说明产品限制和未知时间",
+        "确认客户还有没有值得单独验证的目标",
+        "约定试用范围或停止条件，征得同意后再跟进"
+      ],
+      "sampleAnswerEn": "Before we book next week, I want to be clear that the product needs an internet connection to enter orders. I can't give you a date for offline support. If that's essential for your field team, I'd suggest we pause the trial. Is there a separate office workflow you'd still like to test, or would you prefer I get in touch if that changes?",
+      "sampleAnswerZh": "在安排下周的试用前，我想先说清楚，目前录入订单必须联网。我还无法给出支持离线使用的日期。如果这是外勤团队的必要条件，我建议先暂停试用。办公室是否有其他想单独测试的流程？或者您希望等情况有变化时，我再联系您？",
+      "shortAnswerEn": "Order entry needs a connection. If offline use is essential, I'd pause the trial. Is there another task worth testing on its own?",
+      "advancedAnswerEn": "I'd hate for your team to spend a week testing something that can't meet a requirement you've already identified. If your office team has a separate need, let's define what a successful trial would look like for them and make the offline limitation clear in writing. Otherwise, with your permission, I'll come back to you if we can demonstrate offline order entry.",
+      "commonMistakesZh": [
+        "把产品团队讨论过的想法当作交付承诺",
+        "为了保住试用数量，避开客户最重要的使用场景"
+      ],
+      "followUpsZh": [
+        "如果办公室试用顺利，你会如何描述试用结论的适用范围？",
+        "你会怎样在销售系统里记录暂停原因？"
+      ],
+      "followUpsEn": [
+        "If the office trial went well, how would you describe the limits of that result?",
+        "How would you record the reason for pausing in your sales system?"
+      ],
+      "sourceIds": [
+        "salesforce-process"
+      ],
+      "industry": "企业软件",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-document-control-local-revision",
+      "title": "处理双语作业指引的版本差",
+      "companyType": "外企中国区",
+      "roleFamily": "文控",
+      "position": "文控专员",
+      "format": "情景面试",
+      "module": "合规与制度执行",
+      "tier": "核心题",
+      "questionZh": "总部已经批准英文版退货指引第 6 版，计划周一生效。本地团队仍在用中文第 5 版，译稿还没审核。周五下班前，你需要处理哪些事项？",
+      "questionEn": "Head office has approved version 6 of the returns guide in English for Monday. The local team still uses version 5 in Chinese, and the translation hasn't been reviewed. What would you do before leaving on Friday?",
+      "assessesZh": "能否区分总部批准、本地适用和译文发布三个环节，保证一线人员能找到当前获准使用的指引。",
+      "structureZh": [
+        "核实生效范围及变动对本地操作的影响",
+        "找有权限的负责人决定过渡安排，并确认审核时间",
+        "控制发布入口和旧版状态，核实一线实际使用版本"
+      ],
+      "sampleAnswerEn": "I'd check whether Monday's change applies to our site and flag the steps that differ. I'd ask the process owner for a written decision on what staff should use if the translation is still pending. I'd keep the draft out of the live folder and brief the shift leads on the approved plan, including who to contact if a return falls under a changed rule.",
+      "sampleAnswerZh": "我会先核实周一的变更是否适用于本站点，标出操作上的差异。接着，我会请流程负责人书面确认，如果译稿仍在审核，员工应使用什么指引。我会把草稿与正式文件分开存放，并向各班组长说明获批的安排，包括遇到涉及新规则的退货时应联系谁。",
+      "shortAnswerEn": "I'd verify the local effective date, get an approved interim plan and keep the draft out of circulation.",
+      "advancedAnswerEn": "I'd list the changed steps and find out which shifts would be affected first. If approval was still missing by handover, I'd escalate the open decision and ask the duty manager how to route affected returns. Once the translation was approved, I'd update the live link, archive the superseded copy under our retention rules and check the link from a frontline account.",
+      "commonMistakesZh": [
+        "把英文版的批准日期直接当作中文译稿的发布时间",
+        "自行决定继续使用旧版，未确认适用范围与过渡安排"
+      ],
+      "followUpsZh": [
+        "周一早班要用纸质指引，你怎样确认旧副本已被替换？",
+        "如果译文只改了一个词，你会如何判断是否仍需复核？"
+      ],
+      "followUpsEn": [
+        "How would you check that the Monday morning shift had replaced its printed copies?",
+        "How would you decide whether a one-word translation change still needed review?"
+      ],
+      "sourceIds": [
+        "onet-document-management"
+      ],
+      "industry": "零售与电商",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-remote-email-handover",
+      "title": "写清跨时区客户交接邮件",
+      "companyType": "国际远程企业",
+      "roleFamily": "运营",
+      "position": "客户运营专员",
+      "format": "书面英文练习",
+      "module": "英文邮件",
+      "tier": "延伸题",
+      "questionZh": "你即将下班。一家客户的两家门店中，北店已确认培训，南店还没回复。请给接班同事 Alex 写封简短的英文邮件，说明明天伦敦时间上午 10 点仍无回复时应如何处理，并避免北店收到重复提醒。",
+      "questionEn": "You're finishing your shift. A client's North store has confirmed training, but the South store hasn't replied. Write a short handover email to Alex explaining what to do if there's still no reply by 10 a.m. London time tomorrow. Avoid sending the North store a second reminder.",
+      "assessesZh": "能否让接班人分清已完成与待办事项，在发送提醒前再次核实状态，并留下处理记录。",
+      "structureZh": [
+        "主题点明待跟进对象",
+        "写清两家门店状态、检查时间与时区",
+        "明确条件动作、记录位置和无需重复联系的对象"
+      ],
+      "sampleAnswerEn": "Subject: South store training confirmation\n\nHi Alex,\n\nNorth has confirmed, so there's no need to contact them again. Could you check the shared inbox at 10 a.m. London time tomorrow? If South still hasn't replied, please follow up with South only in the original thread. Either way, please update the training tracker so the next shift knows where things stand.\n\nThanks,\nSam",
+      "sampleAnswerZh": "主题：南店培训确认\n\nAlex，你好！\n\n北店已经确认，无需再次联系。麻烦你明天伦敦时间上午 10 点查看共享邮箱。如果南店仍没回复，请在原邮件中只跟进南店。无论结果如何，都请更新培训跟踪表，方便下一班同事了解进展。\n\n谢谢！\nSam",
+      "shortAnswerEn": "Hi Alex, North has confirmed. Please check the inbox at 10 a.m. London time tomorrow. If South hasn't replied, remind South only and update the tracker. Thanks, Sam",
+      "advancedAnswerEn": "Subject: Check South's training reply tomorrow\n\nHi Alex,\n\nNorth is all set. At 10 a.m. London time tomorrow, could you check South's latest reply in the shared inbox? If there's no confirmation, please send one reminder directly to South, checking the recipient list before you send. Please add the outcome and any outstanding questions to the tracker before handing over.\n\nThanks,\nSam",
+      "commonMistakesZh": [
+        "把两家门店一起抄送或直接回复所有人",
+        "漏写时区，或未要求接班人发送前先核实最新回复"
+      ],
+      "followUpsZh": [
+        "如果两家门店在同一个邮件会话里，你会改写哪句话？",
+        "如果南店只回复“收到”，你会在跟踪表里如何标注？"
+      ],
+      "followUpsEn": [
+        "What would you change if both stores were on the same email thread?",
+        "How would you update the tracker if South only replied, “Received”?"
+      ],
+      "sourceIds": [
+        "gitlab-async",
+        "british-council-email-request"
+      ],
+      "industry": "零售与电商",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-design-rejected-option",
+      "title": "在作品集面试中解释被放弃的方案",
+      "companyType": "海外企业",
+      "roleFamily": "设计",
+      "position": "产品设计师",
+      "format": "项目讲解",
+      "module": "产品决策",
+      "tier": "追问题",
+      "questionZh": "你刚介绍了作品集中的最终设计。请讲一个你当时很喜欢却最终放弃的方案。哪条证据让你改变了主意？你如何判断替代方案更合适？",
+      "questionEn": "You've shown us the final design in your portfolio. Walk us through an option you liked but decided against. What changed your mind, and how did you judge the alternative?",
+      "assessesZh": "能否把设计选择与具体用户行为联系起来，说明自己做了什么，并区分小范围验证和正式上线结果。",
+      "structureZh": [
+        "解释最初喜欢该方案的理由",
+        "举出一个推翻原假设的用户行为",
+        "展示替代方案、验证方式和尚未证实的部分"
+      ],
+      "sampleAnswerEn": "I liked a single button that repeated a customer's last order. In testing, two people tapped it just to see what they'd bought, then looked worried that they'd placed an order. I changed the label to “Review past order” and added a separate confirmation step. In the next round I asked people to check a past order without buying anything. They could tell me exactly when a purchase would happen.",
+      "sampleAnswerZh": "我原本很喜欢一键再次购买上次订单的设计。测试时，有两个人点击按钮只是想看上次买了什么，随后却担心自己已经下单。我把按钮改成“查看历史订单”，另加了确认步骤。下一轮我请参与者只查看过去的订单，先不要购买。他们都能准确说出在哪一步才会真正下单。",
+      "shortAnswerEn": "I dropped one-click reordering when people mistook it for order history. I separated review from purchase and tested whether the difference was clear.",
+      "advancedAnswerEn": "My first design assumed that anyone returning to an order wanted to buy it again. Watching people look up an item name challenged that assumption. I split the two tasks and tested both with new participants. They understood the confirmation step, but we hadn't measured how much time repeat buyers lost. I'd track that alongside accidental orders before calling the redesign a success.",
+      "commonMistakesZh": [
+        "只讲风格偏好，没有说明具体的使用障碍",
+        "把少量原型测试直接说成正式上线后的业务增长"
+      ],
+      "followUpsZh": [
+        "如果常客觉得多一步很麻烦，你会怎样验证这项代价？",
+        "在这个案例中，哪些判断是你做的，哪些来自团队？"
+      ],
+      "followUpsEn": [
+        "How would you assess the extra effort for frequent buyers?",
+        "Which decisions were yours, and where did the team contribute?"
+      ],
+      "sourceIds": [
+        "atlassian-design-interviews"
+      ],
+      "industry": "零售与电商",
+      "round": "业务面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-leadership-delegation",
+      "title": "第一次把周例会交给新人主持",
+      "companyType": "国际远程企业",
+      "roleFamily": "综合管理",
+      "position": "团队主管",
+      "format": "行为面试",
+      "module": "沟通协作",
+      "tier": "延伸题",
+      "questionZh": "请讲一次你把原本自己负责的重要任务交给经验较少的同事的经历。你怎样决定哪些事情让对方自主处理、哪些情况需要你介入？",
+      "questionEn": "Tell me about a time you handed an important task over to someone less experienced. How did you decide what they could handle on their own and when you should step in?",
+      "assessesZh": "能否明确授权范围，给出具体支持，并用可观察的表现判断何时可以减少介入。",
+      "structureZh": [
+        "交代任务及新人已有的能力",
+        "说清自主决定的范围、升级条件和练习安排",
+        "举例展示同事实际如何处理，以及你何时退到幕后"
+      ],
+      "sampleAnswerEn": "I asked a new coordinator to run our weekly call with distributors. She already knew the orders well, so she could set the agenda and resolve routine questions. We agreed she'd bring any change to a delivery promise back to me. We practiced one difficult conversation. On her first call, she flagged a date change and set a time to follow up. By the third week she was running the call without me.",
+      "sampleAnswerZh": "我让一位新协调员主持每周与经销商的电话会。她已经很熟悉订单，可以自己安排议程并解决常规问题。我们约定，凡是涉及更改已承诺交期的情况都先找我确认。我们提前演练了一次难处理的对话。第一次开会时，她识别出一项交期变更请求，并定好了回复时间。到第三周，我已经可以不参会，由她独立主持。",
+      "shortAnswerEn": "I gave her routine decisions, kept delivery commitments with me and practiced a tricky request with her. She was leading the calls independently by week three.",
+      "advancedAnswerEn": "I started by asking which parts of the call she felt ready to own. We wrote down two examples she could resolve herself and one that needed my approval. I joined the first call as an observer and let her handle the silence when a distributor pressed for a new date. In our debrief, we reviewed her follow-up notes and agreed I could step back once every open item had an owner and a deadline.",
+      "commonMistakesZh": [
+        "只说自己信任下属，没有说明授权到哪一步",
+        "一出现沉默就替对方作答，导致无法观察真实表现"
+      ],
+      "followUpsZh": [
+        "如果对方第一次就做了超出权限的承诺，你会怎么补救？",
+        "你如何知道同事想要的是建议还是你直接介入？"
+      ],
+      "followUpsEn": [
+        "What would you do if she made a commitment beyond her authority on the first call?",
+        "How would you tell whether a colleague wanted advice or needed you to step in?"
+      ],
+      "sourceIds": [
+        "onet-ops",
+        "ms-how-we-hire"
+      ],
+      "industry": "跨行业",
+      "round": "综合面试",
+      "access": "free",
+      "addedOn": "2026-12-13"
+    }
+  ],
+  "latestBatch": "2026-12-13"
+}

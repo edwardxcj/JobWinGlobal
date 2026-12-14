@@ -1,0 +1,836 @@
+import { publicQuestions } from "./access.js";
+import { renderRecruitment, renderResume } from "./tools.js";
+
+const routes = {
+  home: "首页",
+  practice: "面试练习",
+  foreign: "外企求职中心",
+  chinese: "中国企业求职中心",
+  recruitment: "全球职位地图",
+  resume: "简历准备",
+  english: "面试英语",
+  progress: "我的进度",
+};
+
+const paths = {
+  foreign: {
+    english: "Foreign Companies",
+    icon: "globe",
+  },
+  chinese: {
+    english: "Chinese Companies",
+    icon: "city",
+  },
+};
+
+let phrases = [];
+
+const root = document.querySelector("main");
+const memory = new Map();
+const removed = Symbol();
+let persistent = true;
+const storagePrefix = "jobwin.phase1.";
+const state = {
+  get(key, fallback) {
+    if (memory.has(key)) {
+      const value = memory.get(key);
+      return value === removed ? fallback : value;
+    }
+    try {
+      const value = localStorage.getItem(storagePrefix + key);
+      return value === null ? fallback : JSON.parse(value);
+    } catch {
+      persistent = false;
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(storagePrefix + key, JSON.stringify(value));
+      memory.delete(key);
+      return true;
+    } catch {
+      persistent = false;
+      memory.set(key, value);
+      return false;
+    }
+  },
+  remove(key) {
+    try {
+      localStorage.removeItem(storagePrefix + key);
+      memory.delete(key);
+      return true;
+    } catch {
+      persistent = false;
+      memory.set(key, removed);
+      return false;
+    }
+  },
+};
+
+function renderNode(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    if (value === null || value === undefined || value === false) continue;
+    node.setAttribute(name, value === true ? "" : String(value));
+  }
+  for (const child of children.flat(Infinity)) {
+    if (child !== null && child !== undefined && child !== false) node.append(child instanceof Node ? child : String(child));
+  }
+  return node;
+}
+
+function link(text, route, className = "secondary") {
+  return renderNode("a", { href: "#" + route, class: className }, text);
+}
+
+function button(text, className = "secondary", action) {
+  const element = renderNode("button", { type: "button", class: className }, text);
+  if (action) element.addEventListener("click", action);
+  return element;
+}
+
+function pageHead(title, description, cssClass = "") {
+  return renderNode("header", { class: ("page-head " + cssClass).trim() },
+    renderNode("h1", {}, title), description && renderNode("p", {}, description));
+}
+
+function storedIds(key) {
+  const values = state.get(key, []);
+  return new Set(Array.isArray(values) ? values : []);
+}
+
+function toggleId(key, id) {
+  const values = storedIds(key);
+  if (values.has(id)) values.delete(id);
+  else values.add(id);
+  state.set(key, [...values]);
+  return values.has(id);
+}
+
+function totalLearned(items) {
+  const learned = storedIds("learned");
+  return items.filter((question) => learned.has(question.id)).length;
+}
+
+function totalSaved(items) {
+  const saved = storedIds("favorite");
+  return items.filter((question) => saved.has(question.id)).length;
+}
+
+function list(items, tag = "ul") {
+  return renderNode(tag, {}, items.map((item) => renderNode("li", {}, item)));
+}
+
+function progressBar(value, total, label) {
+  return renderNode("progress", { value, max: Math.max(1, total), "aria-label": label });
+}
+
+function statusLine() {
+  return renderNode("p", { role: "status", class: "action-status" });
+}
+
+function storageStatus() {
+  return persistent ? "" : " 当前浏览器限制了存储，本次更改仅保留到页面关闭。";
+}
+
+function updateFooter() {
+  const footer = document.querySelector(".footer-inner span:last-child");
+  footer.textContent = persistent
+    ? "收藏、进度、申请记录和草稿仅保存在当前浏览器。"
+    : "浏览器当前限制了本地存储，记录仅保留到页面关闭。";
+}
+
+async function getData(name) {
+  const embedded = document.getElementById("data-" + name);
+  if (embedded) return JSON.parse(embedded.textContent);
+  const response = await fetch(new URL("data/" + name + ".json", document.baseURI));
+  if (!response.ok) throw new Error("无法读取 " + name);
+  return response.json();
+}
+
+const openRoute = { controller: null };
+let data, art;
+
+// 矢量图标仅用于装饰，操作按钮始终保留可访问名称。
+const symbols = {
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+  chevron: "m9 6 6 6-6 6",
+  globe: "M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5 4-5 16 0 20 5-4 5-16 0-20Z",
+  city: "M3 21h18M5 21V5l10-3v19m0-13 5 2v11M9 8h2m-2 4h2m-2 4h2",
+  book: "M12 6C8 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-6-1-10 1v14",
+  bag: "M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm4 0V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3m-14 5q10 4 20 0m-10 1v3",
+  voice: "M3 11v2m4-7v12m5-15v18m5-14v10m4-7v4",
+  note: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h5",
+  compass: "M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0Zm-5-5-3 7-7 3 3-7Z",
+  bookmark: "M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5Z",
+  check: "m4 12 5 5L20 6",
+  close: "M6 6l12 12M6 18 18 6",
+  shuffle: "M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3",
+  cap: "m2 9 10-5 10 5-10 5Zm4 2v6q6 4 12 0v-6m4-2v7",
+  play: "M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q6 7 0 14",
+  filter: "M3 6h18M6 12h12m-9 6h6",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"
+};
+function icon(id, size = 18) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  for (const [key, val] of Object.entries({viewBox: "0 0 24 24", width: size, height: size,
+    fill: "none", stroke: "currentColor", "stroke-width": 1.85, "stroke-linecap": "round",
+    "stroke-linejoin": "round", "aria-hidden": "true", class: "icon " + id})) svg.setAttribute(key, val);
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", symbols[id]);
+  svg.append(path);
+  return svg;
+}
+const h = renderNode;
+function picture(name) {
+  return h("img", { class: "art", alt: "", src: art[name] || ("assets/" + name + ".svg"), draggable: false });
+}
+
+function showHome() {
+  const start = button(["开始准备", icon("arrow", 21)], "primary start", () => choosePractice());
+  const last = state.get("lastQuestion", "");
+  const recent = data.questions.find(q => q.id === last);
+  const hero = h("section", {class: "home-hero"}, picture("flight"),
+    h("div", {class: "hero-copy"},
+      h("div", {class: "hero-kicker"}, icon("cap", 21), "中英双语面试训练"),
+      h("h1", {}, "下一场面试，", h("span", {}, "从容开口")),
+      h("p", {}, "按目标企业和岗位选题，练习回答，打磨你的面试表达。"),
+      h("div", {class: "button-row"}, start,
+        recent && link("查看上次的题", recent.market + "/" + recent.id, "text-button"))));
+  const cards = Object.entries(paths).map(([market, path]) => {
+    const items = data.banks[market].questions;
+    const learned = totalLearned(items);
+    return h("a", {href: "#" + market, class: "path-card " + market},
+      picture(market),
+      h("span", {class: "path-type", lang: "en"}, icon(path.icon, 20), path.english),
+      h("h3", {}, routes[market]),
+      h("div", {class: "path-stats"},
+        h("span", {}, items.length + (market === "foreign" ? " 道双语题" : " 道中文题")),
+        h("span", {}, sortedValues(items, "roleFamily").length + " 个岗位方向")),
+      h("div", {class:"path-foot"}, "进入题库", icon("arrow", 19),
+        learned && h("span", {class:"path-learned"}, "已学 " + learned + " 题") || null)
+    );
+  });
+  const tools = [
+    ["voice", "面试英语", "跟读例句，积累常用表达", "english"],
+    ["note", "简历准备", "导入简历，匹配面试题", "resume"],
+    ["compass", "全球职位", "按国家找工作，跟进申请进度", "recruitment"],
+  ].map(([symbol, title, description, route]) => h("a", {href: "#" + route, class: "quick " + route},
+    h("span", {class: "quick-icon"}, icon(symbol, 24)),
+    h("div", {}, h("h3", {}, title), h("span", {}, description)), icon("chevron")));
+  root.replaceChildren(hero,
+    h("section", {class: "home-section"},
+      h("div", {class: "section-title"}, h("h2", {}, "选择求职方向"),
+        link([icon("bookmark",17), "我的收藏"], "progress/favorite", "mini-link")),
+      h("div", {class: "path-grid"}, cards)),
+    h("section", {class: "home-section tools"}, h("h2", {}, "求职工具"), h("div", {class: "quick-grid"}, tools)));
+}
+
+// 按用户选择的题库抽题，优先未学，保留当前组的顺序，刷新也能回到同一组。
+function choosePractice(defaultMarket, pool) {
+  const dialog = h("dialog", {class: "chooser", "aria-labelledby": "choose-label"});
+  const dismiss=()=>dialog.close ? dialog.close() : dialog.remove();
+  const close = button(icon("close",22), "icon-button", () => dismiss());
+  close.setAttribute("aria-label", "关闭");
+  const markets = Object.keys(paths).map((m,i) => {
+    const input = h("input", {type: "radio", name: "market", value: m, checked: i===0});
+    return h("label", {}, input, h("span", {}, icon(paths[m].icon), m === "foreign" ? "外企" : "中国企业"));
+  });
+  const [roleField,role] = selectOptions("岗位方向", "role", []);
+  const [sizeField,size] = selectOptions("练习数量", "limit", [3,5,10,1], n=>n+" 题");
+  size.firstChild.remove();
+  const summary = h("p", {class:"muted",role:"status"});
+  const go = h("button",{type:"submit",class:"primary"});
+  const form = h("form",{},
+    !defaultMarket && h("fieldset", {},h("legend",{}, "求职方向"), h("div",{class:"market-choices"},markets)),
+    !pool && roleField, sizeField, summary, go);
+  let choices=[], market=defaultMarket;
+  function update() {
+    const selected = defaultMarket || form.querySelector("input:checked").value;
+    const bank = pool || data.banks[selected].questions;
+    if (selected !== market || !role.dataset.ready) {
+      market = selected;
+      role.replaceChildren(h("option", {value:""}, "不限岗位"), ...sortedValues(bank, "roleFamily").map(t => h("option",{value:t}, t)));
+      role.dataset.ready = "true";
+    }
+    choices = bank.filter(q => !role.value || q.roleFamily === role.value);
+    const n = Math.min(Number(size.value), choices.length);
+    for (const opt of size.options) opt.textContent = Number(opt.value) > choices.length
+      ? opt.value + " 题（可练 " + choices.length + " 题）" : opt.value + " 题";
+    summary.textContent = "共匹配 " + choices.length + " 题，优先练习未学题目。";
+    go.replaceChildren("开始练习 " + n + " 题",icon("arrow"));
+    go.disabled = !n;
+  }
+  dialog.append(h("div",{class:"dialog-title"},h("h2",{id:"choose-label"},pool ? "练习筛选结果" : "选择练习范围"),close), form);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!choices.length) return;
+    const learned=storedIds("learned");
+    const ids=choices.map(q=>({id:q.id, order:Number(learned.has(q.id))+Math.random()}))
+      .sort((a,b)=>a.order-b.order).slice(0,Number(size.value)).map(q=>q.id);
+    dismiss();
+    const target = "#practice/"+market+"/"+ids.join(",");
+    if(location.hash===target) navigate();
+    else location.hash=target;
+  });
+  root.append(dialog);
+  update();
+  dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+  if (dialog.showModal) dialog.showModal();
+  else dialog.setAttribute("open","");
+}
+
+function showPractice(market, raw, signal) {
+  const bank = Object.hasOwn(paths,market) && data.banks[market];
+  const ids = new Set((raw || "").split(",").slice(0,10));
+  const group = bank && Array.from(ids, id=>bank.questions.find(q=>q.id === id)).filter(Boolean);
+  if (!group?.length) { root.replaceChildren(pageHead("这组题暂时无法打开","请回到首页重新选择练习范围。"),link("回到首页","home")); return; }
+  const speech=market === "foreign" ? makeSpeech(signal) : null;
+  const frame=h("section",{class:"practice-frame"});
+  const drafts = new Map();
+  let current = 0;
+  function step(index, focus=true) {
+    speech?.stop(false);
+    current = index;
+    const q=group[index];
+    const finalStep=index===group.length;
+    const back=link([icon("book"), "返回"+(market==="foreign"?"外企":"中国企业")+"题库"],market,"mini-link");
+    const bar=h("div",{class:"step-head"},back,h("span",{},finalStep?"本组回顾":"第 "+(index+1)+" 题 / 共 "+group.length+" 题"));
+    const progress=progressBar(finalStep?index:index+1,group.length,"练习进度");
+    if (finalStep) {
+      frame.replaceChildren(bar, progress, pageHead("本组练习回顾", "本组共 "+group.length+" 题，其中 "+totalLearned(group)+" 题已标为已学。"),
+        h("div",{class:"review-list"},group.map((item,i)=>button([h("span",{},(i+1)+". "+item.title),h("span",{}, storedIds("learned").has(item.id) ? "已学" : "再练习"),icon("chevron")],"review-row",()=>step(i)))),
+        h("div",{class:"button-row"},button("再选一组","primary",()=>choosePractice(market)),link("查看我的进度","progress")));
+    } else {
+      state.set("lastQuestion", q.id);
+      const input=h("textarea",{rows:4,maxlength:5000,placeholder:"写下你的思路，或直接开口练习。只有点击保存才会写入本地草稿。"});
+      const key="notes";
+      input.value=drafts.get(q.id) ?? state.get(key,{})?.[q.id] ?? "";
+      input.addEventListener("input",()=>drafts.set(q.id,input.value));
+      const note = statusLine();
+      const save=button("保存草稿","secondary",()=>{
+        if (!input.value.trim()) { note.textContent="请先写下回答。";return; }
+        const ok=state.set(key,{...state.get(key,{}),[q.id]:input.value});
+        note.textContent=ok?"草稿已保存到当前浏览器。":"浏览器限制存储，刷新后本次修改可能丢失。";
+        updateFooter();
+      });
+      const del=button("删除草稿","text-button",()=>{
+        if(!window.confirm("确定删除本题的本地草稿并清空输入框？"))return;
+        const notes={...state.get(key,{})}; delete notes[q.id];
+        input.value=""; drafts.set(q.id,"");
+        note.textContent=state.set(key,notes)?"已删除本题草稿。":"无法更新本地存储，请检查浏览器权限。";
+        updateFooter();
+      });
+      const answer=h("details",{class:"practice-answer"},h("summary",{}, "查看思路与参考回答"), answerContent(q, bank, speech));
+      const pager=h("div",{class:"button-row pager"},
+        index>0 && button("上一题","secondary",()=>step(current-1)),
+        button([index===group.length-1?"本组回顾":"下一题",icon("arrow")],"primary",()=>step(current+1)));
+      frame.replaceChildren(bar,progress,h("div",{class:"practice-body"},
+        h("div",{class:"practice-meta"},q.position+" / "+q.module),
+        h("h1",{lang:speech?"en":"zh-CN"},speech?q.questionEn:q.questionZh),speech&&h("p",{},q.questionZh),
+        actionsFor(q,speech,()=>{}),
+        h("label",{class:"field-label"},"我的回答",input),
+        h("div",{class:"button-row"},save,del),note,answer,pager), speech?.panel || "");
+    }
+    if (focus) {const title=frame.querySelector("h1");title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0);}
+  }
+  root.replaceChildren(frame);
+  step(0,false);
+}
+
+function makeSpeech(signal) {
+  const synth = window.speechSynthesis;
+  const supportsSpeech = Boolean(synth && window.SpeechSynthesisUtterance);
+  const status = statusLine();
+  const select = renderNode("select", { "aria-label": "英语语音" });
+  const rate = renderNode("input", { type: "range", min: "0.7", max: "1.2", step: "0.05", value: state.get("speechRate", 0.95) || 0.95 });
+  const rateText = renderNode("span", { "aria-live": "off" }, rate.value + " 倍");
+  let voices = [];
+  let sequence = 0;
+  let speaking = null;
+  let activeStatus = null;
+  const selectedKey = (voice) => voice.voiceURI || voice.name + " " + voice.lang;
+
+  function stop(announce = true) {
+    sequence++;
+    if (synth?.speaking || synth?.pending) synth.cancel();
+    if (speaking && activeStatus && !announce) activeStatus.textContent = "";
+    if (!announce && speaking) status.textContent = "";
+    if (announce && speaking) {
+      status.textContent = "已停止朗读。";
+      if (activeStatus) activeStatus.textContent = "已停止朗读。";
+    }
+    speaking = null;
+    activeStatus = null;
+  }
+
+  const stopButton = button("停止朗读", "secondary", () => stop());
+
+  function updateVoices() {
+    voices = supportsSpeech ? synth.getVoices().filter((voice) => /^en(?:[-_]|$)/i.test(voice.lang)) : [];
+    select.replaceChildren();
+    if (!voices.length) {
+      select.append(renderNode("option", {}, "暂无可用英语语音"));
+      status.textContent = supportsSpeech
+        ? "当前浏览器没有提供可用的英语语音。"
+        : "当前浏览器不支持朗读。";
+    } else {
+      select.append(...voices.map((voice) => renderNode("option", { value: selectedKey(voice) },
+        voice.name + "（" + voice.lang + "）")));
+      const preference = state.get("speechVoice", "");
+      const preferred = voices.find((voice) => selectedKey(voice) === preference)
+        ?? voices.find((voice) => voice.default)
+        ?? voices[0];
+      select.value = selectedKey(preferred);
+      if (!speaking) status.textContent = "已找到 " + voices.length + " 个英语语音。";
+    }
+    select.disabled = !voices.length;
+    rate.disabled = !voices.length;
+    stopButton.disabled = !voices.length;
+  }
+
+  updateVoices();
+  synth?.addEventListener?.("voiceschanged", updateVoices, { signal });
+  signal.addEventListener("abort", () => stop(false));
+  select.addEventListener("change", () => state.set("speechVoice", select.value));
+  rate.addEventListener("input", () => {
+    rateText.textContent = rate.value + " 倍";
+    state.set("speechRate", Number(rate.value));
+  });
+
+  function play(text, feedback) {
+    updateVoices();
+    if (!voices.length) {
+      feedback.textContent = status.textContent + " 可继续阅读英文内容。";
+      return;
+    }
+    stop(false);
+    const token = sequence;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voices.find((voice) => selectedKey(voice) === select.value) ?? voices[0];
+    utterance.lang = utterance.voice.lang;
+    utterance.rate = Number(rate.value);
+    activeStatus = feedback;
+    speaking = utterance;
+    feedback.textContent = "正在准备朗读。";
+    utterance.addEventListener("start", () => {
+      if (token === sequence) status.textContent = feedback.textContent = "正在朗读。";
+    });
+    utterance.addEventListener("end", () => {
+      if (token !== sequence) return;
+      speaking = null;
+      activeStatus = null;
+      status.textContent = feedback.textContent = "朗读结束。";
+    });
+    utterance.addEventListener("error", () => {
+      if (token !== sequence) return;
+      speaking = null;
+      activeStatus = null;
+      status.textContent = feedback.textContent = "这次朗读未能播放，请试用另一语音。";
+    });
+    try {
+      synth.speak(utterance);
+    } catch {
+      stop(false);
+      status.textContent = feedback.textContent = "这次朗读未能播放。";
+    }
+  }
+
+  const panel = renderNode("details", { class: "speech-settings" },
+    renderNode("summary", {}, "英语朗读设置"),
+    renderNode("div", { class: "speech-fields" },
+      renderNode("label", { class: "field-label" }, "语音", select),
+      renderNode("label", { class: "field-label" }, "语速 ", rateText, rate),
+      stopButton),
+    status);
+  panel.addEventListener("toggle", () => { if (panel.open && !speaking) updateVoices(); });
+  function stopWithin(area) {
+    if (activeStatus && area.contains(activeStatus)) stop(false);
+  }
+  return { panel, play, stop, stopWithin, stopButton: () => button("停止", "secondary", () => stop()) };
+}
+
+function selectOptions(label, key, items, getLabel = (entry) => entry) {
+  const control = renderNode("select", { name: key },
+    renderNode("option", { value: "" }, "全部" + label),
+    items.map((item) => renderNode("option", { value: item }, getLabel(item))));
+  return [renderNode("label", { class: "field-label" }, label, control), control];
+}
+
+function sortedValues(items, key) {
+  return [...new Set(items.map((item) => item[key]))].filter(Boolean).sort((a, b) => a.localeCompare(b, "zh-CN"));
+}
+
+function section(title, ...content) {
+  return renderNode("section", {}, renderNode("h3", {}, title), content);
+}
+
+function actionsFor(question, speech, onAction, practiceLink = false) {
+  const status = statusLine();
+  const actionArea = h("div", {class:"button-row"});
+  for (const [key, label, selectedLabel, glyph] of [
+    ["favorite","收藏","已收藏","bookmark"],["learned","标为已学","已学","check"]
+  ]) {
+    const update = () => {
+      const selected = storedIds(key).has(question.id);
+      action.replaceChildren(icon(glyph, 17),selected?selectedLabel:label);
+      action.setAttribute("aria-pressed", String(selected));
+    };
+    const action = button(label, "secondary", () => {
+      toggleId(key, question.id);
+      update();
+      updateFooter();
+      status.textContent = (key === "favorite" ? "收藏" : "学习") + "状态已更新。" + storageStatus();
+      onAction(key);
+    });
+    update();
+    actionArea.append(action);
+  }
+  if (speech) actionArea.append(
+    button([icon("play",17),"朗读问题"],"secondary",()=>speech.play(question.questionEn,status)),
+    button([icon("play",17),"朗读答案"],"secondary",()=>speech.play(question.sampleAnswerEn,status)), speech.stopButton());
+  if (practiceLink) {
+    const note = state.get("notes",{})?.[question.id];
+    actionArea.append(link(note ? "继续写回答" : "自己练习", "practice/"+question.market+"/"+question.id,"text-button"));
+  }
+  return h("div",{class:"question-actions"},actionArea,status);
+}
+
+function answerContent(question, bank, speech) {
+  const article = h("div", { class: "answer-content" },
+    section("考察点", h("p", {}, question.assessesZh)),
+    section("回答思路", list(question.structureZh, "ol")));
+  const answer = h("div", { class: "answer-block" });
+  if (speech) answer.append(h("p", {lang:"en"}, question.sampleAnswerEn), h("h4", {}, "中文对照"));
+  answer.append(h("p", {}, question.sampleAnswerZh));
+  article.append(section("参考回答", answer, h("p",{class:"muted disclaimer"}, "示范仅适用于题设情境，请换成自己的真实经历和成果。")));
+  function extra(name,...nodes) {
+    article.append(h("details",{class:"answer-extra"},h("summary",{},name),...nodes));
+  }
+  function passage(label, value) {
+    const status=statusLine();
+    return section(label,h("p",{lang:"en"},value),
+      h("div",{class:"button-row"},button([icon("play"),"朗读"+label],"secondary",()=>speech.play(value,status)),speech.stopButton()),status);
+  }
+  if (speech) extra("易背版与进阶版",passage("易背版",question.shortAnswerEn),passage("进阶版",question.advancedAnswerEn));
+  if (question.commonMistakesZh?.length) extra("常见错误",list(question.commonMistakesZh));
+  const followUps = question.followUpsZh.map((zh, index) => [
+    speech && h("div", { lang: "en" }, question.followUpsEn[index]), h("span", {class:speech?"subtle":""}, zh),
+  ]);
+  extra("延伸追问",list(followUps));
+  const sources = question.sourceIds.map(id=>bank.sources.get(id)).filter(Boolean);
+  extra("公开资料与使用说明", h("p",{class:"muted"},bank.notice),list(sources.map(source=>[
+    h("a", {href:source.url,target:"_blank",rel:"noopener noreferrer"},source.title),
+    h("div", {class:"muted"},source.usage+" 查阅于 "+source.accessedOn+"。")
+  ])));
+  return article;
+}
+
+function questionCard(question, bank, speech, onAction) {
+  const status = h("span", {class:"status-tag"});
+  const refresh = () => {
+    const tags=[];
+    if (storedIds("favorite").has(question.id)) tags.push("已收藏");
+    if (storedIds("learned").has(question.id)) tags.push("已学");
+    if (state.get("notes",{})?.[question.id]) tags.push("有草稿");
+    status.textContent = tags.join(" / ");
+  };
+  const card = h("details", {class:"question",name:"bank-questions","data-id":question.id},
+    h("summary", {}, h("span",{class:"question-summary-copy"},
+      h("strong", {},question.title),
+      h("span",{class:"subtle",lang:speech?"en":"zh-CN"},speech?question.questionEn:question.questionZh),
+      h("span",{class:"question-meta"},h("span",{},question.companyType),h("span",{},question.module), h("span",{},question.position),status)),
+      h("span",{class:"question-chevron"},icon("chevron"))));
+  refresh();
+  card.addEventListener("toggle", () => {
+    if (!card.isConnected) return;
+    if (!card.open) { speech?.stopWithin(card); return; }
+    state.set("lastQuestion",question.id);
+    if (!card.querySelector(".question-body")) card.append(h("div",{class:"question-body"},
+      speech && h("p",{},question.questionZh),
+      h("div",{class:"muted"},[question.industry,question.format,question.tier,question.round && "建议阶段 · "+question.round].filter(Boolean).join(" / ")),
+      actionsFor(question,speech,key=>{refresh(); onAction(key);},true),answerContent(question,bank,speech)));
+    if (card.getBoundingClientRect().top < 0) card.scrollIntoView({block:"start"});
+  });
+  return card;
+}
+
+function showBank(market, mode, signal) {
+  const bank=data.banks[market];
+  const items=bank.questions;
+  const speech=market==="foreign"?makeSpeech(signal):null;
+  const specific=items.find(q=>q.id===mode);
+  const placeholder=speech?"搜索中英文问题、岗位或关键词":"搜索问题、岗位或关键词";
+  const search=h("input",{type:"search",name:"query",placeholder,autocomplete:"off","aria-label":placeholder});
+  const select=(name,key)=>selectOptions(name,key,sortedValues(items,key));
+  const [roleField,role]=select("岗位方向","roleFamily");
+  const [moduleField,topic]=select("题目模块","module");
+  const [typeField,company]=select("企业类型","companyType");
+  const [positionField,position]=select("具体岗位","position");
+  const [formatField,format]=select("面试形式","format");
+  const [industryField,industry]=select("行业","industry");
+  const [roundField,round]=select("练习阶段","round");
+  const [tierField,tier]=select("题型","tier");
+  const modes={all:"全部题目",favorite:"已收藏",learned:"已学",unlearned:"未学",notes:"有草稿"};
+  let active=Object.hasOwn(modes,mode)?mode:"all";
+  let pinned=specific, limit=10, matches=[];
+  const extra=[position,industry,format,round,tier];
+  const filters=[role,topic,company,...extra];
+  const indicator=h("span");
+  const recentOnly=h("input",{type:"checkbox",name:"recent"});
+  const isNew = q => Boolean(bank.latestBatch && q.addedOn === bank.latestBatch);
+  const added=items.filter(isNew).length;
+  const moreFilters=h("details",{class:"more-filters"},h("summary",{},icon("filter",16),"更多筛选",indicator),
+    h("div",{class:"filter-grid"},positionField,industryField,formatField,roundField,tierField),
+    added>0 && h("label",{class:"vocabulary-filter recent-filter"},recentOnly,"只看本次新增的 "+added+" 题"),
+    h("p",{class:"muted"},"练习阶段是选题建议，实际面试轮次以招聘单位通知为准。找不到目标岗位时，可选相近方向或搜索工作内容。"));
+  const stats=h("p");
+  const heading=h("header",{class:"page-head bank-head "+market},
+    h("div",{},h("div",{class:"path-type",lang:"en"},icon(paths[market].icon,19), paths[market].english),
+      h("h1",{},routes[market]), stats),
+    h("div",{class:"button-row bank-actions"}, speech && link([icon("voice"),"面试英语"],"english"),
+      link([icon("note"),"简历准备"],"resume/"+market),link([icon("compass"),"全球职位"],"recruitment/"+market)));
+  const count=h("p",{role:"status","aria-live":"polite"});
+  const listHeading=h("h2",{tabindex:"-1"},market==="foreign"?"外企总题库":"中国企业总题库");
+  const results=h("div",{class:"question-list"});
+  const moreResults=h("div",{class:"more-results"});
+  const normalize=(s)=>s.normalize("NFKC").toLowerCase().trim();
+  const searchIndex = items.map(question=>({
+    question,
+    terms:normalize(["title","questionZh","questionEn","assessesZh","companyType","roleFamily","position","module","format","industry","round","tier","followUpsEn","followUpsZh","sampleAnswerZh","sampleAnswerEn"].map(k=>question[k]||"").join(" ")),
+  }));
+  const reset=button("清除筛选","text-button",resetFilters);
+  const practice=button([icon("shuffle"),"抽题练习"],"primary",()=>choosePractice(market,matches));
+  const modeButtons=Object.entries(modes).map(([key,title])=> {
+    const control=button(title,"mode",()=>{
+      active=key; refresh();
+    });
+    control.dataset.key=key;
+    return control;
+  });
+  const form=h("form",{class:"bank-controls"},
+    h("div",{class:"filter-grid main-filters"}, h("label",{class:"search-field"},icon("search",19),search),
+      typeField,roleField,moduleField),
+    h("div",{class:"filter-row"},h("div",{class:"modes",role:"group","aria-label":"学习状态"},modeButtons),
+      h("div",{class:"filter-actions"},moreFilters,reset)));
+  function populate(append=false) {
+    const queries = normalize(search.value).split(/\s+/).filter(Boolean);
+    const saved=storedIds("favorite"),learned=storedIds("learned"),notes=state.get("notes",{})||{};
+    matches=searchIndex.filter(({question:q,terms})=>{
+      if (recentOnly.checked && !isNew(q)) return false;
+      if (!queries.every(word=>terms.includes(word))) return false;
+      if (!filters.every(f=>!f.value || f.value===q[f.name])) return false;
+      if (active==="favorite") return saved.has(q.id);
+      if (active==="learned") return learned.has(q.id);
+      if (active==="unlearned") return !learned.has(q.id);
+      if (active==="notes") return !!notes[q.id];
+      return true;
+    }).map(entry=>entry.question);
+    if(pinned && matches.includes(pinned)) matches=[pinned,...matches.filter(q=>q!==pinned)];
+    for (const control of modeButtons) {
+      control.setAttribute("aria-pressed", String(control.dataset.key===active));
+    }
+    const num=extra.filter(f=>f.value).length+Number(recentOnly.checked);
+    indicator.textContent=num?"("+num+")":"";
+    reset.hidden=!recentOnly.checked&&!filters.some(f=>f.value)&&!search.value&&active==="all";
+    stats.textContent=items.length+" 道原创练习题，已学 "+totalLearned(items)+" 题，收藏 "+totalSaved(items)+" 题。更多岗位题目建设中。";
+    practice.disabled=!matches.length;
+    const first=append?results.childElementCount:0;
+    count.textContent=matches.length===items.length?"共 "+items.length+" 题":"匹配 "+matches.length+" / "+items.length+" 题";
+    if (!append)results.replaceChildren();
+    moreResults.replaceChildren();
+    if (!matches.length) {
+      results.append(h("div",{class:"empty"},h("p",{},active==="favorite"&&!totalSaved(items)?"还没有收藏。展开感兴趣的题目，点击「收藏」。":active==="notes"&&!items.some(q=>notes[q.id])?"在练习中保存回答后，可以在这里找到。":"没有找到符合条件的题目，请尝试更短的关键词或减少筛选条件。"),button("查看全部题目","secondary",resetFilters)));
+      return;
+    }
+    const cards=matches.slice(first,limit).map(q=>questionCard(q,bank,speech,key=>{
+      if (key===active || key==="learned"&&active==="unlearned") {
+        populate(); listHeading.focus();
+      } else {
+        stats.textContent=items.length+" 道原创练习题，已学 "+totalLearned(items)+" 题，收藏 "+totalSaved(items)+" 题。更多岗位题目建设中。";
+      }
+    }));
+    results.append(...cards);
+    if (pinned && !append) cards[0].open=true;
+    if (matches.length>limit) moreResults.append(button("显示更多题目","secondary",()=>{
+      const next=results.childElementCount; limit+=10; populate(true);
+      results.children[next]?.querySelector("summary")?.focus();
+    }));
+  }
+  function updatePositions() {
+    const selection=position.value;
+    const options=sortedValues(role.value? items.filter(q=>q.roleFamily===role.value):items,"position");
+    position.replaceChildren(h("option",{value:""},"全部具体岗位"),...options.map(v=>h("option",{value:v},v)));
+    if (options.includes(selection))position.value=selection;
+  }
+  function refresh() {pinned=null;limit=10;speech?.stop(false);populate();}
+  function resetFilters() {
+    form.reset(); active="all";updatePositions();moreFilters.open=false;refresh();search.focus();
+  }
+  form.addEventListener("submit",event=>event.preventDefault());
+  search.addEventListener("input",refresh);
+  form.addEventListener("change",event=>{
+    if(event.target===search)return;
+    if(event.target===role) updatePositions();
+    refresh();
+  });
+
+  root.replaceChildren(heading,form,h("div",{class:"result-head"},
+    h("div",{class:"title-count"},listHeading,count),
+    h("div",{class:"button-row"},speech?.panel || "",practice)),results,moreResults);
+  populate();
+  if (specific) requestAnimationFrame(()=>{
+    if(!signal.aborted && results.firstElementChild) {
+      results.firstElementChild.querySelector("summary")?.focus({preventScroll:true});
+      results.firstElementChild.scrollIntoView({block:"start"});
+    }
+  });
+}
+
+function showEnglish(signal) {
+  const speech = makeSpeech(signal);
+  const count = statusLine();
+  const grid = h("div",{class:"phrase-grid"});
+  const learnedOnly = h("input",{type:"checkbox"});
+  const kinds = [...new Set(phrases.map(p=>p.kind))];
+  let current = kinds[0];
+  const buttons = kinds.map(kind=>button(kind,"mode",()=>{
+    current=kind;
+    update();
+  }));
+  const controls=h("div",{class:"result-head"},
+    h("div",{class:"modes",role:"group","aria-label":"内容类型"},buttons),
+    h("label",{class:"vocabulary-filter"},learnedOnly,"只看未掌握"));
+  function refreshCount() {
+    const saved=storedIds("vocabulary");
+    count.textContent="已掌握 "+phrases.filter(p=>saved.has(p.id)).length+" / "+phrases.length+" 条";
+  }
+  function card(p) {
+    const status=statusLine();
+    const selected=storedIds("vocabulary").has(p.id);
+    const learn=button(selected?"已掌握":"标为掌握","secondary",()=>{
+      const on=toggleId("vocabulary",p.id);
+      learn.textContent=on?"已掌握":"标为掌握";
+      learn.setAttribute("aria-pressed",String(on));
+      refreshCount(); updateFooter();
+      status.textContent="学习记录已更新。"+storageStatus();
+      if (learnedOnly.checked) { update(); learnedOnly.focus(); }
+    });
+    learn.setAttribute("aria-pressed",String(selected));
+    const q=data.banks.foreign.questions.find(q=>q.id===p.questionId);
+    const readWord=button(icon("play",19),"icon-button",()=>speech.play(p.expression,status));
+    readWord.setAttribute("aria-label","朗读 "+p.expression);
+    return h("article",{class:"phrase-card"},
+      h("div",{class:"word-line"},h("h2",{lang:"en"},p.expression),readWord),
+      h("p",{},p.meaning),
+      h("div",{class:"phrase-example"},h("p",{lang:"en"},p.example),h("p",{class:"muted"},p.translation)),
+      h("div",{class:"button-row"},button("朗读例句","secondary",()=>speech.play(p.example,status)),speech.stopButton(),learn),
+      status,q&&link(["相关练习",q.title,icon("chevron",15)],"foreign/"+q.id,"mini-link"));
+  }
+  function update() {
+    speech.stop(false);
+    refreshCount();
+    const saved=storedIds("vocabulary");
+    const entries=phrases.filter(p=>p.kind===current && (!learnedOnly.checked||!saved.has(p.id)));
+    grid.replaceChildren(...entries.map(card));
+    if (!entries.length) grid.append(h("p",{class:"empty"},"这一组已经全部掌握，可以取消筛选再复习。"));
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed", String(current===kinds[i])));
+  }
+  learnedOnly.addEventListener("change",update);
+  root.replaceChildren(pageHead("面试英语","听例句、看中文对照，再试着把这些表达用在面试回答里。"), count, speech.panel,controls,grid);
+  update();
+}
+
+function showProgress(mode, message = "") {
+  const cards=Object.keys(paths).map(market=>{
+    const items=data.banks[market].questions;
+    const learned=totalLearned(items),saved=totalSaved(items);
+    const notes=items.filter(q=>state.get("notes",{})?.[q.id]);
+    const favorites=items.filter(q=>storedIds("favorite").has(q.id));
+    return h("article",{class:"progress-card "+market},
+      h("h2",{},routes[market]),h("div",{},"已学 "+learned+" / "+items.length+" 题"),
+      progressBar(learned,items.length,routes[market]+"学习进度"),
+      h("div",{class:"button-row"},
+        link("已收藏 "+saved,market+"/favorite"),link("已学 "+learned,market+"/learned"),link("草稿 "+notes.length,market+"/notes"),
+        link("继续练习",market+"/unlearned","primary")),
+      mode==="favorite" && (favorites.length?h("div",{class:"favorites"},favorites.map(q=>link([q.title,icon("chevron",16)],market+"/"+q.id,"mini-link"))):h("p",{class:"muted"},"这个方向还没有收藏。")));
+  });
+  const status=statusLine();
+  status.textContent=message;
+  const clear=h("details",{class:"clear-progress"},h("summary",{},"管理本地记录"),
+    h("p",{class:"muted"},"可分别清除题目收藏、学习记录和英语词汇进度，或删除本地练习草稿。简历、申请记录和招聘收藏请在相应页面单独管理。"),
+    h("div",{class:"button-row"},[["清除学习记录",["favorite","learned","vocabulary","lastQuestion"]],["删除全部练习草稿",["notes"]]].map(([title,keys])=>
+      button(title,"secondary",()=>{
+        if (!window.confirm("确定"+title+"？操作无法撤销。")) return;
+        const ok=keys.map(key=>state.remove(key)).every(Boolean);
+        updateFooter();showProgress(mode,ok?"已"+title+"。":"浏览器限制了本地存储，部分记录可能仍在浏览器中。");
+        root.querySelector("h1").tabIndex=-1;root.querySelector("h1").focus();
+      }))));
+  const favorite=mode==="favorite";
+  root.replaceChildren(pageHead(favorite?"我的收藏":"我的进度","两套题库分别统计，记录只保存在当前浏览器，不会自动同步。"),
+    status,h("div",{class:"progress-grid"},cards),
+    h("div",{class:"progress-tools button-row"},link(favorite?"返回我的进度":"展开我的收藏",favorite?"progress":"progress/favorite"),
+      link("我的申请", "recruitment/applications"),
+      link("面试英语 · 已掌握 "+phrases.filter(p=>storedIds("vocabulary").has(p.id)).length+" / "+phrases.length,"english")),clear);
+}
+
+function navigate(focus = true) {
+  const [sectionName, mode, group] = location.hash.slice(1).split("/");
+  const route = sectionName ? (Object.hasOwn(routes, sectionName) ? sectionName : "home") : "recruitment";
+  if (sectionName === "main" && data && root.querySelector("h1")) return;
+  openRoute.controller?.abort();
+  openRoute.controller = new AbortController();
+  for (const tab of document.querySelectorAll("[data-route]")) {
+    if (tab.dataset.route === (route === "practice" ? mode : route)) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  document.title = routes[route] + "｜JobWin 职得";
+  if (route === "home") showHome();
+  if (route === "chinese" || route === "foreign") showBank(route, mode, openRoute.controller.signal);
+  if (route === "progress") showProgress(mode);
+  if (route === "practice") showPractice(mode, group, openRoute.controller.signal);
+  if (route === "english") showEnglish(openRoute.controller.signal);
+  if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions);
+  if (route === "resume") renderResume(root, state, data.questions, Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
+  if (focus) {
+    const title = root.querySelector("h1");
+    if (title) {
+      title.setAttribute("tabindex", "-1");
+      title.focus({ preventScroll: true });
+    }
+    window.scrollTo(0, 0);
+  }
+  updateFooter();
+}
+
+async function init() {
+  try {
+    const [chinese, foreign, recruiting, english, world, positions] = await Promise.all([
+      getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"),
+    ]);
+    phrases = english;
+    const withMarket = (bank, market) => ({
+      notice: bank.contentNoticeZh,
+      latestBatch: bank.latestBatch,
+      questions: publicQuestions(bank).map((question) => ({ ...question, market })),
+      sources: new Map(bank.sources.map((source) => [source.id, source])),
+    });
+    const banks = { chinese: withMarket(chinese, "chinese"), foreign: withMarket(foreign, "foreign") };
+    data = { banks, questions: [...banks.chinese.questions, ...banks.foreign.questions], channels: recruiting.channels, world, positions };
+    art = Object.fromEntries(Array.from(document.querySelectorAll("script[data-art]"), node=>[node.dataset.art, node.textContent]));
+    navigate(false);
+    window.addEventListener("hashchange", () => navigate());
+    document.querySelector(".skip-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      root.focus();
+    });
+  } catch (error) {
+    console.error(error);
+    root.replaceChildren(pageHead("题库暂未载入", "请重新打开 JobWin 职得本地体验版。"));
+  }
+}
+
+init();

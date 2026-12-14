@@ -1,0 +1,205 @@
+{
+  "labelZh": "外部招聘入口",
+  "descriptionZh": "打开招聘平台后可搜索和查看职位，职位状态以发布方页面为准。",
+  "checkedOn": "2026-12-13",
+  "channels": [
+    {
+      "id": "cn-ncss",
+      "market": "chinese",
+      "name": "国家大学生就业服务平台",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "应届",
+        "校园招聘",
+        "实习"
+      ],
+      "descriptionZh": "面向高校学生和毕业生，提供职位信息、专场招聘和就业指导。",
+      "url": "https://www.ncss.cn/",
+      "referenceUrl": "https://www.moe.gov.cn/srcsite/A15/s3265/202204/t20220406_614117.html"
+    },
+    {
+      "id": "cn-guopin",
+      "market": "chinese",
+      "name": "国聘",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "国企央企",
+        "校园招聘",
+        "社会招聘"
+      ],
+      "descriptionZh": "可查看国企央企等单位的招聘公告、校园招聘和社会招聘。",
+      "url": "https://www.iguopin.com/",
+      "referenceUrl": "https://www.moe.gov.cn/srcsite/A15/s3265/202605/W020260522390267060481.pdf#page=1"
+    },
+    {
+      "id": "cn-zhipin",
+      "market": "chinese",
+      "name": "BOSS直聘",
+      "regionsZh": [
+        "中国大陆",
+        "海外"
+      ],
+      "tagsZh": [
+        "综合招聘",
+        "校园招聘",
+        "社会招聘"
+      ],
+      "descriptionZh": "按职位、公司或城市查找机会。海外岗位有单独入口，与招聘方沟通时可能需要登录。",
+      "url": "https://www.zhipin.com/",
+      "referenceUrl": "https://www.zhipin.com/"
+    },
+    {
+      "id": "cn-zhaopin",
+      "market": "chinese",
+      "name": "智联招聘",
+      "regionsZh": [
+        "中国大陆",
+        "海外"
+      ],
+      "tagsZh": [
+        "综合招聘",
+        "校园招聘",
+        "驻外"
+      ],
+      "descriptionZh": "可按城市和职位查找机会，也可从校招、政企或驻外入口浏览。",
+      "url": "https://www.zhaopin.com/",
+      "referenceUrl": "https://www.zhaopin.com/"
+    },
+    {
+      "id": "cn-beijing-rsj",
+      "market": "chinese",
+      "name": "北京市人社局",
+      "regionsZh": [
+        "中国大陆"
+      ],
+      "tagsZh": [
+        "事业单位",
+        "公开招聘"
+      ],
+      "descriptionZh": "可查看北京各事业单位发布的招聘公告，按公告核对报名时间、岗位和材料。",
+      "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/index.html",
+      "referenceUrl": "https://rsj.beijing.gov.cn/xxgk/gkzp/index.html",
+      "cities": [
+        "北京"
+      ]
+    },
+    {
+      "id": "global-linkedin",
+      "market": "foreign",
+      "name": "LinkedIn Jobs",
+      "regionsZh": [
+        "国际"
+      ],
+      "tagsZh": [
+        "综合招聘",
+        "社会招聘",
+        "实习"
+      ],
+      "descriptionZh": "可浏览不同职能的岗位与实习机会。部分搜索和申请功能需要登录。",
+      "url": "https://www.linkedin.com/jobs/",
+      "referenceUrl": "https://www.linkedin.com/jobs/"
+    },
+    {
+      "id": "au-seek",
+      "market": "foreign",
+      "name": "SEEK 澳大利亚",
+      "regionsZh": [
+        "澳大利亚"
+      ],
+      "tagsZh": [
+        "综合招聘",
+        "社会招聘",
+        "应届"
+      ],
+      "descriptionZh": "可按关键词、行业和澳大利亚城市或地区查找职位。",
+      "url": "https://au.seek.com/",
+      "referenceUrl": "https://au.seek.com/"
+    },
+    {
+      "id": "sg-jobstreet",
+      "market": "foreign",
+      "name": "Jobstreet 新加坡",
+      "regionsZh": [
+        "新加坡"
+      ],
+      "tagsZh": [
+        "综合招聘",
+        "社会招聘",
+        "实习"
+      ],
+      "descriptionZh": "可按关键词、职位分类和新加坡地区查找岗位，并查看实习入口。",
+      "url": "https://sg.jobstreet.com/",
+      "referenceUrl": "https://sg.jobstreet.com/"
+    },
+    {
+      "id": "europe-eures",
+      "market": "foreign",
+      "name": "EURES",
+      "regionsZh": [
+        "欧洲经济区",
+        "瑞士"
+      ],
+      "tagsZh": [
+        "公共就业服务",
+        "欧洲跨境就业"
+      ],
+      "descriptionZh": "提供欧洲跨境求职信息、招聘活动和就业服务。",
+      "url": "https://eures.europa.eu/jobseekers_en",
+      "referenceUrl": "https://eures.europa.eu/jobseekers_en"
+    },
+    {
+      "id": "global-wwr",
+      "market": "foreign",
+      "name": "We Work Remotely",
+      "regionsZh": [
+        "国际"
+      ],
+      "tagsZh": [
+        "远程",
+        "开发",
+        "设计",
+        "客服"
+      ],
+      "descriptionZh": "按职能浏览远程岗位。请逐条核对用工地区和时区要求。",
+      "url": "https://weworkremotely.com/",
+      "referenceUrl": "https://weworkremotely.com/",
+      "remoteOnly": true
+    },
+    {
+      "id": "global-google",
+      "market": "foreign",
+      "name": "Google Careers",
+      "regionsZh": [
+        "国际"
+      ],
+      "tagsZh": [
+        "企业官网",
+        "技术",
+        "产品"
+      ],
+      "descriptionZh": "可在 Google 招聘官网按职位、技能和地点查找团队机会。",
+      "url": "https://www.google.com/about/careers/applications/jobs/results/",
+      "referenceUrl": "https://www.google.com/about/careers/applications/jobs/results/"
+    },
+    {
+      "id": "uk-gov",
+      "market": "foreign",
+      "name": "GOV.UK Find a job",
+      "regionsZh": [
+        "英国"
+      ],
+      "tagsZh": [
+        "公共就业服务",
+        "全职",
+        "兼职"
+      ],
+      "descriptionZh": "提供英格兰、苏格兰和威尔士的招聘入口。北爱尔兰职位另有专门链接。",
+      "url": "https://www.gov.uk/find-a-job",
+      "referenceUrl": "https://www.gov.uk/find-a-job"
+    }
+  ]
+}
