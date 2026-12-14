@@ -201,15 +201,16 @@ function showHome() {
       h("div", {class: "button-row"}, start,
         recent && link("查看上次的题", recent.market + "/" + recent.id, "text-button"))));
   const cards = Object.entries(paths).map(([market, path]) => {
-    const items = data.banks[market].questions;
+    const {questions:items,primary} = data.banks[market];
     const learned = totalLearned(items);
     return h("a", {href: "#" + market, class: "path-card " + market},
       picture(market),
       h("span", {class: "path-type", lang: "en"}, icon(path.icon, 20), path.english),
       h("h3", {}, routes[market]),
       h("div", {class: "path-stats"},
-        h("span", {}, items.length + (market === "foreign" ? " 道双语题" : " 道中文题")),
-        h("span", {}, sortedValues(items, "roleFamily").length + " 个岗位方向")),
+        h("span", {}, primary.length + (market === "foreign" ? " 道双语题" : " 道中文题")),
+        h("span", {}, (items.length-primary.length) + " 道追问")),
+      h("div",{class:"path-coverage"},sortedValues(primary,"roleFamily").length+" 个岗位方向"),
       h("div", {class:"path-foot"}, "进入题库", icon("arrow", 19),
         learned && h("span", {class:"path-learned"}, "已学 " + learned + " 题") || null)
     );
@@ -240,20 +241,26 @@ function choosePractice(defaultMarket, pool) {
     return h("label", {}, input, h("span", {}, icon(paths[m].icon), m === "foreign" ? "外企" : "中国企业"));
   });
   const [roleField,role] = selectOptions("岗位方向", "role", []);
+  const [typeField,type] = selectOptions("练习类型","kind",["full","quick","follow"],
+    key=>({full:"精讲题",quick:"快练题",follow:"追问"})[key]);
+  type.firstChild.textContent="精讲题和快练题";
   const [sizeField,size] = selectOptions("练习数量", "limit", [3,5,10,1], n=>n+" 题");
   size.firstChild.remove();
   const summary = h("p", {class:"muted",role:"status"});
   const go = h("button",{type:"submit",class:"primary"});
   const form = h("form",{},
     !defaultMarket && h("fieldset", {},h("legend",{}, "求职方向"), h("div",{class:"market-choices"},markets)),
-    !pool && roleField, sizeField, summary, go);
+    !pool && roleField, !pool && typeField, sizeField, summary, go);
   let choices=[], market=defaultMarket;
   function update() {
     const selected = defaultMarket || form.querySelector("input:checked").value;
-    const bank = pool || data.banks[selected].questions;
-    if (selected !== market || !role.dataset.ready) {
+    const bank = pool || (type.value ? data.banks[selected].questions.filter(q=>q.kind===type.value) : data.banks[selected].primary);
+    if (selected !== market || !role.dataset.ready || role.dataset.kind !== type.value) {
+      const previous=role.value;
+      role.dataset.kind=type.value;
       market = selected;
       role.replaceChildren(h("option", {value:""}, "不限岗位"), ...sortedValues(bank, "roleFamily").map(t => h("option",{value:t}, t)));
+      if(Array.from(role.options).some(option=>option.value===previous))role.value=previous;
       role.dataset.ready = "true";
     }
     choices = bank.filter(q => !role.value || q.roleFamily === role.value);
@@ -325,12 +332,12 @@ function showPractice(market, raw, signal) {
         note.textContent=state.set(key,notes)?"已删除本题草稿。":"无法更新本地存储，请检查浏览器权限。";
         updateFooter();
       });
-      const answer=h("details",{class:"practice-answer"},h("summary",{}, "查看思路与参考回答"), answerContent(q, bank, speech));
+      const answer=h("details",{class:"practice-answer"},h("summary",{},q.parent?"查看原题思路":q.kind==="quick"?"查看参考短答":"查看思路与参考回答"), answerContent(q, bank, speech));
       const pager=h("div",{class:"button-row pager"},
         index>0 && button("上一题","secondary",()=>step(current-1)),
         button([index===group.length-1?"本组回顾":"下一题",icon("arrow")],"primary",()=>step(current+1)));
       frame.replaceChildren(bar,progress,h("div",{class:"practice-body"},
-        h("div",{class:"practice-meta"},q.position+" / "+q.module),
+        h("div",{class:"practice-meta"},q.position+" / "+q.module),questionContext(q),
         h("h1",{lang:speech?"en":"zh-CN"},speech?q.questionEn:q.questionZh),speech&&h("p",{},q.questionZh),
         actionsFor(q,speech,()=>{}),
         h("label",{class:"field-label"},"我的回答",input),
@@ -490,9 +497,11 @@ function actionsFor(question, speech, onAction, practiceLink = false) {
     update();
     actionArea.append(action);
   }
-  if (speech) actionArea.append(
-    button([icon("play",17),"朗读问题"],"secondary",()=>speech.play(question.questionEn,status)),
-    button([icon("play",17),"朗读答案"],"secondary",()=>speech.play(question.sampleAnswerEn,status)), speech.stopButton());
+  if (speech) {
+    actionArea.append(button([icon("play",17),"朗读问题"],"secondary",()=>speech.play(question.questionEn,status)));
+    if(question.sampleAnswerEn)actionArea.append(button([icon("play",17),"朗读答案"],"secondary",()=>speech.play(question.sampleAnswerEn,status)));
+    actionArea.append(speech.stopButton());
+  }
   if (practiceLink) {
     const note = state.get("notes",{})?.[question.id];
     actionArea.append(link(note ? "继续写回答" : "自己练习", "practice/"+question.market+"/"+question.id,"text-button"));
@@ -500,7 +509,30 @@ function actionsFor(question, speech, onAction, practiceLink = false) {
   return h("div",{class:"question-actions"},actionArea,status);
 }
 
+function followId(parent,index) {
+  return parent.id+"-follow-"+(index+1);
+}
+
+function questionContext(q) {
+  if(!q.parent)return null;
+  const p=q.parent;
+  return h("div",{class:"case-context"},h("strong",{},"原题背景 · "+p.title),
+    p.questionEn&&h("p",{lang:"en"},p.questionEn),h("p",{},p.questionZh),
+    link("查看原题和示范回答",p.market+"/"+p.id,"mini-link"));
+}
+
 function answerContent(question, bank, speech) {
+  if(question.parent){
+    return h("div",{class:"answer-content"},
+      section("原题考察点",h("p",{},question.parent.assessesZh)),
+      section("原题回答思路",list(question.parent.structureZh,"ol")),
+      h("p",{class:"muted"},"结合追问中新增的条件，说明你会调整哪一步、为什么，以及如何验证结果。"));
+  }
+  if(question.kind==="quick"){
+    return h("div",{class:"answer-content"},section("参考短答",h("div",{class:"answer-block"},
+      speech&&h("p",{lang:"en"},question.sampleAnswerEn),h("p",{},question.sampleAnswerZh))),
+      h("p",{class:"muted disclaimer"},"原创口述练习。可用自己的经历和数据替换示例细节。"));
+  }
   const article = h("div", { class: "answer-content" },
     section("考察点", h("p", {}, question.assessesZh)),
     section("回答思路", list(question.structureZh, "ol")));
@@ -520,6 +552,7 @@ function answerContent(question, bank, speech) {
   if (question.commonMistakesZh?.length) extra("常见错误",list(question.commonMistakesZh));
   const followUps = question.followUpsZh.map((zh, index) => [
     speech && h("div", { lang: "en" }, question.followUpsEn[index]), h("span", {class:speech?"subtle":""}, zh),
+    link("单独练习","practice/"+question.market+"/"+followId(question,index),"mini-link follow-link"),
   ]);
   extra("延伸追问",list(followUps));
   const sources = question.sourceIds.map(id=>bank.sources.get(id)).filter(Boolean);
@@ -541,8 +574,8 @@ function questionCard(question, bank, speech, onAction) {
   };
   const card = h("details", {class:"question",name:"bank-questions","data-id":question.id},
     h("summary", {}, h("span",{class:"question-summary-copy"},
-      h("strong", {},question.title),
-      h("span",{class:"subtle",lang:speech?"en":"zh-CN"},speech?question.questionEn:question.questionZh),
+      h("strong", {},question.parent?"追问 · "+question.parent.title:question.title),
+      (speech||question.kind!=="quick")&&h("span",{class:"subtle",lang:speech?"en":"zh-CN"},speech?question.questionEn:question.questionZh),
       h("span",{class:"question-meta"},h("span",{},question.companyType),h("span",{},question.module), h("span",{},question.position),status)),
       h("span",{class:"question-chevron"},icon("chevron"))));
   refresh();
@@ -551,7 +584,8 @@ function questionCard(question, bank, speech, onAction) {
     if (!card.open) { speech?.stopWithin(card); return; }
     state.set("lastQuestion",question.id);
     if (!card.querySelector(".question-body")) card.append(h("div",{class:"question-body"},
-      speech && h("p",{},question.questionZh),
+      speech && question.kind!=="quick" && h("p",{},question.questionZh),
+      questionContext(question),
       h("div",{class:"muted"},[question.industry,question.format,question.tier,question.round && "建议阶段 · "+question.round].filter(Boolean).join(" / ")),
       actionsFor(question,speech,key=>{refresh(); onAction(key);},true),answerContent(question,bank,speech)));
     if (card.getBoundingClientRect().top < 0) card.scrollIntoView({block:"start"});
@@ -569,7 +603,9 @@ function showBank(market, mode, signal) {
   const select=(name,key)=>selectOptions(name,key,sortedValues(items,key));
   const [roleField,role]=select("岗位方向","roleFamily");
   const [moduleField,topic]=select("题目模块","module");
-  const [typeField,company]=select("企业类型","companyType");
+  const [typeField,company]=select(market==="chinese"?"单位类型":"企业类型","companyType");
+  if(market==="chinese"&&mode==="civil")company.value="公务员";
+  if(market==="chinese"&&mode==="soe")company.value="国企央企";
   const [positionField,position]=select("具体岗位","position");
   const [formatField,format]=select("面试形式","format");
   const [industryField,industry]=select("行业","industry");
@@ -577,7 +613,16 @@ function showBank(market, mode, signal) {
   const [tierField,tier]=select("题型","tier");
   const modes={all:"全部题目",favorite:"已收藏",learned:"已学",unlearned:"未学",notes:"有草稿"};
   let active=Object.hasOwn(modes,mode)?mode:"all";
-  let pinned=specific, limit=10, matches=[];
+  let pinned=specific, page=0, matches=[];
+  const pageSize=10;
+  const kinds={all:"全部",full:"精讲题",quick:"快练题",follow:"追问"};
+  let kind=Object.hasOwn(kinds,mode)?mode:"all";
+  const kindButtons=Object.entries(kinds).map(([key,title])=>{
+    const n=key==="all"?items.length:items.filter(q=>q.kind===key).length;
+    const b=button([title,h("span",{},n)],"mode",()=>{kind=key;refresh();});
+    b.dataset.kind=key;
+    return b;
+  });
   const extra=[position,industry,format,round,tier];
   const filters=[role,topic,company,...extra];
   const indicator=h("span");
@@ -586,7 +631,7 @@ function showBank(market, mode, signal) {
   const added=items.filter(isNew).length;
   const moreFilters=h("details",{class:"more-filters"},h("summary",{},icon("filter",16),"更多筛选",indicator),
     h("div",{class:"filter-grid"},positionField,industryField,formatField,roundField,tierField),
-    added>0 && h("label",{class:"vocabulary-filter recent-filter"},recentOnly,"只看本次新增的 "+added+" 题"),
+
     h("p",{class:"muted"},"练习阶段是选题建议，实际面试轮次以招聘单位通知为准。找不到目标岗位时，可选相近方向或搜索工作内容。"));
   const stats=h("p");
   const heading=h("header",{class:"page-head bank-head "+market},
@@ -601,7 +646,9 @@ function showBank(market, mode, signal) {
   const normalize=(s)=>s.normalize("NFKC").toLowerCase().trim();
   const searchIndex = items.map(question=>({
     question,
-    terms:normalize(["title","questionZh","questionEn","assessesZh","companyType","roleFamily","position","module","format","industry","round","tier","followUpsEn","followUpsZh","sampleAnswerZh","sampleAnswerEn"].map(k=>question[k]||"").join(" ")),
+    terms:normalize([question.parent?.title,question.parent?.questionZh,question.parent?.questionEn,
+      ...["title","questionZh","questionEn","assessesZh","companyType","roleFamily","position","module",
+        "format","industry","round","tier","followUpsEn","followUpsZh","sampleAnswerZh","sampleAnswerEn"].map(k=>question[k])].join(" ")),
   }));
   const reset=button("清除筛选","text-button",resetFilters);
   const practice=button([icon("shuffle"),"抽题练习"],"primary",()=>choosePractice(market,matches));
@@ -613,14 +660,21 @@ function showBank(market, mode, signal) {
     return control;
   });
   const form=h("form",{class:"bank-controls"},
+    h("div",{class:"bank-types"},
+      h("div",{class:"modes",role:"group","aria-label":"练习类型"},kindButtons),
+      added>0 && h("label",{class:"vocabulary-filter"},recentOnly,"只看本次新增")),
     h("div",{class:"filter-grid main-filters"}, h("label",{class:"search-field"},icon("search",19),search),
       typeField,roleField,moduleField),
     h("div",{class:"filter-row"},h("div",{class:"modes",role:"group","aria-label":"学习状态"},modeButtons),
       h("div",{class:"filter-actions"},moreFilters,reset)));
-  function populate(append=false) {
+  function updateStats(){
+    stats.textContent=bank.primary.length+" 道主问题，"+(items.length-bank.primary.length)+" 道追问。已学 "+totalLearned(items)+" 题，收藏 "+totalSaved(items)+" 题。";
+  }
+  function populate() {
     const queries = normalize(search.value).split(/\s+/).filter(Boolean);
     const saved=storedIds("favorite"),learned=storedIds("learned"),notes=state.get("notes",{})||{};
     matches=searchIndex.filter(({question:q,terms})=>{
+      if (kind!=="all"&&q.kind!==kind) return false;
       if (recentOnly.checked && !isNew(q)) return false;
       if (!queries.every(word=>terms.includes(word))) return false;
       if (!filters.every(f=>!f.value || f.value===q[f.name])) return false;
@@ -634,32 +688,47 @@ function showBank(market, mode, signal) {
     for (const control of modeButtons) {
       control.setAttribute("aria-pressed", String(control.dataset.key===active));
     }
-    const num=extra.filter(f=>f.value).length+Number(recentOnly.checked);
+    for(const b of kindButtons)b.setAttribute("aria-pressed",String(b.dataset.kind===kind));
+    const num=extra.filter(f=>f.value).length;
     indicator.textContent=num?"("+num+")":"";
-    reset.hidden=!recentOnly.checked&&!filters.some(f=>f.value)&&!search.value&&active==="all";
-    stats.textContent=items.length+" 道原创练习题，已学 "+totalLearned(items)+" 题，收藏 "+totalSaved(items)+" 题。更多岗位题目建设中。";
+    reset.hidden=kind==="all"&&!recentOnly.checked&&!filters.some(f=>f.value)&&!search.value&&active==="all";
+    updateStats();
     practice.disabled=!matches.length;
-    const first=append?results.childElementCount:0;
+    const pages=Math.ceil(matches.length/pageSize);
+    page=Math.min(page,Math.max(0,pages-1));
+    const first=page*pageSize;
     count.textContent=matches.length===items.length?"共 "+items.length+" 题":"匹配 "+matches.length+" / "+items.length+" 题";
-    if (!append)results.replaceChildren();
+    results.replaceChildren();
     moreResults.replaceChildren();
     if (!matches.length) {
       results.append(h("div",{class:"empty"},h("p",{},active==="favorite"&&!totalSaved(items)?"还没有收藏。展开感兴趣的题目，点击「收藏」。":active==="notes"&&!items.some(q=>notes[q.id])?"在练习中保存回答后，可以在这里找到。":"没有找到符合条件的题目，请尝试更短的关键词或减少筛选条件。"),button("查看全部题目","secondary",resetFilters)));
       return;
     }
-    const cards=matches.slice(first,limit).map(q=>questionCard(q,bank,speech,key=>{
+    const cards=matches.slice(first,first+pageSize).map(q=>questionCard(q,bank,speech,key=>{
       if (key===active || key==="learned"&&active==="unlearned") {
         populate(); listHeading.focus();
       } else {
-        stats.textContent=items.length+" 道原创练习题，已学 "+totalLearned(items)+" 题，收藏 "+totalSaved(items)+" 题。更多岗位题目建设中。";
+        updateStats();
       }
     }));
     results.append(...cards);
-    if (pinned && !append) cards[0].open=true;
-    if (matches.length>limit) moreResults.append(button("显示更多题目","secondary",()=>{
-      const next=results.childElementCount; limit+=10; populate(true);
-      results.children[next]?.querySelector("summary")?.focus();
-    }));
+    if (pinned && !page) cards[0].open=true;
+    if(pages>1){
+      function jump(target){
+        if(!Number.isInteger(target)||target<0||target>=pages||target===page)return;
+        speech?.stop(false); page=target; populate();
+        listHeading.focus({preventScroll:true});
+        listHeading.scrollIntoView({block:"start"});
+      }
+      const prev=button("上一页","secondary",()=>jump(page-1));
+      const next=button("下一页","secondary",()=>jump(page+1));
+      prev.disabled=page===0;next.disabled=page===pages-1;
+      const input=h("input",{type:"number",min:1,max:pages,value:page+1,"aria-label":"题库页码"});
+      const change=()=>{jump(input.valueAsNumber-1);input.value=page+1;};
+      input.addEventListener("change",change);
+      input.addEventListener("keydown",e=>{if(e.key==="Enter")change();});
+      moreResults.append(prev,input,h("span",{},"/ "+pages+" 页"),next);
+    }
   }
   function updatePositions() {
     const selection=position.value;
@@ -667,9 +736,9 @@ function showBank(market, mode, signal) {
     position.replaceChildren(h("option",{value:""},"全部具体岗位"),...options.map(v=>h("option",{value:v},v)));
     if (options.includes(selection))position.value=selection;
   }
-  function refresh() {pinned=null;limit=10;speech?.stop(false);populate();}
+  function refresh() {pinned=null;page=0;speech?.stop(false);populate();}
   function resetFilters() {
-    form.reset(); active="all";updatePositions();moreFilters.open=false;refresh();search.focus();
+    form.reset(); active="all";kind="all";updatePositions();moreFilters.open=false;refresh();search.focus();
   }
   form.addEventListener("submit",event=>event.preventDefault());
   search.addEventListener("input",refresh);
@@ -749,8 +818,9 @@ function showProgress(mode, message = "") {
   const cards=Object.keys(paths).map(market=>{
     const items=data.banks[market].questions;
     const learned=totalLearned(items),saved=totalSaved(items);
-    const notes=items.filter(q=>state.get("notes",{})?.[q.id]);
-    const favorites=items.filter(q=>storedIds("favorite").has(q.id));
+    const drafts=state.get("notes",{})||{},savedIds=storedIds("favorite");
+    const notes=items.filter(q=>drafts[q.id]);
+    const favorites=items.filter(q=>savedIds.has(q.id));
     return h("article",{class:"progress-card "+market},
       h("h2",{},routes[market]),h("div",{},"已学 "+learned+" / "+items.length+" 题"),
       progressBar(learned,items.length,routes[market]+"学习进度"),
@@ -795,7 +865,7 @@ function navigate(focus = true) {
   if (route === "practice") showPractice(mode, group, openRoute.controller.signal);
   if (route === "english") showEnglish(openRoute.controller.signal);
   if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group);
-  if (route === "resume") renderResume(root, state, data.questions, Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
+  if (route === "resume") renderResume(root, state, data.questions.filter(q=>!q.parent), Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
   if (focus) {
     const title = root.querySelector("h1");
     if (title) {
@@ -818,12 +888,18 @@ async function init() {
     for(const b of companies.boards)positions.groups[b.token]=b.rows;
     if(tencent.length)positions.groups.tencent=tencent;
     phrases = english;
-    const withMarket = (bank, market) => ({
-      notice: bank.contentNoticeZh,
-      latestBatch: bank.latestBatch,
-      questions: publicQuestions(bank).map((question) => ({ ...question, market })),
-      sources: new Map(bank.sources.map((source) => [source.id, source])),
-    });
+    const withMarket = (bank, market) => {
+      const primary=publicQuestions(bank).map(q=>({kind:"full",...q,market}));
+      const prompts=primary.flatMap(parent=>(parent.followUpsZh||[]).map((questionZh,index)=>({
+        id:followId(parent,index),kind:"follow",market,parent,questionZh,
+        questionEn:parent.followUpsEn?.[index],title:questionZh,
+        roleFamily:parent.roleFamily,position:parent.position,companyType:parent.companyType,
+        industry:parent.industry,round:parent.round,module:parent.module,
+        addedOn:parent.addedOn,tier:"追问题",format:"延伸追问"
+      })));
+      return {notice:bank.contentNoticeZh,latestBatch:bank.latestBatch,primary,
+        questions:[...primary,...prompts],sources:new Map(bank.sources.map(s=>[s.id,s]))};
+    };
     const banks = { chinese: withMarket(chinese, "chinese"), foreign: withMarket(foreign, "foreign") };
     data = { banks, questions: [...banks.chinese.questions, ...banks.foreign.questions], channels: recruiting.channels, world, positions };
     art = Object.fromEntries(Array.from(document.querySelectorAll("script[data-art]"), node=>[node.dataset.art, node.textContent]));

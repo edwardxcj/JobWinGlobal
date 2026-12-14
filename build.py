@@ -49,25 +49,39 @@ def validate(data):
             require(s['title'].strip() and s['usage'].strip(), '参考资料说明缺失')
         keys = 'id title companyType roleFamily position format module tier questionZh assessesZh sampleAnswerZh industry round access addedOn'.split()
         arrays = 'structureZh commonMistakesZh followUpsZh sourceIds'.split()
+        base_keys = 'id title companyType roleFamily position format module tier questionZh sampleAnswerZh access addedOn'.split()
         if market == 'foreign':
+            base_keys += ['questionEn','sampleAnswerEn']
             keys += 'questionEn sampleAnswerEn shortAnswerEn advancedAnswerEn'.split()
             arrays += ['followUpsEn']
-            for key in ('questionEn', 'sampleAnswerEn', 'advancedAnswerEn', 'shortAnswerEn'):
-                unique(bank['questions'], key)
+            detailed = [q for q in bank['questions'] if q.get('kind')!='quick']
+            unique(bank['questions'], 'sampleAnswerEn')
+            for key in ('advancedAnswerEn', 'shortAnswerEn'):
+                unique(detailed, key)
         for q in bank['questions']:
-            for key in keys:
+            quick=q.get('kind')=='quick'
+            require(q.get('kind','full') in ('full','quick'), '未知练习类型')
+            for key in (base_keys if quick else keys):
                 require(isinstance(q.get(key), str) and q[key].strip(), f"{q.get('id')} 缺失 {key}")
-            for key in arrays:
+            for key in ([] if quick else arrays):
                 v = q.get(key)
                 require(isinstance(v, list) and v and all(isinstance(i, str) and i.strip() for i in v), f"{q['id']} 缺失 {key}")
             require(re.fullmatch(r'[a-z0-9-]+', q['id']), '题号不能用于链接')
             date.fromisoformat(q['addedOn'])
             require(q['access'] == 'free', '离线版只允许打包公开题目')
+            if quick:
+                continue
             require(set(q['sourceIds']) <= ids, '找不到资料 ' + q['id'])
             if market == 'foreign':
                 require(len(q['followUpsEn']) == len(q['followUpsZh']), '追问中英文不匹配')
+        for lang in (['Zh','En'] if market=='foreign' else ['Zh']):
+            prompts=[{'text':v} for q in bank['questions'] for v in [q['question'+lang],*q.get('followUps'+lang,[])]]
+            unique(prompts, 'text')
         all_items += bank['questions']
         print(market, len(bank['questions']), '道题', len(ids), '条背景资料')
+    all_ids = [q['id'] for q in all_items]
+    all_ids += [q['id']+'-follow-'+str(i+1) for q in all_items for i in range(len(q.get('followUpsZh',[])))]
+    require(len(set(all_ids))==len(all_ids), '题号与追问链接冲突')
     for key in ('id', 'title', 'questionZh', 'sampleAnswerZh'):
         unique(all_items, key)
     english = data['english']

@@ -1,6 +1,8 @@
 process.chdir(require('node:path').join(__dirname, '..'));
 const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('assert').strict
 const html=fs.readFileSync('preview.html','utf8'),errors=[];
+const banks={chinese:require('../data/chinese.json'),foreign:require('../data/foreign.json')};
+const size=items=>items.reduce((n,q)=>n+1+(q.followUpsZh?.length||0),0);
 const delay=(n=35)=>new Promise(r=>setTimeout(r,n));
 function page(hash,storage={},local=false,voice=false) {
  const dom=new JSDOM(html,{url:(local?'file:///jobwin.html':'https://localhost/index.html')+hash,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
@@ -25,10 +27,16 @@ function page(hash,storage={},local=false,voice=false) {
 (async()=>{
 const {w,doc,qs,all,click,go,set,button}=page('#home');
 await delay();
-assert.equal(all('.path-card').length,2);assert(qs('.path-card.foreign').textContent.includes('82'));assert(qs('.path-card.chinese').textContent.includes('40'));
+assert.equal(all('.path-card').length,2);
+for(const [market,{questions}] of Object.entries(banks)){
+ const stats=all('.path-card.'+market+' .path-stats span');
+ assert.equal(parseInt(stats[0].textContent),questions.length);
+ assert.equal(parseInt(stats[1].textContent),size(questions)-questions.length);
+}
 assert(all('img').every(i=>i.src.startsWith('data:image/svg+xml')));
 
-click('.start');assert.equal(qs('dialog select[name=role]').children.length,19); click('input[value=chinese]');set('dialog select[name=role]','公共服务');click('dialog button[type=submit]');await delay();
+click('.start');assert.equal(qs('dialog select[name=role]').children.length,new Set(banks.foreign.questions.map(q=>q.roleFamily)).size+1); set('dialog select[name=kind]','follow');assert(qs('dialog [role=status]').textContent.includes(String(size(banks.foreign.questions)-banks.foreign.questions.length)));
+set('dialog select[name=kind]','');click('input[value=chinese]');set('dialog select[name=role]','公共服务');click('dialog button[type=submit]');await delay();
 
 assert(w.location.hash.startsWith('#practice/chinese/'));assert.equal(w.location.hash.split(',').length,3);assert(qs('.practice-frame'));
 set('.practice-body textarea','我的笔记 <script>测试</script>');assert(!w.localStorage.getItem('jobwin.phase1.notes'));
@@ -39,22 +47,72 @@ assert.equal(copy.all('.question').length,1);
 copy.click('.question summary'); await delay();assert(copy.qs('.question-body'));copy.click('.question-actions a');await delay();assert.equal(copy.qs('.practice-body textarea').value,'我的笔记 <script>测试</script>');copy.click('删除草稿');assert.equal(copy.qs('.practice-body textarea').value,'');copy.w.close();
 await go('#foreign/favorite');assert.equal(all('.question').length,0);
 click('查看全部题目');
-click('[name=recent]');assert(qs('.title-count p').textContent.includes('12 / 82'));
-click('.filter-actions .text-button');assert.equal(all('.question').length,10);set('[name=query]','client');assert(all('.question').length>0);
-set('[name=query]','xxxxxx133444');assert.equal(all('.question').length,0);click('.filter-actions .text-button');
-set('[name=roleFamily]','销售');assert.equal(all('.question').length,4);
-set('[name=position]','客户经理');assert(all('.question').length);set('[name=roleFamily]','技术');assert.equal(qs('[name=position]').value,'');click('.filter-actions .text-button');
-set('[name=round]','录用沟通');assert.equal(all('.question').length,1);click('.filter-actions .text-button');
-while(button('显示更多题目'))click('显示更多题目');
-assert.equal(all('.question').length,82);
-for(const card of all('.question')) card.open=true;
-await delay(180);assert.equal(all('.question-body').length,82);
-assert(all('.question').every(q=>q.querySelector('.answer-block p[lang=en]')&&q.querySelector('.answer-extra a')&&q.querySelector('.answer-extra li')));click('朗读问题');assert(qs('.question-body').textContent.includes('不支持朗读'));
-await go('#chinese');click('[name=recent]');assert(qs('.title-count p').textContent.includes('28 / 40'));
-click('.filter-actions .text-button');while(button('显示更多题目'))click('显示更多题目');
-assert.equal(all('.question').length,40);for(const card of all('.question'))card.open=true;
-await delay(120);assert.equal(all('.question-body').length,40);
-assert(all('.question').every(q=>q.querySelector('.answer-block p')&&q.querySelector('.answer-extra a')&&q.textContent.includes('常见错误')));
+const countMatches=(items,n)=>assert(qs('.title-count p').textContent.includes(n+' / '+size(items)),qs('.title-count p').textContent);
+for(const market of ['foreign','chinese']){
+ const {questions,latestBatch}=banks[market];
+ if(market==='chinese')await go('#chinese');
+ click('[name=recent]');countMatches(questions,size(questions.filter(q=>q.addedOn===latestBatch)));
+ click('.filter-actions .text-button');assert.equal(all('.question').length,10);
+ if(market==='foreign'){
+   set('[name=query]','client');assert(all('.question').length>0);
+   set('[name=query]','xxxxxx133444');assert.equal(all('.question').length,0);click('.filter-actions .text-button');
+   set('[name=roleFamily]','销售');countMatches(questions,size(questions.filter(q=>q.roleFamily==='销售')));
+   set('[name=position]','客户经理');assert(all('.question').length);set('[name=roleFamily]','技术');assert.equal(qs('[name=position]').value,'');click('.filter-actions .text-button');
+   set('[name=round]','录用沟通');countMatches(questions,size(questions.filter(q=>q.round==='录用沟通')));click('.filter-actions .text-button');
+ }
+ const seen=new Set();
+ for(const group of ['full','quick','follow']){
+   click('[data-kind='+group+']');
+   const expected=questions.filter(q=>group==='quick'?q.kind==='quick':q.kind!=='quick');
+   countMatches(questions,group==='follow'?size(expected)-expected.length:expected.length);
+   do{
+     for(const card of all('.question')){
+       const id=card.dataset.id;
+       assert(!seen.has(id));seen.add(id);card.open=true;
+     }
+     await delay(15);
+     for(const q of all('.question')){
+       const detail=q.querySelector('.question-body');assert(detail,q.dataset.id);
+       if(group==='follow'){
+         assert(detail.querySelector('.case-context a'));
+         assert(!detail.textContent.includes('undefined'));
+         assert(!detail.querySelector('.answer-block'));
+       }else{
+         assert(detail.querySelector('.answer-block p'));
+         if(market==='foreign')assert(detail.querySelector('.answer-block p[lang=en]'));
+         if(group==='full'){
+           assert(detail.querySelector('.answer-extra a')&&detail.querySelector('.answer-extra li'));
+           assert(detail.textContent.includes('常见错误'));
+         }
+       }
+     }
+     if(!button('下一页')||button('下一页').disabled)break;
+     click('下一页');
+   }while(true);
+ }
+ assert.equal(seen.size,size(questions));
+ assert(questions.every(q=>seen.has(q.id)));
+ if(market==='foreign'){click('朗读问题');assert(qs('.question-body').textContent.includes('不支持朗读'));}
+}
+const oldId='foreign-b-dashboard-stale';
+const returning=page('#foreign/notes',{'jobwin.phase1.notes':JSON.stringify({[oldId]:'保留我的旧稿'}),'jobwin.phase1.favorite':JSON.stringify([oldId]),'jobwin.phase1.learned':JSON.stringify([oldId])});
+await delay();
+assert.equal(returning.qs('.question').dataset.id,oldId);
+assert.match(returning.qs('.question .status-tag').textContent,/已收藏.*已学.*有草稿/);
+await returning.go('#practice/foreign/'+oldId);
+assert.equal(returning.qs('textarea').value,'保留我的旧稿');
+returning.w.close();
+await go('#chinese/civil');assert.equal(qs('[name=companyType]').value,'公务员');
+await go('#chinese/soe');assert.equal(qs('[name=companyType]').value,'国企央企');
+await go('#foreign/follow');click('.question summary');await delay();
+const child=qs('.question').dataset.id;
+click('收藏');click('.question-actions a');await delay();
+assert(w.location.hash.endsWith(child));assert(qs('.practice-body .case-context'));
+set('.practice-body textarea','独立追问草稿');click('保存草稿');
+await go('#foreign/favorite');assert.equal(qs('.question').dataset.id,child);
+await go('#chinese/quick');assert.equal(qs('[data-kind=quick]').getAttribute('aria-pressed'),'true');
+const jump=qs('[aria-label=题库页码]');jump.value=jump.max;jump.dispatchEvent(new w.Event('change'));
+assert(button('下一页').disabled);click('上一页');assert(!button('下一页').disabled);
 await go('#foreign/foreign-b-dashboard-stale');assert.equal(qs('.question[open]').dataset.id,'foreign-b-dashboard-stale');assert(qs('.question[open] .answer-content'));
 await go('#resume/foreign');assert.equal(qs('#jw-resume-market').value,'foreign');
 set('#jw-resume-role','数据');set('#jw-resume-text','目标岗位：Data Analyst\n工作经历：整理客户数据\n项目经验：分析用户数据'); click('整理简历事实');click('#jw-resume-facts-confirm'); click('生成练习提纲');assert(qs('.jw-tool-practice a').getAttribute('href').startsWith('#foreign/'));assert(!w.localStorage.getItem('jobwin.phase1.resumeDraft'));
