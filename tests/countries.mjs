@@ -3,6 +3,9 @@ import {jobCountries} from '../modules/countries.js';
 
 const cases = [
   ['内蒙古自治区，中国大陆', 'CN'],
+  ['吉林省延边朝鲜族自治州，中国大陆', 'CN'],
+  ['青海省海西蒙古族藏族自治州，中国大陆', 'CN'],
+  ['新疆巴音郭楞蒙古自治州，中国大陆', 'CN'],
   ['Inner Mongolia, China', 'CN'],
   ['蒙古国', 'MN'],
   ['上海，深圳，中国', 'CN'],

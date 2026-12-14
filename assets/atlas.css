@@ -227,7 +227,7 @@
 .atlas-notes .atlas-export:hover{background:transparent;text-decoration:underline}
 .atlas-page .live-feedback:empty{display:none}
 
-.atlas-employers:not([hidden]){display:flex;flex-wrap:wrap;gap:7px;padding-block:2px 4px}
+.atlas-employers:not([hidden]){display:flex;flex-wrap:wrap;gap:7px;padding-block:2px 4px;max-height:138px;overflow-y:auto}
 .atlas-employers .jw-tool-button{gap:7px;background:#fff;border:1px solid #d8e3f3;color:#294264;border-radius:9px;min-height:35px;padding:6px 11px;font-size:.84rem;font-weight:600}
 .atlas-employers .jw-tool-button span{font-size:.8rem;color:#537192;font-weight:500;font-variant-numeric:tabular-nums}
 .atlas-employers .jw-tool-button:hover{background:#eff5ff;border-color:#89affc}
@@ -245,6 +245,6 @@
 .atlas-sectors .jw-tool-button[aria-pressed=true]{background:#2356cf;color:white;border-color:#2356cf}
 .live-meta .atlas-sector-tag{font-size:.77rem;font-weight:600;color:#1755a5;background:#edf4ff;padding:2px 6px;border-radius:5px}
 @media(max-width:560px){
- .atlas-sectors:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .atlas-sectors:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .atlas-sectors .jw-tool-button{flex-direction:column;align-items:center;gap:2px;padding:6px 2px}
 }

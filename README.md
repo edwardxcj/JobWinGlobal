@@ -42,11 +42,29 @@
 
 ## 中国企业职位
 
-[中国企业职位列表](https://www.jobwinglobal.com/#recruitment/chinese)支持按企业、招聘类型和地区筛选。首次打开使用随站发布的 `data/companies.json`，每个来源单独记录采集时间。站点仅展示部分公开岗位，具体要求与可投递状态以职位详情页为准。
+[中国企业职位列表](https://www.jobwinglobal.com/#recruitment/chinese)支持按企业、招聘类型和地区筛选。首次打开使用随站发布的 `data/companies.json` 和 `data/regional.json`，每个来源单独记录采集时间。站点仅展示部分公开岗位，具体要求与可投递状态以职位详情页为准。
 
 点击刷新时，Netlify 函数 `/jobs/china/:token` 只读取 `feeds/catalog.mjs` 中列出的来源。函数不接收用户的搜索条件或简历。正常结果在 CDN 缓存 30 分钟，源站无法更新时页面保留上次有效数据并提示。招聘官网入口不计入岗位数。
 
 在仓库根目录用 Node 22 或更高版本运行 `node feeds/update.mjs` 可以重新生成这些来源的快照。可在命令后加一个或多个站点编号，例如 `node feeds/update.mjs xhssocial xhscampus`。检查变化并为新英文标题补充中文译名后，运行 `node tests/companies.mjs` 和 `python3 netlify_build.py`。
+
+### 各地招聘
+
+[各地招聘](https://www.jobwinglobal.com/#recruitment/chinese/regional)收录企业在 Hotjob 和北森发布的岗位，以及[国家大学生就业服务平台](https://www.ncss.cn/student/jobs/index.html)、[智通直聘](https://www.job5156.com/)与[龙岩人才网](https://www.lyrc.cc/SearchJob.aspx)的部分职位。可直接打开[潍坊](https://www.jobwinglobal.com/#recruitment/chinese/regional/潍坊)等城市，也可在「更多筛选」选择城市。原有企业的岗位仍可在全部来源中查看。
+
+每条记录保留雇主名称、公开职位编号、工作地点和详情链接。公开平台的城市来自职位标注或按城市代码筛选的列表。没有更新时间时保持空白，已知截止时间的岗位在加载时按时间过滤。各地招聘使用单独的快照，访客点击「查看岗位」不会向外部平台发送请求。投递状态以原始页面为准。
+
+维护时使用 Node 22 以上版本、Python 3 和 curl，在项目根目录运行以下命令。临时目录内的源数据不随网站发布。`ncss-cities.json` 按行政区划代码列出城市、省份、是否额外查询企业列表及普通列表页数。去掉 `--refresh` 可重用已完成的本地采集。
+
+```sh
+jobs_dir=$(mktemp -d)
+node feeds/regional.mjs employers "$jobs_dir/employers.json"
+python3 feeds/regionalLocal.py "$jobs_dir/local.json"
+python3 feeds/ncss.py "$jobs_dir/cache" "$jobs_dir/ncss.json" --refresh
+node feeds/regional.mjs pack "$jobs_dir/regional.json" "$jobs_dir/employers.json" "$jobs_dir/local.json" "$jobs_dir/ncss.json"
+```
+
+打包先读取已有企业职位，优先保留企业直投链接，按链接和雇主、职位、城市组合去重。核对来源数量、抽样详情页与投递入口后，将 `$jobs_dir/regional.json` 复制到 `data/regional.json`。遇到平台不可用或渠道数量异常，请保留上次快照。完成后重新构建并运行 `node tests/regional.cjs`。
 
 ### 企业直达链接与快照
 

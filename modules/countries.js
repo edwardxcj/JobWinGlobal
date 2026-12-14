@@ -194,6 +194,7 @@ function infer(text) {
   const cleaned = ascii(text)
     .replace(/新北区/g,'常州市').replace(/格里尔/g,'Greer').replace(/臺/g,'台').replace(/園/g,'园').replace(/蓮/g,'莲').replace(/義/g,'义')
     .replace(/内蒙古(?:自治区)?|內蒙古(?:自治區)?|\bInner Mongolia\b/gi,'中国大陆')
+    .replace(/(延边|长白)朝鲜族自治[州县]|(海西|巴音郭楞|博尔塔拉|黄南|和布克赛尔|阜新|杜尔伯特)蒙古(?:族|族藏族)?自治[州县]/g,'中国大陆')
     .replace(/\b(?:except|excluding|not available in|not in|excludes|excluding locations)\b[^;|]*/gi, ' ')
     .replace(/\b(?:US|USA)\s*\/\s*CA\b/gi, 'US / Canada')
     .replace(/\b(?:Hong Kong|Macau|Macao|Taiwan)(?: SAR)?\s*,\s*(?:mainland )?China\b/gi, m=>m.split(',')[0])

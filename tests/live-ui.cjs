@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 // 保留真实的企业配置、投递链接模板和地图形状。清空快照后测试首次联网查询。
 const source = fs.readFileSync(require('node:path').join(__dirname,'../preview.html'),'utf8')
-  .replace(/(<script [^>]*id="data-companies"[^>]*>)[\s\S]*?(<\/script>)/,'$1{"boards":[],"titles":{}}$2')
+  .replace(/(<script [^>]*id="data-(?:companies|regional)"[^>]*>)[\s\S]*?(<\/script>)/g,'$1{"boards":[],"titles":{}}$2')
   .replace(/(<script [^>]*id="data-tencent"[^>]*>)[\s\S]*?(<\/script>)/,'$1[]$2')
   .replace(/(<script [^>]*id="data-positions"[^>]*>)[\s\S]*?(<\/script>)/,'$1{"groups":{},"asOf":""}$2');
 const channels = require('../data/recruiting.json').channels;

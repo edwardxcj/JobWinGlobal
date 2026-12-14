@@ -11,6 +11,7 @@
     node tests/companies.mjs
     node tests/company-routes.cjs
     node tests/public-jobs.cjs
+    node tests/regional.cjs
     node tests/countries.mjs
     node tests/atlas-ui.cjs
     node tests/geolocate.mjs

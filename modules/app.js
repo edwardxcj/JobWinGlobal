@@ -869,7 +869,7 @@ function showProgress(mode, message = "") {
 }
 
 function navigate(focus = true) {
-  const [sectionName, mode, group] = location.hash.slice(1).split("/");
+  const [sectionName, mode, group, city] = location.hash.slice(1).split("/");
   const route = Object.hasOwn(routes, sectionName) ? sectionName : "home";
   if (sectionName === "main" && data && root.querySelector("h1")) return;
   openRoute.controller?.abort();
@@ -884,7 +884,7 @@ function navigate(focus = true) {
   if (route === "progress") showProgress(mode);
   if (route === "practice") showPractice(mode, group, openRoute.controller.signal);
   if (route === "english") showEnglish(openRoute.controller.signal);
-  if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group);
+  if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group, city);
   if (route === "resume") renderResume(root, state, data.questions.filter(q=>!q.parent), Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
   if (focus) {
     const title = root.querySelector("h1");
@@ -899,13 +899,14 @@ function navigate(focus = true) {
 
 async function init() {
   try {
-    const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies] = await Promise.all([
-      getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"), getData("companies"),
+    const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies, regional] = await Promise.all([
+      getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"), getData("companies"), getData("regional"),
     ]);
     setTitles(translations);
     setTitles(companies.titles);
-    positions.companies=companies.boards;
-    for(const b of companies.boards)positions.groups[b.token]=b.rows;
+    setTitles(regional.titles);
+    positions.companies=[...companies.boards,...regional.boards];
+    for(const b of positions.companies)positions.groups[b.token]=b.rows;
     if(tencent.length)positions.groups.tencent=tencent;
     phrases = english;
     const withMarket = (bank, market) => {

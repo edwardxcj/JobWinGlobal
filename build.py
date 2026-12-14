@@ -170,7 +170,7 @@ def standalone(data):
 
 
 if __name__ == '__main__':
-    data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent', 'companies')}
+    data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent', 'companies', 'regional')}
     data['civil']=json.loads(read('data/civil/index.json'))
     validate(data)
     geo=data['world']
@@ -181,7 +181,10 @@ if __name__ == '__main__':
     for key, rows in groups.items():
         require(len(rows)==len({r[0] for r in rows}), '重复职位')
         require(all(len(r)==6 and isinstance(r[0],int) and r[0]>0 and r[1] and r[2] for r in rows), '缺失职位信息')
-    companies=data['companies']['boards']
+    regional=data['regional']['boards']
+    require(regional and all(b.get('regional') and b.get('snapshotOnly') and not b.get('sector')
+            and all(r[5] and r[2].endswith('，中国大陆') for r in b['rows']) for b in regional), '各地招聘缺少雇主或地点')
+    companies=data['companies']['boards']+regional
     tokens=set(groups)|{'tencent'}
     total=sum(map(len,groups.values()))+len(data['tencent'])
     for board in companies:
@@ -199,7 +202,7 @@ if __name__ == '__main__':
         require(url.scheme==template.scheme=='https' and url.hostname and (url.netloc==template.netloc or sector=='central')
                 and board['template'].count('{id}')==1, '无效的职位链接')
         require(rows and len(rows)==len({r[0] for r in rows}), '职位重复或为空')
-        require(all((len(r)==6 or (sector and len(r)==7 and datetime.fromisoformat(r[6]).tzinfo))
+        require(all((len(r)==6 or ((sector or board.get('regional')) and len(r)==7 and datetime.fromisoformat(r[6]).tzinfo))
                     and isinstance(r[5],str) and re.fullmatch('[A-Za-z0-9_-]{1,180}',r[0]) and r[1] and r[2] for r in rows), '职位字段无效')
         total+=len(rows)
     print(len(tokens), '个招聘站点，',total,'条职位信息')

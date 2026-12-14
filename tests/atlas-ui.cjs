@@ -4,8 +4,11 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const data = require('../data/positions.json');
 data.groups.tencent=require('../data/tencent.json');
-const extra=require('../data/companies.json').boards;
-for(const b of extra)data.groups[b.token]=b.rows;
+const extra=[...require('../data/companies.json').boards,...require('../data/regional.json').boards];
+for(const b of extra){
+  if(b.regional||b.sector)b.rows=b.rows.filter(r=>!r[6]||Date.parse(r[6])>Date.now());
+  data.groups[b.token]=b.rows;
+}
 const world = require('../data/world.json');
 const html = fs.readFileSync(require('node:path').join(__dirname, '../preview.html'),'utf8');
 const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
@@ -114,7 +117,7 @@ const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
     input('#jw-jobs-board',b.token,'change');
     assert.equal(num(q('.live-head h2')),b.rows.length);
     const expected=new Set(b.rows.map(r=>b.template.replace('{id}',r[0])));
-    assert(links().length>0&&links().every(u=>expected.has(u)),b.name);
+    assert(links().length===Math.min(b.rows.length,20)&&links().every(u=>expected.has(u)),b.name);
   }
   assert.deepEqual(problems,[]);
   input('#jw-jobs-board','mihoyo','change');
