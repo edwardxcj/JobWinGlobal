@@ -1,3 +1,7 @@
 [build]
 command = "python3 netlify_build.py"
 publish = "dist"
+functions = "netlify/functions"
+
+[build.environment]
+NODE_VERSION = "22"

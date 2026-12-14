@@ -2,9 +2,9 @@
 
 按国家浏览全球职位、跟进求职申请、解析简历并练习面试。
 
-## Netlify 访问测试版
+## Netlify 正式站
 
-运行 `python3 netlify_build.py` 生成 dist。Netlify 的构建命令和发布目录见 netlify.toml。主页内置公开职位快照，PDF 组件按需加载。手动刷新职位会请求 Greenhouse。测试版不依赖 OpenAI 认证，记录保存在当前浏览器，共用设备请勿录入私人数据。尚未接入云端邮箱登录和账号同步。
+运行 `python3 netlify_build.py` 构建与正式站一致的前端。必须部署 Netlify Functions 和 dist。仅上传 dist 无法登录。账号接口通过 netlify/functions/account.mjs 调用原 Sites 服务，继续共用 D1 和邮件配置。保留原 Sites 服务和平台域名。不同域名需分别登录。运行 `node tests/netlify.mjs` 验证代理与现有账号接口兼容性。
 
 ## 本地开发
 
