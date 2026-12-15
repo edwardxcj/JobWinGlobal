@@ -248,3 +248,43 @@
   .wb-pager .secondary{padding-inline:6px}
   .wb-paper{padding-inline:13px}
 }
+
+/* Shared reader in the two job banks. */
+.guide-label{display:inline-flex;align-items:center;gap:4px;font-weight:630;color:var(--theme)}
+.guide-start{color:var(--theme);border-color:var(--stroke)}
+.guide-start:hover{color:var(--theme);background:var(--tint)}
+.wb-guide .wb-follow-list{margin-bottom:0}
+.wb-follow-list>li+li{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.wb-follow-list .wb-pair{padding-block:0}
+.wb-guide details.answer-extra{border-top:1px solid var(--line);margin-top:22px}
+.wb-more .wb-section-title{margin:10px 0 5px}
+.wb-follow-guide .wb-follow-answer{background:var(--canvas);border-radius:10px;padding:14px 18px}
+.wb-follow-guide .wb-more{border-top:1px solid var(--line)}
+.wb-reader.chinese h1{color:#103e42}
+.chinese .wb-guide h3,.chinese :is(.wb-kicker,.wb-jump .text-button,.wb-cues dt,.wb-formula,.wb-more>summary,.wb-follow-answer h4){color:#11695f}
+.chinese .wb-guide li::marker{color:var(--chinese)}
+.chinese .wb-note:not(.wb-avoid){background:#ebf9f6;border-color:#20a392}
+.chinese .wb-note:not(.wb-avoid) strong,.chinese .wb-table tbody th{color:#085d57}
+.chinese .wb-table tbody th,.chinese .wb-guide .answer-block,.chinese .wb-guide .answer-extra details{background:#f0f9f7}
+.chinese .wb-table thead th{background:#10796f}
+.chinese .wb-pair+.wb-pair{border-top:1px dashed #dfece9;padding-top:10px}
+.wb-reader .wb-note.wb-avoid strong,.wb-guide .wb-note.wb-avoid strong{color:#914d0c}
+@media(max-width:680px){
+  .result-head:has(.guide-start)>.button-row{justify-content:flex-start}
+  .result-head .guide-start{font-size:.88rem;padding-inline:10px}
+  .wb-guide .wb-follow-list{padding-left:1.15rem}
+  .wb-guide .wb-follow-list details{padding-inline:12px}
+  .wb-pager{flex-wrap:wrap}
+  .wb-pager .wb-back{white-space:nowrap}
+}
+@media(max-width:390px){
+  .result-head:has(.guide-start) .speech-settings{width:100%}
+  .result-head:has(.guide-start) .speech-settings:not([open]) summary{padding-left:0}
+}
+.guide-practice-options,.guide-clock{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.guide-practice-options{margin-block:8px}
+.guide-practice-options .mini-link{color:var(--theme);padding-inline:0;min-height:40px}
+.guide-clock .wb-timer{font-size:1rem;gap:6px}
+.guide-clock .text-button{font-size:.89rem;padding:5px}
+.wb-original{padding:0 14px 1px;background:var(--canvas);border-radius:10px}
+.wb-original p{margin-bottom:12px}

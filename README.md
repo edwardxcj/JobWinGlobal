@@ -45,9 +45,13 @@
 
 精练内容位于 `data/workbook/`，使用 `number` 生成稳定的 `foreign-wb-` 题号，并在外企总题库中计数。追问独立编号。收藏和草稿沿用原记录，已掌握题的题号存入 `learned`，待复习题用 `review:` 前缀区分。两种标记互斥。构建后运行 `node tests/workbook.cjs` 验证模拟面试、换问法、复盘和账号记录。
 
-[外企双语题库](https://www.jobwinglobal.com/#foreign)和[中文题库](https://www.jobwinglobal.com/#chinese)分别统计独立主问题和延伸追问。独立题分为带完整示范和背景资料的精讲题，以及带参考短答的岗位快练。追问可单独打开，练习时可查看原题背景和思路。两种语言的同一题只计一次。内容为模拟练习，不能视为某家单位的真实考题。
+[外企双语题库](https://www.jobwinglobal.com/#foreign)和[中国企业题库](https://www.jobwinglobal.com/#chinese)的综合题和快练题均配有精讲。按岗位筛选后点「开始精讲」，可以连续阅读同一岗位的题。也可以直接展开原题查看问法、关键词、考察点、回答结构、常见错误、示范、替换清单和追问。外企题配有英文朗读和中文对照，中国企业题用中文讲解。内容均为面试练习示例。
 
-数据位于 `data/foreign.json` 与 `data/chinese.json`。旧题号关联历史收藏、笔记和学习记录。增加精讲题时请将追问追加到末尾，保留已有顺序。快练题使用 `kind: quick`。同一天发布多批时，为最新一组主问题填写相同的 `batch`，并将题库的 `latestSet` 更新为对应值。设置新增日期和最新批次后执行 `python3 netlify_build.py`，再运行 `node tests/integration.cjs` 检查题目和答题页。
+主问题的三种补充问法与原问法共用题号和草稿。每道追问都能独立练习，自带原题背景和参考回答。主问题和追问分开计数，翻译和问法变体不重复计数。示例可见[流程审计](https://www.jobwinglobal.com/#guide/foreign/foreign-quick-017a9358101351)和[商家运营](https://www.jobwinglobal.com/#guide/chinese/cn-quick-89317aa5f64d1c)。
+
+原题保存在 `data/foreign.json` 与 `data/chinese.json`。保留旧题号和原有追问顺序，确保历史收藏、笔记和进度仍能访问。新题的问法和关键词写入 `data/guides/` 对应题库文件及 `*-more.json`。快练题使用 `kind: quick`，在 `*-coach.json` 中填写要点、三个步骤及外企题的误区，在 `*-next.json` 中填写追问与回答。综合题使用原题的结构和资料，追问答案按追问题号写入 `follows.json`。在 `frames.json` 里为每道题选择 `methods.json` 中的作答方法。岗位示例由 `modules/roleExamples.js` 提供。
+
+同一天发布多批时，为最新一组主问题填写相同的 `batch`，并将题库的 `latestSet` 更新为对应值。构建时执行 `python3 netlify_build.py`，再运行 `node tests/guides.cjs` 和 `node tests/integration.cjs` 检查完整性、练习和记录兼容性。
 
 [本次新增外企题](https://www.jobwinglobal.com/#foreign/latest)和[本次新增中文题](https://www.jobwinglobal.com/#chinese/latest)会随最新批次更新。在题库或首页「开始准备」中选择岗位方向和具体岗位即可针对该岗位练习。
 

@@ -64,8 +64,64 @@ def validate_workbook(lessons, bank):
     print('双语精练 30 道核心题、15 道快答题、45 道追问，共 180 种主问题问法')
 
 
+def validate_guides(data):
+    """Reject partial releases, reordered follow-ups or missing translations."""
+    packs = data['guides']
+    def check(name, ids, width):
+        entries = packs[name]
+        missing = ids - entries.keys()
+        extra = entries.keys() - ids
+        require(not missing and not extra, f'{name} 缺题 {sorted(missing)[:3]} 多出 {sorted(extra)[:3]}')
+        for key, row in entries.items():
+            require(isinstance(row, list) and len(row) == width and
+                    all(isinstance(s, str) and s.strip() and '\ufffd' not in s for s in row),
+                    f'{name} {key} 字段不完整')
+    originals = {}
+    all_ids = {q['id'] for m in ('foreign','chinese') for q in data[m]['questions']}
+    require(packs['frames'].keys() == all_ids, '每道原题都需要指定回答结构')
+    check('methods', set(packs['frames'].values()), 4)
+    for market, prefix in [('foreign', 'en'), ('chinese', 'cn')]:
+        en = market == 'foreign'
+        primary = data[market]['questions']
+        ids = {q['id'] for q in primary}
+        quick = {q['id'] for q in primary if q.get('kind') == 'quick'}
+        check(market, ids, 4 if en else 3)
+        check(prefix+'-more', ids, 4 if en else 3)
+        check(prefix+'-next', quick, 4 if en else 2)
+        check(prefix+'-coach', quick, 5 if en else 4)
+        follow_rows = packs[prefix+'-next'].values()
+        for index in range(4 if en else 2):
+            require(len({row[index] for row in follow_rows}) == len(quick), f'{prefix} 快练追问或示范答案重复')
+        for q in primary:
+            key = q['id']
+            v = packs[market][key]
+            more = packs[prefix+'-more'][key]
+            variants = [v[1], *more[1::2]] if en else [v[0], *more[:2]]
+            unique([{'zh': text} for text in (q['questionZh'], *variants)], 'zh')
+            if en:
+                unique([{'en': text} for text in (q['questionEn'], v[0], *more[::2])], 'en')
+                require(v[2].lower() in q['questionEn'].lower(), f'{key} 听题词语与原题不符')
+            if key in quick:
+                follow = packs[prefix+'-next'][key]
+                require(not q.get('followUpsZh') and key+'-follow-1' not in ids, f'{key} 已有追问')
+                require(follow[-1] != q['sampleAnswerZh'], f'{key} 追问回答与原题相同')
+                require(len(set(packs[prefix+'-coach'][key][1:4])) == 3, f'{key} 回答步骤重复')
+                if en:
+                    require(all(re.search('[a-zA-Z]', s) for s in (v[0], *more[::2], *follow[::2])),
+                            f'{key} 英文表达不完整')
+            for i in range(len(q.get('followUpsZh', []))):
+                originals[key+'-follow-'+str(i+1)] = 2 if en else 1
+        print(market, '岗位精讲', len(ids), '题，', len(quick), '道短答升级，',
+              len({q['roleFamily'] for q in primary}), '个方向，', len({q['position'] for q in primary}), '个岗位名称')
+    require(originals.keys() == packs['follows'].keys(), '原有追问未完全匹配')
+    for code, length in originals.items():
+        fields = packs['follows'][code]
+        require(len(fields) == length and all(isinstance(s, str) and s.strip() for s in fields), f'{code} 追问答复不全')
+
+
 def validate(data):
     validate_workbook(data['workbook'], data['foreign'])
+    validate_guides(data)
     all_items = []
     for market in ('foreign', 'chinese'):
         bank = data[market]
@@ -199,6 +255,7 @@ def standalone(data):
                           ('resumePolish','resumePolish, reviewRewrite'), ('resumeTranslate','resumeTranslate'),
                           ('resumeEngine','resumeEngine'), ('resumeBrain','resumeBrain'), ('resumeAssistant','resumeAssistant'),
                           ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
+                          ('roleExamples','roleExamples'), ('tutorials','attachTutorials'),
                           ('workbook', 'createWorkbook, workbookQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)
@@ -216,6 +273,8 @@ if __name__ == '__main__':
     data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent', 'companies', 'regional')}
     data['civil']=json.loads(read('data/civil/index.json'))
     data['workbook'] = [item for n in ('01', '11', '21') for item in json.loads(read(f'data/workbook/{n}.json'))]
+    data['guides'] = {key: json.loads(read(f'data/guides/{key}.json'))
+                      for key in json.loads(read('data/guides/index.json'))}
     validate(data)
     geo=data['world']
     require(len({g['id'] for g in geo})==len(geo) and len(geo)>200, '底图缺失或重复')

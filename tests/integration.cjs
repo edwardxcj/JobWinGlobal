@@ -2,6 +2,11 @@ process.chdir(require('node:path').join(__dirname, '..'));
 const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('assert').strict
 const html=fs.readFileSync('preview.html','utf8'),errors=[];
 const banks={chinese:require('../data/chinese.json'),foreign:require('../data/foreign.json')};
+for(const [market,prefix] of [['foreign','en'],['chinese','cn']]){
+ const next=require('../data/guides/'+prefix+'-next.json');
+ banks[market].questions=banks[market].questions.map(q=>q.kind==='quick'?
+   {...q,followUpsZh:[next[q.id][market==='foreign'?1:0]]}:q);
+}
 const workbook=['01','11','21'].flatMap(n=>require('../data/workbook/'+n+'.json'));
 assert.equal(workbook.length,45);
 banks.foreign.questions.push(...workbook.map(w=>({
@@ -91,10 +96,13 @@ for(const market of ['foreign','chinese']){
        if(group==='follow'){
          assert(detail.querySelector('.case-context a'));
          assert(!detail.textContent.includes('undefined'));
-         assert(!detail.querySelector('.answer-block'));
+         assert(detail.querySelector('.wb-follow-answer p'));
+         if(market==='foreign')assert(detail.querySelector('.wb-follow-answer p[lang=en]'));
        }else{
          assert(detail.querySelector('.answer-block p'));
          if(market==='foreign')assert(detail.querySelector('.answer-block p[lang=en]'));
+         assert.equal(detail.querySelectorAll('.wb-guide section:first-of-type .wb-pair').length,3);
+         assert(detail.querySelectorAll('.wb-guide .wb-table tbody tr').length===3);
          if(group==='full'){
            assert(detail.querySelector('.answer-extra a'));
            if(q.dataset.id.startsWith('foreign-wb-')){

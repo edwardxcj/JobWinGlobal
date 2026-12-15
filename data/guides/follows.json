@@ -1,0 +1,1570 @@
+{
+  "foreign-practice-first-project-follow-1": [
+    "I decided to collect the approved bios first, so our host could prepare even if the slides arrived late.",
+    "我决定先收能公开的简介，让主持人不用等幻灯片就能开始准备。"
+  ],
+  "foreign-practice-first-project-follow-2": [
+    "I'd ask whether they could give a short talk without slides. If necessary, I'd agree on a schedule change with the host.",
+    "我会先问能否做简短的无幻灯片分享，必要时和主持人商量调整顺序。"
+  ],
+  "foreign-intro-operations-coordinator-follow-1": [
+    "We reviewed missing dates at the weekly meeting. Each team knew which fields to update before we met.",
+    "每周开会时我们会查缺失的日期，两边都清楚会前该更新哪些字段。"
+  ],
+  "foreign-intro-operations-coordinator-follow-2": [
+    "I'd keep the rule that whoever confirms a delivery date records it and alerts the other team to changes.",
+    "我会保留交期确认人负责登记、变更时通知另一方的规则。"
+  ],
+  "foreign-practice-tool-gap-follow-1": [
+    "I'd look up the customer's recent activity and compare the time, contact person and next step before adding anything.",
+    "我会先查客户近期活动，对照时间、联系人和下一步安排，再决定是否新增。"
+  ],
+  "foreign-practice-tool-gap-follow-2": [
+    "I'd watch a colleague enter a real call, then practise on a blank form without entering test data into the live system.",
+    "我会先观察同事登记真实通话，再用空白表练习，避免把测试数据写入正式系统。"
+  ],
+  "foreign-experience-sales-report-ownership-follow-1": [
+    "I'd trace deals reopened twice, deals spanning two reporting weeks and records that changed owners during the week.",
+    "我会逐笔检查多次重启、跨周以及周内更换负责人的销售机会。"
+  ],
+  "foreign-experience-sales-report-ownership-follow-2": [
+    "I'd add a separate event count and show an example where one opportunity generates three reopening events.",
+    "我会单列重启事件次数，举例说明一条销售机会也能对应三次重启。"
+  ],
+  "foreign-practice-travel-pattern-follow-1": [
+    "I'd need the exact travel dates, nights away, gaps between trips and which meetings require me on site.",
+    "我需要知道日期、在外过夜天数、两次出差的间隔和必须到场的会议。"
+  ],
+  "foreign-practice-travel-pattern-follow-2": [
+    "I'd confirm the usual trip length, expected notice and any agreed limit on consecutive weeks away.",
+    "我会书面确认常规出差时长、提前通知时间和双方商定的连续驻外上限。"
+  ],
+  "foreign-career-development-project-coordinator-follow-1": [
+    "I'd review three dependencies I flagged and ask whether the timing gave the team enough room to act.",
+    "我会复盘自己提醒过的三项依赖，问团队收到提醒时是否还有时间调整。"
+  ],
+  "foreign-career-development-project-coordinator-follow-2": [
+    "I'd offer to manage one handoff, track delays and walk the project lead through my decisions afterward.",
+    "我会主动负责一次交接，跟踪延误，再请项目负责人点评我的判断。"
+  ],
+  "foreign-practice-hiring-priorities-follow-1": [
+    "I'd ask the planner which errors would disrupt a shift before anyone could review them, then test those tasks directly.",
+    "我会向排产员确认哪些差错来不及复核就会影响当班生产，再直接考查相关操作。"
+  ],
+  "foreign-practice-hiring-priorities-follow-2": [
+    "I'd keep immediate scheduling skills mandatory and check whether an experienced colleague could cover the software orientation.",
+    "我会保留必须立即上手的排产能力要求，再确认是否有资深同事能带教软件操作。"
+  ],
+  "foreign-english-interview-explain-technical-issue-follow-1": [
+    "I'd state when the last refresh succeeded, flag today's totals as unverified and give a time for the next update.",
+    "我会说明上次成功刷新的时间，标明今日汇总尚待核实，并约定下次更新时间。"
+  ],
+  "foreign-english-interview-explain-technical-issue-follow-2": [
+    "I'd identify the affected figures, prepare a dated comparison and help finance send a correction to the original recipients.",
+    "我会圈出受影响的数字，附上注明日期的对照表，协助财务向原收件人更正。"
+  ],
+  "foreign-practice-missed-interview-follow-1": [
+    "I'd check the time zone and meeting link, then confirm that both interviewers and Lin accepted the new slot.",
+    "我会核对时区和会议链接，确认两位面试官和林都接受了新时段。"
+  ],
+  "foreign-practice-missed-interview-follow-2": [
+    "I'd ask the panel about an earlier slot today and tell Lin when to expect an update, without promising a decision.",
+    "我会问面试组今天能否加排，并告诉林何时能收到回复，避免承诺录用结果。"
+  ],
+  "foreign-behavioral-recruiting-missed-handoff-follow-1": [
+    "I'd check whether another qualified interviewer could join the original call and ask the candidate if that would work.",
+    "我会先查有无合适的面试官能按原时间参加，再征求候选人意见。"
+  ],
+  "foreign-behavioral-recruiting-missed-handoff-follow-2": [
+    "I'd put the checklist in our shared calendar template and ask my backup to run through one reschedule with me.",
+    "我会把清单放进共用日历模板，休假前和接手同事一起演练一次改期。"
+  ],
+  "foreign-practice-candidate-dropout-follow-1": [
+    "I'd report submissions as of today by invitation batch and explain why I couldn't compare completion within a fixed window.",
+    "我会按邀请批次报告截至今天的提交量，并说明无法比较固定期限内的完成率。"
+  ],
+  "foreign-practice-candidate-dropout-follow-2": [
+    "I'd randomly split one invitation batch, change only the wording and compare completion rates after the same deadline.",
+    "我会把同一批受邀者随机分组，只改邮件措辞，在相同截止时间后比较完成率。"
+  ],
+  "foreign-situational-supplier-delay-follow-1": [
+    "I'd send the cost difference, production impact and decision deadline to the approver before committing to express freight.",
+    "我会把费用差额、生产影响和最迟决策时间交给审批人，获批后再订加急运输。"
+  ],
+  "foreign-situational-supplier-delay-follow-2": [
+    "I'd exclude those units from available stock and ask quality when they expect to decide on release.",
+    "我会把待检货物从可用库存中扣除，再问质检预计何时能做放行决定。"
+  ],
+  "foreign-practice-archive-move-follow-1": [
+    "I'd search by the original project code, check the name history and test searches under both names.",
+    "我会按原项目编号查更名记录，再分别用新旧名称测试检索结果。"
+  ],
+  "foreign-practice-archive-move-follow-2": [
+    "I'd withhold sign-off if required documents were missing, unreadable or accessible to people outside the authorized group.",
+    "必需文件缺失、无法读取或未获授权的人也能访问时，我会暂缓签字。"
+  ],
+  "foreign-compensation-recruiter-screen-follow-1": [
+    "I'd give a gross annual base salary in local currency and specify that it excludes bonuses and benefits.",
+    "我会报当地货币计价的税前年基本工资，讲清这个数字不含奖金和福利。"
+  ],
+  "foreign-compensation-recruiter-screen-follow-2": [
+    "I'd ask about guaranteed allowances, bonus eligibility in year one and the timing and criteria for the next salary review.",
+    "我会问固定津贴、首年奖金资格，以及下一次调薪的时间和评估标准。"
+  ],
+  "foreign-practice-withdraw-form-follow-1": [
+    "I'd ask the file owner to replace the old download with a notice pointing to the current form.",
+    "我会请文件负责人把旧下载页换成提示页，标出当前表格的入口。"
+  ],
+  "foreign-practice-withdraw-form-follow-2": [
+    "I'd confirm whether the old version is still accepted. If a change is required, I'd help transfer completed sections.",
+    "我会先确认旧版能否继续受理，若必须换表，就协助迁移已填内容。"
+  ],
+  "foreign-culture-useful-feedback-follow-1": [
+    "I'd bring one example, explain why I chose that format and ask which part made the decision harder.",
+    "我会拿出一份具体汇报说明选用这种格式的理由，再问哪一处妨碍了决策。"
+  ],
+  "foreign-culture-useful-feedback-follow-2": [
+    "I'd ask whether they prefer written comments or a conversation and focus on one change they could try next time.",
+    "我会先问对方偏好书面意见还是当面讨论，再聚焦下次就能尝试的一处改动。"
+  ],
+  "foreign-practice-conflicting-edits-follow-1": [
+    "I'd send a written recap for confirmation and keep both drafts pending until the required approval is recorded.",
+    "我会把口头意见整理成文字请对方确认，在取得所需审批记录前，两份稿子都保留待审。"
+  ],
+  "foreign-practice-conflicting-edits-follow-2": [
+    "I'd match the published version number and release date to the approval record and keep a copy of the distributed file.",
+    "我会把发布版本号、发布日期与审批记录对应起来，并保存实际分发的文件。"
+  ],
+  "foreign-business-email-request-corrected-attachment-follow-1": [
+    "Thanks for the update, Maya. Could you resend the full statement, including the final page with the closing balance?",
+    "谢谢你更新对账单，Maya。能否重发包含最后一页期末余额的完整版本？"
+  ],
+  "foreign-business-email-request-corrected-attachment-follow-2": [
+    "Our review has moved up by two hours. Could you send the statement by 1 p.m. Shanghai time today?",
+    "核对会议提前了两小时，能否请你在今天上海时间下午一点前发来对账单？"
+  ],
+  "foreign-practice-audit-population-follow-1": [
+    "I'd keep the cancellation event and tag the reinstatement separately, so the order's final status wouldn't hide the original cancellation.",
+    "我会保留取消事件，单独标记恢复操作，避免最终状态掩盖当初的取消记录。"
+  ],
+  "foreign-practice-audit-population-follow-2": [
+    "I'd specify the dates and locations I could verify and limit my findings to records covered by those logs.",
+    "我会列明可核实的日期和地点，把结论限定在现有日志覆盖的记录内。"
+  ],
+  "foreign-workplace-english-confirm-units-follow-1": [
+    "Sorry, the sound is breaking up. Could you type the response time in the chat, including the unit?",
+    "抱歉，声音有些断续。能请您把响应时间连同单位打在聊天区吗？"
+  ],
+  "foreign-workplace-english-confirm-units-follow-2": [
+    "When does the new target take effect, and does it apply to tickets that are already open?",
+    "新目标从什么时候开始生效？目前尚未处理完的工单也适用吗？"
+  ],
+  "foreign-practice-retest-follow-1": [
+    "I'd inspect that claim, flag the limited evidence and schedule another check after the next reimbursement cycle.",
+    "我会先查这笔报销，注明证据有限，约好下一个报销周期后再查。"
+  ],
+  "foreign-practice-retest-follow-2": [
+    "The training shows everyone heard the new rule. We still need to see whether it works when claims are resubmitted.",
+    "培训能说明大家接触过新规则，我们还需要确认退回重提时规则是否照常执行。"
+  ],
+  "foreign-cross-cultural-local-launch-concerns-follow-1": [
+    "I'd map training gaps by region and propose a phased launch, starting with teams that can provide local support.",
+    "我会按地区列出培训缺口，建议分批上线，从能提供当地支持的团队开始。"
+  ],
+  "foreign-cross-cultural-local-launch-concerns-follow-2": [
+    "I'd name a contact in each region and collect written responses before the meeting, including any unresolved objections.",
+    "我会为每个地区确定一名联系人，会前收齐书面意见，列出尚未解决的异议。"
+  ],
+  "foreign-practice-scope-report-follow-1": [
+    "I'd compare the original count sheet with the transfer records and check that those units weren't counted in both locations.",
+    "我会对照原盘点表和移库记录，确认同一批货没有在两个区域重复计数。"
+  ],
+  "foreign-practice-scope-report-follow-2": [
+    "I'd record both figures, the evidence behind each and the specific transactions we still disagree about.",
+    "我会并列双方的数字和各自依据，标明还有争议的具体交易。"
+  ],
+  "foreign-remote-handoff-release-blocker-follow-1": [
+    "I'd include the failure rate, timestamps, environment details and a comparison with a successful run on the same build.",
+    "我会补充失败比例、时间、运行环境，再附上同一版本成功运行的对照记录。"
+  ],
+  "foreign-remote-handoff-release-blocker-follow-2": [
+    "I'd contact the on-call release lead directly and keep the issue flagged for a decision until someone explicitly takes ownership.",
+    "我会直接联系值班发布负责人，在有人明确接手前，持续把问题标为待决。"
+  ],
+  "foreign-practice-late-approval-follow-1": [
+    "I'd follow the field definition and preserve the second date in a dated note attached to the request.",
+    "我会按字段定义填写日期，把另一个日期保留在随申请附上的说明里。"
+  ],
+  "foreign-practice-late-approval-follow-2": [
+    "I'd add an approval reminder to the event checklist and ask organizers to attach the reference before confirming the booking.",
+    "我会在活动清单里加入审批提醒，请组织者在确认预订前附上审批编号。"
+  ],
+  "foreign-a-role-motivation-follow-1": [
+    "I'd still be interested if the other duties involved identifying customer problems and testing improvements. Could you describe a typical week?",
+    "如果其他工作也需要发现客户问题并验证改进，我仍有兴趣。能介绍典型的一周吗？"
+  ],
+  "foreign-a-role-motivation-follow-2": [
+    "I'd ask which onboarding step loses the most customers and who decides whether a change is worth rolling out.",
+    "我想问客户在哪个上手环节流失最多，以及由谁决定一项改动是否值得推广。"
+  ],
+  "foreign-practice-anonymous-report-follow-1": [
+    "I'd group returns by type and check each sample against the procedure in effect when it was processed.",
+    "我会先按退货类型分组，再按每笔退货处理当时适用的流程检查样本。"
+  ],
+  "foreign-practice-anonymous-report-follow-2": [
+    "I'd restrict the original comments and any details that could identify the person, including an unusually specific shift or incident.",
+    "我会限制原话和可能识别反馈人的细节，例如某个特殊班次或具体事件。"
+  ],
+  "foreign-a-career-break-follow-1": [
+    "It shows how I check data quality. I identified repeated entries and documented how removing them changed the totals.",
+    "它最能体现数据核查能力。我找出了重复记录，并说明去重对汇总数字的影响。"
+  ],
+  "foreign-a-career-break-follow-2": [
+    "I'm available for full-time work now and could start as early as next Monday if that suits your team.",
+    "我现在可以全职工作。如果团队方便，最早下周一就能到岗。"
+  ],
+  "foreign-practice-renewal-review-follow-1": [
+    "I'd request documentation connecting the old and new identifiers and ask the records team whether a new supplier file is required.",
+    "我会请对方提供新旧编号的关联证明，再由主档团队判断是否需要新建供应商档案。"
+  ],
+  "foreign-practice-renewal-review-follow-2": [
+    "I can finish my checks today. Final approval depends on the supporting documents, and I'll update you at four.",
+    "我今天能完成自己负责的核对，最终审批还取决于证明材料，四点会再更新。"
+  ],
+  "foreign-a-leaving-follow-1": [
+    "I asked to join planning meetings and started adding a suggested decision and success measure to my project updates.",
+    "我主动申请参加规划会，也在项目汇报里增加了决策建议和衡量标准。"
+  ],
+  "foreign-a-leaving-follow-2": [
+    "I'm happy to handle execution. I'd ask for a recent example of how someone in this role helped shape a brief.",
+    "我愿意承担执行工作，也想了解这个岗位近期参与制定项目要求的具体例子。"
+  ],
+  "foreign-practice-save-state-follow-1": [
+    "I'd tie each confirmation to the edit it saved and keep newer changes marked as unsaved until their own confirmation arrives.",
+    "我会让保存确认对应具体编辑版本，后续修改在收到各自的确认前仍显示未保存。"
+  ],
+  "foreign-practice-save-state-follow-2": [
+    "I'd announce a failure or a successful retry once and avoid reading out a new timestamp with every keystroke.",
+    "我会在失败或重试成功时播报一次，避免每敲一个字就更新语音时间提示。"
+  ],
+  "foreign-a-disagreement-follow-1": [
+    "I'd follow the agreed queue, track any missed deadlines and bring that evidence to the next review.",
+    "我会按商定顺序处理，记录实际错过的期限，带着证据参加下次复盘。"
+  ],
+  "foreign-a-disagreement-follow-2": [
+    "I'd sample flagged requests and compare each claimed deadline with the original notice from the external party.",
+    "我会抽查加急申请，把申报的截止时间与外部机构的原始通知逐一核对。"
+  ],
+  "foreign-practice-prototype-test-follow-1": [
+    "I'd ask what each person expected to find there, then test whether a clearer action label works across all three paths.",
+    "我会问每个人原本想在那里找到什么，再测试更明确的操作文字能否帮助三类用户。"
+  ],
+  "foreign-practice-prototype-test-follow-2": [
+    "I'd ask them to check the order confirmation and their saved addresses, then describe which address changed.",
+    "我会请他们查看订单确认页和常用地址，说出具体哪处地址变了。"
+  ],
+  "foreign-a-competing-deadlines-follow-1": [
+    "I'd ask the recipient to walk me through the noon decision using the draft and point out any missing essentials.",
+    "我会请接收人用简版走一遍中午的决策过程，指出还缺哪些必要信息。"
+  ],
+  "foreign-a-competing-deadlines-follow-2": [
+    "I'd bring both deadlines, the consequences of each delay and my recommendation to the manager responsible for both commitments.",
+    "我会把两个期限、各自延误的后果和我的建议提交给能统筹两项承诺的经理。"
+  ],
+  "foreign-practice-portfolio-credit-follow-1": [
+    "With permission, I'd recreate the interaction using fictional data and show how participants interpreted each version.",
+    "获得许可后，我会用虚构数据重现交互过程，展示参与者对两个版本的理解。"
+  ],
+  "foreign-practice-portfolio-credit-follow-2": [
+    "I'd check how often people undo a bulk change immediately or contact support about records on other pages.",
+    "我会看用户是否经常立即撤销批量变更，或因其他页面的记录被修改而求助。"
+  ],
+  "foreign-a-influence-without-authority-follow-1": [
+    "I'd separate returns caused by missing contacts from other returns and compare similar volumes over another cycle.",
+    "我会单独统计因缺联系人被退回的情况，再选业务量相近的一个周期比较。"
+  ],
+  "foreign-a-influence-without-authority-follow-2": [
+    "I'd review recent forms myself and ask for five minutes to confirm where a contact field would cause the least disruption.",
+    "我会先自己查近期表单，只请对方花五分钟确认把联系人字段放在哪里最方便。"
+  ],
+  "foreign-practice-queue-progress-follow-1": [
+    "I'd prioritize missed customer commitments and cases blocking shipments, then use age to break ties.",
+    "我会优先跟进已失约或影响发货的工单，影响相同时先处理等待最久的。"
+  ],
+  "foreign-practice-queue-progress-follow-2": [
+    "I'd reserve one person for incoming tickets during the busiest hour and schedule warehouse calls outside that period.",
+    "我会在高峰时段留一人专门接新单，把联系仓库的工作移到高峰以外。"
+  ],
+  "foreign-a-questions-to-manager-follow-1": [
+    "Which part of the handoff would you expect me to handle without help by the end of my first month?",
+    "您希望到第一个月底，我能独立完成交接流程中的哪个部分？"
+  ],
+  "foreign-a-questions-to-manager-follow-2": [
+    "I'd ask after we discuss a specific change, so I can clarify who can approve it and what I could decide myself.",
+    "我会在讨论具体改动后再问，确认哪些需要他人审批、哪些可以自己决定。"
+  ],
+  "foreign-practice-cohort-shift-follow-1": [
+    "I'd map both months back to a common set of channels and report any records I couldn't classify consistently.",
+    "我会把两个月的渠道统一到相同分类，单列无法按同一规则归类的记录。"
+  ],
+  "foreign-practice-cohort-shift-follow-2": [
+    "I'd show a stacked chart of enrollment shares and a second chart comparing completion rates within each channel.",
+    "我会用堆叠图展示招生来源占比，再用一张对比图展示各渠道内部的完成率。"
+  ],
+  "foreign-a-panel-rubric-follow-1": [
+    "I'd ask which part of the candidate's answer gave that impression and how it relates to the agreed hiring criteria.",
+    "我会问候选人回答中的哪部分让他产生这种印象，以及它对应哪项招聘标准。"
+  ],
+  "foreign-a-panel-rubric-follow-2": [
+    "If the interview guide omitted an essential skill, I'd arrange the same follow-up and scoring criteria for everyone affected.",
+    "如果面试提纲漏了关键能力，我会给所有受影响的候选人安排相同追问和评分标准。"
+  ],
+  "foreign-practice-decision-recap-follow-1": [
+    "I'd contact the organizer immediately, agree on a corrected message and offer customers a date for the next update.",
+    "我会立刻联系组织者，统一更正说明，并告诉客户下一次何时能收到消息。"
+  ],
+  "foreign-practice-decision-recap-follow-2": [
+    "I'd post the decision, the owner and the acceptance criteria in our shared plan and ask absentees to flag any conflicts.",
+    "我会在共享计划里写明决定、负责人和验收标准，请缺席的同事指出可能的冲突。"
+  ],
+  "foreign-a-candidate-job-terms-follow-1": [
+    "I'd ask HR to confirm whether an exception was approved before communicating any arrangement to the candidate.",
+    "我会先请人力资源部门确认是否批准了例外安排，再向候选人说明。"
+  ],
+  "foreign-a-candidate-job-terms-follow-2": [
+    "I understand you need a fixed schedule. I'll check whether we can commit to specific remote days in writing.",
+    "我理解您需要固定安排。我会确认公司能否书面承诺具体的远程工作日。"
+  ],
+  "foreign-practice-progress-check-follow-1": [
+    "I'd verify that the export query returned the ten expected records and that both downloads referenced the correct job.",
+    "我会先确认导出查询返回了预期的十条记录，两次下载也都指向正确的任务。"
+  ],
+  "foreign-practice-progress-check-follow-2": [
+    "I'd introduce a controlled delay in file generation and automatically check the file as soon as the completion message appears.",
+    "我会在测试环境中控制文件生成的延迟，在完成提示出现时自动检查文件。"
+  ],
+  "foreign-a-onboarding-access-follow-1": [
+    "I'd move introductions and observation sessions forward, then reserve time for hands-on work once access is available.",
+    "我会把团队介绍和旁观学习提前，再给权限恢复后的实操留出时间。"
+  ],
+  "foreign-a-onboarding-access-follow-2": [
+    "I'd ask the new hire to complete a routine task under their own account and compare the available actions with the approved role.",
+    "我会请新人用本人账号完成一项日常任务，对照已批准的岗位权限核实能做哪些操作。"
+  ],
+  "foreign-practice-box-size-follow-1": [
+    "I'd check the return terms and remaining shelf life, then compare supplier returns with transferring stock to another store.",
+    "我会核对退货条件和剩余保质期，再比较退回供应商和调拨到其他门店的成本。"
+  ],
+  "foreign-practice-box-size-follow-2": [
+    "I'd accept it if the fee were lower than expected storage and disposal costs and the smaller order still met trial needs.",
+    "若开箱费低于预计的仓储和处置成本，且小批量仍能满足试销需求，我会接受。"
+  ],
+  "foreign-a-policy-uncertainty-follow-1": [
+    "I'd check the transfer date, old and new locations, the leave dates and any transition terms in the transfer letter.",
+    "我会核对调岗生效日、新旧工作地点、休假日期以及调岗函中的过渡安排。"
+  ],
+  "foreign-a-policy-uncertainty-follow-2": [
+    "I'd ask HR how to record a timely submission while eligibility is being checked and keep the employee's original request dated.",
+    "我会向人事确认核实期间如何按时登记申请，并保留员工首次提交的时间记录。"
+  ],
+  "foreign-practice-event-audience-follow-1": [
+    "I'd compare feedback across several sales reps and check their comments against the roles and buying stages of actual attendees.",
+    "我会对比多位销售的反馈，再用实际参会者的岗位和采购阶段核对这些判断。"
+  ],
+  "foreign-practice-event-audience-follow-2": [
+    "I'd hold the invitation list constant, test two topics with similar groups and compare demo bookings per attendee.",
+    "我会固定邀请名单来源，向相似人群测试两个主题，比较参会者预约演示的比例。"
+  ],
+  "foreign-a-calendar-conflict-follow-1": [
+    "I'd summarize the decisions required, who else could attend and the cost of postponing each meeting.",
+    "我会列明两场会议各自要做的决定、可替代的参会人和推迟的代价。"
+  ],
+  "foreign-a-calendar-conflict-follow-2": [
+    "I'd message the second organizer with a revised arrival time and suggest moving the executive's agenda item later.",
+    "我会告知第二场的组织者预计到达时间，并建议把高管参与的议题适当后移。"
+  ],
+  "foreign-practice-reconciliation-follow-1": [
+    "I'd apply only the confirmed amount under our procedure and keep the balance unallocated until the customer provides instructions.",
+    "我会按流程只核销已确认的部分，剩余款项待客户进一步说明后再分配。"
+  ],
+  "foreign-practice-reconciliation-follow-2": [
+    "I'd leave the payment reference, possible invoice matches, last customer contact and the date for the next check.",
+    "我会留下付款参考号、可能对应的发票、最近一次客户沟通情况和下次核对日期。"
+  ],
+  "foreign-a-visitor-contingency-follow-1": [
+    "I'd keep visitors in the approved reception area while facilities confirms access or finds a room open to guests.",
+    "我会请访客暂留在允许等候的接待区，同时请行政确认权限或另找可接待访客的房间。"
+  ],
+  "foreign-a-visitor-contingency-follow-2": [
+    "I'd confirm the room the day before, test the equipment and identify a visitor-friendly backup on the same floor.",
+    "我会提前一天确认会议室、测试设备，再找一间同楼层可接待访客的备用房。"
+  ],
+  "foreign-practice-customer-repeat-follow-1": [
+    "I'd check the return receipt and order history first, then ask the customer to clarify only the disputed detail.",
+    "我会先核对退货凭证和订单记录，只请客户确认仍有矛盾的那一处信息。"
+  ],
+  "foreign-practice-customer-repeat-follow-2": [
+    "I'm still waiting for warehouse confirmation. I've contacted the shift lead and will update you by four, even if it's still pending.",
+    "仓库还没确认，我已联系当班负责人。即使仍在处理中，我也会在四点前跟您更新。"
+  ],
+  "foreign-a-executive-brief-follow-1": [
+    "I'd show both figures with their sources and flag whether taxes, transport or cancellation charges explain the difference.",
+    "我会把两个数字及来源并列，标明差额是否来自税费、交通或取消费用。"
+  ],
+  "foreign-a-executive-brief-follow-2": [
+    "I'd check whether the manager could identify the preferred venue and the outstanding cost before authorizing a booking.",
+    "我会确认主管在批准预订前，能否指出首选场地和那项尚未核实的费用。"
+  ],
+  "foreign-practice-feature-friction-follow-1": [
+    "I'd group the requests by task, estimate how often each occurs and test a separate example for the most common use.",
+    "我会按任务分类，估算各种需求的频率，再针对最常见的用途单独测试一个样例。"
+  ],
+  "foreign-practice-feature-friction-follow-2": [
+    "I'd test a temporary shortcut and compare repeat use and time saved against any disruption to other common tasks.",
+    "我会先临时放一个入口，比较重复使用率和节省的时间，同时检查对其他常用操作的影响。"
+  ],
+  "foreign-a-travel-policy-follow-1": [
+    "I'd ask for rebooking emails, dated itinerary changes or a travel agent's confirmation and check which records the reviewer accepts.",
+    "我会索取改签邮件、带日期的行程变更或旅行社证明，再确认审核人接受哪些材料。"
+  ],
+  "foreign-a-travel-policy-follow-2": [
+    "I'd check whether the cases cluster around a particular route or booking practice before recommending changes to our travel guidance.",
+    "我会先看这些情况是否集中在特定航线或预订方式上，再建议是否调整差旅指引。"
+  ],
+  "foreign-practice-team-rotation-follow-1": [
+    "I'd send the decision options in advance and give them a clear window to comment before we finalize anything.",
+    "我会提前发出决策选项，明确预留反馈时间，让对方的意见能在定案前被看到。"
+  ],
+  "foreign-practice-team-rotation-follow-2": [
+    "I'd check local start times in all three calendars and confirm that the rotation still shares inconvenient hours fairly.",
+    "我会核对三地日历上的本地开始时间，确认轮换后各地仍公平分担不便时段。"
+  ],
+  "foreign-a-fx-variance-follow-1": [
+    "I'd show the positive and negative effects by region before presenting the smaller net impact on the group.",
+    "我会先分地区展示汇率的正负影响，再给出相抵后较小的集团净影响。"
+  ],
+  "foreign-a-fx-variance-follow-2": [
+    "I'd compare the entity lists for both periods and verify when any newly included or excluded businesses changed status.",
+    "我会对照两期的实体清单，核实新纳入或退出合并范围的业务从何时起变更。"
+  ],
+  "foreign-practice-travel-disruption-follow-1": [
+    "I'd hold a refundable alternative if permitted and ask the designated deputy to decide before the reservation expires.",
+    "如有权限，我会先保留可退的备选行程，请指定代理人在预订失效前决策。"
+  ],
+  "foreign-practice-travel-disruption-follow-2": [
+    "I'd cancel the old pickup directly with dispatch and request written confirmation of the new flight number and arrival time.",
+    "我会直接向调度取消原接机安排，请对方书面确认新的航班号和到达时间。"
+  ],
+  "foreign-a-duplicate-invoice-follow-1": [
+    "I'd match the bank reference to the payment run, remittance notice and supplier statement before releasing anything else.",
+    "我会把银行参考号与付款批次、汇款通知和供应商对账单核对清楚，再决定后续付款。"
+  ],
+  "foreign-a-duplicate-invoice-follow-2": [
+    "I'd match each invoice to a separate receipt and make sure the combined quantities agree with the order.",
+    "我会把两张发票分别对应到收货记录，确认合计数量与订单一致。"
+  ],
+  "foreign-practice-lost-sale-follow-1": [
+    "I'd review our call notes with the account team, mark untested assumptions and avoid claiming we know why the customer chose another vendor.",
+    "我会和客户团队复查通话记录，标出未经证实的假设，对客户选择其他供应商的原因保留判断。"
+  ],
+  "foreign-practice-lost-sale-follow-2": [
+    "I'd compare similar deals and track how often we identify implementation constraints before the demo and secure a next meeting.",
+    "我会对比相似商机，看有多少次能在演示前发现实施限制，并约到下一次会议。"
+  ],
+  "foreign-a-close-accrual-follow-1": [
+    "I'd compare the invoice lines with the original estimate, looking for extra work, rate changes or services delivered after month-end.",
+    "我会把发票明细和原估计逐项核对，查看是否有新增工作、费率变化或次月服务。"
+  ],
+  "foreign-a-close-accrual-follow-2": [
+    "I'd ask the service owner to confirm what was delivered each month and document the basis for splitting the cost.",
+    "我会请服务负责人确认每个月实际交付的内容，再记录费用分摊依据。"
+  ],
+  "foreign-a-budget-tradeoffs-follow-1": [
+    "I'd confirm the certification deadline and minimum training needed, protect that funding and explore staging the optional sessions.",
+    "我会确认认证期限和最低培训要求，优先保障这部分资金，再考虑分期安排选修课。"
+  ],
+  "foreign-a-budget-tradeoffs-follow-2": [
+    "I'd share the proposed transfer with each budget owner and wait for documented agreement before changing their allocation.",
+    "我会把调拨方案发给各预算负责人，取得书面同意后再调整额度。"
+  ],
+  "foreign-a-stale-access-audit-follow-1": [
+    "I'd state which dates the logs cover and make clear that missing entries leave actual usage unconfirmed.",
+    "我会注明日志覆盖的日期，并说明缺失时段的实际使用情况仍无法确认。"
+  ],
+  "foreign-a-stale-access-audit-follow-2": [
+    "I'd include recently departed staff across departments, covering both core business systems and applications managed by individual teams.",
+    "我会抽取不同部门近期离职人员的样本，覆盖核心业务系统和团队自行管理的应用。"
+  ],
+  "foreign-a-audit-evidence-follow-1": [
+    "I'd verify who approved what and when, then check whether the procedure recognizes that channel as valid evidence.",
+    "我会核实谁在何时批准了什么，再确认流程是否认可该渠道留下的证据。"
+  ],
+  "foreign-a-audit-evidence-follow-2": [
+    "I'd expand the sample if exceptions recur across reviewers or cluster around a system or process change.",
+    "如果多名复核人反复出现同类例外，或异常集中在系统、流程变更前后，我会扩大样本。"
+  ],
+  "foreign-a-vendor-gift-follow-1": [
+    "I'd establish what was received, who received each item and whether any recipient is evaluating the supplier.",
+    "我会先查明礼品内容、每件礼品的接收人，以及其中是否有人参与该供应商的评审。"
+  ],
+  "foreign-a-vendor-gift-follow-2": [
+    "I'd share any approved changes to evaluation duties and the contact for questions, keeping personal details with the review team.",
+    "我会同步获批的评审分工调整和咨询联系人，个人细节只交由复核团队掌握。"
+  ],
+  "foreign-a-reviewer-conflict-follow-1": [
+    "I'd preserve the original score sheets, trace which rankings they affected and ask an independent reviewer to reassess those entries.",
+    "我会保留原评分表，追溯受影响的排名，请独立复核人重新评估相关项目。"
+  ],
+  "foreign-a-reviewer-conflict-follow-2": [
+    "I'd flag the deadline to the process owner and seek an authorized delegate, keeping the decision on hold meanwhile.",
+    "我会向流程负责人说明期限，请其指定有权限的代理人，在此期间暂缓决定。"
+  ],
+  "foreign-a-supplier-quality-follow-1": [
+    "I'd have quality check calibration and repeat measurements on the same marked samples before comparing suppliers.",
+    "我会请质量团队检查校准情况，对同一组标记样件重复测量，再比较供应商。"
+  ],
+  "foreign-a-supplier-quality-follow-2": [
+    "I'd share a provisional timeline, explain the remaining quality checks and agree on when I can confirm the delivery date.",
+    "我会提供暂定时间表，说明剩余的质量检查，并约定何时能确认交期。"
+  ],
+  "foreign-a-supplier-cost-case-follow-1": [
+    "The minimum order could leave us with months of excess stock. I'd recalculate holding costs and potential write-offs first.",
+    "最低起订量可能造成数月积压，我会先重算库存持有成本和潜在报废损失。"
+  ],
+  "foreign-a-supplier-cost-case-follow-2": [
+    "I'd agree on an arrival window, a quality target and a maximum total cost including any expedited shipping.",
+    "我会约定到货时间范围、质量目标和包含加急运费在内的总成本上限。"
+  ],
+  "foreign-a-inventory-demand-follow-1": [
+    "We could commit early to a smaller promotion or wait for approval and accept a later delivery date.",
+    "可以提前承诺规模较小的促销，也可以等审批后再下单，接受较晚的交货日期。"
+  ],
+  "foreign-a-inventory-demand-follow-2": [
+    "I'd watch confirmed store participation, advance orders and early sales at comparable stores before raising the order quantity.",
+    "我会关注已确认参与的门店数、预订单和相似门店的初期销量，再决定是否加量。"
+  ],
+  "foreign-a-client-discount-follow-1": [
+    "I'd ask the customer to rank their essential features and walk through the cost of meeting those needs with our offer.",
+    "我会请客户给必需功能排序，再逐项说明我们的方案满足这些需求要花多少钱。"
+  ],
+  "foreign-a-client-discount-follow-2": [
+    "I'd avoid tying a discount to an informal promise of future purchases or to services we haven't agreed to deliver.",
+    "我会避免用口头承诺的未来采购量或尚未确认能交付的服务作为折扣条件。"
+  ],
+  "foreign-a-outage-customer-update-follow-1": [
+    "When is your cutoff today? I can check with the team now and call you back within thirty minutes about alternatives.",
+    "您今天最迟何时需要结果？我可以现在去问团队，半小时内回复您有哪些替代办法。"
+  ],
+  "foreign-a-outage-customer-update-follow-2": [
+    "I'd escalate if the issue blocks a critical deadline, affects multiple customers or leaves the customer without a workable alternative.",
+    "如果问题阻碍关键交付、影响多家客户，或客户没有可行替代办法，我会申请升级。"
+  ],
+  "foreign-a-renewal-adoption-follow-1": [
+    "I'd remove that workflow from our adoption target and identify a current process where the product could save time.",
+    "我会从使用目标中去掉已停用的流程，找一个产品能帮助节省时间的现有环节。"
+  ],
+  "foreign-a-renewal-adoption-follow-2": [
+    "I'd compare how many users completed the agreed task independently before and after the change, then verify that with the customer.",
+    "我会比较调整前后能独立完成约定任务的人数，再请客户核实。"
+  ],
+  "foreign-b-api-response-shape-follow-1": [
+    "I'd preserve the original response exactly and expose the extra status information through a versioned endpoint.",
+    "我会保持原响应完全不变，通过新版本接口提供细分状态信息。"
+  ],
+  "foreign-b-api-response-shape-follow-2": [
+    "I'd check usage across a full client upgrade cycle and confirm that remaining integrations have migrated before retiring it.",
+    "我会查看一个完整升级周期内的使用情况，确认剩余的对接方完成迁移后再下线。"
+  ],
+  "foreign-b-safe-export-retry-follow-1": [
+    "I'd return a conflict explaining that this identifier belongs to different parameters and leave the original job unchanged.",
+    "我会返回冲突提示，说明该标识对应另一组参数，并保持原任务不变。"
+  ],
+  "foreign-b-safe-export-retry-follow-2": [
+    "I'd cover the longest expected retry window, including offline clients, and weigh that against storage costs.",
+    "我会覆盖最长的预期重试时段，包括客户端离线的情况，再权衡存储成本。"
+  ],
+  "foreign-b-noon-latency-follow-1": [
+    "I'd compare similar requests in a healthy region, looking at traffic volume, network time and regional deployment history.",
+    "我会选正常地区的同类请求，对比流量、网络耗时和地区版本发布时间。"
+  ],
+  "foreign-b-noon-latency-follow-2": [
+    "I'd expect peak-hour latency to return to its usual range under comparable traffic, without a rise in errors.",
+    "在相似流量下，高峰时段延迟应回到正常范围，错误率也没有上升。"
+  ],
+  "foreign-b-canary-file-format-follow-1": [
+    "I'd route large files back to the previous importer and test different sizes to find where failures start.",
+    "我会让大文件先使用旧版导入流程，再按不同大小测试，找出失败开始出现的区间。"
+  ],
+  "foreign-b-canary-file-format-follow-2": [
+    "I'd match source row identifiers to committed records, separate failures from duplicates and retry only the missing entries.",
+    "我会按源文件行标识核对已写入的记录，区分失败和重复，只重试缺失项。"
+  ],
+  "foreign-b-keyboard-filter-dialog-follow-1": [
+    "I'd keep the dialog open and focus the first invalid field, with its error message linked for screen readers.",
+    "我会保持弹窗打开，把焦点移到第一个无效字段，并关联读屏软件能读取的错误提示。"
+  ],
+  "foreign-b-keyboard-filter-dialog-follow-2": [
+    "I'd open it using only the keyboard, listen to the announcement and ask a screen reader user what they expect to filter.",
+    "我会只用键盘打开弹窗，听取播报，再请读屏用户说出他们理解的筛选对象。"
+  ],
+  "foreign-b-recurrence-daylight-follow-1": [
+    "I'd agree on a rule with product, such as asking the organizer to select a valid time, and test the warning.",
+    "我会和产品约定处理规则，例如提示主办人选择有效时间，再验证提示是否准确。"
+  ],
+  "foreign-b-recurrence-daylight-follow-2": [
+    "I'd verify that the next meeting keeps its intended local time, guest list and reminders across all calendars.",
+    "我会核对下一次会议在各日历中是否保留预期的本地时间、参会人和提醒。"
+  ],
+  "foreign-b-workspace-randomization-follow-1": [
+    "I'd measure overlap, check how often those members switch workspaces and compare results with and without them.",
+    "我会统计重叠成员比例、跨工作区切换频率，再比较纳入和排除他们时的结果。"
+  ],
+  "foreign-b-workspace-randomization-follow-2": [
+    "I'd show the smallest effect we could reasonably detect and explain why a small difference would remain inconclusive.",
+    "我会展示现有样本能够可靠识别的最小变化，说明较小差异为何还不足以下结论。"
+  ],
+  "foreign-b-self-service-outcome-follow-1": [
+    "I'd ask users to open a recent export and complete their usual task, watching for formatting errors or missing columns.",
+    "我会请用户打开近期导出的文件，完成平常的操作，观察是否出现格式错误或缺列。"
+  ],
+  "foreign-b-self-service-outcome-follow-2": [
+    "I'd check whether users stopped trying or switched support channels before treating fewer inquiries as an improvement.",
+    "我会查用户是否放弃尝试或改走其他求助渠道，再判断咨询减少有没有积极意义。"
+  ],
+  "foreign-b-dashboard-stale-follow-1": [
+    "I'd check for a completed regional submission with an explicit zero count and reconcile it with the source report.",
+    "我会检查该地区是否成功提交了明确为零的记录，再与源报表核对。"
+  ],
+  "foreign-b-dashboard-stale-follow-2": [
+    "I'd send the original recipients a dated correction showing the affected figures, the changes and a link to the updated report.",
+    "我会向原收件人发带日期的更正说明，列出受影响数字、变化幅度和新版链接。"
+  ],
+  "foreign-b-sensitive-field-scope-follow-1": [
+    "I'd clarify the business purpose, the minimum matching fields, who needs the result and which sharing arrangements are approved.",
+    "我会确认业务目的、匹配所需的最少字段、结果接收人和获批的共享方式。"
+  ],
+  "foreign-b-sensitive-field-scope-follow-2": [
+    "I'd send the regional owner the metric, period and variance, then ask for a summary of their local investigation.",
+    "我会把指标、期间和差异发给地区负责人，请对方在当地核查后回复汇总结论。"
+  ],
+  "foreign-b-model-language-misses-follow-1": [
+    "I'd report the number of reviewed tickets alongside the misses and explain how much one additional miss would change the rate.",
+    "我会同时报告复核总数和漏分数量，说明再多漏一单会让比例变化多少。"
+  ],
+  "foreign-b-model-language-misses-follow-2": [
+    "I'd reduce reviews gradually once repeated checks show acceptable miss rates in each affected language, keeping a random audit sample.",
+    "当多轮检查显示各受影响语种的漏分率均达标时，我会逐步减少人工复核，保留随机抽查。"
+  ],
+  "foreign-b-join-row-grain-follow-1": [
+    "I'd agree on allocation weights that add up to one per invoice line, then reconcile allocated amounts to the original invoice.",
+    "我会约定每行发票的分配权重合计为一，再把分配结果与原发票金额核对。"
+  ],
+  "foreign-b-join-row-grain-follow-2": [
+    "I'd test two contacts sharing one invoice, a company with no contacts and two separate invoices for the same amount.",
+    "我会测试两名联系人共用一张发票、没有联系人的公司，以及两张金额相同的独立发票。"
+  ],
+  "foreign-b-integration-roadmap-follow-1": [
+    "I'd verify the renewal deadline, minimum integration scope, revenue at risk and whether a staged delivery would satisfy the customer.",
+    "我会核实续约期限、最低集成范围、可能受影响的收入，以及客户能否接受分阶段交付。"
+  ],
+  "foreign-b-integration-roadmap-follow-2": [
+    "I'd favor a temporary solution when the deadline is close, demand is uncertain and we can support it reliably at low cost.",
+    "如果期限很近、长期需求还不明确，而临时办法成本低且能可靠维护，我会优先采用。"
+  ],
+  "foreign-b-research-missing-segment-follow-1": [
+    "I'd recommend a change if several infrequent users missed the same control or needed help to complete a routine task.",
+    "如果多位低频用户都找不到同一个控件，或完成日常任务都需要帮助，我会建议修改。"
+  ],
+  "foreign-b-research-missing-segment-follow-2": [
+    "I'd examine where occasional users abandon the task and compare those patterns with support requests and cancellation comments.",
+    "我会查看低频用户在哪一步放弃，再对比客服求助记录和取消使用时的留言。"
+  ],
+  "foreign-b-feature-retirement-follow-1": [
+    "I'd keep the existing export available to affected teams and test a replacement with their actual files before setting a retirement date.",
+    "我会为受影响团队保留原导出功能，用他们的实际文件验证替代方案后再定下线日期。"
+  ],
+  "foreign-b-feature-retirement-follow-2": [
+    "I'd count accounts that completed their usual task in the new workflow and didn't need to return to the old one.",
+    "我会统计能在新流程中完成日常任务、且无需回到旧流程的客户账号数。"
+  ],
+  "foreign-b-bundle-prototype-follow-1": [
+    "I'd test clearer descriptions with each group separately and ask participants to explain what's included before choosing.",
+    "我会分组测试更清晰的说明，请参与者在选择前用自己的话说出套餐包含什么。"
+  ],
+  "foreign-b-bundle-prototype-follow-2": [
+    "I'd reconsider bundling if customers rarely use both features together or routinely reject the package because they only need one.",
+    "如果客户很少同时使用两项功能，或普遍因为只需要一项而拒绝套餐，我会考虑取消打包。"
+  ],
+  "foreign-b-dependency-owner-follow-1": [
+    "I'd verify the agreed inputs and outputs using sample files and reserve a final joint check before enabling the integration.",
+    "我会用示例文件核对双方约定的输入输出，并在启用集成前预留联合验证时间。"
+  ],
+  "foreign-b-dependency-owner-follow-2": [
+    "I'd narrow the release if a critical dependency remained untested and we could deliver a useful subset without it.",
+    "如果关键依赖仍未经验证，而去掉它也能交付有用的功能，我会建议缩小上线范围。"
+  ],
+  "foreign-b-locale-unit-display-follow-1": [
+    "I'd label the reporting cutoff with the company's business time zone and display the user's local equivalent alongside it.",
+    "我会给统计截止时间标明公司的业务时区，并在旁边展示用户本地的对应时间。"
+  ],
+  "foreign-b-locale-unit-display-follow-2": [
+    "I'd use stable date and number formats for automated imports and offer a localized version with clear units for readers.",
+    "自动导入文件我会用固定的日期与数字格式，供人阅读的版本则按地区显示并标清单位。"
+  ],
+  "foreign-b-seo-search-intent-follow-1": [
+    "I'd check whether the new title attracts readers with a different goal and compare completions among people actually trying to migrate.",
+    "我会查新标题是否吸引了其他需求的读者，再比较确实有迁移需求的人群的完成率。"
+  ],
+  "foreign-b-seo-search-intent-follow-2": [
+    "I'd merge the pages if visitors consistently need both sets of instructions in sequence and maintaining separate versions causes confusion.",
+    "如果读者通常需要依次使用两页说明，分开维护又造成混淆，我会考虑合并。"
+  ],
+  "foreign-b-paid-lead-quality-follow-1": [
+    "I'd show unattributed leads separately and give a range for channel costs under different assumptions about the missing records.",
+    "我会单列来源不明的线索，按不同归属假设给出各渠道成本的可能范围。"
+  ],
+  "foreign-b-paid-lead-quality-follow-2": [
+    "I'd compare channels within similar response-time bands and check whether qualification drops as follow-up slows across every channel.",
+    "我会在相近响应时长内比较各渠道，再看所有渠道的有效商机比例是否都随跟进变慢而下降。"
+  ],
+  "foreign-b-proof-before-claim-follow-1": [
+    "I'd put the simplified setup conditions next to the claim and specify which steps that customer could skip.",
+    "我会在时间说明旁写明简化配置的前提，指出这家客户具体省去了哪些步骤。"
+  ],
+  "foreign-b-proof-before-claim-follow-2": [
+    "I'd track start and finish times across comparable projects and report the median and a range by implementation complexity.",
+    "我会记录同类项目的起止时间，按实施复杂度分别报告中位数和时间范围。"
+  ],
+  "foreign-b-regional-status-update-follow-1": [
+    "File previews remain unavailable for some users. We're still investigating and will post our next update at 3 p.m. UTC.",
+    "部分用户仍无法预览文件。我们仍在排查，将于协调世界时下午三点再次更新。"
+  ],
+  "foreign-b-regional-status-update-follow-2": [
+    "I'd publish the verified original immediately, mark translations as pending and give regional support teams a short approved message.",
+    "我会立即发布核实过的原文，标明翻译待补，并向各地客服提供一段已获批准的简讯。"
+  ],
+  "foreign-b-campaign-channel-map-follow-1": [
+    "I'd check the partner's send report and referral records, keeping any visits I couldn't verify in the unclassified group.",
+    "我会核对合作方的发送报告和访问来源记录，无法确认的访问仍归入未分类组。"
+  ],
+  "foreign-b-campaign-channel-map-follow-2": [
+    "I'd give every region a sample link and verify one test click from each market in the shared report before launch.",
+    "我会给各地提供示例链接，发布前在共享报表里核验每个市场的一次测试点击。"
+  ],
+  "foreign-b-resolve-date-by-email-follow-1": [
+    "We're still confirming the deadline with Dana. Please hold off on promising a date, and I'll update you by noon.",
+    "我们仍在和 Dana 确认截止时间。请先别向客户承诺日期，我会在中午前更新。"
+  ],
+  "foreign-b-resolve-date-by-email-follow-2": [
+    "I'd use “Please confirm the submission date and time zone by noon today” so Dana sees the action and response deadline.",
+    "我会用“请于今天中午前确认提交日期和时区”作主题，让 Dana 一眼看到任务和回复期限。"
+  ],
+  "foreign-b-say-no-to-scope-follow-1": [
+    "Could we agree on a smaller version of each by Friday? If both need the full scope, we'll need extra help.",
+    "能否商量周五先交两个精简版本？如果两项都要完整交付，我们需要额外人手。"
+  ],
+  "foreign-b-say-no-to-scope-follow-2": [
+    "I'd send a brief recap naming the agreed scope, the work we're postponing and who owns each next step.",
+    "我会发一份简短纪要，写明商定的范围、推迟的工作和每个后续步骤的负责人。"
+  ],
+  "foreign-b-sync-async-decision-follow-1": [
+    "I'd call the regional leads directly, ask for any immediate blockers and document who approved the decision and when we'll revisit it.",
+    "我会直接联系地区负责人确认紧急障碍，记录谁批准了决定，以及何时复查。"
+  ],
+  "foreign-b-sync-async-decision-follow-2": [
+    "I'd compare how often each team contributed before a decision and ask whether the response window fit their working hours.",
+    "我会比较两组在定案前实际提出意见的频率，并询问反馈期限是否覆盖各自工作时间。"
+  ],
+  "foreign-b-estimate-vs-commit-follow-1": [
+    "We're aiming for Tuesday. Monday's test will tell us whether we can meet that target, and I'll call you immediately afterward.",
+    "我们以周二为目标。周一测试后就能确认能否实现，我会在测试后马上致电。"
+  ],
+  "foreign-b-estimate-vs-commit-follow-2": [
+    "Could you confirm the exact time and time zone you mean by end of day?",
+    "能请您确认一下，您说的当天结束前，具体是哪个时区的几点吗？"
+  ],
+  "foreign-b-panel-clarify-part-follow-1": [
+    "I'd choose the report release because I can explain the trade-off I led and point to the features we deferred.",
+    "我会选择报表发布的例子，因为我能说清自己主导的权衡和推迟的具体功能。"
+  ],
+  "foreign-b-panel-clarify-part-follow-2": [
+    "I'll explain what put the release at risk, the decision I led and what I'd change next time.",
+    "我会依次介绍发布面临的风险、我主导的决策和下次会改进的地方。"
+  ],
+  "foreign-b-decision-record-reopen-follow-1": [
+    "I'd label it unconfirmed, record the possible customer impact and assign someone to verify it by a specific time.",
+    "我会注明消息未经证实，记录对客户可能的影响，并安排专人在指定时间前核实。"
+  ],
+  "foreign-b-decision-record-reopen-follow-2": [
+    "I'd notify the original participants, teams whose work depends on the decision and anyone responsible for promises to customers.",
+    "我会通知原决策参与人、依赖这项决定开展工作的团队，以及负责客户承诺的同事。"
+  ],
+  "foreign-agree-start-date-follow-1": [
+    "I'd ask whether attendance requires a formal start date, whether there's another session and which materials I could review later.",
+    "我会问是否必须先正式入职、有没有下一期培训，以及哪些资料可以后续补学。"
+  ],
+  "foreign-agree-start-date-follow-2": [
+    "I'd confirm the four-week timeline in writing and ask how I could catch up on the training after I join.",
+    "我会书面确认四周后入职的安排，并询问到岗后如何补上培训。"
+  ],
+  "foreign-retail-to-onboarding-follow-1": [
+    "I'd start with a shared task, then have administrators set permissions and regular users practise within those limits.",
+    "我会先安排共同任务，再让管理员练习设置权限，普通用户在对应权限内实操。"
+  ],
+  "foreign-retail-to-onboarding-follow-2": [
+    "I'd give them a slightly different return scenario and ask them to complete it independently while explaining their choices.",
+    "我会换一个稍有不同的退货情境，请他们独立操作并解释每一步的选择。"
+  ],
+  "foreign-ops-measure-rework-follow-1": [
+    "I'd compare rework rates within each complexity level and apply the same mix of applications to both periods.",
+    "我会先按复杂程度分别比较返工率，再用相同的申请构成对两期数据加权。"
+  ],
+  "foreign-ops-measure-rework-follow-2": [
+    "Introduced a review checklist. The observed rework rate fell from 8% of 200 applications to 6% of 300.",
+    "引入审核清单。前期两百份申请返工率为百分之八，后期三百份为百分之六。"
+  ],
+  "foreign-ops-shift-gap-follow-1": [
+    "The fourth reviewer could cover fifteen orders in the remaining hour, leaving fifteen at risk if the pace holds.",
+    "第四名审核员在剩余一小时能处理十五笔，若速度不变，仍有十五笔可能赶不上。"
+  ],
+  "foreign-ops-shift-gap-follow-2": [
+    "I'd share the thirty orders most at risk, their shipping deadlines and when I'll confirm which ones need rescheduling.",
+    "我会提供风险最高的三十笔订单及其发货期限，说明何时能确认哪些订单需要改期。"
+  ],
+  "foreign-ops-batch-pilot-follow-1": [
+    "I'd ask dispatch for the day's cutoff list and treat orders with uncertain shipping times as urgent until confirmed.",
+    "我会向发货团队索取当天的截止时间清单，发货时间不明的订单先按紧急事项处理。"
+  ],
+  "foreign-ops-batch-pilot-follow-2": [
+    "I'd pause batching as soon as a timely request misses dispatch because it waited in the queue.",
+    "只要有一笔按时提交的请求因为排队而错过发货截止时间，我就会暂停批处理。"
+  ],
+  "foreign-sales-discovery-opener-follow-1": [
+    "I'd ask which part of their last report took the most effort and demonstrate that step first.",
+    "我会先问上次做报表最费力的是哪一步，接着直接演示那个环节。"
+  ],
+  "foreign-sales-discovery-opener-follow-2": [
+    "Could you show me the last two files you combined and how you decided which rows belonged together?",
+    "您能展示最近合并的两份文件，讲讲您怎么判断哪些行应该合在一起吗？"
+  ],
+  "foreign-sales-forecast-evidence-follow-1": [
+    "I'd keep the deal tentative until the buyer confirms an authorized substitute or a return date before month-end.",
+    "在买方确认有权代签的人或签字人能在月底前回来之前，我会继续把这单列为待定。"
+  ],
+  "foreign-sales-forecast-evidence-follow-2": [
+    "A confirmed approval schedule, an available signer and a buyer-accepted final draft would make me more confident.",
+    "审批时间表已确认、签字人能按时到场，而且买方接受了最终稿，这些都会增加我的信心。"
+  ],
+  "foreign-sales-pause-unfit-pilot-follow-1": [
+    "The trial confirmed the office workflow with a reliable connection. We still haven't validated order entry for field teams working offline.",
+    "试用验证了联网稳定时的办公室流程，外勤人员离线录单的需求仍未得到验证。"
+  ],
+  "foreign-sales-pause-unfit-pilot-follow-2": [
+    "I'd record offline entry as a required capability, note the current limitation and agree on what would justify restarting the trial.",
+    "我会记下离线录单是必要条件、产品目前的限制，以及双方同意恢复试用的条件。"
+  ],
+  "foreign-document-control-local-revision-follow-1": [
+    "I'd list each location holding a paper copy and ask shift leads to confirm the new version number and remove outdated copies.",
+    "我会列出纸质副本的存放点，请各班组长核对新版本号并撤下旧副本。"
+  ],
+  "foreign-document-control-local-revision-follow-2": [
+    "I'd compare the instruction before and after the edit and ask the reviewer whether it changes who acts or when.",
+    "我会对比修改前后的操作要求，请审核人判断这个词是否改变执行人或执行时机。"
+  ],
+  "foreign-remote-email-handover-follow-1": [
+    "I'd write, “If South hasn't replied, please start a separate email addressed only to the South store contact.”",
+    "我会改为“若南店尚未回复，请另起邮件，只发给南店联系人”。"
+  ],
+  "foreign-remote-email-handover-follow-2": [
+    "I'd mark the message as received, leave attendance unconfirmed and add a reminder to request a clear response.",
+    "我会标记消息已收到、出席待确认，再加一条提醒，请对方明确答复是否参加。"
+  ],
+  "foreign-design-rejected-option-follow-1": [
+    "I'd compare time to reorder, abandonment and accidental purchases among frequent buyers using the two versions.",
+    "我会比较常客使用两个版本时再次购买的耗时、放弃比例和误下单次数。"
+  ],
+  "foreign-design-rejected-option-follow-2": [
+    "I chose to change the label and add confirmation. The team helped recruit participants and review the test recordings.",
+    "修改按钮名称和增加确认步骤是我的决定，团队帮助招募参与者并复看测试录像。"
+  ],
+  "foreign-leadership-delegation-follow-1": [
+    "I'd check what we could honor, correct the commitment with the distributor promptly and rehearse how to handle a similar request.",
+    "我会核实能兑现的范围，尽快向经销商更正承诺，再和同事演练类似请求的处理方式。"
+  ],
+  "foreign-leadership-delegation-follow-2": [
+    "I'd ask whether she'd like to talk through options first or have me join the call to make a decision.",
+    "我会直接问她，是想先一起讨论几种方案，还是希望我参加电话会当场决策。"
+  ],
+  "cn-practice-public-township-follow-1": [
+    "后台表格如果版本混乱，窗口就可能让群众白跑。我会先把常用材料的版本、适用情形和更新日期核清楚。"
+  ],
+  "cn-practice-public-township-follow-2": [
+    "我会和网格员商量，在居民同意后电话回访或预约上门，听他们讲最近一次办事卡在哪一步。"
+  ],
+  "cn-soe-urgent-spares-procurement-follow-1": [
+    "我会补上原厂认证、其他渠道的交期回复、历史成交价和预计停线损失，让审批人看清时效与成本。"
+  ],
+  "cn-soe-urgent-spares-procurement-follow-2": [
+    "我会先按当班应急联络表联系授权替岗人，同时把断料时间和最迟下单时间报给值班主管。"
+  ],
+  "cn-practice-public-branch-follow-1": [
+    "我会看自己能否独立处理复杂业务、能否持续解决当地客户的问题，也会提前安排好长期生活。"
+  ],
+  "cn-practice-public-branch-follow-2": [
+    "我会每周挑一类相似却处理结果不同的工单，比较条件差异，请师傅帮我纠正判断。"
+  ],
+  "cn-soe-contract-version-discrepancy-follow-1": [
+    "我会注明已有聊天记录、正式变更依据待核实，附上涉及条款和影响，暂不替换签署件。"
+  ],
+  "cn-soe-contract-version-discrepancy-follow-2": [
+    "我会按旧版编号找出签过的记录，请验收人逐项核对差异，确定哪些需要复验，原件保留备查。"
+  ],
+  "cn-practice-public-late-seat-follow-1": [
+    "先请老师确认后续课程的基础要求。能补齐前课的学员可以插班，其他人优先安排下一期。"
+  ],
+  "cn-practice-public-late-seat-follow-2": [
+    "我会问老师能否把示范安排在周三晚些时候，提前发预习材料，再留一段集中答疑时间。"
+  ],
+  "cn-tech-merchant-onboarding-follow-1": [
+    "我会按驳回原因看哪些商家只是提交得更快，再比较七天内真正审核通过并上架的商家比例。"
+  ],
+  "cn-tech-merchant-onboarding-follow-2": [
+    "我会先请几家新商户现场试填，观察能否自行改对错误，保留旧版入口并延长观察期。"
+  ],
+  "cn-practice-company-store-to-platform-follow-1": [
+    "经门店同意，我可以在高峰期记录餐袋上架、首次叫号和顾客取餐的时间，不让店员额外填表。"
+  ],
+  "cn-practice-company-store-to-platform-follow-2": [
+    "我会避开饭点，说明想帮店里找出等餐时间长的原因，先约十分钟听听店长最想解决的问题。"
+  ],
+  "cn-tech-repeat-purchase-denominator-follow-1": [
+    "我会找首单渠道、补贴力度相近的城市，对比各自开城后第一周的数据，标明只是参考。"
+  ],
+  "cn-tech-repeat-purchase-denominator-follow-2": [
+    "我会固定退款观察期和取数时间，回补后统一重算受影响的各周，并在周报里标出修订日期。"
+  ],
+  "cn-practice-company-pack-quote-follow-1": [
+    "免运费后乙仍要四千七百元，本季用八千个仍选甲。若确定用满一万个，乙能省三百元。"
+  ],
+  "cn-practice-company-pack-quote-follow-2": [
+    "我会请使用部门确认装入实物后尺寸是否合适，以及提手和封口能否承受日常装载重量。"
+  ],
+  "cn-tech-city-campaign-rollout-follow-1": [
+    "我会按相同曝光量估算各城高峰订单，再和可用运力比较，把可能超时的订单数列出来。"
+  ],
+  "cn-tech-city-campaign-rollout-follow-2": [
+    "我会先保留原始订单状态和各地算法，统一汇总时按总部确认的规则重算，存疑订单单列。"
+  ],
+  "cn-practice-company-internal-audit-fit-follow-1": [
+    "我会把业务部门的解释、我的证据和双方尚未确认的事实分别写进底稿，约定补证期限。"
+  ],
+  "cn-practice-company-internal-audit-fit-follow-2": [
+    "我会隔几周再抽几批周五发出的货，核对签收和录入的时间差，并检查超时标记是否准确。"
+  ],
+  "cn-private-component-shortage-follow-1": [
+    "我会把替代板单独列为待验证物料，问清验证周期，获准前仍按现有合格料安排生产。"
+  ],
+  "cn-private-component-shortage-follow-2": [
+    "如果正常需求下频繁缺料、交期波动变大或相同物料反复加急调拨，我会重新核算缓冲量。"
+  ],
+  "cn-practice-public-single-window-follow-1": [
+    "我会按环节拆分等待时间，抽查几件最慢的申请，看材料齐了以后是否还在等部门集中会签。"
+  ],
+  "cn-practice-public-single-window-follow-2": [
+    "我建议由牵头部门统一发布，各部门指定专人核对本环节要求，变更时共同确认生效日期。"
+  ],
+  "cn-private-resume-access-follow-1": [
+    "我会问清他要参与哪项招聘决定，核对面试分工和授权，只按批准范围提供必要材料。"
+  ],
+  "cn-private-resume-access-follow-2": [
+    "我会按流程报告下载范围，联系设备使用人配合指定团队处置副本，并保留处理和复核记录。"
+  ],
+  "cn-practice-public-bid-review-follow-1": [
+    "我会把三十天列为有条件的预测，写明七成把握的测算依据、可能推迟的天数和补救成本。"
+  ],
+  "cn-practice-public-bid-review-follow-2": [
+    "我会请工厂评估加班或调配产能能否整批按期交付。仍无法满足时，提交放弃投标的选项。"
+  ],
+  "cn-private-after-sales-promise-follow-1": [
+    "我会联系运营查活动脚本和场次记录，告诉顾客已核实的部分，并约好补查后的回复时间。"
+  ],
+  "cn-private-after-sales-promise-follow-2": [
+    "我会筛出同场次、同型号且已换货的订单，逐笔核对运费支付记录，排除已经退费的客户。"
+  ],
+  "cn-practice-public-small-stage-follow-1": [
+    "我会先确认他们能否立即上场、是否影响末班车。时间允许就请舞台负责人确认插入位置。"
+  ],
+  "cn-practice-public-small-stage-follow-2": [
+    "我会问清换装和转场需要多久，在两场间插入不涉及该演员的节目，再请演员确认顺序。"
+  ],
+  "cn-listed-revenue-cutoff-follow-1": [
+    "我会核对实际交货单、运输指令和客户能否改派货物，再查签字前是否仍有实质验收条件。"
+  ],
+  "cn-listed-revenue-cutoff-follow-2": [
+    "我会核对签署和生效时间，厘清协议是确认原有约定还是新增条件，再把影响交给关账负责人复核。"
+  ],
+  "cn-practice-company-conversion-denominator-follow-1": [
+    "我会比较每获得一名合格客户所需的销售跟进总时长，同时确认有效客户总数有没有下降。"
+  ],
+  "cn-practice-company-conversion-denominator-follow-2": [
+    "我会保留曝光减少六千、报名减少两百、报名率提高十个百分点这三项事实，暂不判断原因。"
+  ],
+  "cn-listed-audit-inventory-difference-follow-1": [
+    "我会按审计流程留存带时间的操作和审批记录，核实实际经办人，再统计同类调整的笔数和金额。"
+  ],
+  "cn-listed-audit-inventory-difference-follow-2": [
+    "我会请子公司提供反例，和仓库一起重走一笔移库过程，对照单据交接、实际移动与过账时间。"
+  ],
+  "cn-practice-company-sample-signoff-follow-1": [
+    "我会争取分阶段确认订单，约定首批不通过时暂停生产、返工费用承担和退出条件。"
+  ],
+  "cn-practice-company-sample-signoff-follow-2": [
+    "我会请门店提供常用光源条件，在相同灯光下并排比对样品和留样，把观察条件写进验收要求。"
+  ],
+  "cn-public-library-outage-follow-1": [
+    "我会先帮读者查可用的还书渠道，告知恢复进度和咨询方式，经同意登记回访需求。"
+  ],
+  "cn-public-library-outage-follow-2": [
+    "我会说明借阅记录涉及个人隐私，只能按规定核验本人或授权信息后查询，并介绍办理授权的渠道。"
+  ],
+  "cn-practice-company-temporary-duty-follow-1": [
+    "即使没出现重复操作，我也建议把代班截止日、到期恢复人和独立复核安排写进交接单。"
+  ],
+  "cn-practice-company-temporary-duty-follow-2": [
+    "我会按分仓、班次和代班人员分层，优先查同一人跨仓操作的日期，每个仓再抽正常班次对照。"
+  ],
+  "cn-public-interview-schedule-conflict-follow-1": [
+    "我会用发送清单逐一匹配考场名单，按通知版本分组联系，统一说明处理方案并记录回执。"
+  ],
+  "cn-public-interview-schedule-conflict-follow-2": [
+    "我会先登记到场时间，安排候场，保存两份通知并联系值班组织人员，及时告知候选人核查进度。"
+  ],
+  "cn-practice-public-paper-copy-follow-1": [
+    "我会用通俗的话分步说一遍，请他指给我看要补哪张材料、告诉我下一步打算去哪里办。"
+  ],
+  "cn-practice-public-paper-copy-follow-2": [
+    "我会向大家说明正在核验材料，请机动同事协助老人补印，自己继续按顺序受理下一位。"
+  ],
+  "cn-soe-training-transfer-follow-1": [
+    "我会留一组容易混淆的附件，请学员自己选、互相解释，再由讲师当场指出判断依据。"
+  ],
+  "cn-soe-training-transfer-follow-2": [
+    "我会先查漏审集中在哪类附件，恢复关键项复核，补做针对性演练，同时跟踪漏审率和通过率。"
+  ],
+  "cn-practice-public-backlog-follow-1": [
+    "我会按周核对订单量、临时追加和产线变动，再查五笔是否共用同一物料或运输线路。"
+  ],
+  "cn-practice-public-backlog-follow-2": [
+    "我会按约定分批的数量和日期逐批判断，再单列整单按期交齐率，避免少量先到就算整单准时。"
+  ],
+  "cn-soe-partner-screen-follow-1": [
+    "我会说明目前还没有对外报价授权，可以先交流产品信息，等双方完成授权确认再出具正式报价。"
+  ],
+  "cn-soe-partner-screen-follow-2": [
+    "我仍会核对合作主体、签署权限、可报价范围和责任承担条款，再按公司的正式授权流程办理。"
+  ],
+  "cn-practice-public-workshop-follow-1": [
+    "我会先用普通话讲清这句话的意思和人物关系，再请大家听停顿、看动作，最后放方言片段。"
+  ],
+  "cn-practice-public-workshop-follow-2": [
+    "我会问“您听到哪一个字觉得特别高兴？”再请大家看看第二遍转身的动作还能怎样理解。"
+  ],
+  "cn-soe-retrofit-window-follow-1": [
+    "我会把一天少产的合格数量与现有库存对照，算出订单缺口，再列补产、加急运输和延迟交付成本。"
+  ],
+  "cn-soe-retrofit-window-follow-2": [
+    "我会看预制能移走哪些现场工序，核对接口尺寸、运输和吊装时间，再重排关键工序确认净节省。"
+  ],
+  "cn-practice-company-pickup-clock-follow-1": [
+    "我会根据晚高峰实际误差显示更宽的预计取餐时段，标注更新时间，备好后再发确切通知。"
+  ],
+  "cn-practice-company-pickup-clock-follow-2": [
+    "我会选出餐记录准确、订单量足够且店员愿意反馈的门店，既能核验预测，也方便及时纠偏。"
+  ],
+  "cn-soe-investment-followup-follow-1": [
+    "我会用同类产品往年旺季占全年销量的比例重算九个月目标，再单列新线爬坡对产量的影响。"
+  ],
+  "cn-soe-investment-followup-follow-2": [
+    "我会看多个客户的连续补单、终端实际销售和在手订单交期，排除单一客户提前囤货的影响。"
+  ],
+  "cn-practice-company-gift-kits-follow-1": [
+    "先给四百盒配齐八百只杯子，余下的一百二十只和八十套盖子、卡片锁定给余单，另追四十只杯子。"
+  ],
+  "cn-practice-company-gift-kits-follow-2": [
+    "按现有合格杯子可装四百六十盒，其中三十八个整箱共四百五十六盒，还剩四盒。"
+  ],
+  "cn-soe-briefing-evidence-follow-1": [
+    "我会标明报送来源、取数时间和待确认的定义，暂不把这组数据用于计算签约后的启用率。"
+  ],
+  "cn-soe-briefing-evidence-follow-2": [
+    "我会固定客户唯一编号、首次签约和首次启用的定义、统计截止时点，以及重复客户的处理方法。"
+  ],
+  "cn-practice-company-forecast-bridge-follow-1": [
+    "我会先把新短线单列，对原有线路按相同重量区间和发运方式比较，再算线路结构变化的影响。"
+  ],
+  "cn-practice-company-forecast-bridge-follow-2": [
+    "我会向业务确认各线路预计件量、重量分布、整车占比和促销期间的加急需求，再逐项估算。"
+  ],
+  "cn-soe-shared-service-priority-follow-1": [
+    "我会先选台账较完整的部门，核实到期日期和责任人后再试提醒，同时记录补齐台账所需工时。"
+  ],
+  "cn-soe-shared-service-priority-follow-2": [
+    "我会先报已有共识，再说明剩余两个方案各自的依据、关键分歧和还需要谁补充哪项数据。"
+  ],
+  "cn-practice-public-duplicate-follow-1": [
+    "我会查路名变更的正式记录和同批标牌清单，确认相邻路口、地图和其他导向牌是否也需要更新。"
+  ],
+  "cn-practice-public-duplicate-follow-2": [
+    "我会说明已确认负责单位、预计一周内更换，并告诉居民下一次反馈时间，换好后再发现场照片。"
+  ],
+  "cn-tech-coupon-boundaries-follow-1": [
+    "我会确认该商品是否计入两种券的门槛、是否参与优惠分摊，以及混合下单时的扣减顺序。"
+  ],
+  "cn-tech-coupon-boundaries-follow-2": [
+    "我会按约定规则重算各商品实付额，核对舍入差额归属、实际退款和剩余商品的优惠合计。"
+  ],
+  "cn-practice-public-warehouse-follow-1": [
+    "我会单独标识并保管这箱物资，核对承包商的采购凭证和合同归属条款，再按确认结果办理交接。"
+  ],
+  "cn-practice-public-warehouse-follow-2": [
+    "我会把原领用量、已用量、退回量和差额原因并排填写，附物资归属、现场照片和双方签字栏。"
+  ],
+  "cn-tech-city-configuration-follow-1": [
+    "我会在同一时点比较两端的门店编号、定位、配置版本与最近刷新时间，判断差异出现在哪一层。"
+  ],
+  "cn-tech-city-configuration-follow-2": [
+    "我会加入晚上十点到次日两点的样例，分别校验开店前、午夜、闭店前后两端的营业状态。"
+  ],
+  "cn-practice-public-donation-follow-1": [
+    "我会先和读者核对这套刊物的起止期号，再查馆藏缺期和保存空间，单独协商这一套的接收方式。"
+  ],
+  "cn-practice-public-donation-follow-2": [
+    "接收后还要检查书况、查重和编目。哪些书能上架、在哪个区域提供借阅，要等这些环节完成后确认。"
+  ],
+  "cn-tech-dialect-query-follow-1": [
+    "我会按城市分别维护词义和适用范围，附上当地商家样例，再用两地相同搜索词做交叉验证。"
+  ],
+  "cn-tech-dialect-query-follow-2": [
+    "我会看用户是否一直在查看同一种商品、切换商家和价格排序，再抽样访谈确认改搜目的。"
+  ],
+  "cn-practice-company-coupon-retry-follow-1": [
+    "我会检查两人合计只拿到一张券、库存变成零，未领到的用户收到明确提示，刷新后结果一致。"
+  ],
+  "cn-practice-company-coupon-retry-follow-2": [
+    "我希望页面先核对发放结果。确认已到账就显示“已领取，去券包查看”，避免引导用户再次领取。"
+  ],
+  "cn-tech-late-tail-follow-1": [
+    "我会单列取消前的等待时长、催单记录和取消原因，比较各时段因久等而取消的比例。"
+  ],
+  "cn-tech-late-tail-follow-2": [
+    "我会比较按钮位置未变的用户和改版用户，在相同等待时长下分别看按钮曝光、点击和实际催单率。"
+  ],
+  "cn-practice-company-wrong-color-follow-1": [
+    "附近店里只剩一条展示品。我先请店员确认能否出售并拍照给您看，您看过实物状态再决定，可以吗？"
+  ],
+  "cn-practice-company-wrong-color-follow-2": [
+    "我会提供三笔订单的拣货时间、货位、颜色编码和实发照片，请仓库比对相邻货格和补货批次。"
+  ],
+  "cn-tech-voice-handoff-follow-1": [
+    "我这边看到订单仍有效。方便的话，请您读一下页面上显示的商品名称和状态，我帮您逐项对照。"
+  ],
+  "cn-tech-voice-handoff-follow-2": [
+    "我会分别抽查必需的核验步骤是否齐全、已确认的争议点有没有再次询问，两项分开统计。"
+  ],
+  "cn-practice-company-recon-design-follow-1": [
+    "我会统计每百笔订单的对账总工时，把销售补录和别名表维护时间也算进去，再比较前后变化。"
+  ],
+  "cn-practice-company-recon-design-follow-2": [
+    "我会把一个简称对应多个客户的记录单列，改用客户编号和订单号匹配，并复核此前受影响的账单。"
+  ],
+  "cn-private-quote-credit-follow-1": [
+    "我会先确认预付款和可用额度能覆盖多少货，再协商余货的保留期限、补款节点及逾期释放安排。"
+  ],
+  "cn-private-quote-credit-follow-2": [
+    "我会补上两次约定和实际付款日期、延迟原因、当前未结余额及本次还款计划，供信用负责人复核。"
+  ],
+  "cn-practice-public-notice-follow-1": [
+    "我会先请他保留支付记录，登记机器编号和交易时间，请同事核对扣款状态，避免再次缴费。"
+  ],
+  "cn-practice-public-notice-follow-2": [
+    "我会先核掉人工窗口已完成的号码，再以同一份剩余名单分配自助机和窗口，由一人统一叫号。"
+  ],
+  "cn-private-roadshow-funnel-follow-1": [
+    "我会把原店记为活动获客门店，分店记为成交门店，用同一预约编号关联，汇总时只计一笔成交。"
+  ],
+  "cn-private-roadshow-funnel-follow-2": [
+    "预算降到两千元，我会先削减纯装饰性物料，保留场次指引和预约提醒，核对能否省下四百元。"
+  ],
+  "cn-practice-public-internal-post-follow-1": [
+    "我会把公开材料清单发给对方，具体收件状态请他通过统一查询渠道核实，并按规定说明过往关系。"
+  ],
+  "cn-practice-public-internal-post-follow-2": [
+    "我会把答疑入口和截止时间写进全体通知，共性问题统一发布，检查退信并按流程补发。"
+  ],
+  "cn-private-retail-hiring-follow-1": [
+    "我会请店长一起看演示记录，比较谁问准了使用场景、谁需要反复确认，再判断停顿对顾客有多大影响。"
+  ],
+  "cn-private-retail-hiring-follow-2": [
+    "我会按相似时段和顾客意向分组，用实际接待人数作分母比较成交比例，同时抽看接待质量。"
+  ],
+  "cn-practice-public-catalog-follow-1": [
+    "我会标明“是否节选待核实”，同时展示已确认的出版社、年份和页数，请采编同事继续查证。"
+  ],
+  "cn-practice-public-catalog-follow-2": [
+    "我会先问“您想读这部作品，还是老师指定了译者或出版年份？”再按回答选择检索范围。"
+  ],
+  "cn-private-accelerated-onboarding-follow-1": [
+    "我会把现场跟岗缩到一组，其他人轮流做情景演练和观察记录，需复核的操作留到师傅在场时再做。"
+  ],
+  "cn-private-accelerated-onboarding-follow-2": [
+    "我会请两位师傅独立评同一段操作记录，逐项对照岗位要求，找出产生分歧的具体动作再统一标准。"
+  ],
+  "cn-practice-company-search-coverage-follow-1": [
+    "我会看用户进入的商品分类、前一次搜索和刚浏览过的商品，判断他是在买水果还是饮品。"
+  ],
+  "cn-practice-company-search-coverage-follow-2": [
+    "我会先查首屏商品的相关性和有货率，再看用户是否直接离开，分清找到商品和放弃搜索。"
+  ],
+  "cn-private-direct-channel-follow-1": [
+    "我会把新人资格、可领数量和使用门槛截图列明，同屏展示普通用户实际能买到的价格。"
+  ],
+  "cn-private-direct-channel-follow-2": [
+    "我会提前同步参与型号、活动时间、补贴来源、适用人群和价保处理流程，请经销商核对库存。"
+  ],
+  "cn-practice-company-lost-deal-follow-1": [
+    "我会翻看历次沟通、报价版本和客户反复问到的交付条件，请交付同事核实，暂不猜测输单原因。"
+  ],
+  "cn-practice-company-lost-deal-follow-2": [
+    "我会把预计发货日和待确认的进场时段分开写，注明还缺哪些条件，以及何时能答复安装排期。"
+  ],
+  "cn-listed-ir-plant-tour-follow-1": [
+    "我无法核实其他机构掌握的消息。关于合同金额，我能为您提供的是公司已发布公告中的信息。"
+  ],
+  "cn-listed-ir-plant-tour-follow-2": [
+    "我会先请现场负责人核实是否允许直播、镜头覆盖范围和已经播出的内容，再按参观安排及时处置。"
+  ],
+  "cn-practice-company-ir-plain-language-follow-1": [
+    "这个比例还取决于每批交付和验收进度，目前公开资料无法支持具体估计。我可以说明已披露的安排。"
+  ],
+  "cn-practice-company-ir-plain-language-follow-2": [
+    "我会把统计日期紧跟在各自数字后面，注明两者相差多久，并提示哪些项目无法直接比较。"
+  ],
+  "cn-listed-spend-variance-follow-1": [
+    "我会按实际运输月份归集补记费用，同步调整对应订单量，并保留一张与账面金额的核对表。"
+  ],
+  "cn-listed-spend-variance-follow-2": [
+    "我会用新增破损件数估算补发、赔付和客服成本，再扣除可追回的赔款，与节省的运费比较。"
+  ],
+  "cn-practice-public-call-data-follow-1": [
+    "我会先查同期申请量、来电分类和热线接通率，再看窗口或在线咨询有没有相应增加。"
+  ],
+  "cn-practice-public-call-data-follow-2": [
+    "我会征得同意后抽样回访，询问同一事项求助的次数和渠道，用样本说明情况并标明局限。"
+  ],
+  "cn-listed-audit-credit-notes-follow-1": [
+    "我会按程序核对当时的往来记录、报价和后续退货处理，再分别向客户与经办人确认约定细节。"
+  ],
+  "cn-listed-audit-credit-notes-follow-2": [
+    "我会用客户、商品和批次缩小范围，仍无法确认的单独报告笔数与金额，不随意归到季末订单。"
+  ],
+  "cn-practice-public-capex-follow-1": [
+    "短租方案必须能保障三年连续使用。我会重核租期、续租条件和库容余量，再比较长期租赁与新建。"
+  ],
+  "cn-practice-public-capex-follow-2": [
+    "我会提前询价，争取有明确有效期的预留方案，列明保留费用和最迟签约时间供负责人决定。"
+  ],
+  "cn-listed-archive-release-follow-1": [
+    "我会注明口头承诺待核实，记录客户、设备、承诺人、时间和所称延长期限，指定接手人继续查证。"
+  ],
+  "cn-listed-archive-release-follow-2": [
+    "我会请接收人逐项复述近期要办的事，确认责任人和到期日，再请主管抽查第一批处理结果。"
+  ],
+  "cn-practice-public-quiet-follow-1": [
+    "我会到相邻自习区实测活动声音，若仍影响阅读，就调整到远离自习区的场地或错开高峰。"
+  ],
+  "cn-practice-public-quiet-follow-2": [
+    "我会先查当天场地安排，能接待就引导到合适区域，满员时提供安静阅读材料并预约下一场。"
+  ],
+  "cn-listed-campaign-claims-follow-1": [
+    "我会撤下排名和相关数字，改用已核实的新品特点、现场演示和获准公开的用户体验展示产品。"
+  ],
+  "cn-listed-campaign-claims-follow-2": [
+    "销量是我们卖出的数量，市场份额还要知道同一范围内全市场卖了多少。只看自家销量算不出占比。"
+  ],
+  "cn-practice-company-silent-hotline-follow-1": [
+    "我会改成“如果您的取餐号含有字母，请按零转人工。纯数字取餐号请用键盘输入，按井号结束。”"
+  ],
+  "cn-practice-company-silent-hotline-follow-2": [
+    "我会告知预计等待时间，提供继续排队或已开通的回拨服务，回拨前先征得本人同意。"
+  ],
+  "cn-listed-system-transition-follow-1": [
+    "我会把临时调拨纳入增量清单，按调拨单号同时核对调出仓和调入仓，再检查在途数量。"
+  ],
+  "cn-listed-system-transition-follow-2": [
+    "我会请各仓指定经办人按单号回录，财务和仓管分别复核金额、数量，完成后统一标记避免重录。"
+  ],
+  "cn-practice-company-shift-fairness-follow-1": [
+    "我会先保障每班具备必要技能，再按过去节日值班次数和连续关店次数协调，同等条件下按轮换表安排。"
+  ],
+  "cn-practice-company-shift-fairness-follow-2": [
+    "新人可以跟着清点货架、整理单据和交接物料，最后的核对与签字仍由具备资格的同事负责。"
+  ],
+  "cn-public-reading-route-follow-1": [
+    "我会公开三地到馆时间、现有服务和候补人数，解释每场解决的具体困难，并说明下轮何时复评。"
+  ],
+  "cn-public-reading-route-follow-2": [
+    "我会自愿匿名询问参与者过去半年到馆次数，统计首次参加和很少到馆的人数，再按社区比较。"
+  ],
+  "cn-practice-company-risk-training-follow-1": [
+    "我会说“为了让货物送到您指定的地方，我需要和登记联系人再核对一下收货信息，确认后马上通知仓库。”"
+  ],
+  "cn-practice-company-risk-training-follow-2": [
+    "我会抽查一个月内的地址变更单，看联系人核实、复核和仓库确认是否完整，再问新人哪一步仍拿不准。"
+  ],
+  "cn-public-museum-motivation-follow-1": [
+    "预约能让我了解受众，整理材料能减少讲解差错，反馈统计还能看出下次最值得改的互动环节。"
+  ],
+  "cn-public-museum-motivation-follow-2": [
+    "我会讲一次给低年级学生带阅读活动的经历，展示怎样把抽象问题改成观察任务，让孩子愿意发言。"
+  ],
+  "cn-practice-public-survey-follow-1": [
+    "我会单列偏远村往返成本，比较赶集日流动服务和村级代办的可行性，试办后再看覆盖情况。"
+  ],
+  "cn-practice-public-survey-follow-2": [
+    "我会优先约公共交通最少的村里出行困难的居民，再请一位经常代办的家属补充实际路线。"
+  ],
+  "cn-public-teaching-evidence-follow-1": [
+    "我会说“你的猜想很有意思。我们一起找找器物上还有什么线索能支持它，有没有别的用法也说得通？”"
+  ],
+  "cn-public-teaching-evidence-follow-2": [
+    "我会准备放大图和可触摸的教学复制品，用方位和形状描述细节，让孩子借助触摸参与比较。"
+  ],
+  "cn-practice-public-cost-pool-follow-1": [
+    "我会先按各单位约定保留的座位分固定费用，再根据实际乘车人数和距离分摊运行费用，交各方核对。"
+  ],
+  "cn-practice-public-cost-pool-follow-2": [
+    "我会交叉核对派车单、司机行车记录、里程表读数和乘车单位签收单，无法确认的行程单列。"
+  ],
+  "cn-public-archive-lookup-follow-1": [
+    "我会调取原始照片和拍摄委托记录，请两部门及拍摄者核实署名和使用授权，确认前暂不展出。"
+  ],
+  "cn-public-archive-lookup-follow-2": [
+    "我会重查图片授权截止日、展品借用期限和展出渠道，需续期的材料取得确认后再继续使用。"
+  ],
+  "cn-practice-public-interview-board-follow-1": [
+    "我会在事实准确项记录具体错误和依据，表达项单独记录互动效果，再按事先审定的评分标准处理。"
+  ],
+  "cn-practice-public-interview-board-follow-2": [
+    "我会给每项指标配一组可观察行为，试评时标出被多次计分的同一句话，合并重复的评分点。"
+  ],
+  "cn-public-accessible-lesson-follow-1": [
+    "我会按主要界面分小组，各组用对应截图标出入口，最后都用独立找到同一本书来验收。"
+  ],
+  "cn-public-accessible-lesson-follow-2": [
+    "我会先看参与人数是否增加，再按每百人求助次数和问题类型拆分，看看大家是否开始尝试更复杂的功能。"
+  ],
+  "cn-practice-company-merchant-pilot-follow-1": [
+    "我会按订单增量和单均收益的上下限分别估算，再扣除加班及活动成本，说明在哪些情况下可能亏损。"
+  ],
+  "cn-practice-company-merchant-pilot-follow-2": [
+    "我会到高峰班次旁观一次操作，请店员指出最费时的步骤，先解决排班或工具问题，再约一次短时试行。"
+  ],
+  "cn-public-label-correction-follow-1": [
+    "我会把两种判断、各自引用的资料和能共同确认的范围并排呈现，附上不涉及争议年代的备选展签。"
+  ],
+  "cn-public-label-correction-follow-2": [
+    "我会说明旧预告用了较具体的年代，复核后现有资料还不足以确定到那个范围，因此这次调整了表述。"
+  ],
+  "cn-practice-company-brand-brief-follow-1": [
+    "我会说“好的，您慢慢看。想试背或者核对电脑尺寸时，我就在旁边，随时可以帮您。”"
+  ],
+  "cn-practice-company-brand-brief-follow-2": [
+    "我会分别扮演通勤者和出差人，看店员能否先问使用场景，再选择不同的演示动作回应顾虑。"
+  ],
+  "cn-practice-company-board-pack-follow-1": [
+    "我会分别写成“截至统计日的直营门店数”和“截至统计日的直营及加盟门店总数”，并补全具体日期。"
+  ],
+  "cn-practice-company-board-pack-follow-2": [
+    "我会按纸质材料发放名单逐位换页，回收旧页，请会务同事现场核对每份封面和替换页的版本号。"
+  ],
+  "cn-practice-public-guide-follow-1": [
+    "我会给他写下受理编号、查询窗口和可查询时间，也告诉他可以拨哪个公开电话主动询问。"
+  ],
+  "cn-practice-public-guide-follow-2": [
+    "我会单列“哪些情况需要提供”，用两种常见情形分别举例，列明所需材料和可接受的替代凭证。"
+  ],
+  "cn-practice-public-audit-return-follow-1": [
+    "我会先检查模板是否启用、责任人是否清楚填报要求，把实际执行效果留到首笔付款后再验证。"
+  ],
+  "cn-practice-public-audit-return-follow-2": [
+    "我会先查同一经办人、同类合同和相邻期间，再跨部门抽普通样本，判断问题是否集中在某个环节。"
+  ],
+  "cn-practice-public-exhibit-follow-1": [
+    "我会先暂停旧海报分发，核对线上线下投放点，更换主图和说明，并向已报名观众告知展品变化。"
+  ],
+  "cn-practice-public-exhibit-follow-2": [
+    "我会优先保留能连起两个展厅的核心实物和说明，移走重复案例，把延伸资料放进观众可选读的手册。"
+  ],
+  "cn-practice-company-alert-overload-follow-1": [
+    "我会补看用户从提交到看到确认页的耗时，核对支付结果和页面状态是否一致，再查重复提交情况。"
+  ],
+  "cn-practice-company-alert-overload-follow-2": [
+    "确认交易已正常完成、报表延迟有独立原因和负责人，并且运营有临时取数办法后，我会拆开跟进。"
+  ],
+  "cn-practice-company-payment-match-follow-1": [
+    "我会请双方确认代付关系、实际结算主体和对应订单，并核对合同约定及公司要求的代付证明。"
+  ],
+  "cn-practice-company-payment-match-follow-2": [
+    "我会设统一收件邮箱，按到账日期和付款参考号登记附件，请经办人回执，并给未匹配款设提醒。"
+  ],
+  "cn-practice-company-renovation-plan-follow-1": [
+    "我会把续租和二次搬运的成本同培训改期、客服异地办公的损失重算。档案安全有保障时可以调整顺序。"
+  ],
+  "cn-practice-company-renovation-plan-follow-2": [
+    "我会请三组按同一张表提交最迟可用日期、延期一天的损失、受影响人数和可用替代办法。"
+  ],
+  "cn-practice-public-proposals-follow-1": [
+    "我会提前一天让预约人确认，提供便捷取消和候补通知，再回访几位未到场的人，用实际到场率调整名额。"
+  ],
+  "cn-practice-public-proposals-follow-2": [
+    "我会预留一部分现场号，请引导员协助登记，公开各时段剩余名额，满额时帮忙约下一场。"
+  ],
+  "cn-practice-public-group-choice-follow-1": [
+    "我会请各组先说下月必须完成的任务和目前能独立完成的人数，算出缺口，未知的地方先标明假设。"
+  ],
+  "cn-practice-public-group-choice-follow-2": [
+    "我会按小组共同认可的标准讲清入选原因，再说明落选班组怎样跟学，以及下一次补训的条件。"
+  ],
+  "cn-practice-public-frontline-follow-1": [
+    "我会先核实已安排的手语场次、余位和预约方式，用文字发给对方，由他决定是否改约。"
+  ],
+  "cn-practice-public-frontline-follow-2": [
+    "我会按新路线重新编号，标出取消和新增的停留点，出发前把同一版文字发给观众和讲解员。"
+  ],
+  "cn-practice-company-ad-overlap-follow-1": [
+    "至少被一个渠道触达的有一百零五笔。两边合计一百六十笔，减去一百零五，重叠五十五笔。"
+  ],
+  "cn-practice-company-ad-overlap-follow-2": [
+    "同期随机分组让两组都受到大促影响，比较两组付款差异，更能看出额外发短信带来的增量。"
+  ],
+  "cn-practice-company-sample-books-follow-1": [
+    "我会先找去年的订单号和确认记录，再按色卡版本查封存样本，请客户确认这次沿用的具体颜色。"
+  ],
+  "cn-practice-company-sample-books-follow-2": [
+    "我会把有差异的批次隔离标记，交质量和技术负责人对照签样核定，必要时再请客户确认。"
+  ],
+  "cn-practice-company-skills-map-follow-1": [
+    "我会把首尾环节分别安排在两次跟岗，中间由带教人共享同一案例的进展，结尾请学员还原全流程。"
+  ],
+  "cn-practice-company-skills-map-follow-2": [
+    "我会把未来任务、技能差距和回来后的实际应用机会列在一起，再和主管讨论怎样安排替岗。"
+  ],
+  "cn-practice-public-workload-follow-1": [
+    "我会注明数字取自哪天的初步汇总、还有哪些单位未报，明确只能估计量级，并约好补交核实数。"
+  ],
+  "cn-practice-public-workload-follow-2": [
+    "我会核对原始笔记并向受访人确认，马上告知收稿人错误位置和正确说法，发新版并提醒替换。"
+  ],
+  "cn-practice-public-manual-export-follow-1": [
+    "同一个俗称有多个规格时，我会同时显示尺寸、单位和物料编码，让领料人对照实物标签再选。"
+  ],
+  "cn-practice-public-manual-export-follow-2": [
+    "我会拿两件叫法相同、尺寸不同的实物，让师傅演示一次，再请新人独立查找并说出核对依据。"
+  ],
+  "cn-practice-public-local-history-follow-1": [
+    "我会先确认他允许公开哪些目录信息，按授权范围著录，录音标明使用限制并按馆内规定保管。"
+  ],
+  "cn-practice-public-local-history-follow-2": [
+    "我会核对材料年代和街道范围，补录旧名与现名的对应关系，保留原出处和这次修订的日期。"
+  ],
+  "cn-practice-company-interviewer-gap-follow-1": [
+    "我会把两份记录中的原话和项目行为按岗位要求归类，请评委复核，仍缺少的证据标为待补。"
+  ],
+  "cn-practice-company-interviewer-gap-follow-2": [
+    "我会提前约定每位面试官负责考查的能力，用同一段模拟回答试评，校准各档评分的依据。"
+  ],
+  "cn-practice-company-shelf-gaps-follow-1": [
+    "我会核实货架容量和高峰销售速度，试设临时补货点，按剩余件数触发补货，并检查十分钟后的缺货情况。"
+  ],
+  "cn-practice-company-shelf-gaps-follow-2": [
+    "我会比较相似客流时段多卖出的毛利和新增补货工时成本，也要看是否耽误收银等其他工作。"
+  ],
+  "cn-practice-company-buying-terms-follow-1": [
+    "我会用保守、正常和旺季三种用量测算折后总价，把未达标补差、库存和剩余包装损耗一起算进去。"
+  ],
+  "cn-practice-company-buying-terms-follow-2": [
+    "我会请两厂共同确认破损样照，把外观压痕和影响使用的损坏分级，按同一标准独立复判。"
+  ],
+  "cn-practice-public-meeting-follow-1": [
+    "我会比较两种渠道参与者的居住区域、工作时段和代办经历，再看同类人群的时间偏好是否一致。"
+  ],
+  "cn-practice-public-meeting-follow-2": [
+    "我会解释目前夜间缺少哪些后台支持，问他能否接受早间预约或代办，并记录仍未解决的困难。"
+  ],
+  "cn-practice-public-successor-follow-1": [
+    "我会问清承诺的服务内容和时间，查合同、往来邮件和历史工单，请主管确认能否兑现再答复客户。"
+  ],
+  "cn-practice-public-successor-follow-2": [
+    "我会先看往年同期和正常补货周期，再问客户近期库存与采购计划，确认是否已经转向其他供应商。"
+  ],
+  "cn-practice-public-volunteer-follow-1": [
+    "我会先让他练习两三个已有明确答案的问题，答完就指出做对的地方，再加一道需要转交的问题。"
+  ],
+  "cn-practice-public-volunteer-follow-2": [
+    "我会请现场负责人在集合时重申确定信息，再通过报名渠道发更正通知，为未听到的人留查询入口。"
+  ],
+  "cn-practice-company-rollout-training-follow-1": [
+    "我会给他们一张模拟改价单，请实际操作人在练习环境中完成导入、核对和取消，首次实操再跟进。"
+  ],
+  "cn-practice-company-rollout-training-follow-2": [
+    "十店已参加培训，目前两店实际使用。下周逐店核对操作人、模板和权限，并按独立演练结果更新进度。"
+  ],
+  "cn-practice-company-realistic-preview-follow-1": [
+    "我会比较同等招聘投入下到岗且满七天的人数，再看空岗天数和无效面试工时，判断是否值得继续。"
+  ],
+  "cn-practice-company-realistic-preview-follow-2": [
+    "我会把多家门店的共性问题归纳成排班示例，去掉个人细节和具体日期，只讨论邀约说明与实际安排的差距。"
+  ],
+  "cn-practice-company-meeting-actions-follow-1": [
+    "我会带上无法归类的订单、两种处理办法对结算的影响和最迟决定时间，请上级明确决策人。"
+  ],
+  "cn-practice-company-meeting-actions-follow-2": [
+    "我会列明已核实的客户范围和通过的检查项，另附例外名单、影响、责任人和期限，逐笔跟踪。"
+  ],
+  "cn-practice-public-followup-follow-1": [
+    "我会把文件更正结果和等待过程分开说明，请承办方补充联系记录，同时保留居民原来的评价。"
+  ],
+  "cn-practice-public-followup-follow-2": [
+    "我会记录仍有误的具体位置，关联原工单请承办人继续核实，约好再回访时间，暂不按全部改正结案。"
+  ],
+  "cn-practice-public-indicator-follow-1": [
+    "上期十件占一千件的百分之一，本期十八件占两千件的百分之零点九。超时数量增加，占比下降零点一个百分点。"
+  ],
+  "cn-practice-public-indicator-follow-2": [
+    "只统计完结单可能漏掉等得最久的人。我会单列未完结数量、已等待时长和其中超过一天的比例。"
+  ],
+  "cn-practice-public-community-follow-1": [
+    "我会结合活动目标看首次参与者人数、后续再参与和服务成本，同时查原有参与者减少的原因。"
+  ],
+  "cn-practice-public-community-follow-2": [
+    "我会请社区服务站、图书馆和居民小组转发对应人群感兴趣的活动，也会在常去的线下场所张贴简讯。"
+  ],
+  "cn-practice-company-roadmap-choice-follow-1": [
+    "我会先确认最迟导出时间和可用的替代办法。若分批导出也赶不上月结，就优先保障对账所需的导出功能。"
+  ],
+  "cn-practice-company-roadmap-choice-follow-2": [
+    "我会说明查单影响顾客当下等待，导出涉及月结期限。双方还没确认分批导出能否按时完成，建议先核实这一点。"
+  ],
+  "cn-practice-company-owner-brief-follow-1": [
+    "这一区域还没有开放，我先带您看已确认的参观路线。如果您关心某道工序，我可以请主管用获准的资料介绍。"
+  ],
+  "cn-practice-company-owner-brief-follow-2": [
+    "我会马上发文字复述具体事项、金额和不退款条件，请老板单独确认这笔定金，审批未完成前不安排付款。"
+  ],
+  "cn-practice-company-service-recall-follow-1": [
+    "我会保留一条原始联系记录，下面按五个订单分别登记缺件、数量和处理状态，每笔都关联原投诉编号。"
+  ],
+  "cn-practice-company-service-recall-follow-2": [
+    "我会请工厂先查该批次的装箱清单、配件领用量和抽检记录，再抽开未发货的同批包装核对实物。"
+  ]
+}
