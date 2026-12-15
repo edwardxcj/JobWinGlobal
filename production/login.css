@@ -1,24 +1,128 @@
-.account-bar{background:white;border-bottom:1px solid #e1e8f2;padding-block:10px;gap:10px}
-.account-bar:not(.sync-error) span{display:none}
-.account-bar button.primary,.account-bar button.secondary{min-height:44px;font-size:16px;font-weight:650;padding:9px 25px;border-radius:12px}
-.jw-access{border:0;border-radius:24px;padding:clamp(22px,5vw,42px);width:min(504px,94vw);max-height:92dvh;margin:auto;color:#132c50;background:white;box-shadow:0 24px 90px #0b20444a;text-align:left}
-.jw-access::backdrop{background:#0c234b88;backdrop-filter:blur(5px)}
-.jw-access .brandline{display:flex;justify-content:space-between;align-items:center;color:#2054c8;font-weight:800;font-size:20px}
-.jw-access h1{font-size:28px;letter-spacing:0;margin:22px 0 6px;line-height:1.35}
-.jw-access p{color:#526681;line-height:1.65;font-size:15px;margin:0 0 20px}
-.jw-access form{display:grid;gap:16px}
-.jw-access label{display:block;font-size:15px;font-weight:600}
-.jw-access input:not([type=checkbox]){display:block;width:100%;min-height:50px;border:1px solid #b9c9df;border-radius:11px;font-size:16px;font-weight:400;padding:10px 14px;margin-top:6px;background:white;color:#132c50}
-.jw-access :focus-visible{outline:3px solid #779ef5;outline-offset:2px}
-.jw-access .plain{color:#154fc1;background:transparent;border:0;font-weight:600;font-size:15px;padding:5px 0;cursor:pointer}
-.jw-access .close{font-size:24px;width:38px;height:38px;padding:0;border-radius:50%;background:#edf3fa;color:#294263}
-.jw-access .primary{width:100%;font-size:17px;min-height:50px;border-radius:12px}
-.jw-access .options{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.jw-access .check{font-weight:400;color:#425877;display:flex;align-items:center;gap:8px;font-size:14px}
-.jw-access input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:#2054c8}
-.jw-access .switch-account{display:block;margin:16px auto 0}
-.jw-access small{color:#526681;display:block;font-size:13px;line-height:1.55}
-.jw-access [role=alert]{color:#ac3422;font-size:14px}
+/* Site navigation and account actions share one horizontal rhythm. */
+.header-inner{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.1vw,28px);min-height:72px}
+.header-inner .site-nav{gap:clamp(16px,2.2vw,32px)}
+.header-actions .progress-link,.header-actions .account-bar button{
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  color:#32445f;font-size:.94rem;font-weight:600;line-height:1.35;
+  min-height:40px;padding:0 14px;border:1px solid transparent;border-radius:10px;background:transparent;
+}
+.header-actions .progress-link{gap:6px;padding:0 9px}
+.header-actions .progress-link svg{color:#526987}
+.header-actions .progress-link:is(:hover,[aria-current]),
+.header-actions .account-bar button:not(.account-register):hover{background:#eef4ff;color:#194fc8}
+.header-actions .progress-link:is(:hover,[aria-current]) svg{color:inherit}
+.header-actions .account-bar{
+  display:flex;align-items:center;flex-wrap:nowrap;gap:5px;justify-content:flex-end;
+  background:none;padding:0;margin:0;border:0;min-width:153px;
+}
+.header-actions .account-bar::before{content:"";height:21px;width:1px;background:#dbe3f0;margin:0 5px 0 11px;flex:none}
+.header-actions .account-bar:empty::before{display:none}
+.header-actions .account-bar:has(.account-logout){min-width:0}
+.header-actions .account-bar .account-register{
+  min-width:78px;padding-inline:20px;background:var(--accent);color:#fff;
+  box-shadow:0 2px 4px #2356cc18,inset 0 1px 0 #ffffff1a;
+}
+.header-actions .account-bar .account-register:hover{background:#184fcf;box-shadow:0 3px 8px #2356cc26}
+.header-actions .account-bar .account-logout{border-color:var(--line);margin-left:5px;background:white}
+.header-actions .account-bar button:active{transform:translateY(1px)}
+.header-actions :focus-visible{outline:3px solid #6996f4;outline-offset:2px}
+.account-notice{display:none}
+.account-notice.sync-error{display:block;position:sticky;top:0;z-index:15;background:#fff1e7;color:#932d14;padding:8px 16px;font-size:.89rem;text-align:center}
+.account-notice.guest-change{display:block;position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:15;white-space:nowrap;pointer-events:none;color:white;background:#233454;box-shadow:0 6px 20px #132a4b22;padding:10px 16px;border-radius:11px;font-size:.86rem}
+@media(max-width:1000px){
+  .header-inner{gap:12px}
+  .header-inner .site-nav{gap:13px}
+  .header-inner .site-nav a{font-size:.92rem;padding-inline:3px}
+  .header-actions .account-bar button,.header-actions .progress-link{font-size:.9rem;padding-inline:9px}
+  .header-actions .account-bar .account-register{min-width:68px;padding-inline:14px}
+  .header-actions .account-bar{min-width:134px}
+  .header-actions .account-bar::before{margin-inline:5px}
+}
+@media(max-width:900px){
+  .header-inner{min-height:66px}
+  .header-inner .site-nav{gap:9px}
+  .header-inner .site-nav a{font-size:.87rem}
+  .header-actions .progress-link{gap:4px;padding-inline:5px}
+  .header-actions .account-bar::before{margin-inline:4px 2px}
+}
+@media(max-width:825px){
+  .header-inner{grid-template-columns:minmax(0,1fr) auto;gap:0 5px;padding-top:10px}
+  .header-inner .site-nav{grid-column:1/-1;grid-row:2;gap:0;justify-content:space-between;margin-top:4px}
+  .header-inner .site-nav a{padding:0 3px;min-height:45px;font-size:clamp(.78rem,3.6vw,.93rem)}
+  .header-actions .progress-link,.header-actions .account-bar button{min-height:40px}
+}
+@media(max-width:460px){
+  .header-actions .progress-link,.header-actions .account-bar button{font-size:.875rem}
+  .header-actions .account-bar{min-width:118px;gap:3px}
+  .header-actions .account-bar .account-register{min-width:60px;padding-inline:13px}
+  .header-actions .progress-link{padding-inline:4px;gap:3px}
+  .header-actions .progress-link svg{width:17px}
+  .header-actions .account-bar::before{margin-inline:4px 0;height:18px}
+}
+@media(max-width:415px){
+  .header-actions .progress-prefix{display:none}
+  .header-inner .brand{gap:5px}
+  .header-inner .brand-wordmark{font-size:1.21rem}
+  .header-inner .brand-cn{font-size:.94rem}
+}
+@media(max-width:354px){
+  .header-inner .brand-cn{display:none}
+  .header-inner .brand img{width:29px;height:29px}
+  .header-actions .account-bar{min-width:0}
+  .header-actions .account-bar button{padding-inline:7px}
+  .header-actions .account-bar .account-register{min-width:54px;padding-inline:10px}
+  .header-actions .account-bar::before{display:none}
+}
+
+/* Account dialogs */
+.jw-access{
+  width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  overscroll-behavior:contain;border:1px solid #dce4f2;border-radius:21px;
+  padding:28px 32px 22px;margin:auto;color:var(--ink);background:#fff;
+  box-shadow:0 24px 90px #0b204437;text-align:left;line-height:1.5;
+}
+.jw-access::backdrop{background:#0e234860;backdrop-filter:blur(4px)}
+.jw-access .brandline,.jw-access .access-caption,.jw-access .access-code,.jw-access .access-switch{display:flex;align-items:center;gap:8px}
+.jw-access .brandline{font-weight:740;font-size:18px;letter-spacing:-.03em}
+.jw-access h1{font-size:26px;letter-spacing:-.025em;margin:20px 0 6px;line-height:1.36}
+.jw-access p{color:#596b85;line-height:1.65;font-size:14px;margin:0 0 23px}
+.jw-access form{display:grid;gap:17px;grid-template-columns:minmax(0,1fr)}
+.jw-access label{display:block;font-size:14px;color:#273b59;font-weight:600}
+.jw-access .access-caption{justify-content:space-between}
+.jw-access input{
+  display:block;min-width:0;width:100%;min-height:48px;border:1px solid #cdd8e8;border-radius:10px;
+  font-size:16px;line-height:1.45;font-weight:400;padding:10px 13px;margin-top:7px;
+  background:white;color:var(--ink);transition:box-shadow .15s,border-color .15s
+}
+.jw-access input::placeholder{color:#75869c;font-size:15px}
+.jw-access input:focus{outline:none;border-color:#2b67e9;box-shadow:0 0 0 3px #2865e51c}
+.jw-access button:focus-visible{outline:3px solid #709afb;outline-offset:2px}
+.jw-access .plain{color:#1c53cc;background:transparent;border:0;border-radius:6px;font-weight:600;font-size:14px;padding:0;cursor:pointer}
+.jw-access .plain:disabled{cursor:default}
+.jw-access .plain:not(:disabled):hover{color:#133ea3;text-decoration:underline}
+.jw-access .close,.jw-access .access-reveal{display:grid;place-items:center;width:40px;height:40px;color:#586c88;border-radius:9px;flex:none}
+.jw-access .close{margin:-5px -8px -5px auto}
+.jw-access :is(.close,.access-reveal):not(:disabled):hover{background:#f1f5fc}
+.jw-access .access-input{position:relative}
+.jw-access .access-input input{padding-right:48px}
+.jw-access .access-reveal{position:absolute;top:50%;right:4px;transform:translateY(-50%)}
+.jw-access .forgot{min-height:28px;margin:-4px 0}
+.jw-access .primary{width:100%;font-size:16px;font-weight:650;min-height:48px;border-radius:10px;margin-top:4px}
+.jw-access .access-switch{justify-content:center;font-size:14px;color:#5a6b84;gap:2px;margin:16px 0 -5px}
+.jw-access .access-switch button{min-height:40px;margin:0;padding:0 4px}
+.jw-access .access-code{margin-top:7px;gap:10px}
+.jw-access .access-code input{margin:0}
+.jw-access .access-code .request{flex:none;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #c8dafe;background:#f4f8ff}
+.jw-access small,.jw-access [role=status]{color:#526681;display:block;font-size:13px;line-height:1.6}
+.jw-access small{margin:-3px 0;text-wrap:pretty}
+.jw-access small span{display:block}
+.jw-access [role=status]:not(:empty){color:#087161;margin-top:8px}
+.jw-access [role=alert]{color:#a32d1b;background:#fff3ef;padding:9px 12px;border-radius:9px;font-size:14px}
 .jw-access [role=alert]:empty{display:none}
-.jw-access code{display:block;font:600 18px/1.7 monospace;overflow-wrap:anywhere;padding:18px;border-radius:12px;background:#edf4ff;margin-bottom:16px;user-select:all}
-.account-bar.guest-change span{display:inline}
+@media(max-width:500px),(max-height:660px){
+  .jw-access{padding:22px 20px 16px;border-radius:18px}
+  .jw-access h1{font-size:23px;margin-top:16px}
+  .jw-access p{margin-bottom:17px}
+  .jw-access form{gap:14px}
+  .jw-access .access-switch{margin-top:11px}
+}

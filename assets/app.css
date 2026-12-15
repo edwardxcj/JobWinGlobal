@@ -41,6 +41,7 @@ p{overflow-wrap:anywhere}
 .skip-link:focus{transform:none}
 .site-header{background:white;border-bottom:1px solid #e9eef6}
 .header-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;min-height:74px}
+.header-actions{display:flex;justify-self:end;align-items:center}
 .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap}
 .brand-wordmark{font-size:1.55rem;font-family:Arial,sans-serif;letter-spacing:-1px;font-weight:800}
 .brand-cn{font-size:1.19rem;font-weight:700;letter-spacing:-.03em}
