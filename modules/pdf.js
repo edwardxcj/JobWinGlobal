@@ -31,38 +31,178 @@ async function loadPdf() {
   return {pdf, LocalTables};
 }
 
-// 合并被字体、字距或样式切开的文字块，同时保留段落与跨栏边界。
-function pageText(items) {
-  const lines = [];
-  let last = null, current = '', columns = false;
-  function flush() {
-    const line = current.replace(/\s+/g,' ').trim();
-    if (line) lines.push(line);
-    current = '';
-    last = null;
-  }
+// PDF producers often paint right-aligned dates, headings or entire columns
+// separately from the body. Recover the visual rows before inferring order.
+const heading = /^(?:个人(?:简介|信息|优势)|基本信息|联系方式|(?:工作|实习|项目|教育|培训)(?:经历|经验|背景)|(?:专业|核心)?技能|语言(?:能力)?|证书|获奖经历|(?:work |professional |employment )?(?:experience|history)|(?:technical |key |core )?skills|(?:selected )?projects|education|profile|about me|(?:professional )?summary|certifications?|contact(?: details| information)?|languages?|awards?)\s*[：:]?$/i;
+const pageNumber = /^(?:(?:page|第)\s*\d{1,3}\s*页?(?:\s*[,，]?\s*(?:of|\/|共)\s*\d{1,3}\s*页?)?|\d{1,3}\s*\/\s*\d{1,3})$/i;
+const dateLike = /(?:19|20)\d{2}(?:年|[./-]\d{1,2}|\b)|\b(?:present|current|ongoing)\b|至今/i;
+const marker = /^(?:[•●▪◦·∙‣◆✓]|[-*–—]\s|\d{1,2}[.、)]\s)/;
+const bullet = /^[•●▪◦·∙‣◆✓*-]$/;
+function cleanLine(s) {
+  const text = s.replace(/[\u200B\uFEFF]/g,'').replace(/\uF0B7/g,'•').replace(/\s+/g,' ').trim();
+  // Compact tracked-out headings without fusing a company and title separated
+  // by an intentional space, e.g. “北海科技 数据分析师”.
+  const compact = text.replace(/(\p{Script=Han}) (?=\p{Script=Han})/gu,'$1');
+  if (heading.test(compact)) return compact;
+  return text.replace(/(?<!\p{Script=Han})(?:\p{Script=Han} ){2,}\p{Script=Han}(?!\p{Script=Han})/gu,t=>t.replaceAll(' ',''));
+}
+
+function visualRows(items) {
+  // Use the dominant text axis so a rotated scan's text layer can still be sorted.
+  const weights = [0,0,0,0];
+  const spans = [];
+  let endsWithSpace = false, count = 0;
   for (const item of items) {
-    if (typeof item.str !== 'string') continue;
-    if (item.str.trim()) {
-      const x = item.transform[4], y = item.transform[5];
-      const font = Math.abs(item.height) || Math.abs(item.transform[3]) || 10;
-      if (last) {
-        const gap = x - last.right;
-        const unit = Math.min(font, last.font);
-        if (Math.abs(y-last.y) > unit * .55 || gap < -unit * 1.75 || gap > unit * 3.25) {
-          if (Math.abs(y-last.y) < unit * .55) columns = true;
-          flush();
-        } else if (gap > unit * .16 && !/\s$/.test(current)) {
-          current += ' ';
-        }
-      }
-      current += item.str;
-      last = {right:x+item.width, y, font};
-    } else if (current && item.str) current += ' ';
-    if (item.hasEOL) flush();
+    if (!item.str) continue;
+    count += item.str.length;
+    if (count>500000 || spans.length>=75000) throw new PdfHint('PDF 页面内容过于复杂，请精简文件或粘贴简历文字。');
+    const text = cleanLine(item.str);
+    if (!text) { endsWithSpace = true; continue; }
+    const [a,b,,,x,y] = item.transform;
+    weights[(Math.round(Math.atan2(b,a) * 2 / Math.PI) + 4) % 4] += text.length;
+    const size = Math.abs(item.height) || Math.hypot(a,b) || 10;
+    spans.push({x,y,size,text,width:Math.abs(item.width),space:endsWithSpace || /^\s/.test(item.str)});
+    endsWithSpace = /\s$/.test(item.str);
   }
-  flush();
-  return {text:lines.join('\n'), columns};
+  const [u,v] = [[1,0],[0,1],[-1,0],[0,-1]][weights.indexOf(Math.max(...weights))];
+  for (const s of spans) {
+    const {x,y} = s;
+    s.x = x*u + y*v;
+    s.y = x*v - y*u;
+    s.right = s.x + s.width;
+  }
+  const rows = [];
+  for (const s of spans.sort((a,b)=>a.y-b.y || a.x-b.x)) {
+    const last = rows.at(-1);
+    if (!last || s.y-last.y > Math.min(last.size,s.size)*.48) {
+      rows.push({y:s.y,size:s.size,spans:[s]});
+    } else last.spans.push(s);
+  }
+  for (const row of rows) {
+    const cells = [];
+    let prev;
+    for (const span of row.spans.sort((a,b)=>a.x-b.x)) {
+      // Ignore overprinted duplicate glyphs (simulated bold).
+      if (prev && span.text===prev.text && Math.abs(span.x-prev.x)<.65 && Math.abs(span.y-prev.y)<.65) continue;
+      const last = cells.at(-1);
+      const unit = last && Math.min(last.size,span.size);
+      const gap = last && span.x-last.right;
+      if (!last || (gap > 1.55*unit && !(bullet.test(last.text) && gap < 3.3*unit))) {
+        cells.push({...span});
+      } else {
+        const space = span.space || gap > .16*unit || (last.text.length===1 && bullet.test(last.text));
+        last.text += (space ? ' ' : '') + span.text;
+        last.right = Math.max(last.right,span.right);
+      }
+      prev = span;
+    }
+    row.cells = cells;
+    for (const cell of cells) {
+      cell.text = cleanLine(cell.text);
+      cell.width = cell.right-cell.x;
+    }
+    delete row.spans;
+  }
+  return rows;
+}
+
+function renderRows(rows) {
+  const lines = [];
+  let prev, inBullet = false;
+  for (const row of rows) {
+    const cell = row.cells[0], text = row.cells.map(c=>c.text).join('\t');
+    const unit = prev && Math.min(cell.size,prev.size);
+    // Join soft wraps of a bullet or sentence, keeping new facts, labels,
+    // headings and dated rows on their own lines.
+    const wrap = prev && row.cells.length===1 && cell.y-prev.y <= unit*1.65 &&
+      Math.abs(cell.x-prev.x) <= unit*2.2 && Math.abs(cell.size-prev.size) < unit*.18 &&
+      !marker.test(text) && !heading.test(text) && !heading.test(prev.text) && !dateLike.test(text) &&
+      !/@|https?:\/\/|www\./i.test(text+prev.text) &&
+      !/[。！？.!?:：]$/.test(prev.text) && !/^[^：:\s]{1,12}[：:]/.test(text) &&
+      ((prev.width > unit*9 && (inBullet || /^[a-z]/.test(text) || /[，,]$/.test(prev.text))) || bullet.test(prev.text));
+    if (wrap) {
+      const space = bullet.test(prev.text) || !/[\p{Script=Han}，、\u00ad-]$/u.test(prev.text);
+      lines[lines.length-1] = lines.at(-1).replace(/\u00ad$/,'') + (space?' ':'') + text;
+    } else {
+      lines.push(text);
+      inBullet = marker.test(text);
+    }
+    prev = row.cells.length===1 ? cell : null;
+  }
+  return lines.join('\n');
+}
+
+// Score repeated left margins. A full-width line separates column blocks.
+// A set of dates, a short label/value table or a lone indented item does not
+// constitute a second text column. Limit candidates on very fragmented pages.
+function columnOrder(rows) {
+  if (rows.length < 2) return null;
+  const sizes = rows.map(r=>r.size).sort((a,b)=>a-b);
+  const unit = sizes[Math.floor(sizes.length/2)];
+  const margins = new Map();
+  let min = Infinity, max = -Infinity;
+  for (const row of rows) for (const cell of row.cells) {
+    min = Math.min(min,cell.x);
+    max = Math.max(max,cell.right);
+    const x = Math.round(cell.x/unit)*unit;
+    margins.set(x,(margins.get(x)||0)+1);
+  }
+  const candidates = [...margins].filter(([x,n])=>n>=2 && x>min+(max-min)*.16 && x<max-(max-min)*.12)
+    .sort((a,b)=>b[1]-a[1]).slice(0,10);
+  let best = null, score = 0;
+  for (const [x] of candidates) {
+    const cut = x - unit;
+    const result = [];
+    let left=[], right=[], block=[], rank=0;
+    function flush() {
+      const hasTitle = side=>side.some(r=>heading.test(r.cells[0].text));
+      // A centered section heading and a right-aligned date can look
+      // like a sidebar. Require real content underneath the heading.
+      const hasBody = side=>{
+        const start = side.findIndex(r=>heading.test(r.cells[0].text));
+        return side.some((r,i)=>i>start && !heading.test(r.cells[0].text) &&
+          (r.cells.length>1 || !dateLike.test(r.cells[0].text)));
+      };
+      const leftTitle=hasTitle(left), rightTitle=hasTitle(right), both=leftTitle && rightTitle;
+      const enough = Math.min(left.length,right.length) >= (both ? 2 : 3);
+      if (enough && left[0].y < right.at(-1).y && right[0].y < left.at(-1).y &&
+          hasBody(left) && hasBody(right) && (both || ((leftTitle||rightTitle) &&
+            block.length>Math.min(left.length,right.length)))) {
+        // A centered name or contact line above a left sidebar may lie
+        // entirely to the right of the gutter. Keep it in the document header.
+        let lead=0;
+        while (right[lead]?.y < left[0].y && !heading.test(right[lead].cells[0].text)) lead++;
+        if (lead) result.push(right.splice(0,lead));
+        result.push(left,right);
+        rank += (left.length+right.length+lead) * (both?2:1);
+      } else if (block.length) result.push(block);
+      left=[];right=[];block=[];
+    }
+    for (const row of rows) {
+      if (row.cells.some(c=>c.x<cut && c.right>cut)) {
+        flush(); result.push([row]); continue;
+      }
+      block.push(row);
+      const l=row.cells.filter(c=>c.x<cut), r=row.cells.slice(l.length);
+      if(l.length) left.push({...row,cells:l});
+      if(r.length) right.push({...row,cells:r});
+    }
+    flush();
+    if (rank>score) { score=rank;best=result; }
+  }
+  return best;
+}
+
+function pageText(items) {
+  const rows = visualRows(items);
+  for (const row of [rows[0],rows.at(-1)]) {
+    if (row) row.cells = row.cells.filter(c=>!pageNumber.test(c.text));
+  }
+  if (rows.length && !rows[0].cells.length) rows.shift();
+  if (rows.length && !rows.at(-1).cells.length) rows.pop();
+  const rowText = renderRows(rows);
+  const groups = columnOrder(rows);
+  return {text:groups ? groups.map(renderRows).join('\n') : rowText, rowText};
 }
 
 class PdfHint extends Error {}
@@ -95,8 +235,8 @@ export async function parsePdf(buffer, onProgress = () => {}, signal) {
     });
     const doc = await task.promise;
     if (doc.numPages > PDF_MAX_PAGES) throw new PdfHint('PDF 超过 30 页，请仅保留简历相关页面，或粘贴文字。');
-    const pages = [], empty = [];
-    let columns = false, length = 0;
+    const pages = [], horizontal = [], empty = [];
+    let length = 0;
     for (let i=1; i<=doc.numPages; i++) {
       signal?.throwIfAborted();
       onProgress(i,doc.numPages);
@@ -104,9 +244,8 @@ export async function parsePdf(buffer, onProgress = () => {}, signal) {
       const content = await page.getTextContent();
       const part = pageText(content.items);
       page.cleanup();
-      if (part.text) pages.push(part.text);
+      if (part.text) { pages.push(part.text); horizontal.push(part.rowText); }
       else empty.push(i);
-      columns ||= part.columns;
       length += part.text.length;
       if (length>30000) break;
     }
@@ -118,9 +257,10 @@ export async function parsePdf(buffer, onProgress = () => {}, signal) {
     }
     const notes = [];
     if (empty.length) notes.push('第 '+empty.join('、')+' 页没有提取到文字，可能包含扫描图片。');
-    if (columns) notes.push('检测到分栏或表格，请核对文字顺序。');
+    const rowText = horizontal.join('\n\n').trim();
+    if (rowText !== text) notes.push('检测到双栏，请核对阅读顺序。');
     if (symbols.length < 45) notes.push('提取的文字较少，请对照原件检查图片中的内容。');
-    return {text,warning:notes.join(''),pages:doc.numPages};
+    return {text,warning:notes.join(''),pages:doc.numPages,...(rowText!==text?{rowText}:{})};
   }
   signal?.addEventListener('abort',abort,{once:true});
   try {

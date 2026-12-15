@@ -112,6 +112,10 @@ function keywords(jobText,rows) {
   return {matched,missing};
 }
 
+export function resumeKeywords(jd,description){
+  return keywords(jd,[{position:'',details:description}]);
+}
+
 export function resumeChecks(doc,pages=[],jobText=''){
   const source=resumeData.normalize(doc||{});
   const c=source.contact;

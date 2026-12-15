@@ -88,18 +88,6 @@ const FACT_FIELDS = {
   target: '目标岗位',
 };
 
-const FACT_ALIASES = {
-  education: ['教育经历', '教育背景', '教育', '学历', 'education'],
-  experience: ['工作经历', '工作经验', '实习经历', '职业经历', '实习经验', '工作', 'experience', 'professional experience', 'work experience', 'employment', 'employment history'],
-  projects: ['项目经历', '项目经验', '项目', 'project', 'projects', 'project experience', 'selected projects'],
-  skills: ['专业技能', '核心技能', '技能', 'skills', 'technical skills'],
-  summary: ['个人简介','自我评价','简介','个人总结','profile','summary','professional summary'],
-  certificates: ['职业资格','资质证书','证书','certifications','certificates'],
-  languages: ['语言','语言能力','languages'],
-  achievements: ['荣誉与成果','主要成果', '个人成果', '成果', '工作成果', '项目成果', '业绩', '成就', '荣誉奖项', 'achievements', 'key achievements', 'awards'],
-  target: ['目标岗位', '求职意向', '目标职位', '应聘岗位', '意向岗位', '目标', 'target role', 'target position', 'job title', 'objective'],
-};
-
 const GUIDE_DETAILS = {
   运营: {
     zh: '选择一次流程改进或业务支持经历，写出你跟踪的指标和调整依据。',
@@ -135,7 +123,6 @@ const GUIDE_DETAILS = {
   },
 };
 
-const EMPTY_FACTS = Object.fromEntries(Object.keys(FACT_FIELDS).map(key => [key, '']));
 const MAX_RESUME_CHARS = 30_000;
 const MAX_FILE_BYTES = 120_000;
 
@@ -1309,33 +1296,6 @@ const ROLE_EXAMPLES = {
   },
 };
 
-function sectionKey(heading) {
-  const clean = normalized(heading).replace(/([一-鿿])\s+(?=[一-鿿])/g,'$1').replace(/^[#*·•\s【\[]+|[#*·•\s】\]]+$/g, '');
-  return Object.keys(FACT_ALIASES).find(key => FACT_ALIASES[key].includes(clean));
-}
-
-function extractFacts(text) {
-  const facts = {...EMPTY_FACTS, summary:'', certificates:'', languages:''};
-  let current = '';
-  for (const line of text.split(/[\r\n\u000b]+/)) {
-    const clean = line.trim();
-    if (!clean) continue;
-    if (/^(?:个人信息|联系方式|地址|邮箱|电话|手机|姓名|证件|身份证|contact|phone|email|address)(?:\s|[：:]|$)/i.test(clean)) {
-      current = '';
-      continue;
-    }
-    const heading = clean.match(/^(.{1,35}?)[：:\t]\s*(.*)$/) ?? clean.match(/^【([^】]+)】\s*(.*)$/);
-    const key = sectionKey(heading ? heading[1] : clean);
-    if (key) {
-      current = key;
-      if (heading?.[2]) facts[current] += (facts[current] ? '\n' : '') + heading[2].trim();
-    } else if (current && (current !== 'target' || !facts.target)) {
-      facts[current] += (facts[current] ? '\n' : '') + clean;
-    }
-  }
-  return facts;
-}
-
 const EVIDENCE_PREFERENCES = {
   自我介绍: ['experience', 'projects', 'education', 'skills'],
   工作经历: ['experience', 'projects', 'achievements'],
@@ -1467,38 +1427,52 @@ function answerCard(selection, facts, language) {
 }
 
 // Importing reads text into a private working copy. Only an explicit save persists it.
-function resumeImporter(container, routeSignal, draft, onText, transfer) {
-  const resume = el('textarea', {attrs: {
-    id: 'jw-resume-text', rows: 6, maxlength: String(MAX_RESUME_CHARS), autocomplete: 'off', spellcheck: 'false',
-    placeholder: '粘贴简历，用「目标岗位」「教育经历」「工作经历」「项目经历」「技能」「成果」等小标题分段。也可使用英文标题。',
+function resumeImporter(container, routeSignal, original, review, onText, toEdit) {
+  const resume=el('textarea',{attrs:{
+    id:'jw-resume-text',rows:6,maxlength:String(MAX_RESUME_CHARS),autocomplete:'off',spellcheck:'false',
+    placeholder:'粘贴中英文简历，或在这里校正提取的文字。保留每段经历的公司、职位和时间。'
   }});
-  resume.value = draft.text;
-  const file = el('input', {attrs: {id: 'jw-resume-file', type: 'file', accept: '.txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document'}});
-  let currentImport=null;
+  resume.value=original;
+  const file=el('input',{attrs:{id:'jw-resume-file',type:'file',accept:'.txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document'}});
+  let currentImport=null,fileReadGeneration=0;
   const cancel=action('取消读取');
   cancel.hidden=true;
-  const extractionStatus = statusLine('import-status');
+  const extractionStatus=statusLine('import-status');
   const dropZone=el('div',{className:'import-box'},
     el('div',{className:'import-illustration',attrs:{'aria-hidden':'true'}},el('span')),
     el('div',{className:'import-prompt'},
-      el('label',{text:'选择简历文件，或拖到这里',attrs:{for:file.id}}),
-      el('small',{text:'文字版 PDF、DOCX 最大 10 MB，PDF 最多 30 页。UTF-8 TXT 最大 120 KB。'}),
-      file),
-    cancel);
-  const edit = action('返回编辑');
-  const parse = action('整理简历事实','primary');
-  let fileReadGeneration=0;
+      el('strong',{text:'拖放简历到这里'}),
+      el('small',{text:'文字版 PDF、DOCX ≤ 10 MB，TXT ≤ 120 KB'}),
+      el('label',{className:'ri-file',attrs:{for:file.id}},el('span',{text:'选择简历文件'}),file)),cancel);
+  const edit=action('从空白开始');
+  const count=el('span',{className:'ri-count'});
+  const order=selectControl([['columns','按栏阅读'],['rows','逐行阅读']],'jw-resume-order','columns');
+  order.setAttribute('aria-label','阅读顺序');
+  order.hidden=true;
+  const format=el('p',{className:'ri-tip',text:'PDF 最多 30 页。扫描件请先识别文字。导入后将按所选模板重新排版。'});
   const panel=el('div',{className:'rc-import'},
-    cardHeading('从已有简历导入','文件在本机解析。核对原文后，按小标题整理到编辑器。'),
-    dropZone, extractionStatus,
-    field('简历原文',resume,'可以直接粘贴，最多 30,000 个字符。扫描件需先识别文字。核对后再导出。'),
-    el('div',{className:'jw-tool-actions'},parse,edit));
-  function markUpdatedText(){onText(resume.value);}
+    cardHeading('导入已有简历','文件在本机读取。核对结果并应用后，即可编辑、润色和下载。'),
+    dropZone,extractionStatus,
+    el('div',{className:'ri-source'},el('label',{text:'粘贴或编辑原文',attrs:{for:resume.id}}),order,count),
+    resume,review.root,format,el('div',{className:'ri-write'},edit));
+  let alternate=null;
+  function markUpdatedText(){
+    count.textContent=resume.value.length.toLocaleString('zh-CN')+' / 30,000';
+    onText(resume.value);
+    review.read(resume.value);
+  }
+  function loadSource(text){
+    resume.value=text.slice(0,MAX_RESUME_CHARS);
+    resume.scrollTop=0;
+    markUpdatedText();
+  }
+  order.onchange=()=>{if(alternate)loadSource(alternate[order.value]);};
   function cancelImport() {
     fileReadGeneration++;
     currentImport?.abort();
     currentImport=null;
-    parse.disabled=false;
+    review.root.inert=false;
+    order.disabled=false;
     edit.disabled=false;
     cancel.hidden=true;
     dropZone.removeAttribute('aria-busy');
@@ -1506,6 +1480,8 @@ function resumeImporter(container, routeSignal, draft, onText, transfer) {
   resume.addEventListener('input', () => {
     cancelImport();
     extractionStatus.textContent = '';
+    order.hidden=true;alternate=null;
+    if(!resume.value.trim())review.reset();
     markUpdatedText();
   });
   cancel.addEventListener('click',()=>{
@@ -1535,7 +1511,8 @@ function resumeImporter(container, routeSignal, draft, onText, transfer) {
     const valid=()=>generation===fileReadGeneration && !controller.signal.aborted && container.contains(file);
     extractionStatus.dataset.state='busy';
     extractionStatus.textContent='正在本机读取 '+input.name+'…';
-    parse.disabled=true;
+    review.root.inert=true;
+    order.disabled=true;
     edit.disabled=true;
     cancel.hidden=false;
     dropZone.setAttribute('aria-busy','true');
@@ -1563,13 +1540,15 @@ function resumeImporter(container, routeSignal, draft, onText, transfer) {
         extractionStatus.textContent='未替换当前内容。';
         return;
       }
-      resume.value=text.slice(0,MAX_RESUME_CHARS);
-      markUpdatedText();
+      review.reset();
+      alternate=result.rowText&&result.rowText!==text?{columns:text,rows:result.rowText}:null;
+      order.hidden=!alternate;order.value='columns';
+      loadSource(text);
       const cut=text.length>MAX_RESUME_CHARS;
       extractionStatus.dataset.state=warning||cut?'warning':'success';
       extractionStatus.textContent=[
         '已读取 '+input.name+(pages?'（共 '+pages+' 页）':'')+'，'+(cut?'仅保留前 30,000 个字符。':'提取 '+resume.value.length.toLocaleString('zh-CN')+' 个字符。'),
-        warning||'','请核对下方文本，然后点击「整理简历事实」。'
+        warning||'',alternate?'可切换阅读顺序后再改文字。':''
       ].join('');
       resume.scrollTop=0;
     } catch(error) {
@@ -1602,16 +1581,9 @@ function resumeImporter(container, routeSignal, draft, onText, transfer) {
     }
   });
   routeSignal?.addEventListener('abort',cancelImport,{once:true});
-  parse.addEventListener('click',()=>{
-    if(!resume.value.trim()){
-      extractionStatus.textContent='请先导入文件或粘贴文字。';
-      resume.focus();
-      return;
-    }
-    transfer(extractFacts(resume.value));
-  });
-  edit.addEventListener('click',()=>transfer());
-  return {panel,cancelImport};
+  edit.addEventListener('click',toEdit);
+  count.textContent=resume.value.length.toLocaleString('zh-CN')+' / 30,000';
+  return {panel,cancelImport,review,edit};
 }
 
 export function renderResume(container, state, banks = [], defaultMarket, routeSignal) {

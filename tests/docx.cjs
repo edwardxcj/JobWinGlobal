@@ -63,6 +63,47 @@ function docx(xml, {method = 8, flags = 0, badCrc = false, size, settings, comme
     assert.match(warning, /分栏/);
   }
   const strict = main(para('目标岗位：采购专员'), 'http://purl.oclc.org/ooxml/wordprocessingml/main');
+  // Real-world templates often hide the contact block in a header. Include
+  // visible, referenced parts once, ignoring private history and external links.
+  const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const section='<w:sectPr xmlns:r="'+R+'"><w:headerReference r:id="h1"/><w:headerReference r:id="h2"/>'+
+    '<w:headerReference r:id="remote"/><w:footerReference r:id="f1"/>'+
+    '<w:sectPrChange><w:sectPr><w:headerReference r:id="old"/></w:sectPr></w:sectPrChange></w:sectPr>';
+  const header = text=>'<w:hdr xmlns:w="'+W+'">'+text+'</w:hdr>';
+  const extra={
+    'word/_rels/document.xml.rels':'<Relationships>'+
+      '<Relationship Id="h1" Type="'+R+'/header" Target="header1.xml"/>'+
+      '<Relationship Id="h2" Type="'+R+'/header" Target="/word/header2.xml"/>'+
+      '<Relationship Id="remote" Type="'+R+'/header" TargetMode="External" Target="header3.xml"/>'+
+      '<Relationship Id="old" Type="'+R+'/header" Target="header4.xml"/>'+
+      '<Relationship Id="f1" Type="'+R+'/footer" Target="footer1.xml"/></Relationships>',
+    'word/header1.xml':header(para('李婷')+para('li@example.com')+para('13800000000')),
+    'word/header2.xml':header(para('李婷')+para('li@example.com')),
+    'word/header3.xml':header(para('不应读取外部信息')),
+    'word/header4.xml':header(para('不应读取以前的版本')),
+    'word/header5.xml':header(para('未引用的内容')),
+    'word/footer1.xml':'<w:ftr xmlns:w="'+W+'">'+para('Page 1 of 2')+para('第 1 页 共 2 页')+para('https://example.com')+'</w:ftr>'
+  };
+  const combined=await parseDocx(docx(main(para('工作经历')+para('北海科技')+section),{extra}));
+  assert.equal(combined.text,'李婷\nli@example.com\n13800000000\nhttps://example.com\n工作经历\n北海科技');
+  assert.match(combined.warning,/页眉/);
+  assert.equal((await parseDocx(docx(main(para('正文')),{extra}))).text,'正文');
+  await assert.rejects(parseDocx(docx(main(para('正文')+section),{extra:{
+    ...extra,'word/header1.xml':'<!DOCTYPE doc>'+header(para('x'))}})),/声明/);
+  const row=(...cells)=>'<w:tr>'+cells.map(cell=>'<w:tc>'+cell+'</w:tc>').join('')+'</w:tr>';
+  const table=(...rows)=>'<w:tbl>'+rows.join('')+'</w:tbl>';
+  const sidebar=table(row(para('Alex Doe')),row(para('Skills'),para('Experience')),row(para('E\u200Bxcel'),para('Pine Ltd')),
+    row(para('SQL'),para('• Built a reporting tool.')));
+  const dual=await parseDocx(docx(main(sidebar)));
+  assert.equal(dual.text,'Alex Doe\nSkills\nExcel\nSQL\nExperience\nPine Ltd\n• Built a reporting tool.');
+  assert.equal(dual.rowText,'Alex Doe\nSkills\tExperience\nExcel\tPine Ltd\nSQL\t• Built a reporting tool.');
+  const aligned=table(row(para('北海科技')+para('数据分析师')+para('• 维护客户看板'),para('2023.02 – 至今')));
+  const columns=table(row(para('专业技能')+para('SQL'),para('教育背景')+para('明湖大学')));
+  assert.equal((await parseDocx(docx(main(aligned+columns)))).text,
+    '北海科技\t2023.02 – 至今\n数据分析师\n• 维护客户看板\n专业技能\nSQL\n教育背景\n明湖大学');
+  const symbols='<w:p><w:r><w:sym w:font="Symbol" w:char="F0B7"/><w:t>项目复盘</w:t></w:r></w:p>';
+  const boxed='<w:p><w:r><w:t>工作经历</w:t><w:drawing><w:txbxContent>'+para('运营主管')+'</w:txbxContent></w:drawing></w:r></w:p>';
+  assert.equal((await parseDocx(docx(main(symbols+boxed)))).text,'• 项目复盘\n工作经历\n运营主管');
   const utf16 = Buffer.from('\ufeff' + strict.replaceAll('w:', 'word:').replace('xmlns:w=', 'xmlns:word='), 'utf16le');
   assert.equal((await parseDocx(docx(utf16))).text, '目标岗位：采购专员');
   const fields = main('<w:p><w:hyperlink><w:r><w:t>显示文字</w:t></w:r></w:hyperlink>' +

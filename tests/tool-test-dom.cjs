@@ -8,11 +8,11 @@ const toolJS=bundle('mainland','mainlandCities')+bundle('intlCities','intlCities
   bundle('titles','titleZh,setTitles')+bundle('countries','jobCountries')+bundle('geolocate','locateRegion,mainlandCity')+bundle('nearby','nearbyCity')+
   bundle('atlas','createJobAtlas')+bundle('applications','createApplications')+bundle('live','jobBoards,fetchBoard,matchesJob')+bundle('docx','parseDocx,parseReceipts')+bundle('pdf','parsePdf')+
   bundle('resumeData','resumeData')+bundle('resumeLayout','resumeLayout')+bundle('resumeWord','resumeWord')+bundle('resumePdf','resumePdf')+
-  bundle('resumeChecks','resumeChecks')+bundle('resumeSignals','resumeSignals')+bundle('resumePolish','resumePolish,reviewRewrite')+
+  bundle('resumeChecks','resumeChecks, resumeKeywords')+bundle('resumeSignals','resumeSignals')+bundle('resumePolish','resumePolish,reviewRewrite')+
   bundle('resumeTranslate','resumeTranslate')+bundle('resumeEngine','resumeEngine')+bundle('resumeBrain','resumeBrain')+
-  bundle('resumeAssistant','resumeAssistant')+bundle('resumeCenter','mountResumeCenter')+
+  bundle('resumeTarget','resumeTarget')+bundle('resumeAssistant','resumeAssistant')+bundle('resumeImport','parseResume')+bundle('resumeReview','resumeReview')+bundle('resumeCenter','mountResumeCenter')+
   read('modules/tools.js').replace(/^import .*?;$/gm,'').replaceAll('export function ','function ')
-w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions;window.ex=extractFacts');
+w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions');
 const main=w.document.querySelector('main'),banks=['foreign','chinese'].flatMap(market=>json(market).questions.map(q=>({...q,market})));
 const directory=json('recruiting').channels;
 const chinese=directory.filter(c=>c.market==='chinese');
@@ -58,7 +58,7 @@ const val=(el,v)=>{el.value=v;assert.equal(el.value,v);for(let e of ['input','ch
  }}
  val(r('role'),'数据')
  val(r('text'),'目标岗位：Data Analyst\n工作经历：清洗活动点击数据\n项目经验：核对付费数据和重复记录\n技能：SQL\n成果：解决报表差异\n联系方式：私人号码')
- submit('整理简历事实')
+ submit('应用到编辑器')
  assert.equal(r('fact-target').value,'Data Analyst')
  assert.equal(r('fact-achievements').value,'解决报表差异')
  assert(btn('生成练习提纲').disabled)
@@ -79,7 +79,7 @@ const val=(el,v)=>{el.value=v;assert.equal(el.value,v);for(let e of ['input','ch
  val(r('title'),'数据分析');submit('保存简历');await Promise.resolve();qs('.rc-top .rc-btn').click();qs('.rc-delete').click();await Promise.resolve(); assert.equal(w.localStorage.getItem('resumeDraft'),null)
  async function loadfile(name,content){const f=r('file');Object.defineProperty(f,'files',{value:[{name,size:content.length,arrayBuffer:async()=>Buffer.from(content)}],configurable:true});f.dispatchEvent(new w.Event('change'));await new Promise(r=>setTimeout(r,25))}
  await loadfile('test.txt','【目标岗位】采购专员\n【工作经历】参与框架采购项目\n【主要成果】按期交付\n')
- submit('整理简历事实');assert.equal(r('fact-target').value,'采购专员')
+ submit('应用到编辑器');assert.equal(r('fact-target').value,'采购专员')
  await loadfile('test.docx','abc')
  assert(main.textContent.includes('无法识别 DOCX'))
  for (const item of banks) {

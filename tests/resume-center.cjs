@@ -117,7 +117,7 @@ async function open(owner){
   assert.equal(a.r('name').value,'');assert(a.r('word').disabled&&a.r('pdf').disabled);
   a.click('[data-view=import]');
   a.set('text','姓名：程溪\n手机：135 0000 0099\n目标岗位：项目经理\n工作经历：项目排期\n技能：Excel\n<svg onload="throw 1">');
-  a.click('.rc-import .jw-tool-button--primary');
+  a.click('.ri-submit .rc-primary');
   assert.equal(a.r('name').value,'程溪');assert.equal(a.r('fact-target').value,'项目经理');
   assert.equal(a.r('fact-experience').value,'项目排期');
   assert.equal(a.q('.rc-work').dataset.tab,'edit');

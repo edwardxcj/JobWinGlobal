@@ -1,10 +1,11 @@
-// 只读 DOCX 文本。只解压指定的 XML 部件，不展开附件，不解析链接目标。
+// 只解压指定的 XML 部件，不展开附件，不访问外部资源。
 // ZIP 字段参见 https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT §4.3
 // 正文结构参见 https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document
 const MiB = 1024 * 1024;
 const PART_LIMITS = new Map([
   ['word/document.xml', 4 * MiB],
   ['word/settings.xml', MiB],
+  ['word/_rels/document.xml.rels', MiB],
   ['[Content_Types].xml', MiB],
 ]);
 const WORD_NAMESPACES = new Set([
@@ -62,9 +63,10 @@ function findParts(bytes, limits = PART_LIMITS) {
     const name = decoder.decode(bytes.subarray(nameStart, nameStart + nameLength));
     check(!(flags & 0x2041), PROTECTED);
     check(!/\/vbaproject\.bin$/i.test(name), '不支持含宏的 Word 文件，请另存为普通 DOCX 或粘贴文字。');
-    if (!limits.has(name)) continue;
+    const headerOrFooter = limits===PART_LIMITS && /^word\/(?:header|footer)\d{1,3}\.xml$/.test(name);
+    if (!limits.has(name) && !headerOrFooter) continue;
     check(!parts.has(name));
-    check(expanded <= limits.get(name), COMPLEX);
+    check(expanded <= (headerOrFooter ? MiB : limits.get(name)), COMPLEX);
     check(method === 0 || method === 8, '浏览器不支持这份文件的压缩方式。请重新另存为 DOCX 或粘贴文字。');
     check(local + 30 <= directory && u32(local) === 0x04034b50);
     check(u16(local + 6) === flags && u16(local + 8) === method && u16(local + 26) === nameLength);
@@ -151,14 +153,51 @@ function wordValue(element, attribute) {
   return element.getAttributeNS(element.namespaceURI, attribute) ?? element.getAttribute(attribute);
 }
 
-function readBody(doc) {
-  const main = doc.documentElement;
-  check(word(main, 'document'));
-  const body = Array.from(main.children).find(node => word(node, 'body'));
-  check(body);
-  const notes = new Set();
+// In some Word templates a whole sidebar lives in a single table cell.
+// Treat these as independent paragraphs, while keeping e.g. company, title
+// and dates on a single line when the table is used for alignment.
+const sectionTitle = /^(?:个人(?:简介|信息|优势)|联系方式|(?:工作|实习|项目|教育|培训)(?:经历|经验|背景)|专业技能|技能|语言(?:能力)?|证书|获奖经历|(?:work |professional |employment )?(?:experience|history)|(?:technical )?skills|(?:selected )?projects|education|profile|about me|summary|certifications?|contact(?: details)?|languages?|awards?)[：:]?$/i;
+function tableText(rows, context, horizontal) {
+  const hasTitle = side=>side.some(s=>s.split('\n').some(t=>sectionTitle.test(t.trim().replace(/(\p{Script=Han}) +(?=\p{Script=Han})/gu,'$1'))));
+  function rowText(row) {
+    const cells = row.filter(Boolean);
+    if (horizontal) return cells.join('\t');
+    if (cells.length>1 && cells.some(s=>s.includes('\n'))) {
+      if (cells.filter(s=>s.includes('\n')).length>1 || hasTitle(cells)) {
+        context.columns = true;
+        return cells.join('\n');
+      }
+      if (cells.some(s=>!s.includes('\n') && /(?:19|20)\d\d/.test(s))) {
+        const lines = cells.map(s=>s.split('\n'));
+        return [lines.map(group=>group.shift()).join('\t'),...lines.flat()].join('\n');
+      }
+    }
+    return cells.join('\t');
+  }
+  if (horizontal) return rows.map(rowText).join('\n');
+  const output = [];
+  // A full-width name at the top of a table is common. Detect independent
+  // two-column regions below it instead of reordering that merged row.
+  for (let i=0; i<rows.length;) {
+    if (rows[i].length!==2) { output.push(rowText(rows[i++])); continue; }
+    const left=[],right=[],start=i;
+    while (i<rows.length && rows[i].length===2) {
+      const [l,r] = rows[i++];
+      if (l) left.push(l);
+      if (r) right.push(r);
+    }
+    if (left.length>=2 && right.length>=2 && hasTitle(left) && hasTitle(right)) {
+      context.columns = true;
+      output.push(left.join('\n'),right.join('\n'));
+    } else for (let j=start;j<i;j++) output.push(rowText(rows[j]));
+  }
+  return output.join('\n');
+}
+
+function readText(body, context, horizontal=false) {
+  const {notes, references} = context;
   const parts = [];
-  const layoutWarning = '表格、分栏或文本框已按文档顺序转成文字，请核对阅读顺序。';
+  const layoutWarning = '检测到表格、分栏或文本框，请核对阅读顺序。';
   function visit(node, depth = 0) {
     check(depth < 128, COMPLEX);
     const tag = WORD_NAMESPACES.has(node.namespaceURI) ? node.localName : '';
@@ -170,19 +209,42 @@ function readBody(doc) {
       if (choice) visit(choice, depth + 1);
       return;
     }
-    if (['del', 'moveFrom', 'instrText', 'delText', 'object', 'altChunk', 'rPr'].includes(tag)) return;
+    if (['del', 'moveFrom', 'instrText', 'delText', 'object', 'altChunk', 'rPr', 'sectPrChange'].includes(tag)) return;
+    if (tag==='headerReference' || tag==='footerReference') {
+      if (word(body,'body')) {
+        const id = Array.from(node.attributes).find(a=>a.localName==='id')?.value;
+        if (id) references.set(id,tag==='headerReference'?'header':'footer');
+      }
+      return;
+    }
     if (tag === 't') {
       parts.push(node.textContent);
       return;
     }
+    if (tag==='sym' && /^(?:F0B7|F0A7|F0D8|2022|25CF|25AA)$/i.test(wordValue(node,'char'))) return parts.push('• ');
     if (tag === 'tab' || tag === 'ptab') return parts.push('\t');
     if (tag === 'br' || tag === 'cr') {
       if (wordValue(node, 'type') === 'column') notes.add(layoutWarning);
       return parts.push('\n');
     }
     if (tag === 'noBreakHyphen') return parts.push('\u2011');
-    if (tag === 'drawing' || tag === 'pict') notes.add('图片中的文字不会自动识别。');
+    if ((tag === 'drawing' || tag === 'pict') && !node.getElementsByTagNameNS('*','txbxContent').length) notes.add('图片中的文字不会自动识别。');
     if (tag === 'tbl' || tag === 'txbxContent' || (tag === 'cols' && Number(wordValue(node, 'num')) > 1)) notes.add(layoutWarning);
+    if (tag==='txbxContent' && parts.length && parts.at(-1)!=='\n') parts.push('\n');
+    if (tag==='tbl') {
+      const rows = Array.from(node.children).filter(n=>word(n,'tr'));
+      // Wrapped rows (e.g. content controls) fall back to the normal traversal.
+      if (rows.length && Array.from(node.children).every(n=>word(n,'tr')||word(n,'tblPr')||word(n,'tblGrid')) &&
+          rows.every(row=>Array.from(row.children).every(n=>word(n,'tc')||word(n,'trPr')||word(n,'tblPrEx')))) {
+        const values = rows.map(row=>Array.from(row.children).filter(n=>word(n,'tc')).map(cell=>{
+          const start = parts.length;
+          visit(cell,depth+2);
+          return parts.splice(start).join('').trim();
+        }));
+        parts.push(tableText(values,context,horizontal),'\n');
+        return;
+      }
+    }
     if (tag === 'r' && word(node.firstElementChild, 'rPr')) {
       const hidden = Array.from(node.firstElementChild.children).some(prop =>
         word(prop, 'vanish') && !['0', 'false', 'off'].includes(wordValue(prop, 'val')));
@@ -197,18 +259,65 @@ function readBody(doc) {
       if (section) visit(section, depth + 1);
       return;
     }
+    const start = parts.length;
     for (let child = node.firstElementChild; child; child = child.nextElementSibling) visit(child, depth + 1);
     if (tag === 'p' || tag === 'tr') parts.push('\n');
     if (tag === 'tc') {
-      while (parts.at(-1) === '\n') parts.pop();
+      while (parts.length > start && parts.at(-1) === '\n') parts.pop();
       parts.push('\t');
     }
   }
   visit(body);
-  const text = parts.join('').replace(/\r\n?/g, '\n').replace(/[ \t]+/g, (space, pos, source) =>
+  return parts.join('').replace(/\r\n?/g, '\n').replace(/[\u200B\uFEFF]/g,'')
+    .replace(/\uF0B7/g,'•').replace(/^[ \t]*•[ \t]*(?:•[ \t]*)?/gm,'• ')
+    .replace(/[ \t]+/g, (space, pos, source) =>
     source[pos + space.length] === '\n' ? '' : space).replace(/\n{3,}/g, '\n\n').trim();
-  check(/[^\s•\u200b\ufeff]/.test(text), '没有可提取的正文文字。若为扫描件或图片，请先识别文字，再粘贴到简历框。');
-  return {text, warning: [...notes].join('')};
+}
+
+// Follow only referenced header/footer XML in the archive. Ignore orphaned
+// sections and remote links. A repeated header is emitted only once.
+async function readBody(parts) {
+  const main = (await xmlPart(parts.get('word/document.xml'))).documentElement;
+  check(word(main,'document'));
+  const body = Array.from(main.children).find(node=>word(node,'body'));
+  check(body);
+  const context = {notes:new Set(),references:new Map(),columns:false};
+  const original = readText(body,context);
+  check(/[^\s•]/.test(original), '没有可提取的正文文字。若为扫描件或图片，请先识别文字，再粘贴到简历框。');
+  const headers=[],contacts=[],footers=[],seen=new Set(original.split('\n').map(s=>s.trim()));
+  const pageNumber = /^(?:(?:page|第)\s*)?\d{1,3}\s*页?(?:\s*(?:of|\/|共)\s*\d{1,3}\s*页?)?$/i;
+  const rels = parts.get('word/_rels/document.xml.rels');
+  if (rels && context.references.size) {
+    const relDoc = await xmlPart(rels);
+    const loaded = new Set();
+    let budget = MiB;
+    for (const rel of relDoc.getElementsByTagNameNS('*','Relationship')) {
+      const kind = context.references.get(rel.getAttribute('Id'));
+      if (!kind || !rel.getAttribute('Type')?.endsWith('/'+kind) ||
+          (rel.hasAttribute('TargetMode') && rel.getAttribute('TargetMode')!=='Internal')) continue;
+      const name = (rel.getAttribute('Target')||'').replace(/^\/word\/|^\.\//,'');
+      if (!/^(?:header|footer)\d{1,3}\.xml$/.test(name) || !name.startsWith(kind) || loaded.has(name)) continue;
+      const part = parts.get('word/'+name);
+      if (!part) continue;
+      loaded.add(name);
+      budget -= part.expanded;
+      check(budget>=0 && loaded.size<=24,COMPLEX);
+      const block = (await xmlPart(part)).documentElement;
+      check(word(block,kind==='header'?'hdr':'ftr'));
+      for (const line of readText(block,context).split('\n')) {
+        const value = line.trim();
+        if (!value || seen.has(value) || pageNumber.test(value)) continue;
+        const contact = /@|https?:\/\/|www\.|\d[\d() -]{5,23}\d/i.test(value);
+        (kind==='header'?headers:contact?contacts:footers).push(value);
+        seen.add(value);
+      }
+    }
+  }
+  if (headers.length || contacts.length || footers.length) context.notes.add('已合并页眉或页脚文字，请核对联系方式。');
+  const combine = mainText=>[...headers,...contacts,mainText,...footers].join('\n');
+  const text = combine(original);
+  const rowText = context.columns ? combine(readText(body,context,true)) : text;
+  return {text,warning:[...context.notes].join(''),...(rowText!==text?{rowText}:{})};
 }
 
 export async function parseDocx(buffer) {
@@ -228,7 +337,7 @@ export async function parseDocx(buffer) {
       if (word(node, 'documentProtection')) check(!['1', 'true', 'on'].includes(wordValue(node, 'enforcement')), PROTECTED);
     }
   }
-  return readBody(await xmlPart(parts.get('word/document.xml')));
+  return readBody(parts);
 }
 
 // 复用有大小限制和 CRC 校验的 ZIP 读取器，只读 JobWin 导出的回执工作簿。

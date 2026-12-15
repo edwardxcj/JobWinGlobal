@@ -1,3 +1,4 @@
+import { resumeTarget } from './resumeTarget.js';
 import { resumeData } from './resumeData.js';
 import { resumeChecks } from './resumeChecks.js';
 import { resumeSignals } from './resumeSignals.js';
@@ -38,18 +39,19 @@ export function resumeAssistant({node,btn,icon,modal,snapshot,focus,apply,create
   const bar=node('div','ra-bar');
   bar.setAttribute('role','group');
   bar.setAttribute('aria-label','简历智能工具');
-  const intro=node('div','ra-intro',icon('spark'),node('strong','','智能工具'),node('span','','本机处理'));
+  const intro=node('div','ra-intro',icon('spark'),node('strong','','智能工具'),node('span','','默认本机处理'));
   bar.append(intro);
   for(const [key,label,glyph] of features){
     const button=btn(label,glyph,()=>open(key,label),'ra-tool');
     button.dataset.assistant=key;
     bar.append(button);
   }
+  bar.polishSection=(section,index)=>open('polish','智能润色',{section,index});
   return bar;
 
-  function open(key,label){
+  function open(key,label,selected){
     const {doc,pages}=snapshot();
-    const dialog=modal(label,'ra-dialog');
+    const dialog=modal(label,key==='polish'?'ra-dialog rt-dialog':'ra-dialog');
     const {el,body,close}=dialog;
     function go(section,index){
       close();
@@ -197,7 +199,8 @@ export function resumeAssistant({node,btn,icon,modal,snapshot,focus,apply,create
         body.append(text('先补充一段个人简介、工作或项目描述，再回来润色。'),btn('填写经历','edit',()=>go('experience'),'rc-primary'));
         return;
       }
-      const which=select(rows.map((r,i)=>[String(i),r.label]),'0');
+      const selectedIndex=rows.findIndex(r=>r.section===selected?.section&&r.index===selected?.index);
+      const which=select(rows.map((r,i)=>[String(i),r.label]),String(Math.max(0,selectedIndex)));
       const mode=select([['clear','专业表达'],['concise','精简措辞'],['bullets','分条呈现']],'clear');
       const before=node('blockquote','ra-before'),after=node('textarea');
       after.rows=6;after.maxLength=30000;
@@ -211,15 +214,27 @@ export function resumeAssistant({node,btn,icon,modal,snapshot,focus,apply,create
         close();
         apply(r.section,r.index,r.row.details,after.value);
       },'rc-primary');
+      let generated=false;
       function review(){
         const source=row().row.details;
         const warnings=reviewRewrite(source,after.value);
+        if(generated)warnings.push('请核实生成内容，并还原已隐去的名称。');
         risk.textContent=warnings.join(' ');
         consent.hidden=!warnings.length;
         accept.disabled=!after.value.trim()||after.value===source||after.value.length>30000||(warnings.length>0&&!agree.checked);
       }
-      function change(){
+      function offer(value,explanation,fromAI=false){
+        generated=fromAI;
         agree.checked=false;
+        after.value=value;
+        notes.textContent=explanation;
+        review();
+      }
+      const target=resumeTarget({doc,row,mode,node,btn,field,text,scope,dialog:el,task,report,after,offer});
+      function change(){
+        generated=false;
+        agree.checked=false;
+        target.reset();
         const original=row().row.details;
         const result=resumePolish(original,mode.value);
         before.textContent=original;
@@ -232,12 +247,12 @@ export function resumeAssistant({node,btn,icon,modal,snapshot,focus,apply,create
       agree.onchange=review;
       which.onchange=mode.onchange=change;
       const enhancedBox=enhanced('polish',()=>row().row.details,()=>mode.value,value=>{
-        after.value=value;agree.checked=false;notes.textContent='生成式建议，请对照原文核实。';
-        review();
+        offer(value,'设备 AI 建议，请对照原文核实。',true);
       });
       body.append(node('div','ra-pair',field('润色段落',which),field('润色方式',mode)),
-        node('div','',heading('原文'),before),field('建议稿（可编辑）',after),notes,risk,consent,
-        node('div','ra-row',btn('恢复基础建议',null,change),accept),enhancedBox,progress);
+        target.matchBox,
+        node('div','rt-compare',node('div','rt-source',heading('原文'),before),field('建议稿（可编辑）',after)),notes,risk,consent,
+        node('div','ra-row',btn('恢复基础建议',null,change),accept),target.external,enhancedBox,progress);
       change();return;
     }
 

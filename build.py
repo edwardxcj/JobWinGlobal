@@ -251,10 +251,10 @@ def standalone(data):
                           ('nearby', 'nearbyCity'), ('atlas', 'createJobAtlas'),
                           ('civil', 'createCivilPanel'), ('resumeData','resumeData'),
                           ('resumeLayout','resumeLayout'), ('resumePdf','resumePdf'), ('resumeWord','resumeWord'),
-                          ('resumeChecks','resumeChecks'), ('resumeSignals','resumeSignals'),
+                          ('resumeChecks','resumeChecks, resumeKeywords'), ('resumeSignals','resumeSignals'),
                           ('resumePolish','resumePolish, reviewRewrite'), ('resumeTranslate','resumeTranslate'),
-                          ('resumeEngine','resumeEngine'), ('resumeBrain','resumeBrain'), ('resumeAssistant','resumeAssistant'),
-                          ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
+                          ('resumeEngine','resumeEngine'), ('resumeBrain','resumeBrain'), ('resumeTarget','resumeTarget'), ('resumeAssistant','resumeAssistant'),
+                          ('resumeImport','parseResume'), ('resumeReview','resumeReview'), ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
                           ('roleExamples','roleExamples'), ('tutorials','attachTutorials'),
                           ('workbook', 'createWorkbook, workbookQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)

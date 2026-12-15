@@ -46,6 +46,7 @@
 .ra-agree input[type=checkbox]{width:17px;height:17px;flex:none;margin:0;accent-color:#235adc}
 .ra-dialog :is(select,textarea){width:100%;font:inherit;font-size:.93rem;font-weight:400;line-height:1.6;padding:9px 12px;border:1px solid #c9d6e9;color:var(--ink);border-radius:9px;background:#fff}
 .ra-dialog select{text-overflow:ellipsis;min-height:44px}
+.ra-dialog select{padding-right:28px;appearance:auto}
 .ra-dialog :is(select,textarea):focus{outline:0;border-color:#417af0;box-shadow:0 0 0 3px #2865e51b}
 @media(max-width:935px){
  .ra-intro span{display:none}
@@ -71,4 +72,24 @@
  .ra-row .rc-btn,.ra-advanced .rc-btn{flex:auto}
  .ra-dialog .rc-btn:not(.rc-icon){min-height:41px}
  .ra-row .rc-btn{padding:9px}
+}
+
+.rc-dialog.rt-dialog{width:min(820px,94vw)}
+.rt-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rt-source,.rt-compare>.ra-field{display:grid;grid-template-rows:auto 1fr;gap:9px}
+.rt-source h3,.rt-compare>.ra-field span{font-size:.92rem;color:#31466b;line-height:1.6}
+.ra-dialog .rt-source blockquote,.rt-compare textarea{font-size:.96rem;line-height:1.7}
+.rt-box,.rt-match,.rt-remote{display:grid;gap:11px}
+.rt-box{padding:14px 0}
+.rt-box .rc-btn,.rt-remote .rc-btn{justify-self:start}
+.rt-match:empty{display:none}
+.rt-match .ra-pills{align-items:center;font-size:.85rem;color:#445c7b}
+.rt-box input[type=text]{padding:9px 11px;background:white;border:1px solid #c9d6e9;border-radius:9px;font:inherit;font-weight:400}
+.rt-box textarea[readonly]{font-size:.84rem;background:#f7f9fc}
+.rt-box .ri-check{font-size:.88rem}
+.rc-center .rc-polish{justify-self:end;margin-top:-7px;min-height:33px;background:#f3f6ff;border:0;padding:6px 10px;color:#3f54b8;font-size:.82rem}
+@media(max-width:620px){
+ .rt-compare{grid-template-columns:minmax(0,1fr)}
+ .ra-dialog .rt-source blockquote{max-height:150px}
+ .rt-box input[type=text]{font-size:16px}
 }
