@@ -24,7 +24,19 @@ function save(key,value){
   }).finally(()=>{if(!--busy&&!failed)sync.textContent='已同步'});
   return true;
 }
-const state={get:(k,f)=>Object.hasOwn(account.data,k)?account.data[k]:f,set:save,remove:k=>save(k)};
+const state={
+  get resumeScope(){return account.owner||account.name?'account':'guest';},
+  async writeResumes(value){
+    const previous=account.data.resumeDraft;
+    if(!save('resumeDraft',value))return false;
+    if(this.resumeScope==='guest')return true;
+    await queue;
+    if(!failed)return true;
+    if(previous===undefined)delete account.data.resumeDraft;
+    else account.data.resumeDraft=previous;
+    return false;
+  },
+  get:(k,f)=>Object.hasOwn(account.data,k)?account.data[k]:f,set:save,remove:k=>save(k)};
 let persistent=true;
 window.addEventListener('beforeunload',e=>{if(busy||failed){e.preventDefault();e.returnValue=''}});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

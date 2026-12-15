@@ -156,7 +156,9 @@ def standalone(data):
                           ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
                           ('applications', 'createApplications'), ('geolocate', 'locateRegion, mainlandCity'),
                           ('nearby', 'nearbyCity'), ('atlas', 'createJobAtlas'),
-                          ('civil', 'createCivilPanel'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
+                          ('civil', 'createCivilPanel'), ('resumeData','resumeData'),
+                          ('resumeLayout','resumeLayout'), ('resumePdf','resumePdf'), ('resumeWord','resumeWord'),
+                          ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)
         code += ['const {' + exports + '} = (() => {', module, 'return {' + exports + '};})();']

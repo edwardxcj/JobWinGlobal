@@ -2,11 +2,12 @@ process.chdir(require('node:path').join(__dirname, '..'));
 const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('assert').strict
 const read=pth=>fs.readFileSync(pth,'utf8'),json=pth=>JSON.parse(read('data/'+pth+'.json'));
 const {window:w}=new JSDOM('<main/>',{url:'http://localhost/',runScripts:'outside-only'});
-const errors=[]; w.addEventListener('error',e=>{console.error(e.error);errors.push(e.error)});w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true;w.TextDecoder=TextDecoder
+const errors=[]; w.addEventListener('error',e=>{console.error(e.error);errors.push(e.error)});w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true;w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};w.TextDecoder=TextDecoder
 const bundle=(name,bindings)=>'const {'+bindings+'}=(()=>{'+read('modules/'+name+'.js').replace(/^import .*?;$/gm,'').replaceAll('export ','')+';return {'+bindings+'};})();'
 const toolJS=bundle('mainland','mainlandCities')+bundle('intlCities','intlCities')+bundle('cityNames','cityNames,indexedCityMatch,placeArea')+
   bundle('titles','titleZh,setTitles')+bundle('countries','jobCountries')+bundle('geolocate','locateRegion,mainlandCity')+bundle('nearby','nearbyCity')+
   bundle('atlas','createJobAtlas')+bundle('applications','createApplications')+bundle('live','jobBoards,fetchBoard,matchesJob')+bundle('docx','parseDocx,parseReceipts')+bundle('pdf','parsePdf')+
+  bundle('resumeData','resumeData')+bundle('resumeLayout','resumeLayout')+bundle('resumeWord','resumeWord')+bundle('resumePdf','resumePdf')+bundle('resumeCenter','mountResumeCenter')+
   read('modules/tools.js').replace(/^import .*?;$/gm,'').replaceAll('export function ','function ')
 w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions;window.ex=extractFacts');
 const main=w.document.querySelector('main'),banks=['foreign','chinese'].flatMap(market=>json(market).questions.map(q=>({...q,market})));
@@ -64,7 +65,7 @@ const val=(el,v)=>{el.value=v;assert.equal(el.value,v);for(let e of ['input','ch
  assert(qs('.jw-tool-practice').textContent.includes('简历依据'))
  console.log(hrefs)
  assert.equal(w.localStorage.getItem('resumeDraft'),null)
- r('save-optin').click();submit('保存草稿');assert(btn('保存草稿').disabled)
+ submit('保存简历');await Promise.resolve();assert(btn('保存简历').disabled);assert.equal(JSON.parse(w.localStorage.getItem('resumeDraft')).items.length,1)
  prep('chinese')
  assert.equal(r('market').value,'chinese')
  assert.equal(r('fact-target').value,'Data Analyst')
@@ -72,7 +73,7 @@ const val=(el,v)=>{el.value=v;assert.equal(el.value,v);for(let e of ['input','ch
  assert(qs('.jw-tool-practice a').getAttribute('href').startsWith('#chinese/'))
  val(r('fact-target'),'采购专员')
  assert(btn('生成练习提纲').disabled); assert.equal(all('.jw-tool-practice').length,0)
- submit('清除简历草稿'); assert.equal(w.localStorage.getItem('resumeDraft'),null)
+ val(r('title'),'数据分析');submit('保存简历');await Promise.resolve();qs('.rc-top .rc-btn').click();qs('.rc-delete').click();await Promise.resolve(); assert.equal(w.localStorage.getItem('resumeDraft'),null)
  async function loadfile(name,content){const f=r('file');Object.defineProperty(f,'files',{value:[{name,size:content.length,arrayBuffer:async()=>Buffer.from(content)}],configurable:true});f.dispatchEvent(new w.Event('change'));await new Promise(r=>setTimeout(r,25))}
  await loadfile('test.txt','【目标岗位】采购专员\n【工作经历】参与框架采购项目\n【主要成果】按期交付\n')
  submit('整理简历事实');assert.equal(r('fact-target').value,'采购专员')

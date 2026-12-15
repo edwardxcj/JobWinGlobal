@@ -5,6 +5,9 @@
     node tests/integration.cjs
     node tests/tool-test-dom.cjs
     node tests/docx.cjs
+    node tests/resume-word.mjs
+    node tests/resume-layout.mjs
+    node tests/resume-pdf.mjs
     node tests/pdf.mjs
     node tests/live.mjs
     node tests/live-ui.cjs
@@ -20,6 +23,8 @@
     node tests/city-coverage.mjs
     node tests/location-ui.cjs
     node tests/applications.cjs
+
+运行 `python3 netlify_build.py` 后执行 `node tests/resume-center.cjs`，使用模拟账号测试多版本保存、旧草稿兼容、导入、下载、访客暂存和冲突处理。可追加正式站 HTML 文件路径以测试实际发布版本。
 
 定位测试仅使用模拟坐标，覆盖国家边界、沿海地带、相邻城市、定位权限、延迟回调和城市职位分页。运行 `python3 netlify_build.py` 后，可用 `node tests/location-ui.cjs dist/index.html` 检查正式构建。
 

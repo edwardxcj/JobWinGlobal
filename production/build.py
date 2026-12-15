@@ -40,7 +40,7 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
  if(!account.owner)document.querySelector('.footer-inner span:last-child').textContent='访客记录仅保留在本页，登录后才可同步。';
 }
 """+Path("login.js").read_text()+s[s.index('function renderNode(',a):]
-s=s.replace('header class="site-header"', 'header class="site-header"').replace('草稿已保存到当前账号。','草稿已更新，请查看顶部同步状态。').replace('文件只在当前浏览器解析，不会上传。','文件只在浏览器解析。登录后手动保存草稿会同步简历文字到线上账号。')
+s=s.replace('header class="site-header"', 'header class="site-header"').replace('草稿已保存到当前账号。','草稿已更新，请查看顶部同步状态。')
 s=s.replace('  footer.textContent = persistent','  if(!account.owner){footer.textContent="访客记录仅保留在本页，登录后才可同步。";return}\n  footer.textContent = persistent')
 s=s.replace('</head>','<style>'+Path('login.css').read_text()+'</style></head>').replace('草稿已更新，请查看顶部同步状态。','草稿已更新。')
 s=s.replace('  if (route === "progress") showProgress(mode);','''  if (route === "progress") {

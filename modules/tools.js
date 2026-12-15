@@ -1,3 +1,4 @@
+import { mountResumeCenter } from './resumeCenter.js';
 import { createCivilPanel } from './civil.js';
 import { titleZh } from './titles.js';
 import { createJobAtlas } from "./atlas.js";
@@ -92,17 +93,11 @@ const FACT_ALIASES = {
   experience: ['工作经历', '工作经验', '实习经历', '职业经历', '实习经验', '工作', 'experience', 'professional experience', 'work experience', 'employment', 'employment history'],
   projects: ['项目经历', '项目经验', '项目', 'project', 'projects', 'project experience', 'selected projects'],
   skills: ['专业技能', '核心技能', '技能', 'skills', 'technical skills'],
-  achievements: ['主要成果', '个人成果', '成果', '工作成果', '项目成果', '业绩', '成就', '荣誉奖项', 'achievements', 'key achievements', 'awards'],
+  summary: ['个人简介','自我评价','简介','个人总结','profile','summary','professional summary'],
+  certificates: ['职业资格','资质证书','证书','certifications','certificates'],
+  languages: ['语言','语言能力','languages'],
+  achievements: ['荣誉与成果','主要成果', '个人成果', '成果', '工作成果', '项目成果', '业绩', '成就', '荣誉奖项', 'achievements', 'key achievements', 'awards'],
   target: ['目标岗位', '求职意向', '目标职位', '应聘岗位', '意向岗位', '目标', 'target role', 'target position', 'job title', 'objective'],
-};
-
-const FACT_INPUT_HINTS = {
-  education: '学校、专业或相关课程',
-  experience: '职责、本人参与的工作和实际产出',
-  projects: '项目背景、你完成的步骤及结果',
-  skills: '能解释实际使用场景的工具和能力',
-  achievements: '可核实的成果、交付物或反馈',
-  target: '例如 业务数据分析师',
 };
 
 const GUIDE_DETAILS = {
@@ -143,7 +138,6 @@ const GUIDE_DETAILS = {
 const EMPTY_FACTS = Object.fromEntries(Object.keys(FACT_FIELDS).map(key => [key, '']));
 const MAX_RESUME_CHARS = 30_000;
 const MAX_FILE_BYTES = 120_000;
-const MAX_FACT_CHARS = 4000;
 
 function el(tag, options = {}, ...children) {
   const element = document.createElement(tag);
@@ -1321,7 +1315,7 @@ function sectionKey(heading) {
 }
 
 function extractFacts(text) {
-  const facts = {...EMPTY_FACTS};
+  const facts = {...EMPTY_FACTS, summary:'', certificates:'', languages:''};
   let current = '';
   for (const line of text.split(/[\r\n\u000b]+/)) {
     const clean = line.trim();
@@ -1340,23 +1334,6 @@ function extractFacts(text) {
     }
   }
   return facts;
-}
-
-function boundedFacts(facts) {
-  return Object.fromEntries(Object.keys(FACT_FIELDS).map(key => [
-    key, nonBlank(facts?.[key]).slice(0, key === 'target' ? 160 : MAX_FACT_CHARS),
-  ]));
-}
-
-function safeDraft(value) {
-  const draft = value && typeof value === 'object' ? value : {};
-  return {
-    text: nonBlank(draft.text).slice(0, MAX_RESUME_CHARS),
-    facts: boundedFacts(draft.facts),
-    market: draft.market === 'foreign' ? 'foreign' : 'chinese',
-    language: draft.language === 'en' ? 'en' : 'zh',
-    role: ROLE_OPTIONS.includes(draft.role) ? draft.role : '',
-  };
 }
 
 const EVIDENCE_PREFERENCES = {
@@ -1489,18 +1466,8 @@ function answerCard(selection, facts, language) {
   );
 }
 
-export function renderResume(container, state, banks = [], defaultMarket, routeSignal) {
-  const stored = state.get('resumeDraft', null);
-  const draft = safeDraft(stored);
-  const initialMarket = Object.hasOwn(MARKET_LABELS, defaultMarket) ? defaultMarket : draft.market;
-  const market = selectControl(Object.entries(MARKET_LABELS), 'jw-resume-market', initialMarket);
-  const language = selectControl([['zh', '中文'], ['en', 'English']], 'jw-resume-language', draft.language);
-  const role = selectControl([['', '通用岗位'], ...ROLE_OPTIONS], 'jw-resume-role', draft.role);
-  const guide = el('ul', {className: 'jw-tool-guide'});
-  const example = el('blockquote', {className: 'jw-tool-guide-example'});
-  const keywords = el('span');
-  const mistake = el('span');
-  const structure = el('span');
+// Importing reads text into a private working copy. Only an explicit save persists it.
+function resumeImporter(container, routeSignal, draft, onText, transfer) {
   const resume = el('textarea', {attrs: {
     id: 'jw-resume-text', rows: 6, maxlength: String(MAX_RESUME_CHARS), autocomplete: 'off', spellcheck: 'false',
     placeholder: '粘贴简历，用「目标岗位」「教育经历」「工作经历」「项目经历」「技能」「成果」等小标题分段。也可使用英文标题。',
@@ -1518,147 +1485,15 @@ export function renderResume(container, state, banks = [], defaultMarket, routeS
       el('small',{text:'文字版 PDF、DOCX 最大 10 MB，PDF 最多 30 页。UTF-8 TXT 最大 120 KB。'}),
       file),
     cancel);
-  const archiveStatus = statusLine();
-  const factWarning = statusLine('jw-tool-warning');
-  let fileReadGeneration = 0;
-  const parse = action('整理简历事实', 'primary');
-  const edit = action('手动填写');
-  const remove = action('清除简历草稿');
-  const save = action('保存草稿');
-  const consent = el('input', {attrs: {id: 'jw-resume-save-optin', type: 'checkbox'}});
-  save.disabled = true;
-
-  const facts = Object.entries(FACT_FIELDS).map(([key, label]) => {
-    const id = 'jw-resume-fact-' + key;
-    const control = key === 'target'
-      ? el('input', {attrs: {id, maxlength: 160}})
-      : el('textarea', {attrs: {id, rows: 3, maxlength: MAX_FACT_CHARS}});
-    control.autocomplete = 'off';
-    control.spellcheck = false;
-    control.value = draft.facts[key];
-    control.placeholder = FACT_INPUT_HINTS[key];
-    return [key, field(label, control), control];
-  });
-  const [, targetField, targetControl] = facts.find(([key]) => key === 'target');
-
-  const factConfirmed = el('input', {attrs: {id: 'jw-resume-facts-confirm', type: 'checkbox'}});
-  const build = action('生成练习提纲', 'primary');
-  build.disabled = true;
-  const factStatus = statusLine();
-  const factCard = el('section', {className: 'jw-tool-card', attrs: {tabindex: -1}},
-    cardHeading('核对简历事实', '确认目标岗位，并至少补充一条经历、项目、教育、技能或成果。所有内容均可更正。'),
-    factWarning,
-    targetField,
-    el('div', {className: 'jw-tool-grid jw-tool-grid--two'}, ...facts.filter(([key]) => key !== 'target').map(entry => entry[1])),
-    el('label', {className: 'jw-tool-check', attrs: {for: factConfirmed.id}}, factConfirmed, '我已核对这些事实'),
-    el('div', {className: 'jw-tool-actions'}, build),
-    factStatus,
-  );
-  factCard.hidden = !Object.values(draft.facts).some(Boolean);
-
-  const answerCards = el('div', {className: 'jw-tool-flow'});
-  const answerPanel = el('section', {className: 'jw-tool-card', attrs: {tabindex: -1}},
-    cardHeading('个性化面试练习', '本地按目标岗位、岗位族和已核对的内容选题。请用真实经历替换方括号，假设场景只讨论你的处理思路。'),
-    answerCards,
-  );
-  answerPanel.hidden = true;
-
-  const guideCard = el('section', {className: 'jw-tool-card'},
-    cardHeading('简历写法'),
-    guide,
-    el('div', {className: 'jw-tool-evidence jw-tool-example'},
-      el('h3', {text: '示范经历'}),
-      el('p', {}, el('strong', {text: '写法'}), structure),
-      example,
-      el('p', {}, el('strong', {text: '关键词'}), keywords),
-      el('p', {}, el('strong', {text: '常见误区'}), mistake),
-    ),
-  );
-  const resumeCard = el('section', {className: 'jw-tool-card'},
-    cardHeading('导入简历', '文件只在当前浏览器解析，不会上传。可先移除联系方式和证件号码。'),
-    el('div', {className: 'jw-tool-grid jw-tool-grid--three'},
-      field('求职方向', market),field('简历语言', language),field('岗位族', role)),
+  const edit = action('返回编辑');
+  const parse = action('整理简历事实','primary');
+  let fileReadGeneration=0;
+  const panel=el('div',{className:'rc-import'},
+    cardHeading('从已有简历导入','文件在本机解析。核对原文后，按小标题整理到编辑器。'),
     dropZone, extractionStatus,
-    field('简历文本', resume, '可直接粘贴或编辑，最多 30,000 个字符。扫描件需先识别文字，多栏简历请核对顺序。'),
-    el('div', {className: 'jw-tool-actions'}, parse, edit),
-  );
-  const previewBody = el('div', {className: 'jw-tool-draft-preview'});
-  const preview = el('details', {className: 'jw-tool-details'},
-    el('summary', {text: '预览草稿内容'}), previewBody);
-  const archiveCard = el('section', {className: 'jw-tool-card jw-tool-card--archive'},
-    cardHeading('本地草稿', '离开页面后未保存的内容会丢失。保存会替换旧草稿，共用设备请在使用后清除。'),
-    preview,
-    el('label', {className: 'jw-tool-check', attrs: {for: consent.id}}, consent, '将简历原文、已填栏目和求职选择保存到当前浏览器'),
-    el('div', {className: 'jw-tool-actions'}, save, remove),
-    archiveStatus,
-  );
-  if (stored) {
-    archiveStatus.textContent = '已载入此浏览器中的草稿。';
-    if (stored.needsReview) factWarning.textContent = '草稿中的原文曾有改动，请确认下方栏目与原文相符。';
-  }
-
-  function refreshGuide() {
-    guide.lang = language.value === 'en' ? 'en' : 'zh-Hans';
-    guide.replaceChildren(...roleGuidance(language.value, role.value, market.value).map(text => el('li', {text})));
-    const content = ROLE_EXAMPLES[role.value] ?? ROLE_EXAMPLES.通用;
-    const index = language.value === 'en' ? 1 : 0;
-    for (const node of [example, keywords, mistake, structure]) node.lang = guide.lang;
-    structure.textContent = index ? 'Action → context → result' : '业务背景 → 个人行动 → 实际结果';
-    example.textContent = content.sample[index];
-    keywords.textContent = content.keywords[index];
-    mistake.textContent = content.mistake[index];
-  }
-
-  function readFacts() {
-    return Object.fromEntries(facts.map(([key, , control]) => [key, nonBlank(control.value)]));
-  }
-
-  function refreshPreview() {
-    previewBody.replaceChildren();
-    if (!preview.open) return;
-    const selected = [market, language, role].map(control => control.selectedOptions[0]?.textContent);
-    previewBody.append(el('p', {text: selected.join(' · ')}));
-    for (const [key, value] of Object.entries(readFacts())) {
-      if (value) previewBody.append(el('h3', {text: FACT_FIELDS[key]}), el('p', {text: value}));
-    }
-    previewBody.append(el('h3', {text: '简历原文'}), el('p', {text: resume.value || '未提供原文'}));
-  }
-  preview.addEventListener('toggle', refreshPreview);
-
-  function invalidatePractice() {
-    factConfirmed.checked = false;
-    build.disabled = true;
-    factStatus.textContent = '';
-    answerPanel.hidden = true;
-    answerCards.replaceChildren();
-    archiveStatus.textContent = '当前更改尚未保存。';
-    refreshPreview();
-  }
-
-  function applyFacts(values) {
-    for (const [key, , control] of facts) control.value = values[key] ?? '';
-    factWarning.textContent = '';
-    invalidatePractice();
-  }
-
-  function markUpdatedText() {
-    invalidatePractice();
-    if (!factCard.hidden) {
-      factWarning.textContent = '原文已改动。下方栏目仍是上次的内容，请重新整理或手动核对后再使用。';
-    }
-  }
-
-  function profile() {
-    return {market: market.value, language: language.value, role: role.value};
-  }
-
-  for (const control of [market, language, role]) {
-    control.addEventListener('change', () => {
-      refreshGuide();
-      invalidatePractice();
-    });
-  }
-  for (const [, , control] of facts) control.addEventListener('input', invalidatePractice);
+    field('简历原文',resume,'可以直接粘贴，最多 30,000 个字符。扫描件需先识别文字。核对后再导出。'),
+    el('div',{className:'jw-tool-actions'},parse,edit));
+  function markUpdatedText(){onText(resume.value);}
   function cancelImport() {
     fileReadGeneration++;
     currentImport?.abort();
@@ -1722,15 +1557,14 @@ export function renderResume(container, state, banks = [], defaultMarket, routeS
       }
       if (!valid()) return;
       const {text,warning,pages}=result;
-      if ((resume.value.trim() || Object.values(readFacts()).some(Boolean)) &&
-          !window.confirm('已读取新文件。是否替换当前简历文本并清空旧的核对栏？已保存的草稿会保留到你再次保存。')) {
+      if (resume.value.trim() &&
+          !window.confirm('已读取新文件。替换导入框中的原文？编辑器的栏目会先保留。')) {
         extractionStatus.dataset.state='';
         extractionStatus.textContent='未替换当前内容。';
         return;
       }
       resume.value=text.slice(0,MAX_RESUME_CHARS);
-      applyFacts(EMPTY_FACTS);
-      factCard.hidden=true;
+      markUpdatedText();
       const cut=text.length>MAX_RESUME_CHARS;
       extractionStatus.dataset.state=warning||cut?'warning':'success';
       extractionStatus.textContent=[
@@ -1768,95 +1602,33 @@ export function renderResume(container, state, banks = [], defaultMarket, routeS
     }
   });
   routeSignal?.addEventListener('abort',cancelImport,{once:true});
-  parse.addEventListener('click', () => {
-    extractionStatus.dataset.state='';
-    const text = nonBlank(resume.value);
-    if (!text) {
-      extractionStatus.textContent = '请先粘贴简历文字，或选择 TXT 文件。';
+  parse.addEventListener('click',()=>{
+    if(!resume.value.trim()){
+      extractionStatus.textContent='请先导入文件或粘贴文字。';
       resume.focus();
       return;
     }
-    const extracted = extractFacts(text);
-    const values = boundedFacts(extracted);
-    if (Object.values(values).some(Boolean)) {
-      const old = readFacts();
-      if (Object.keys(old).some(key => old[key] && old[key] !== values[key])
-        && !window.confirm('重新整理会用当前原文替换下方已填内容，未识别的栏目将留空。是否继续？')) return;
-      applyFacts(values);
-      const shortened = Object.keys(values).filter(key => values[key] !== extracted[key]).map(key => FACT_FIELDS[key]);
-      extractionStatus.textContent = '已按小标题整理，请逐项核对。';
-      if (shortened.length) factWarning.textContent = shortened.join('、') + '内容过长，已截短。请核对后保留需要练习的片段。';
-    } else {
-      extractionStatus.textContent = '没有识别到常见简历小标题。请手动把原文中的相关事实填入各栏。';
-      factWarning.textContent = '未识别出小标题。请根据当前原文手动核对和填写。';
-    }
-    factCard.hidden = false;
-    factCard.focus({preventScroll: true});
-    factCard.scrollIntoView({block: 'start'});
+    transfer(extractFacts(resume.value));
   });
-  edit.addEventListener('click', () => {
-    factCard.hidden = false;
-    targetControl.focus();
-  });
-  factConfirmed.addEventListener('change', () => {
-    build.disabled = !factConfirmed.checked;
-    if (!factConfirmed.checked) {
-      answerPanel.hidden = true;
-      answerCards.replaceChildren();
-    }
-  });
-  build.addEventListener('click', () => {
-    const values = readFacts();
-    const hasEvidence = Object.keys(FALLBACK_QUESTIONS).some(key => values[key]);
-    if (!values.target || !hasEvidence) {
-      factStatus.textContent = '请填写目标岗位，并至少补充一条可核实的教育、经历、项目、技能或成果。';
-      return;
-    }
-    const questions = chooseQuestions(Array.isArray(banks) ? banks : [], profile(), values);
-    answerCards.replaceChildren(...questions.map(selection => answerCard(selection, values, language.value)));
-    answerPanel.hidden = false;
-    const linked = questions.filter(selection => selection.item.id).length;
-    factStatus.textContent = '已生成 ' + questions.length + ' 个练习提纲。' + (linked
-      ? '其中 ' + linked + ' 道来自' + MARKET_LABELS[market.value] + '题库。'
-      : '该岗位的专项题仍在建设中，先练习通用问题。');
-    answerPanel.focus({preventScroll: true});
-    answerPanel.scrollIntoView({block: 'start'});
-  });
-  consent.addEventListener('change', () => { save.disabled = !consent.checked; });
-  save.addEventListener('click', () => {
-    const values = readFacts();
-    if (!nonBlank(resume.value) && !Object.values(values).some(Boolean)) {
-      archiveStatus.textContent = '有简历文字或已填写的事实后，就可以保存草稿。';
-      return;
-    }
-    const saved = state.set('resumeDraft', {text: resume.value, facts: values, ...profile(),
-      needsReview: Boolean(factWarning.textContent && !factConfirmed.checked)});
-    consent.checked = false;
-    save.disabled = true;
-    archiveStatus.textContent = saved === false ? '当前浏览器无法保存草稿。' : '草稿已保存到此浏览器。';
-  });
-  remove.addEventListener('click', () => {
-    if (!window.confirm('清除当前简历文字、已填写的事实和此浏览器保存的草稿？')) return;
-    const removed = state.remove('resumeDraft');
-    resume.value = '';
-    file.value = '';
-    preview.open = false;
-    cancelImport();
-    applyFacts(EMPTY_FACTS);
-    factCard.hidden = true;
-    consent.checked = false;
-    save.disabled = true;
-    extractionStatus.textContent = '';
-    archiveStatus.textContent = removed === false ? '已清除当前输入。浏览器无法确认已保存的草稿是否被删除。' : '已清除简历草稿。';
-  });
+  edit.addEventListener('click',()=>transfer());
+  return {panel,cancelImport};
+}
 
-  container.replaceChildren(el('div', {className: 'jw-tool'},
-    viewHeading('简历准备', '先选求职方向，导入简历并核对经历，再匹配面试题。'),
-    resumeCard,
-    factCard,
-    answerPanel,
-    archiveCard,
-    guideCard,
-  ));
-  refreshGuide();
+export function renderResume(container, state, banks = [], defaultMarket, routeSignal) {
+  return mountResumeCenter(container,state,defaultMarket,routeSignal,{
+    importPanel:resumeImporter,roles:ROLE_OPTIONS,markets:MARKET_LABELS,
+    guide(profile){
+      const index=profile.language==='en'?1:0;
+      const content=ROLE_EXAMPLES[profile.role]||ROLE_EXAMPLES.通用;
+      const guide=roleGuidance(profile.language,profile.role,profile.market);
+      return el('div',{className:'rc-guide'},
+        el('ul',{className:'jw-tool-guide'},...guide.map(text=>el('li',{text}))),
+        el('blockquote',{className:'jw-tool-guide-example',text:content.sample[index]}),
+        el('p',{text:'关键词 · '+content.keywords[index]}),
+        el('p',{text:'常见误区 · '+content.mistake[index]}));
+    },
+    practice(profile,facts){
+      return chooseQuestions(banks,profile,facts).map(q=>answerCard(q,facts,profile.language));
+    },
+  });
 }

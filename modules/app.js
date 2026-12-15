@@ -8,7 +8,7 @@ const routes = {
   foreign: "外企求职中心",
   chinese: "中国企业求职中心",
   recruitment: "全球职位地图",
-  resume: "简历准备",
+  resume: "简历中心",
   english: "面试英语",
   progress: "我的进度",
 };
@@ -217,7 +217,7 @@ function showHome() {
   });
   const tools = [
     ["voice", "面试英语", "跟读例句，积累常用表达", "english"],
-    ["note", "简历准备", "导入简历，匹配面试题", "resume"],
+    ["note", "简历中心", "制作简历，导出 PDF 和 Word", "resume"],
     ["compass", "全球职位", "按国家找工作，跟进申请进度", "recruitment"],
   ].map(([symbol, title, description, route]) => h("a", {href: "#" + route, class: "quick " + route},
     h("span", {class: "quick-icon"}, icon(symbol, 24)),
@@ -651,7 +651,7 @@ function showBank(market, mode, signal) {
     h("div",{},h("div",{class:"path-type",lang:"en"},icon(paths[market].icon,19), paths[market].english),
       h("h1",{},routes[market]), stats),
     h("div",{class:"button-row bank-actions"}, speech && link([icon("voice"),"面试英语"],"english"),
-      link([icon("note"),"简历准备"],"resume/"+market),link([icon("compass"),"全球职位"],"recruitment/"+market)));
+      link([icon("note"),"简历中心"],"resume/"+market),link([icon("compass"),"全球职位"],"recruitment/"+market)));
   const count=h("p",{role:"status","aria-live":"polite"});
   const listHeading=h("h2",{tabindex:"-1"},market==="foreign"?"外企总题库":"中国企业总题库");
   const results=h("div",{class:"question-list"});
@@ -872,6 +872,12 @@ function navigate(focus = true) {
   const [sectionName, mode, group, city] = location.hash.slice(1).split("/");
   const route = Object.hasOwn(routes, sectionName) ? sectionName : "home";
   if (sectionName === "main" && data && root.querySelector("h1")) return;
+  if (openRoute.leave && !openRoute.leave()) {
+    history.replaceState(null, "", openRoute.hash);
+    return;
+  }
+  openRoute.leave = null;
+  openRoute.hash = location.hash;
   openRoute.controller?.abort();
   openRoute.controller = new AbortController();
   for (const tab of document.querySelectorAll("[data-route]")) {
@@ -885,7 +891,7 @@ function navigate(focus = true) {
   if (route === "practice") showPractice(mode, group, openRoute.controller.signal);
   if (route === "english") showEnglish(openRoute.controller.signal);
   if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group, city);
-  if (route === "resume") renderResume(root, state, data.questions.filter(q=>!q.parent), Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
+  if (route === "resume") openRoute.leave = renderResume(root, state, data.questions.filter(q=>!q.parent), Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
   if (focus) {
     const title = root.querySelector("h1");
     if (title) {
