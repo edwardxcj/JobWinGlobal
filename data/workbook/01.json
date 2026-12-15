@@ -1,0 +1,1149 @@
+[
+  {
+    "number": "01",
+    "zh": "请介绍一下你自己。",
+    "en": "Tell me about yourself.",
+    "point": "选一条和应聘岗位有关的职业主线，用一件事说明你擅长什么，再说为什么想做这份工作。",
+    "variants": [
+      [
+        "Could you walk me through your resume?",
+        "能带我回顾一下你的简历吗？"
+      ],
+      [
+        "Could you give me a quick overview of your background?",
+        "能简要介绍一下你的背景吗？"
+      ],
+      [
+        "How did you get to where you are today?",
+        "你是怎么一步步走到现在的？"
+      ]
+    ],
+    "cues": [
+      [
+        "tell me about yourself",
+        "用职业身份开场，留出能展开的细节"
+      ],
+      [
+        "walk me through",
+        "按时间顺序挑关键经历"
+      ],
+      [
+        "quick overview",
+        "压缩成当前方向和一项代表成果"
+      ],
+      [
+        "how did you get",
+        "交代职业转折背后的选择"
+      ]
+    ],
+    "focus": "听到 resume 就按顺序串经历，听到 quick 就先讲最相关的一件事，问成长路径时再解释转折。",
+    "intent": [
+      "你的工作重心能否用一句话说清？",
+      "哪件事能体现你本人的贡献？",
+      "下一步和这份工作有什么联系？"
+    ],
+    "avoid": "从毕业年份开始逐项念简历，最后才提到最能证明你适合岗位的经历。",
+    "formula": "现在做什么 → 一次转折 → 实际成果 → 下一步",
+    "steps": [
+      "说出目前服务的对象和主要任务。",
+      "挑一个让你发现自己擅长什么的时刻。",
+      "用一个前后变化说明效果。",
+      "点出新岗位里你最想承担的具体任务。"
+    ],
+    "sampleEn": "I'm a customer support specialist at a payroll software company. Two years ago, I started on the help desk and noticed that new customers kept getting stuck on their first payroll run. I put together a live walkthrough and tested it with ten small businesses. Eight ran payroll without another support call. That experience got me interested in customer onboarding, and I'd love to help your clients get started.",
+    "sampleZh": "我在一家薪资管理软件公司做客户支持。两年前刚接手咨询工作时，我发现很多新客户在第一次发工资时都会卡住。我设计了一场在线操作演示，请十家小企业试用，其中八家没再打电话求助就完成了工资发放。这段经历让我对新客户入门辅导产生了兴趣，我也希望能帮助贵公司的客户顺利上手。",
+    "slots": [
+      [
+        "职业身份",
+        "说清岗位和服务的行业",
+        "a customer support specialist at a payroll software company",
+        "薪资管理软件公司的客户支持专员"
+      ],
+      [
+        "个人贡献",
+        "换成你亲手做的改进",
+        "put together a live walkthrough",
+        "设计了一场在线操作演示"
+      ],
+      [
+        "岗位方向",
+        "选一个你愿意继续深耕的环节",
+        "customer onboarding",
+        "新客户入门辅导"
+      ]
+    ],
+    "follow": [
+      "What did the other two businesses need help with?",
+      "另外两家企业遇到了什么问题？",
+      "Both had employees on different pay schedules. I added a separate example for that setup and asked them to try it with me.",
+      "两家企业都有发薪周期不同的员工。我为这种情况补了一个单独的示例，邀请他们跟我一起试。"
+    ]
+  },
+  {
+    "number": "02",
+    "zh": "你目前的主要工作职责是什么？",
+    "en": "What are your current responsibilities?",
+    "point": "用日常交付、决策权限和协作对象讲清你的工作范围，给面试官一个能想象出来的工作场景。",
+    "variants": [
+      [
+        "What does a typical day look like for you?",
+        "你平常一天怎么安排工作？"
+      ],
+      [
+        "What are you personally accountable for in your role?",
+        "岗位上有哪些事情由你个人负责？"
+      ],
+      [
+        "Could you describe the scope of your current position?",
+        "能介绍一下你目前的职责范围吗？"
+      ]
+    ],
+    "cues": [
+      [
+        "typical day",
+        "按工作发生的先后顺序举例"
+      ],
+      [
+        "personally accountable",
+        "说明需要你对结果负责的事项"
+      ],
+      [
+        "scope",
+        "讲清业务规模以及你能决定的范围"
+      ]
+    ],
+    "focus": "问日常就讲一天，问责任就讲交付标准，问范围就补上规模和决策权限。",
+    "intent": [
+      "你固定交付什么成果？",
+      "你可以独立做哪些决定？",
+      "出现例外时你会找谁协作？"
+    ],
+    "avoid": "把整个部门的业绩算在自己头上，或者只报一串系统和会议名称。",
+    "formula": "服务范围 → 日常交付 → 例外处理 → 检查结果",
+    "steps": [
+      "用区域、客户数或班次说明规模。",
+      "按一天的顺序说出最重要的交付物。",
+      "举一个自己能处理和一个需要请示的例子。",
+      "说明你用什么记录确认工作完成。"
+    ],
+    "sampleEn": "I coordinate deliveries for twelve stores across the city. Each morning I check overnight orders, assign routes to drivers and send arrival windows to store managers. If a truck is delayed, I can move stops between routes. I check with our operations lead before booking an extra vehicle. At the end of the shift, I review missed delivery windows and flag any orders the next shift needs to pick up.",
+    "sampleZh": "我负责协调全市十二家门店的配送。每天早上我核对夜间订单，给司机分配路线，再把预计到货时段发给店长。如果车辆延误，我可以在不同路线间调整配送站点。需要加派车辆时，我会先请示运营主管。交班前我会检查哪些订单没能按时送达，并标记下一班需要接手的订单。",
+    "slots": [
+      [
+        "工作规模",
+        "填入实际负责的门店、渠道或客户数",
+        "twelve stores across the city",
+        "全市十二家门店"
+      ],
+      [
+        "关键交付",
+        "选一项有明确接收人的产出",
+        "send arrival windows to store managers",
+        "把到货时段发给店长"
+      ],
+      [
+        "权限边界",
+        "指出哪类决定需要上级批准",
+        "check with our operations lead",
+        "请示运营主管"
+      ]
+    ],
+    "follow": [
+      "How do you decide which delivery to move first?",
+      "你怎么决定先调整哪一单？",
+      "I start with the stores that have the least time left to receive goods. Then I check which driver can take the stop without missing another delivery.",
+      "我先看哪家门店剩下的收货时间最短，再确认哪位司机能接下这一站，同时不耽误其他订单。"
+    ]
+  },
+  {
+    "number": "03",
+    "zh": "你的优势是什么？",
+    "en": "What are your strengths?",
+    "point": "把优势说成别人能观察到的工作方法，用具体动作和结果证明它。",
+    "variants": [
+      [
+        "What do your teammates usually come to you for?",
+        "队友通常会找你帮什么忙？"
+      ],
+      [
+        "What would you say you do particularly well?",
+        "你认为自己哪件事做得特别好？"
+      ],
+      [
+        "Which of your skills would help you most in this job?",
+        "你的哪项技能对这份工作帮助最大？"
+      ]
+    ],
+    "cues": [
+      [
+        "come to you for",
+        "找一个同事经常向你求助的场景"
+      ],
+      [
+        "particularly well",
+        "解释你与一般做法相比多做了什么"
+      ],
+      [
+        "in this job",
+        "把优势用到目标岗位的一项任务上"
+      ]
+    ],
+    "focus": "同事视角需要旁证，擅长什么需要方法，问到新工作则要说清这项优势将用在哪里。",
+    "intent": [
+      "优势能否概括成一项可重复的能力？",
+      "能否看见你的判断过程？",
+      "团队从中得到了什么实际帮助？"
+    ],
+    "avoid": "一口气列出认真、负责、抗压三个词，却拿不出能解释其中任何一个的例子。",
+    "formula": "优势 → 一次应用 → 给团队带来的变化",
+    "steps": [
+      "选一项和岗位高频任务相关的能力。",
+      "说明同事当时卡在了哪里。",
+      "讲出你做的关键检查或判断。",
+      "说明结果如何影响了下一步决策。"
+    ],
+    "sampleEn": "I'm good at tracking down why numbers don't match. Last month our sales dashboard showed a sharp drop, but store managers said business was steady. I compared a few receipts with the underlying records and found that one region's weekend sales were missing. I helped the data team restore the records and added a daily check by region. We caught the issue before anyone changed the sales forecast.",
+    "sampleZh": "我擅长查出数字对不上的原因。上个月销售看板显示业绩大幅下滑，店长们却说生意很稳定。我抽了几张小票和底层记录核对，发现漏掉了一个地区的周末销售数据。我协助数据团队补回记录，又增加了按地区每日核查的步骤。我们在销售预测被调整之前就发现了问题。",
+    "slots": [
+      [
+        "核心能力",
+        "用一个可观察的动作替代性格标签",
+        "track down why numbers don't match",
+        "追查数字不一致的原因"
+      ],
+      [
+        "关键证据",
+        "填入当时用来核实判断的两种来源",
+        "receipts and the underlying records",
+        "小票与底层记录"
+      ],
+      [
+        "业务影响",
+        "讲清谁因此避免了一次错误决定",
+        "before anyone changed the sales forecast",
+        "在有人调整销售预测之前"
+      ]
+    ],
+    "follow": [
+      "How do you know when to investigate a discrepancy?",
+      "你怎么判断哪些差异值得追查？",
+      "I look at the decision the number will inform. If it could change a forecast or a purchase order, I check the source before sharing it.",
+      "我会看这个数字将影响什么决定。如果它可能改变预测或采购订单，我就先核实来源再分享。"
+    ]
+  },
+  {
+    "number": "04",
+    "zh": "你最大的缺点是什么？",
+    "en": "What is your biggest weakness?",
+    "point": "承认一个真实的工作习惯，讲清它给别人带来的影响，再用近期事例说明你怎样改变。",
+    "variants": [
+      [
+        "What is one area you're working on right now?",
+        "你现在正改进哪一方面？"
+      ],
+      [
+        "What constructive feedback have you received recently?",
+        "你最近收到过什么建设性反馈？"
+      ],
+      [
+        "What would your manager say you could improve?",
+        "你的主管会说你还有哪里可以提升？"
+      ]
+    ],
+    "cues": [
+      [
+        "weakness",
+        "指出具体短板及其影响"
+      ],
+      [
+        "working on",
+        "把篇幅留给正在做的改进"
+      ],
+      [
+        "constructive feedback",
+        "复述别人指出的问题及你如何回应"
+      ],
+      [
+        "your manager",
+        "用主管实际观察到的行为举例"
+      ]
+    ],
+    "focus": "问短板就直接承认，问反馈就交代谁发现了什么，问近期改进就从新习惯讲起。",
+    "intent": [
+      "你是否意识到这个习惯影响了谁？",
+      "你采取的措施能否持续执行？",
+      "有什么迹象说明你已经在改变？"
+    ],
+    "avoid": "把“对自己要求太高”当成完整答案，或者为了显得完美就说问题已经彻底消失。",
+    "formula": "具体习惯 → 实际代价 → 新做法 → 近期验证",
+    "steps": [
+      "说一个你确实需要调整的具体行为。",
+      "回忆一次它让团队多花时间的经历。",
+      "说明你给自己设了什么触发条件。",
+      "用最近一次同类任务检验变化。"
+    ],
+    "sampleEn": "I tend to spend too long polishing a first draft before asking for feedback. On one campaign, I spent a day writing copy before learning that our audience had changed. Now I share a rough outline as soon as I have the main idea. Last week my editor spotted a gap in the outline in ten minutes. I still have to remind myself to share early, especially on unfamiliar projects.",
+    "sampleZh": "我常常在征求反馈前花太多时间打磨初稿。有一次做营销活动，我写了一整天文案才知道目标受众变了。现在我一有主要思路就先发一份粗略提纲。上周编辑看了十分钟就发现提纲里有个遗漏。尤其接手陌生项目时，我还是得提醒自己早点把思路发出去。",
+    "slots": [
+      [
+        "待改习惯",
+        "描述你在什么阶段容易做过头",
+        "spend too long polishing a first draft",
+        "花太多时间打磨初稿"
+      ],
+      [
+        "改进动作",
+        "换成一个有明确时机的新习惯",
+        "share a rough outline",
+        "先分享粗略提纲"
+      ],
+      [
+        "变化证据",
+        "讲一次最近能观察到的变化",
+        "spotted a gap in ten minutes",
+        "十分钟内发现了遗漏"
+      ]
+    ],
+    "follow": [
+      "What if your editor is too busy to review an outline?",
+      "如果编辑太忙，没时间看提纲呢？",
+      "I send one specific question about the audience or the main claim. While I wait, I work on the parts that won't depend on that answer.",
+      "我会就受众或核心观点提一个具体问题。等待回复时，我先做那些不受答案影响的部分。"
+    ]
+  },
+  {
+    "number": "05",
+    "zh": "你为什么想来我们公司工作？",
+    "en": "Why do you want to work here?",
+    "point": "从你核实过的一项产品细节或业务选择出发，解释它为什么吸引你，以及你能带来什么。",
+    "variants": [
+      [
+        "What attracted you to our company?",
+        "我们公司什么地方吸引了你？"
+      ],
+      [
+        "What stood out to you about our product?",
+        "我们的产品有什么让你印象深刻的地方？"
+      ],
+      [
+        "Why would you choose us over another employer?",
+        "和其他雇主相比，你为什么会选择我们？"
+      ]
+    ],
+    "cues": [
+      [
+        "our company",
+        "指出一家具体公司的做法"
+      ],
+      [
+        "our product",
+        "提一个你真正体验过的功能"
+      ],
+      [
+        "choose us",
+        "说明你选择雇主时看重的标准"
+      ]
+    ],
+    "focus": "问公司就讲业务选择，问产品就讲使用细节，问为什么选这里就把自己的择业标准说出来。",
+    "intent": [
+      "你是否认真了解过公司？",
+      "你看重的特点与过往经历有什么联系？",
+      "你能为这家公司的客户解决什么问题？"
+    ],
+    "avoid": "把官网口号原样复述一遍，或者声称使用过自己没有实际体验过的功能。",
+    "formula": "公司细节 → 个人共鸣 → 可贡献的经验",
+    "steps": [
+      "挑一个来自产品试用、公开案例或面谈的事实。",
+      "说出这个细节解决了谁的什么麻烦。",
+      "用自己的同类经历说明为什么在意它。",
+      "指出你入职后有能力参与的一件事。"
+    ],
+    "sampleEn": "I tried your lesson planner and noticed that teachers can reuse an entire week's materials with one click. When I worked at a tutoring center, our teachers spent every Friday rebuilding schedules by hand. I saw how much preparation time that took away from students. I want to work here because you're tackling that everyday problem, and I could bring teachers' experiences into your product research.",
+    "sampleZh": "我试用了贵公司的备课工具，发现老师只要点一下就能复用整周的教学材料。我在辅导中心工作时，老师们每周五都要手动重排课表。我亲眼看到，排课占用了老师们大量的备课时间。贵公司正在解决这个日常难题，这很吸引我。我也能把教师的一线经验带进产品调研。",
+    "slots": [
+      [
+        "公司细节",
+        "写下自己核实过的产品功能",
+        "reuse an entire week's materials",
+        "复用整周的教学材料"
+      ],
+      [
+        "用户痛点",
+        "说一件你亲眼见过的麻烦事",
+        "rebuild schedules by hand",
+        "手动重排课表"
+      ],
+      [
+        "贡献方向",
+        "对照岗位挑选能参与的工作",
+        "bring teachers' experiences into product research",
+        "把教师的一线经验带进产品调研"
+      ]
+    ],
+    "follow": [
+      "What would you want to learn from our users first?",
+      "你最想先从我们的用户那里了解什么？",
+      "I'd ask teachers to show me the last lesson plan they reused and point out what they still had to change by hand.",
+      "我会请老师们展示最近一次复用的教案，指出哪些部分还得手动修改。"
+    ]
+  },
+  {
+    "number": "06",
+    "zh": "你为什么选择这个岗位？",
+    "en": "Why are you interested in this role?",
+    "point": "选岗位描述里你最想长期做的一件事，讲一次相近的经历，再说明你准备接手的新责任。",
+    "variants": [
+      [
+        "What appeals to you about the day-to-day work?",
+        "日常工作中哪一部分吸引你？"
+      ],
+      [
+        "How does this position fit your experience?",
+        "这个职位和你过去的经验有什么契合之处？"
+      ],
+      [
+        "Why is this the right next step for you?",
+        "对你来说，为什么现在适合走这一步？"
+      ]
+    ],
+    "cues": [
+      [
+        "day-to-day work",
+        "讲你愿意反复投入的日常任务"
+      ],
+      [
+        "fit your experience",
+        "用过往成果对应具体要求"
+      ],
+      [
+        "right next step",
+        "说明已经准备好承担什么新责任"
+      ]
+    ],
+    "focus": "问日常就说喜欢哪类任务，问匹配度就给证据，问下一步就解释从哪项责任走向哪项责任。",
+    "intent": [
+      "你是否了解岗位实际要做的事？",
+      "已有经验能否支持你上手？",
+      "你希望增加的职责在这个岗位上能否实现？"
+    ],
+    "avoid": "只说喜欢品牌、通勤方便，却没提到招聘说明中的工作内容。",
+    "formula": "日常任务 → 经历证明 → 下一步责任",
+    "steps": [
+      "挑出岗位描述中的一个具体动作。",
+      "讲一次自己做过相近工作的经历。",
+      "解释哪一部分让你愿意继续做下去。",
+      "指出准备从协助转向独立负责的事项。"
+    ],
+    "sampleEn": "What appeals to me about this buyer role is the chance to make purchasing decisions using both sales data and supplier feedback. As a stock coordinator, I spotted a pattern of Friday shortages and worked with a supplier to move deliveries forward a day. We kept our best seller in stock for the next six weekends. I'd like to take the next step and manage orders for a whole product line.",
+    "sampleZh": "这个采购岗位吸引我的地方在于，可以结合销售数据和供应商反馈来做采购决策。我做库存协调员时发现每周五都容易缺货，于是和供应商商量，把配送提前了一天。接下来连续六个周末，我们最畅销的商品都没断货。下一步，我想负责一整条产品线的订货工作。",
+    "slots": [
+      [
+        "岗位职责",
+        "从招聘要求中选一个常见任务",
+        "make purchasing decisions",
+        "做采购决定"
+      ],
+      [
+        "相关成绩",
+        "换成自己曾协助解决的实际问题",
+        "kept our best seller in stock",
+        "让最畅销的商品保持有货"
+      ],
+      [
+        "新增责任",
+        "说清准备独立负责的范围",
+        "manage orders for a whole product line",
+        "负责一整条产品线的订货"
+      ]
+    ],
+    "follow": [
+      "Which part of buying would be new to you?",
+      "采购工作中，哪部分对你来说是新的？",
+      "I've coordinated deliveries, but I haven't negotiated annual terms myself. I'd like to shadow an experienced buyer through the next renewal and prepare the sales analysis for it.",
+      "我协调过配送，但还没有独立谈过年度合作条款。我想在下次续约时跟着资深采购员学习，并负责准备销售分析。"
+    ]
+  },
+  {
+    "number": "07",
+    "zh": "你的职业目标是什么？",
+    "en": "What are your career goals?",
+    "point": "说明未来一年想独立完成什么、再往后想负责什么，以及这份工作如何让你积累关键经验。",
+    "variants": [
+      [
+        "Where do you see yourself in five years?",
+        "你希望五年后自己处在什么阶段？"
+      ],
+      [
+        "What skills would you like to develop next?",
+        "接下来你想培养哪些技能？"
+      ],
+      [
+        "What are your longer-term career plans?",
+        "你更长远的职业规划是什么？"
+      ]
+    ],
+    "cues": [
+      [
+        "career goals",
+        "说清持续投入的工作方向"
+      ],
+      [
+        "in five years",
+        "描述希望能够独立承担的责任"
+      ],
+      [
+        "develop next",
+        "给出眼下能落实的学习计划"
+      ],
+      [
+        "longer-term",
+        "解释希望长期解决哪类问题"
+      ]
+    ],
+    "focus": "问五年后就描述届时能做什么，问技能就说最近准备怎么练，问长远规划就交代方向。",
+    "intent": [
+      "目标是否建立在你已有的基础上？",
+      "你能否说清下一步怎样积累经验？",
+      "岗位的日常任务和你的计划能否相互支持？"
+    ],
+    "avoid": "只承诺几年后拿到某个头衔，却讲不清任职之前需要学会哪些工作。",
+    "formula": "已有基础 → 近期目标 → 长期责任 → 岗位机会",
+    "steps": [
+      "从已经能独立完成的一项任务说起。",
+      "列出一年内想补上的具体能力。",
+      "描述几年后希望独立承担的业务决定。",
+      "指出这个岗位能提供的练习机会。"
+    ],
+    "sampleEn": "I can already build reports that show where customers drop out of a purchase. Over the next year, I want to learn how to design experiments to find out why. In a few years, I'd like to own the analysis for a product area and help the team decide what to build next. This role appeals to me because analysts work directly with designers on checkout experiments.",
+    "sampleZh": "现在我已经能独立做报表，找出顾客在哪一步放弃购买。未来一年，我想学习如何设计实验来查明原因。再过几年，我希望能独立负责一个产品模块的分析工作，帮助团队决定下一步开发什么。这个岗位很吸引我，因为分析师可以直接和设计师合作，针对结账流程开展实验。",
+    "slots": [
+      [
+        "现有基础",
+        "填入已能独立完成的工作",
+        "build reports",
+        "制作报表"
+      ],
+      [
+        "近期目标",
+        "选一项能通过项目练习的技能",
+        "design experiments",
+        "设计实验"
+      ],
+      [
+        "长期责任",
+        "描述想负责的业务范围",
+        "own the analysis for a product area",
+        "独立负责一个产品模块的分析"
+      ]
+    ],
+    "follow": [
+      "How would you measure your progress in the first year?",
+      "第一年你会怎么衡量自己的进步？",
+      "I'd aim to run one experiment from the initial question to a recommendation, then have a senior analyst review my approach and challenge my conclusions.",
+      "我的目标是完整做一次实验，从提出问题一直到给出建议，再请资深分析师评估我的方法，检验结论是否站得住脚。"
+    ]
+  },
+  {
+    "number": "08",
+    "zh": "请讲一次你在信息不完整时推进工作的经历。",
+    "en": "Tell me about a time you had to work with incomplete information.",
+    "point": "说明你缺了什么信息、哪些决定能撤回，以及你在什么条件下才做最终承诺。",
+    "variants": [
+      [
+        "When have you had to act before you had all the facts?",
+        "你什么时候曾在事实还没摸清时就采取行动？"
+      ],
+      [
+        "How did you handle a project with a lot of uncertainty?",
+        "你是怎么处理一个有很多不确定因素的项目的？"
+      ],
+      [
+        "Tell me about a decision you made with limited data.",
+        "讲讲你在数据有限时做的一次决定。"
+      ]
+    ],
+    "cues": [
+      [
+        "before you had all the facts",
+        "解释为什么等不到信息齐全"
+      ],
+      [
+        "uncertainty",
+        "指出什么变化可能让计划失效"
+      ],
+      [
+        "limited data",
+        "交代你借用了什么依据，又怎样验证"
+      ]
+    ],
+    "focus": "听到 act 要讲行动时机，听到 uncertainty 要讲备选方案，听到 limited data 要交代估计依据。",
+    "intent": [
+      "你能否识别真正影响决定的信息缺口？",
+      "你采取了什么措施控制判断失误的代价？",
+      "拿到新信息后你是否及时调整？"
+    ],
+    "avoid": "直接说凭经验拍板，省略了为什么可以先做、什么时候必须停下来确认。",
+    "formula": "缺失信息 → 暂定依据 → 可调整的行动 → 验证结果",
+    "steps": [
+      "指出截止时间与信息到达时间之间的冲突。",
+      "用可比较的旧数据给出合理范围。",
+      "说清哪些资源先预留，哪些支出暂缓。",
+      "补上核实时间和最后如何调整。"
+    ],
+    "sampleEn": "I had to book a room for a training session before registration closed. Based on the previous two sessions, I expected between forty and sixty people. I reserved a room for forty and asked the venue to hold the adjoining room until Thursday at no extra cost. On Wednesday we had fifty-three sign-ups, so I confirmed both rooms. We had space for everyone and stayed within budget.",
+    "sampleZh": "我需要在培训报名截止前订好场地。参考前两次培训的人数，我预计会有四十到六十人参加。我先订了一间四十人的教室，又请场地方免费把隔壁教室预留到周四。到周三已经有五十三人报名，我就确认两间都要。最后每个人都有座位，费用也在预算内。",
+    "slots": [
+      [
+        "信息缺口",
+        "说清下决定时还不知道什么",
+        "before registration closed",
+        "在报名截止前"
+      ],
+      [
+        "估算依据",
+        "替换为真正可比的记录",
+        "the previous two sessions",
+        "前两次培训"
+      ],
+      [
+        "调整余地",
+        "说明能保留选择权的具体约定",
+        "hold the adjoining room until Thursday",
+        "把隔壁教室预留到周四"
+      ]
+    ],
+    "follow": [
+      "What would you have done if the venue couldn't hold the second room?",
+      "如果场地方没法预留第二间教室，你会怎么办？",
+      "I'd have checked the cost of a larger room against our budget. If it was too expensive, I'd have capped in-person sign-ups and offered a video link.",
+      "我会先看一间更大的教室是否在预算内。要是太贵，我会限制线下报名人数，并提供线上参会链接。"
+    ]
+  },
+  {
+    "number": "09",
+    "zh": "请介绍一个你特别自豪的项目。",
+    "en": "Tell me about a project you're particularly proud of.",
+    "point": "讲清项目为什么对你有意义，抓住一个由你推动的关键改动，让听者看见谁因此受益。",
+    "variants": [
+      [
+        "Which project means the most to you, and why?",
+        "哪个项目对你意义最大？为什么？"
+      ],
+      [
+        "What piece of work would you most like to show us?",
+        "你最想向我们展示哪一项作品？"
+      ],
+      [
+        "Can you share a project where you made a real difference?",
+        "能分享一个因为你的参与而有明显改变的项目吗？"
+      ]
+    ],
+    "cues": [
+      [
+        "means the most",
+        "说明这个项目触动你的原因"
+      ],
+      [
+        "show us",
+        "挑一项能展示改动前后的作品"
+      ],
+      [
+        "made a real difference",
+        "解释你亲手促成了什么改变"
+      ]
+    ],
+    "focus": "问意义就交代个人感受，问作品就展示前后差异，问影响就把受益人的变化讲具体。",
+    "intent": [
+      "你理解最终使用者的难处吗？",
+      "项目里哪一项改动来自你？",
+      "你为什么把这件事看得比其他项目更重？"
+    ],
+    "avoid": "用很长时间介绍项目规模，最后只用一句“大家都很满意”带过自己的贡献和项目价值。",
+    "formula": "项目缘起 → 个人改动 → 用户变化 → 自豪的原因",
+    "steps": [
+      "从一个具体用户遇到的难题开场。",
+      "点明自己负责项目的哪一部分。",
+      "对比改动前后用户完成任务的方式。",
+      "说出这次经历让你重新重视什么。"
+    ],
+    "sampleEn": "I'm proud of a redesign I worked on for our library's booking system. During testing, a student who used a screen reader couldn't tell which study rooms were available. I rewrote the labels and worked with a developer to make the calendar usable with a keyboard. When the student came back, she booked a room on her own. Seeing that change mattered more to me than the launch itself.",
+    "sampleZh": "我特别自豪的是参与了图书馆预约系统的改版。测试时，一位使用读屏软件的学生分不清哪些自习室可以预约。我重新编写了标签，并和开发同事一起让日历可以用键盘操作。那位学生再来时，自己就订好了房间。亲眼看见这个变化，对我而言比系统上线本身更有意义。",
+    "slots": [
+      [
+        "用户困境",
+        "描述用户在哪一步遇到障碍",
+        "couldn't tell which study rooms were available",
+        "分不清哪些自习室可以预约"
+      ],
+      [
+        "个人行动",
+        "明确自己交付了什么",
+        "rewrote the labels",
+        "重新编写标签"
+      ],
+      [
+        "成果证据",
+        "用真实观察到的行为说明变化",
+        "booked a room on her own",
+        "独立完成房间预约"
+      ]
+    ],
+    "follow": [
+      "What changed in the way you work after that project?",
+      "这个项目后来怎样改变了你的工作方式？",
+      "I started inviting people who use assistive technology to try early prototypes. That gives us time to change the design before we've built the whole feature.",
+      "我开始邀请使用辅助技术的人试用早期原型。这样我们能在整个功能开发完成之前留出时间调整设计。"
+    ]
+  },
+  {
+    "number": "10",
+    "zh": "你至今最大的职业成就是什么？",
+    "en": "What is your greatest professional achievement?",
+    "point": "用可核实的前后对比呈现成果，把个人贡献与团队共同完成的部分讲清楚。",
+    "variants": [
+      [
+        "What accomplishment stands out in your career so far?",
+        "你职业生涯中最突出的成就是什么？"
+      ],
+      [
+        "What's the most significant result you've delivered?",
+        "你取得过的最重要的成果是什么？"
+      ],
+      [
+        "When did you exceed a target that mattered to your team?",
+        "你什么时候超额完成过对团队很重要的目标？"
+      ]
+    ],
+    "cues": [
+      [
+        "accomplishment",
+        "解释为什么从所有成果中选这一件"
+      ],
+      [
+        "significant result",
+        "先说变化的规模及业务意义"
+      ],
+      [
+        "exceed a target",
+        "给出原定目标和实际结果"
+      ]
+    ],
+    "focus": "问成就要说明分量，问成果要给出比较依据，问超额完成就要同时讲目标值和实际值。",
+    "intent": [
+      "你能否说清成果的衡量口径？",
+      "哪些关键动作由你完成？",
+      "这个成果对后续业务有什么价值？"
+    ],
+    "avoid": "只报一个惊人的百分比，却没有起点、周期或数据来源，也没说团队其他人的贡献。",
+    "formula": "成果对比 → 找到原因 → 个人行动 → 持续影响",
+    "steps": [
+      "先说同一口径下的起点和结果。",
+      "点出一个你查到的主要原因。",
+      "区分你做的改进和同事负责的部分。",
+      "交代团队后来如何继续利用这项成果。"
+    ],
+    "sampleEn": "My biggest achievement was helping our service team cut the average wait for a repair appointment from nine days to five in one quarter. I reviewed canceled bookings and saw that many slots went unused. I built a waiting list by neighborhood, and our dispatchers started offering openings to nearby customers. We beat our six-day target, and two other branches adopted the same system.",
+    "sampleZh": "我最大的成就是帮助服务团队在一个季度内把预约维修的平均等待时间从九天缩短到五天。我查看了取消预约的记录，发现空出来的时段经常被浪费。于是我按社区建立了候补名单，调度同事开始把空出的时段提供给附近的客户。我们原定的目标是六天，实际还少了一天，另外两家分店也采用了这套做法。",
+    "slots": [
+      [
+        "前后对比",
+        "用同一单位说明起点、终点和周期",
+        "from nine days to five in one quarter",
+        "一个季度内从九天缩短到五天"
+      ],
+      [
+        "个人贡献",
+        "指出由你动手建立或改变的部分",
+        "built a waiting list by neighborhood",
+        "按社区建立候补名单"
+      ],
+      [
+        "后续影响",
+        "补充一次被采用或延续的证据",
+        "two other branches adopted the same system",
+        "另外两家分店也采用了这套做法"
+      ]
+    ],
+    "follow": [
+      "How did you check that the new system was helping?",
+      "你怎么核实新办法确实起了作用？",
+      "I tracked how many canceled slots we filled each week alongside the average wait. That showed us whether we were making better use of the time we already had.",
+      "我每周同时记录取消后被重新预约的时段数和平均等待时间，借此判断我们是否更充分地利用了现有工时。"
+    ]
+  },
+  {
+    "number": "L01",
+    "zh": "用三个词描述你自己。",
+    "en": "How would you describe yourself in three words?",
+    "point": "选三个能在同一个场景中体现的特点，先报出三个词，再用两句话举例。",
+    "variants": [
+      [
+        "What three words best describe you?",
+        "哪三个词最能概括你？"
+      ],
+      [
+        "Which three traits define you at work?",
+        "工作中你最鲜明的三个特点是什么？"
+      ],
+      [
+        "Give me three adjectives that sum you up.",
+        "请用三个形容词概括你自己。"
+      ]
+    ],
+    "cues": [
+      [
+        "three words",
+        "遵守数量限制，开头就给出三个词"
+      ],
+      [
+        "at work",
+        "挑工作中能看见的行为"
+      ],
+      [
+        "adjectives",
+        "用三个并列的形容词"
+      ]
+    ],
+    "focus": "听到 three 就先给足三个词，强调 at work 时用岗位场景补一句证据。",
+    "intent": [
+      "能否按要求简短作答？",
+      "三个特点是否有区别？",
+      "例子能否支撑这些词？"
+    ],
+    "avoid": "用三个近义词凑数，或为每个词单讲一段长故事。",
+    "formula": "三个词 → 一个场景 → 一个结果",
+    "steps": [
+      "选三个互补的形容词。",
+      "讲一次能体现这些特点的行动。",
+      "用一句话交代结果。"
+    ],
+    "sampleEn": "Calm, resourceful and practical. At a conference, our projector failed just before a talk. I gave the speaker a printed copy and shared the slides with the audience by email. We started on time.",
+    "sampleZh": "沉着、善于应变、务实。有一次开会，演讲开始前投影仪突然坏了。我把纸质稿交给讲者，再把幻灯片通过邮件发给听众。我们准时开场了。",
+    "slots": [
+      [
+        "三个词",
+        "换成能举证的三个特质",
+        "calm, resourceful and practical",
+        "沉着、善于应变、务实"
+      ],
+      [
+        "现场难题",
+        "选一件突发小事",
+        "our projector failed",
+        "投影仪坏了"
+      ],
+      [
+        "处理结果",
+        "说清保住了哪项安排",
+        "started on time",
+        "准时开场"
+      ]
+    ],
+    "follow": [
+      "Which of those traits do you rely on most?",
+      "这三个特点里，你最依赖哪一个？",
+      "Staying calm. It helps me listen and choose a workable fix when time is short.",
+      "沉着。时间紧张时，它让我能听进去别人的话，选出可行的解决办法。"
+    ]
+  },
+  {
+    "number": "L02",
+    "zh": "同事会怎样评价你？",
+    "en": "How would your colleagues describe you?",
+    "point": "从同事给过的反馈里选一个特点，补上他们这样评价你的原因。",
+    "variants": [
+      [
+        "What would your teammates say about you?",
+        "队友会怎么评价你？"
+      ],
+      [
+        "What are you known for on your team?",
+        "你在团队里以什么特点出名？"
+      ],
+      [
+        "What do people enjoy about working with you?",
+        "大家喜欢和你一起工作的哪一点？"
+      ]
+    ],
+    "cues": [
+      [
+        "teammates",
+        "转述真实的同伴反馈"
+      ],
+      [
+        "known for",
+        "举出反复出现的行为"
+      ],
+      [
+        "enjoy",
+        "说明合作伙伴得到的好处"
+      ]
+    ],
+    "focus": "听到 known for 就讲稳定习惯，听到 enjoy 就讲这件事给同事带来的方便。",
+    "intent": [
+      "评价有真实出处吗？",
+      "日常行为是否稳定？",
+      "同伴能否从中受益？"
+    ],
+    "avoid": "替所有人下结论，说大家都喜欢你，却没有一条具体反馈。",
+    "formula": "同事反馈 → 工作习惯 → 对同事的帮助",
+    "steps": [
+      "转述一句真实反馈。",
+      "说明你经常怎样做。",
+      "补上同事因此省下的麻烦。"
+    ],
+    "sampleEn": "My teammates say I make handovers easy. Before I finish a shift, I leave a short note listing open requests, who owns each one and when the customer expects a reply. The next shift can pick up right away.",
+    "sampleZh": "同事们说，跟我交接很轻松。每次下班前，我都会留一份简短记录，列出待处理的请求、各自的负责人和客户期望的回复时间。下一班可以马上接手。",
+    "slots": [
+      [
+        "反馈",
+        "转述同事认可的一点",
+        "make handovers easy",
+        "让交接变轻松"
+      ],
+      [
+        "固定动作",
+        "说明你每次做什么",
+        "leave a short note",
+        "留一份简短记录"
+      ],
+      [
+        "同事收益",
+        "说清减少了什么麻烦",
+        "pick up right away",
+        "马上接手"
+      ]
+    ],
+    "follow": [
+      "Who gave you that feedback?",
+      "谁给了你这条反馈？",
+      "A colleague on the evening shift. She asked if we could use my notes as a template for the whole team.",
+      "一位上晚班的同事。她问能不能把我的记录用作全组的模板。"
+    ]
+  },
+  {
+    "number": "L03",
+    "zh": "你的工作风格是什么样的？",
+    "en": "How would you describe your work style?",
+    "point": "用开工、执行和沟通三个节点，让别人知道和你一起工作时可以期待什么。",
+    "variants": [
+      [
+        "How do you usually approach a new task?",
+        "你一般怎样着手一项新任务？"
+      ],
+      [
+        "What can I expect when I work with you?",
+        "跟你共事时，我可以期待你怎样配合？"
+      ],
+      [
+        "How do you like to get things done?",
+        "你喜欢用什么方式完成工作？"
+      ]
+    ],
+    "cues": [
+      [
+        "approach",
+        "交代拿到任务后的第一步"
+      ],
+      [
+        "expect",
+        "讲清合作时会主动同步什么"
+      ],
+      [
+        "get things done",
+        "展示从开始到交付的习惯"
+      ]
+    ],
+    "focus": "问 approach 从起手动作讲起，问 expect 多讲一次具体的沟通约定。",
+    "intent": [
+      "你怎样确认目标？",
+      "你何时让别人参与？",
+      "你是否给调整留出时间？"
+    ],
+    "avoid": "只报一个性格类型，让对方自己猜测你的协作习惯。",
+    "formula": "风格 → 具体顺序 → 协作节点",
+    "steps": [
+      "先用一句话概括风格。",
+      "举一项常见任务。",
+      "说出你何时请别人参与。"
+    ],
+    "sampleEn": "I like to plan the first step and get feedback early. For a design brief, I agree on the audience with the client, sketch two options and share them before spending time on the finer details.",
+    "sampleZh": "我喜欢先想好第一步，尽早获取反馈。接到设计需求时，我会和客户确认目标受众，画出两个草案发给对方，再花时间打磨细节。",
+    "slots": [
+      [
+        "风格特征",
+        "说一种可观察的习惯",
+        "get feedback early",
+        "尽早获取反馈"
+      ],
+      [
+        "开始动作",
+        "说明先和谁确认什么",
+        "agree on the audience",
+        "就目标受众达成一致"
+      ],
+      [
+        "中间产物",
+        "选一个可以提前展示的成果",
+        "sketch two options",
+        "画出两个草案"
+      ]
+    ],
+    "follow": [
+      "What if the client wants a single recommendation?",
+      "如果客户只想要一个推荐方案呢？",
+      "I'd share my preferred sketch and explain how it meets the brief. I'd keep the other one in reserve.",
+      "我会发出首选草案，说明它如何满足需求，把另一份留作备选。"
+    ]
+  },
+  {
+    "number": "L04",
+    "zh": "你在什么样的工作环境里表现最好？",
+    "en": "What kind of work environment brings out your best?",
+    "point": "把环境偏好和具体产出联系起来，同时说明你怎样配合不同的团队安排。",
+    "variants": [
+      [
+        "Where do you do your best work?",
+        "在什么环境下你工作表现最好？"
+      ],
+      [
+        "What kind of team culture suits you?",
+        "什么样的团队文化适合你？"
+      ],
+      [
+        "What helps you stay productive at work?",
+        "工作时什么能让你保持效率？"
+      ]
+    ],
+    "cues": [
+      [
+        "best work",
+        "说明有利于产出好成果的条件"
+      ],
+      [
+        "team culture",
+        "聚焦团队的沟通和合作习惯"
+      ],
+      [
+        "stay productive",
+        "讲你保持效率的具体安排"
+      ]
+    ],
+    "focus": "问 culture 时讲同事怎样配合，问 productive 时讲你怎样安排自己的时间。",
+    "intent": [
+      "你了解自己的高效条件吗？",
+      "偏好与岗位节奏匹配吗？",
+      "你会主动创造这些条件吗？"
+    ],
+    "avoid": "照着想象中的企业文化表态，忽略会长期影响你工作的真实需求。",
+    "formula": "环境偏好 → 对工作的帮助 → 自己的做法",
+    "steps": [
+      "选一个重要的工作条件。",
+      "说明它如何影响任务质量。",
+      "讲自己为此做的安排。"
+    ],
+    "sampleEn": "I do my best work when I have quiet time to concentrate and a regular chance to compare notes. On my last team, I reserved mornings for financial models and met colleagues after lunch to check our assumptions.",
+    "sampleZh": "我在有安静时间专注工作、又能定期交流的环境中表现最好。在上个团队，我把上午留给财务建模，午饭后和同事一起核对假设。",
+    "slots": [
+      [
+        "环境条件",
+        "选择对产出影响最大的条件",
+        "quiet time to concentrate",
+        "安静专注的时间"
+      ],
+      [
+        "工作任务",
+        "换成需要该条件的任务",
+        "financial models",
+        "财务建模"
+      ],
+      [
+        "协作习惯",
+        "说出你主动安排的沟通",
+        "check our assumptions",
+        "核对我们的假设"
+      ]
+    ],
+    "follow": [
+      "How do you handle interruptions during that time?",
+      "专注工作时有人打断你，你怎么处理？",
+      "I check whether the request is urgent. If it can wait, I agree on a time to get back to them that day.",
+      "我会先确认事情是否紧急。如果可以稍等，我会和对方约好当天回复的时间。"
+    ]
+  },
+  {
+    "number": "L05",
+    "zh": "工作中什么最能激励你？",
+    "en": "What motivates you at work?",
+    "point": "选一个让你愿意持续投入的具体时刻，讲它怎样改变了你之后的做法。",
+    "variants": [
+      [
+        "What gives you energy during the workday?",
+        "工作中什么让你充满干劲？"
+      ],
+      [
+        "What do you find most rewarding about your job?",
+        "工作中最让你有成就感的是什么？"
+      ],
+      [
+        "What keeps you going when work gets difficult?",
+        "工作遇到困难时，是什么让你坚持下去？"
+      ]
+    ],
+    "cues": [
+      [
+        "energy",
+        "点出你喜欢投入的过程"
+      ],
+      [
+        "rewarding",
+        "讲一个让你感到值得的结果"
+      ],
+      [
+        "keeps you going",
+        "解释遇到阻力时如何保持动力"
+      ]
+    ],
+    "focus": "听到 rewarding 就说成果，听到 keeps you going 就补充在困难阶段能坚持的原因。",
+    "intent": [
+      "动力是否来自真实体验？",
+      "它能否推动你的下一次行动？",
+      "这个岗位常有这样的机会吗？"
+    ],
+    "avoid": "只说喜欢挑战，却说不出最近一次愿意多花时间解决的难题。",
+    "formula": "动力来源 → 一次反馈 → 下一步行动",
+    "steps": [
+      "点明你希望看到的改变。",
+      "讲一次让你有成就感的反馈。",
+      "补上一项之后主动做的事。"
+    ],
+    "sampleEn": "I love seeing someone use a skill I helped them learn. A new barista recently ran the morning rush on her own after we practiced together. That made me want to build a short training routine for every new hire.",
+    "sampleZh": "看到别人用上我帮他们学会的技能，我特别有动力。最近一位新咖啡师和我一起练习后，独自应付了早高峰。这让我想为每位新人设计一套简短的训练流程。",
+    "slots": [
+      [
+        "动力来源",
+        "描述让你满足的具体变化",
+        "seeing someone use a skill",
+        "看见别人用上学到的技能"
+      ],
+      [
+        "反馈证据",
+        "说一件对方独立完成的事",
+        "ran the morning rush on her own",
+        "独自应付早高峰"
+      ],
+      [
+        "行动意愿",
+        "说明你接下来想做什么",
+        "build a short training routine",
+        "设计简短的训练流程"
+      ]
+    ],
+    "follow": [
+      "What would you include in that routine?",
+      "你会在这套训练流程里安排什么？",
+      "I'd start with a practice order, then have the new hire handle a short queue with me nearby to help.",
+      "我会先用一张模拟订单练习，再让新人接待几位排队的顾客，我在旁边随时帮忙。"
+    ]
+  }
+]

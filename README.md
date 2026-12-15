@@ -41,6 +41,10 @@
 
 ## 面试题库
 
+[双语面试精练](https://www.jobwinglobal.com/#workbook)收录 30 道核心题、15 道快答题和 45 道配套追问。目录可搜索中英文题干、变体和听题关键词。每道主问题的 4 种问法共用一份进度。听题训练随机抽取核心题的英文问法，依赖设备或浏览器提供的英语语音，也可手动显示原文。模拟面试和快答均采用口头自评，不录音。访客的练习记录只在本页有效。
+
+精练内容位于 `data/workbook/`，使用 `number` 生成稳定的 `foreign-wb-` 题号，并在外企总题库中计数。追问独立编号。收藏和草稿沿用原记录，已掌握题的题号存入 `learned`，待复习题用 `review:` 前缀区分。两种标记互斥。构建后运行 `node tests/workbook.cjs` 验证模拟面试、换问法、复盘和账号记录。
+
 [外企双语题库](https://www.jobwinglobal.com/#foreign)和[中文题库](https://www.jobwinglobal.com/#chinese)分别统计独立主问题和延伸追问。独立题分为带完整示范和背景资料的精讲题，以及带参考短答的岗位快练。追问可单独打开，练习时可查看原题背景和思路。两种语言的同一题只计一次。内容为模拟练习，不能视为某家单位的真实考题。
 
 数据位于 `data/foreign.json` 与 `data/chinese.json`。旧题号关联历史收藏、笔记和学习记录。增加精讲题时请将追问追加到末尾，保留已有顺序。快练题使用 `kind: quick`。同一天发布多批时，为最新一组主问题填写相同的 `batch`，并将题库的 `latestSet` 更新为对应值。设置新增日期和最新批次后执行 `python3 netlify_build.py`，再运行 `node tests/integration.cjs` 检查题目和答题页。

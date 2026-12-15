@@ -2,6 +2,12 @@ process.chdir(require('node:path').join(__dirname, '..'));
 const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('assert').strict
 const html=fs.readFileSync('preview.html','utf8'),errors=[];
 const banks={chinese:require('../data/chinese.json'),foreign:require('../data/foreign.json')};
+const workbook=['01','11','21'].flatMap(n=>require('../data/workbook/'+n+'.json'));
+assert.equal(workbook.length,45);
+banks.foreign.questions.push(...workbook.map(w=>({
+  id:'foreign-wb-'+w.number.toLowerCase(), kind:w.number.startsWith('L')?'quick':'full',
+  roleFamily:'通用',batch:'positions-20261215',followUpsZh:[w.follow[1]]
+})));
 const size=items=>items.reduce((n,q)=>n+1+(q.followUpsZh?.length||0),0);
 const delay=(n=35)=>new Promise(r=>setTimeout(r,n));
 function page(hash,storage={},local=false,voice=false) {
@@ -73,7 +79,7 @@ for(const market of ['foreign','chinese']){
  for(const group of ['full','quick','follow']){
    click('[data-kind='+group+']');
    const expected=questions.filter(q=>group==='quick'?q.kind==='quick':q.kind!=='quick');
-   countMatches(questions,group==='follow'?size(expected)-expected.length:expected.length);
+   countMatches(questions,group==='follow'?size(questions)-questions.length:expected.length);
    do{
      for(const card of all('.question')){
        const id=card.dataset.id;
@@ -90,7 +96,11 @@ for(const market of ['foreign','chinese']){
          assert(detail.querySelector('.answer-block p'));
          if(market==='foreign')assert(detail.querySelector('.answer-block p[lang=en]'));
          if(group==='full'){
-           assert(detail.querySelector('.answer-extra a')&&detail.querySelector('.answer-extra li'));
+           assert(detail.querySelector('.answer-extra a'));
+           if(q.dataset.id.startsWith('foreign-wb-')){
+             assert(detail.querySelectorAll('.wb-guide ol li').length>=3);
+             assert.equal(detail.querySelectorAll('.wb-table tbody tr').length,3);
+           }else assert(detail.querySelector('.answer-extra li'));
            assert(detail.textContent.includes('常见错误'));
          }
        }

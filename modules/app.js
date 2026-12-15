@@ -1,10 +1,12 @@
 import { setTitles } from "./titles.js";
 import { publicQuestions } from "./access.js";
+import { createWorkbook, workbookQuestions } from "./workbook.js";
 import { renderRecruitment, renderResume } from "./tools.js";
 
 const routes = {
   home: "首页",
   practice: "面试练习",
+  workbook: "双语面试精练",
   foreign: "外企求职中心",
   chinese: "中国企业求职中心",
   recruitment: "全球职位地图",
@@ -103,6 +105,7 @@ function storedIds(key) {
 
 function toggleId(key, id) {
   const values = storedIds(key);
+  if (key === "learned") values.delete("review:" + id);
   if (values.has(id)) values.delete(id);
   else values.add(id);
   state.set(key, [...values]);
@@ -145,16 +148,19 @@ function updateFooter() {
 async function getData(name) {
   const embedded = document.getElementById("data-" + name);
   if (embedded) return JSON.parse(embedded.textContent);
+  if (name === "workbook") return (await Promise.all(["01","11","21"].map(n=>getData("workbook/"+n)))).flat();
   const response = await fetch(new URL("data/" + name + ".json", document.baseURI));
   if (!response.ok) throw new Error("无法读取 " + name);
   return response.json();
 }
 
 const openRoute = { controller: null };
-let data, art;
+let data, art, workbook;
 
 // 矢量图标仅用于装饰，操作按钮始终保留可访问名称。
 const symbols = {
+  headphones: "M3 15v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2Zm18 0a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2Z",
+  bolt: "M14 2 4 14h7l-1 8 10-12h-7Z",
   arrow: "M4 12h16m-6-6 6 6-6 6",
   chevron: "m9 6 6 6-6 6",
   globe: "M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5 4-5 16 0 20 5-4 5-16 0-20Z",
@@ -199,7 +205,8 @@ function showHome() {
       h("h1", {}, "下一场面试，", h("span", {}, "从容开口")),
       h("p", {}, "按目标企业和岗位选题，练习回答，打磨你的面试表达。"),
       h("div", {class: "button-row"}, start,
-        recent && link("查看上次的题", recent.market + "/" + recent.id, "text-button"))));
+        link([icon("book"), "双语面试精练"], "workbook", "secondary wb-home"),
+        recent && link("查看上次的题", questionRoute(recent), "text-button"))));
   const cards = Object.entries(paths).map(([market, path]) => {
     const {questions:items,primary} = data.banks[market];
     const learned = totalLearned(items);
@@ -310,7 +317,9 @@ function showPractice(market, raw, signal) {
     current = index;
     const q=group[index];
     const finalStep=index===group.length;
-    const back=link([icon("book"), "返回"+(market==="foreign"?"外企":"中国企业")+"题库"],market,"mini-link");
+    const lesson=group.length===1&&(group[0].lesson||group[0].parent?.lesson);
+    const back=lesson?link([icon("book"),"返回本题精讲"],"workbook/"+lesson.number,"mini-link"):
+      link([icon("book"), "返回"+(market==="foreign"?"外企":"中国企业")+"题库"],market,"mini-link");
     const bar=h("div",{class:"step-head"},back,h("span",{},finalStep?"本组回顾":"第 "+(index+1)+" 题 / 共 "+group.length+" 题"));
     const progress=progressBar(finalStep?index:index+1,group.length,"练习进度");
     if (finalStep) {
@@ -337,7 +346,7 @@ function showPractice(market, raw, signal) {
         note.textContent=state.set(key,notes)?"已删除本题草稿。":"无法更新本地存储，请检查浏览器权限。";
         updateFooter();
       });
-      const answer=h("details",{class:"practice-answer"},h("summary",{},q.parent?"查看原题思路":q.kind==="quick"?"查看参考短答":"查看思路与参考回答"), answerContent(q, bank, speech));
+      const answer=h("details",{class:"practice-answer"},h("summary",{},q.parent?.lesson?"查看追问示范回答":q.parent?"查看原题思路":q.kind==="quick"?"查看参考短答":"查看思路与参考回答"), answerContent(q, bank, speech, true));
       const pager=h("div",{class:"button-row pager"},
         index>0 && button("上一题","secondary",()=>step(current-1)),
         button([index===group.length-1?"本组回顾":"下一题",icon("arrow")],"primary",()=>step(current+1)));
@@ -365,10 +374,19 @@ function makeSpeech(signal) {
   let sequence = 0;
   let speaking = null;
   let activeStatus = null;
+  let activeControl = null;
+  function resetControl() {
+    if (!activeControl) return;
+    activeControl.replaceChildren(icon("play",18));
+    activeControl.setAttribute("aria-label",activeControl.dataset.playLabel);
+    activeControl.title=activeControl.dataset.playLabel;
+    activeControl=null;
+  }
   const selectedKey = (voice) => voice.voiceURI || voice.name + " " + voice.lang;
 
   function stop(announce = true) {
     sequence++;
+    resetControl();
     if (synth?.speaking || synth?.pending) synth.cancel();
     if (speaking && activeStatus && !announce) activeStatus.textContent = "";
     if (!announce && speaking) status.textContent = "";
@@ -414,19 +432,26 @@ function makeSpeech(signal) {
     state.set("speechRate", Number(rate.value));
   });
 
-  function play(text, feedback) {
+  function play(text, feedback, control) {
+    if (control && control === activeControl) { stop(false); return; }
+    stop(false);
     updateVoices();
     if (!voices.length) {
       feedback.textContent = status.textContent + " 可继续阅读英文内容。";
       return;
     }
-    stop(false);
     const token = sequence;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voices.find((voice) => selectedKey(voice) === select.value) ?? voices[0];
     utterance.lang = utterance.voice.lang;
     utterance.rate = Number(rate.value);
     activeStatus = feedback;
+    if (control) {
+      activeControl=control;
+      control.replaceChildren(h("span",{class:"wb-stop","aria-hidden":"true"}));
+      control.setAttribute("aria-label","停止朗读");
+      control.title="停止朗读";
+    }
     speaking = utterance;
     feedback.textContent = "正在准备朗读。";
     utterance.addEventListener("start", () => {
@@ -434,12 +459,15 @@ function makeSpeech(signal) {
     });
     utterance.addEventListener("end", () => {
       if (token !== sequence) return;
+      resetControl();
       speaking = null;
       activeStatus = null;
-      status.textContent = feedback.textContent = "朗读结束。";
+      status.textContent = "朗读结束。";
+      feedback.textContent = control ? "" : status.textContent;
     });
     utterance.addEventListener("error", () => {
       if (token !== sequence) return;
+      resetControl();
       speaking = null;
       activeStatus = null;
       status.textContent = feedback.textContent = "这次朗读未能播放，请试用另一语音。";
@@ -489,6 +517,10 @@ function section(title, ...content) {
   return renderNode("section", {}, renderNode("h3", {}, title), content);
 }
 
+function questionRoute(q) {
+  return q.lesson ? "workbook/" + q.lesson.number : q.market + "/" + q.id;
+}
+
 function actionsFor(question, speech, onAction, practiceLink = false) {
   const status = statusLine();
   const actionArea = h("div", {class:"button-row"});
@@ -518,6 +550,7 @@ function actionsFor(question, speech, onAction, practiceLink = false) {
   if (practiceLink) {
     const note = state.get("notes",{})?.[question.id];
     actionArea.append(link(note ? "继续写回答" : "自己练习", "practice/"+question.market+"/"+question.id,"text-button"));
+    if(question.lesson)actionArea.append(link("精讲阅读模式",questionRoute(question),"text-button"));
   }
   return h("div",{class:"question-actions"},actionArea,status);
 }
@@ -531,10 +564,12 @@ function questionContext(q) {
   const p=q.parent;
   return h("div",{class:"case-context"},h("strong",{},"原题背景 · "+p.title),
     p.questionEn&&h("p",{lang:"en"},p.questionEn),h("p",{},p.questionZh),
-    link("查看原题和示范回答",p.market+"/"+p.id,"mini-link"));
+    link("查看原题和示范回答",questionRoute(p),"mini-link"));
 }
 
-function answerContent(question, bank, speech) {
+function answerContent(question, bank, speech, inRound = false) {
+  if (question.lesson) return workbook.guide(question, speech, inRound);
+  if (question.parent?.lesson) return workbook.followAnswer(question.parent, speech);
   if(question.parent){
     return h("div",{class:"answer-content"},
       section("原题考察点",h("p",{},question.parent.assessesZh)),
@@ -660,6 +695,7 @@ function showBank(market, mode, signal) {
   const searchIndex = items.map(question=>({
     question,
     terms:normalize([question.parent?.title,question.parent?.questionZh,question.parent?.questionEn,
+      question.lesson?.variants.flat().join(" "), question.lesson?.cues.flat().join(" "),
       ...["title","questionZh","questionEn","assessesZh","companyType","roleFamily","position","module",
         "format","industry","round","tier","followUpsEn","followUpsZh","sampleAnswerZh","sampleAnswerEn"].map(k=>question[k])].join(" ")),
   }));
@@ -768,7 +804,7 @@ function showBank(market, mode, signal) {
   });
 
   updatePositions();
-  root.replaceChildren(heading,form,h("div",{class:"result-head"},
+  root.replaceChildren(heading,...(speech ? [workbook.entry()] : []),form,h("div",{class:"result-head"},
     h("div",{class:"title-count"},listHeading,count),
     h("div",{class:"button-row"},speech?.panel || "",practice)),results,moreResults);
   populate();
@@ -847,7 +883,8 @@ function showProgress(mode, message = "") {
       h("div",{class:"button-row"},
         link("已收藏 "+saved,market+"/favorite"),link("已学 "+learned,market+"/learned"),link("草稿 "+notes.length,market+"/notes"),
         link("继续练习",market+"/unlearned","primary")),
-      mode==="favorite" && (favorites.length?h("div",{class:"favorites"},favorites.map(q=>link([q.title,icon("chevron",16)],market+"/"+q.id,"mini-link"))):h("p",{class:"muted"},"这个方向还没有收藏。")));
+      market==="foreign" && workbook.progressLink(),
+      mode==="favorite" && (favorites.length?h("div",{class:"favorites"},favorites.map(q=>link([q.title,icon("chevron",16)],questionRoute(q),"mini-link"))):h("p",{class:"muted"},"这个方向还没有收藏。")));
   });
   const status=statusLine();
   status.textContent=message;
@@ -881,7 +918,7 @@ function navigate(focus = true) {
   openRoute.controller?.abort();
   openRoute.controller = new AbortController();
   for (const tab of document.querySelectorAll("[data-route]")) {
-    if (tab.dataset.route === (route === "practice" ? mode : route)) tab.setAttribute("aria-current", "page");
+    if (tab.dataset.route === (route === "practice" ? mode : route === "workbook" ? "foreign" : route)) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
   document.title = routes[route] + "｜JobWin 职得";
@@ -889,6 +926,7 @@ function navigate(focus = true) {
   if (route === "chinese" || route === "foreign") showBank(route, mode, openRoute.controller.signal);
   if (route === "progress") showProgress(mode);
   if (route === "practice") showPractice(mode, group, openRoute.controller.signal);
+  if (route === "workbook") workbook.show(mode, group, openRoute.controller.signal);
   if (route === "english") showEnglish(openRoute.controller.signal);
   if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group, city);
   if (route === "resume") openRoute.leave = renderResume(root, state, data.questions.filter(q=>!q.parent), Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
@@ -905,8 +943,9 @@ function navigate(focus = true) {
 
 async function init() {
   try {
-    const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies, regional] = await Promise.all([
+    const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies, regional, lessons] = await Promise.all([
       getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"), getData("companies"), getData("regional"),
+      getData("workbook"),
     ]);
     setTitles(translations);
     setTitles(companies.titles);
@@ -927,7 +966,11 @@ async function init() {
       return {notice:bank.contentNoticeZh,latestBatch:bank.latestBatch,latestSet:bank.latestSet,primary,
         questions:[...primary,...prompts],sources:new Map(bank.sources.map(s=>[s.id,s]))};
     };
+    foreign.questions.push(...workbookQuestions(lessons));
     const banks = { chinese: withMarket(chinese, "chinese"), foreign: withMarket(foreign, "foreign") };
+    workbook = createWorkbook(banks.foreign.primary.filter(q=>q.lesson), {
+      h, root, button, icon, link, storedIds, toggleId, state, makeSpeech, progressBar, updateFooter, storageStatus, statusLine
+    });
     data = { banks, questions: [...banks.chinese.questions, ...banks.foreign.questions], channels: recruiting.channels, world, positions };
     art = Object.fromEntries(Array.from(document.querySelectorAll("script[data-art]"), node=>[node.dataset.art, node.textContent]));
     navigate(false);

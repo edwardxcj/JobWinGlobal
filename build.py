@@ -34,7 +34,38 @@ def check_url(url):
     require(parsed.scheme in ('http', 'https') and parsed.hostname, '无效的网址 ' + url)
 
 
+def validate_workbook(lessons, bank):
+    expected = [f'{i:02}' for i in range(1, 31)] + [f'L{i:02}' for i in range(1, 16)]
+    require(sorted(item['number'] for item in lessons) == expected, '精练题号缺失或重复')
+    nonempty = lambda v: isinstance(v, str) and v.strip()
+    prompts = []
+    for item in lessons:
+        number = item['number']
+        for key in 'zh en point focus avoid formula sampleEn sampleZh'.split():
+            require(nonempty(item.get(key)), f'{number} 缺少 {key}')
+        for key, low, high in [('steps', 3, 4), ('intent', 3, 5), ('follow', 4, 4)]:
+            values = item[key]
+            require(isinstance(values, list) and low <= len(values) <= high and all(map(nonempty, values)),
+                    f'{number} 检查 {key}')
+        for key, size in [('variants', 2), ('cues', 2), ('slots', 4)]:
+            rows = item[key]
+            require(3 <= len(rows) <= (4 if key == 'cues' else 3)
+                    and all(isinstance(row, list) and len(row) == size and all(map(nonempty, row)) for row in rows),
+                    f'{number} 检查 {key} 中英对照')
+        prompts.extend([[item['en'], item['zh']], *item['variants'], item['follow'][:2]])
+    unique([{'text': row[0]} for row in prompts], 'text')
+    for i, lang in enumerate(('En', 'Zh')):
+        original = [text for q in bank['questions'] for text in [q['question'+lang], *q.get('followUps'+lang, [])]]
+        added = [text for w in lessons for text in (w[lang.lower()], w['follow'][i])]
+        unique([{'text': text} for text in original + added], 'text')
+    unique(lessons, 'sampleEn')
+    unique(lessons, 'sampleZh')
+    require(not any(q['id'].startswith('foreign-wb-') for q in bank['questions']), '精练题号冲突')
+    print('双语精练 30 道核心题、15 道快答题、45 道追问，共 180 种主问题问法')
+
+
 def validate(data):
+    validate_workbook(data['workbook'], data['foreign'])
     all_items = []
     for market in ('foreign', 'chinese'):
         bank = data[market]
@@ -99,7 +130,7 @@ def validate(data):
     for c in channels:
         check_url(c['url'])
         check_url(c['referenceUrl'])
-    print('共', len(all_items), '道题，', len(channels), '个招聘入口')
+    print('共', len(all_items) + len(data['workbook']), '道主问题，', len(channels), '个招聘入口')
 
 
 def standalone(data):
@@ -167,7 +198,8 @@ def standalone(data):
                           ('resumeChecks','resumeChecks'), ('resumeSignals','resumeSignals'),
                           ('resumePolish','resumePolish, reviewRewrite'), ('resumeTranslate','resumeTranslate'),
                           ('resumeEngine','resumeEngine'), ('resumeBrain','resumeBrain'), ('resumeAssistant','resumeAssistant'),
-                          ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
+                          ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
+                          ('workbook', 'createWorkbook, workbookQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)
         code += ['const {' + exports + '} = (() => {', module, 'return {' + exports + '};})();']
@@ -183,6 +215,7 @@ def standalone(data):
 if __name__ == '__main__':
     data = {n: json.loads(read('data/' + n + '.json')) for n in ('foreign', 'chinese', 'recruiting', 'english', 'world', 'positions', 'titles', 'tencent', 'companies', 'regional')}
     data['civil']=json.loads(read('data/civil/index.json'))
+    data['workbook'] = [item for n in ('01', '11', '21') for item in json.loads(read(f'data/workbook/{n}.json'))]
     validate(data)
     geo=data['world']
     require(len({g['id'] for g in geo})==len(geo) and len(geo)>200, '底图缺失或重复')

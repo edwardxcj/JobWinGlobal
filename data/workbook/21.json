@@ -1,0 +1,1137 @@
+[
+  {
+    "number": "21",
+    "zh": "请讲一次成功的团队合作经历。",
+    "en": "Tell me about a time you worked well as part of a team.",
+    "point": "挑一件靠互相配合才做得成的事，说清你把什么交给谁、对方又如何帮到了你。",
+    "variants": [
+      [
+        "What did you contribute to a successful team project?",
+        "在一次成功的团队项目中，你贡献了什么？"
+      ],
+      [
+        "How have you worked across departments to reach a common goal?",
+        "你曾如何跨部门协作，达成共同目标？"
+      ],
+      [
+        "When has a teammate made your work better?",
+        "什么时候，队友让你的工作做得更好？"
+      ]
+    ],
+    "cues": [
+      [
+        "contribute",
+        "说明自己交付了什么"
+      ],
+      [
+        "across departments",
+        "交代不同部门如何衔接"
+      ],
+      [
+        "teammate",
+        "举一个队友影响你做法的例子"
+      ]
+    ],
+    "focus": "问贡献就说你负责的环节，问跨部门就多讲交接，问队友就讲你采纳了谁的建议。",
+    "intent": [
+      "你能说清团队共同承担的结果吗？",
+      "遇到信息断点时，你怎样补上？",
+      "你是否能看到队友的具体贡献？"
+    ],
+    "avoid": "从头到尾只说“我们很团结”，让人听不出你的职责和合作细节。",
+    "formula": "共同目标 → 各自分工 → 相互配合 → 共同结果",
+    "steps": [
+      "用一句话交代任务和期限。",
+      "说清自己能做什么、还需要谁的帮助。",
+      "还原一次交换信息后改变做法的过程。",
+      "用交付结果收尾，点出队友的贡献。"
+    ],
+    "sampleEn": "Our shop had a weekend to move 600 orders to a new warehouse. I mapped the orders to packing stations, but a warehouse lead noticed that gift items needed separate labels. She showed me how her team packed them, and I added a gift flag to the pick list. We tested ten orders together before the move. By Monday, all 600 had shipped, including every gift order.",
+    "sampleZh": "我们店要在一个周末内把 600 份订单转到新仓库。我把订单分配到各个打包台，仓库主管发现礼品需要单独贴标。她带我看了团队如何打包，我就在拣货单上加了礼品标记。正式切换前，我们一起试跑了 10 单。到周一，600 单全部发出，礼品单也一单没落。",
+    "slots": [
+      [
+        "共同任务",
+        "换成真实的协作规模和期限",
+        "move 600 orders over a weekend",
+        "周末转移 600 份订单"
+      ],
+      [
+        "队友提醒",
+        "写下同事发现的一个例外",
+        "gift items needed separate labels",
+        "礼品需要单独贴标"
+      ],
+      [
+        "你的改动",
+        "说出具体改了哪份材料",
+        "added a gift flag to the pick list",
+        "给拣货单加上礼品标记"
+      ]
+    ],
+    "follow": [
+      "What would you change before drafting another packing checklist?",
+      "下次再设计打包清单之前，你会调整哪个步骤？",
+      "I'd watch a full packing cycle before designing the list. That would help me spot exceptions earlier.",
+      "我会先看完一轮打包流程，再设计清单。这样能更早发现例外情况。"
+    ]
+  },
+  {
+    "number": "22",
+    "zh": "请讲一次你解决分歧或冲突的经历。",
+    "en": "Tell me about a disagreement you helped resolve.",
+    "point": "让对方的顾虑也站得住脚，再讲你们怎样找到双方都认可的判断依据。",
+    "variants": [
+      [
+        "When did you and a colleague see things differently?",
+        "你和同事什么时候有过不同看法？"
+      ],
+      [
+        "How did you find common ground with a teammate?",
+        "你怎样和队友找到共识？"
+      ],
+      [
+        "Describe a conflict that changed the way you work together.",
+        "讲一次改变了你们合作方式的冲突。"
+      ]
+    ],
+    "cues": [
+      [
+        "see things differently",
+        "交代两种观点各自的理由"
+      ],
+      [
+        "common ground",
+        "说明双方都想保住什么"
+      ],
+      [
+        "work together",
+        "讲清此后形成的合作办法"
+      ]
+    ],
+    "focus": "听到 differently 先还原分歧，听到 common ground 讲共识，问后续合作则交代具体约定。",
+    "intent": [
+      "能否准确复述另一方的理由？",
+      "你用什么办法让争论可以验证？",
+      "分歧解决后，双方如何继续配合？"
+    ],
+    "avoid": "给同事贴上“难合作”的标签，或者只说最后主管选了你的方案。",
+    "formula": "两种顾虑 → 共同标准 → 回看记录 → 共同方案",
+    "steps": [
+      "用中性的语言说出各自担心的后果。",
+      "确定双方都认可的成功标准。",
+      "说说哪些旧记录帮助你们做出了取舍。",
+      "说明你也调整了什么做法。"
+    ],
+    "sampleEn": "A designer wanted fewer fields on our event form. I wanted to keep every field because I used the data for seating. We went through the previous year's bookings together and found that only three answers affected seat assignments. We kept those questions and moved the rest to a later email. Guests could book faster, and I still had what I needed to plan the room.",
+    "sampleZh": "设计师想精简活动报名表，我则想保留所有字段，因为要用这些资料安排座位。我们一起翻看去年的预订记录，发现真正影响排座的只有三个问题。我们保留这三项，把其余问题放进后续邮件。来宾报名更快了，我也拿到了安排会场所需的信息。",
+    "slots": [
+      [
+        "分歧",
+        "换成双方对同一件事的不同主张",
+        "fewer fields on our event form",
+        "精简活动报名表"
+      ],
+      [
+        "依据",
+        "说出双方一起核对的材料",
+        "the previous year's bookings",
+        "去年的预订记录"
+      ],
+      [
+        "调整",
+        "讲清哪些内容改变了处理时机",
+        "moved the rest to a later email",
+        "其余问题移到后续邮件"
+      ]
+    ],
+    "follow": [
+      "What was the hardest part for you?",
+      "这件事对你来说最难的是什么？",
+      "I had to admit that some fields were there out of habit. Checking how I actually used each answer made that clear.",
+      "我得承认有些字段只是习惯上一直留着。逐项检查答案的实际用途后，这点就很清楚了。"
+    ]
+  },
+  {
+    "number": "23",
+    "zh": "你如何与不同的利益相关方沟通？",
+    "en": "How do you communicate with different stakeholders?",
+    "point": "用同一件事举例，分别说清谁需要做决定、谁要执行、谁要对外解释。",
+    "variants": [
+      [
+        "How do you tailor an update to your audience?",
+        "你如何根据听众调整工作汇报？"
+      ],
+      [
+        "How would you explain a technical issue to a nontechnical client?",
+        "你会怎样向没有技术背景的客户解释技术问题？"
+      ],
+      [
+        "How do you keep several teams on the same page?",
+        "你如何让几个团队掌握一致的信息？"
+      ]
+    ],
+    "cues": [
+      [
+        "tailor an update",
+        "按对方接下来的行动取舍信息"
+      ],
+      [
+        "nontechnical client",
+        "用客户能感受到的影响解释问题"
+      ],
+      [
+        "on the same page",
+        "交代统一事实和更新时间的办法"
+      ]
+    ],
+    "focus": "问听众就比较表达差异，问客户就说一句对方听得懂的话，问团队同步就说明信息从哪更新。",
+    "intent": [
+      "能否判断对方接下来要做什么？",
+      "不同版本的说明能否保持事实一致？",
+      "你如何让别人知道下次何时有消息？"
+    ],
+    "avoid": "只列出邮件、会议和聊天工具，却没说同一个问题会怎样讲给不同的人听。",
+    "formula": "一件事 → 三种信息需求 → 同一更新时间",
+    "steps": [
+      "选一次同时影响几个团队的变化。",
+      "说清每组人最想知道什么。",
+      "各举一条你实际会发出的信息。",
+      "补充所有人如何查看最新进展。"
+    ],
+    "sampleEn": "I start by asking what each person needs to do next. When our billing system sent duplicate receipts, I gave engineering a timeline and sample transaction IDs. Support got a short message confirming that customers had only been charged once. For our director, I summarized how many accounts were affected and when we'd finish checking them. Everyone could see the next update time in the same incident log.",
+    "sampleZh": "我会先想清楚每个人接下来要做什么。有一次计费系统重复发送收据，我给工程团队提供了时间线和几笔交易的编号，给客服准备了一段简短说明，确认客户只被扣款一次。给总监汇报时，我概括了受影响的账户数和预计核查完毕的时间。所有人都能在同一份事件记录里看到下次更新时间。",
+    "slots": [
+      [
+        "技术信息",
+        "列出排查问题需要的资料",
+        "a timeline and sample transaction IDs",
+        "时间线和几笔交易的编号"
+      ],
+      [
+        "客户影响",
+        "换成已经核实的客户体验",
+        "customers had only been charged once",
+        "客户只被扣款一次"
+      ],
+      [
+        "同步方式",
+        "写出各方都能查阅的记录",
+        "the same incident log",
+        "同一份事件记录"
+      ]
+    ],
+    "follow": [
+      "What if you still don't know the cause?",
+      "如果还不知道原因呢？",
+      "I'd say what we've confirmed, explain what we're checking and set a time for the next update. I'd leave speculation out.",
+      "我会说清已确认的事实、核查中的问题和下一次更新时间，避免猜测。"
+    ]
+  },
+  {
+    "number": "24",
+    "zh": "请讲一次你影响他人决定的经历。",
+    "en": "Tell me about a time you influenced someone's decision.",
+    "point": "先说对方为什么犹豫，再展示你拿出的证据怎样改变了对方的判断。",
+    "variants": [
+      [
+        "How did you win support for a new idea?",
+        "你怎样争取到别人对新想法的支持？"
+      ],
+      [
+        "Tell me about someone you persuaded to try a different approach.",
+        "讲一次你说服别人尝试不同做法的经历。"
+      ],
+      [
+        "When did you use data to change someone's mind?",
+        "你什么时候用数据改变过别人的看法？"
+      ]
+    ],
+    "cues": [
+      [
+        "win support",
+        "解释对方愿意支持的理由"
+      ],
+      [
+        "try a different approach",
+        "讲你如何降低尝试成本"
+      ],
+      [
+        "use data",
+        "比较前后变化，说明数据影响了哪项决定"
+      ]
+    ],
+    "focus": "问支持就讲对方在乎什么，问尝试就说试点怎么做，问数据就补上对照依据。",
+    "intent": [
+      "你先听清反对意见了吗？",
+      "证据是否回应了对方最关心的问题？",
+      "最终是谁做了什么不同的决定？"
+    ],
+    "avoid": "只说自己展示了大量数据，跳过对方为什么改变主意以及证据有哪些局限。",
+    "formula": "顾虑 → 可撤回的试点 → 对照结果 → 新决定",
+    "steps": [
+      "先讲原方案和决策人的顾虑。",
+      "挑选一项能验证顾虑的指标。",
+      "还原你争取到的小范围试点。",
+      "交代结果让对方同意了哪一步。"
+    ],
+    "sampleEn": "Our museum director worried that a separate line for prepaid tickets would leave one desk idle. I offered to test it for just two Saturday mornings. We tracked waiting times at both desks and compared them with two equally busy Saturdays. The average wait fell from twelve minutes to seven, and both desks stayed busy. The director agreed to keep the separate line during peak hours.",
+    "sampleZh": "博物馆馆长担心给预付票游客单开一队，会让其中一个窗口闲着。我提议只试两个周六上午。我们记录两个窗口的等候时间，跟另外两个客流量相近的周六做了比较。平均等候时间从 12 分钟降到 7 分钟，两个窗口都有活干。馆长同意在高峰时段保留这支队伍。",
+    "slots": [
+      [
+        "原有顾虑",
+        "换成对方担心的实际代价",
+        "leave one desk idle",
+        "让一个窗口闲置"
+      ],
+      [
+        "比较条件",
+        "说明如何选取相近的样本",
+        "two equally busy Saturdays",
+        "两个客流量相近的周六"
+      ],
+      [
+        "采纳范围",
+        "写明对方同意的试行边界",
+        "during peak hours",
+        "在高峰时段"
+      ]
+    ],
+    "follow": [
+      "Why limit the change to peak hours?",
+      "为什么只在高峰时段做调整？",
+      "We only tested busy mornings. I couldn't tell whether the extra line would help on a quiet afternoon.",
+      "我们只在繁忙的上午试过。客流较少的下午多排一队是否有用，我还无法确定。"
+    ]
+  },
+  {
+    "number": "25",
+    "zh": "请讲一次你没有正式管理权限，却主动带领大家完成任务的经历。",
+    "en": "Tell me about a time you led without formal authority.",
+    "point": "说出你主动补上的空缺、怎样争取同伴自愿配合，以及哪些决定需要交给负责人。",
+    "variants": [
+      [
+        "When did you take ownership of a problem outside your role?",
+        "你什么时候主动承担过职责以外的问题？"
+      ],
+      [
+        "How did you get peers to work toward a shared goal?",
+        "你是怎样让同级同事共同努力实现目标的？"
+      ],
+      [
+        "Describe a time you stepped up when no one was in charge.",
+        "讲一次无人牵头时你主动站出来的经历。"
+      ]
+    ],
+    "cues": [
+      [
+        "take ownership",
+        "说明你接下了什么责任"
+      ],
+      [
+        "peers",
+        "解释如何和同级同事商量分工"
+      ],
+      [
+        "stepped up",
+        "讲清当时最需要有人做的第一件事"
+      ]
+    ],
+    "focus": "问承担责任就交代你跟到哪一步，问同伴配合就说如何获得承诺，问主动牵头就从第一步讲起。",
+    "intent": [
+      "你能否及时发现无人负责的环节？",
+      "同伴为什么愿意参与？",
+      "你如何尊重决策权限并跟进结果？"
+    ],
+    "avoid": "把主动担当讲成替所有人做决定，或独自包办所有工作。",
+    "formula": "找到空缺 → 提议分工 → 请人确认 → 跟到交付",
+    "steps": [
+      "交代团队缺少哪项协调工作。",
+      "从自己愿意承担的任务说起。",
+      "解释如何邀请同伴认领其余工作。",
+      "说明谁批准关键决定、你如何确认完成。"
+    ],
+    "sampleEn": "At a film festival, a venue change left three volunteer teams working from different schedules. I was on the ticket desk. I offered to maintain one shared schedule and asked each team to name someone to check it. Once the festival coordinator confirmed the new times, I updated the schedule and asked each contact to read back their first shift. All three teams were ready before the doors opened.",
+    "sampleZh": "一次电影节临时换了场地，三支志愿者队伍手里各有一版排班表。我当时在票务台工作，主动提出维护一份共享排班表，请每队指定一人核对。电影节协调员确认新时间后，我更新了排班表，并请各队联系人复述首班时间。开门前，三支队伍都准备好了。",
+    "slots": [
+      [
+        "职责范围",
+        "交代你原本负责的环节",
+        "on the ticket desk",
+        "在票务台工作"
+      ],
+      [
+        "协调动作",
+        "换成你主动承担的工作",
+        "maintain one shared schedule",
+        "维护一份共享排班表"
+      ],
+      [
+        "完成确认",
+        "写出如何确认同伴理解一致",
+        "read back their first shift",
+        "复述首班时间"
+      ]
+    ],
+    "follow": [
+      "What if a team couldn't cover a shift?",
+      "如果有一队没法安排那个班次呢？",
+      "I'd flag the gap to the coordinator and ask who could swap. I'd wait for approval before changing the schedule.",
+      "我会告诉协调员哪里缺人，询问谁能换班，等批准后再更新排班表。"
+    ]
+  },
+  {
+    "number": "26",
+    "zh": "你为什么想离开现在的公司？",
+    "en": "Why are you leaving your current company?",
+    "point": "简要说清换工作的真实原因，用现有工作中最想继续做的事，解释这次选择。",
+    "variants": [
+      [
+        "What prompted you to start looking for a new job?",
+        "是什么让你开始考虑换工作？"
+      ],
+      [
+        "Why is now the right time to move on?",
+        "为什么现在是离开现岗位的合适时机？"
+      ],
+      [
+        "What are you looking for in your next role?",
+        "下一份工作中，你最希望得到什么？"
+      ]
+    ],
+    "cues": [
+      [
+        "prompted",
+        "交代触发求职的具体变化"
+      ],
+      [
+        "why is now",
+        "解释目前所处的阶段"
+      ],
+      [
+        "next role",
+        "说明你期待承担的新职责"
+      ]
+    ],
+    "focus": "问起因就讲具体变化，问时机就讲现在的准备，问下一步就对照目标岗位的职责。",
+    "intent": [
+      "你是否想过当前工作还能提供哪些机会？",
+      "职业选择有清晰依据吗？",
+      "新岗位实际能满足你的期待吗？"
+    ],
+    "avoid": "长篇评价现任经理，或把“想成长”当作全部答案。若是组织调整，如实简述即可。",
+    "formula": "现有积累 → 变化或限制 → 下一步 → 目标契合",
+    "steps": [
+      "说出你在现岗位学到的一项技能。",
+      "用中性事实解释想变化的原因。",
+      "举例说明你已怎样探索感兴趣的方向。",
+      "指向招聘信息里一项具体职责。"
+    ],
+    "sampleEn": "I've spent three years writing articles for a travel company. Last year I helped run two email campaigns and discovered I enjoy testing what brings readers back. Our email work has since moved to an agency, so my role is focused on editorial content again. I'm looking for a job where I can write the copy and see how it performs. That's what drew me to your retention team.",
+    "sampleZh": "过去三年，我一直在一家旅游公司写文章。去年我参与了两次邮件营销活动，发现自己很喜欢测试什么内容能让读者回来。后来公司把邮件业务交给代理商，我的职责又集中到内容编辑上。我希望下一份工作可以让我既写文案，也跟踪文案效果。这正是你们用户留存团队吸引我的地方。",
+    "slots": [
+      [
+        "工作积累",
+        "概括当前的核心职责",
+        "writing articles for a travel company",
+        "为旅游公司撰写文章"
+      ],
+      [
+        "变化原因",
+        "简短说明真实的业务变化",
+        "our email work moved to an agency",
+        "邮件业务转交代理商"
+      ],
+      [
+        "下一步",
+        "对应新岗位的一项工作",
+        "write the copy and see how it performs",
+        "撰写文案并追踪效果"
+      ]
+    ],
+    "follow": [
+      "Did you explore options at your current company?",
+      "你在目前的公司里找过其他机会吗？",
+      "Yes. My manager and I discussed it, but the agency now handles both testing and reporting. Those are the skills I want to develop.",
+      "找过。我和经理讨论过，但测试和报告现在都由代理商负责，而这恰好是我想继续培养的技能。"
+    ]
+  },
+  {
+    "number": "27",
+    "zh": "你能谈谈简历上的这段空档期吗？",
+    "en": "Can you tell me about the gap in your resume?",
+    "point": "简明交代时间和你愿意分享的原因，把重心放在当下的准备和可到岗安排上。",
+    "variants": [
+      [
+        "What were you doing between those two jobs?",
+        "两份工作之间那段时间你在做什么？"
+      ],
+      [
+        "How did you stay up to date during your career break?",
+        "职业暂停期间，你如何跟上行业变化？"
+      ],
+      [
+        "What makes you ready to return to work now?",
+        "你为什么觉得现在已经准备好重返职场？"
+      ]
+    ],
+    "cues": [
+      [
+        "between those two jobs",
+        "简要交代时间线"
+      ],
+      [
+        "stay up to date",
+        "描述实际做过的技能更新"
+      ],
+      [
+        "ready to return",
+        "说明当下准备和工作安排"
+      ]
+    ],
+    "focus": "问时间线就简答经历，问技能就讲复习或练习，问复工就说明现在能承担的工作。",
+    "intent": [
+      "叙述的起止时间是否与简历一致？",
+      "你知道重新上手需要补什么吗？",
+      "你能否满足岗位的时间要求？"
+    ],
+    "avoid": "为填满每个月编造项目。可以保留个人隐私，也可以诚实说明直到最近才恢复练习。",
+    "formula": "时间范围 → 简短原因 → 近期准备 → 到岗条件",
+    "steps": [
+      "用简历上的日期框定空档。",
+      "一句话说明愿意公开的原因。",
+      "举一个近期恢复职业技能的例子。",
+      "明确目前可以承诺的工作安排。"
+    ],
+    "sampleEn": "I took eight months away from paid work to care for a family member. I now have a regular care arrangement in place. Over the past month, I've refreshed my bookkeeping skills by working through a sample month of transactions and reconciling the accounts in the latest version of the software. I'm available for the full schedule you described, starting next month.",
+    "sampleZh": "我暂停有薪工作八个月，照顾家人。现在已经有了固定的照护安排。过去一个月里，我用一个月的模拟交易记录复习了记账流程，还用最新版软件完成了对账。从下个月开始，我可以按照你们介绍的完整班表工作。",
+    "slots": [
+      [
+        "时间与原因",
+        "使用真实时长，原因说到自己舒服的程度",
+        "eight months away from paid work",
+        "暂停有薪工作八个月"
+      ],
+      [
+        "近期准备",
+        "选择你确实做过的一次练习",
+        "reconciling the accounts",
+        "核对账目"
+      ],
+      [
+        "到岗安排",
+        "确认最早日期与排班限制",
+        "starting next month",
+        "从下个月开始"
+      ]
+    ],
+    "follow": [
+      "Which part of the work took the most practice?",
+      "哪部分工作花了你最多时间练习？",
+      "The matching screen had changed. I ran a second set of sample transactions and checked each match against the statement.",
+      "交易匹配界面有了变化。我又练习了一组模拟交易，逐项对照了对账单。"
+    ]
+  },
+  {
+    "number": "28",
+    "zh": "你的薪资期望是多少？",
+    "en": "What are your salary expectations?",
+    "point": "说明币种、周期和基本工资范围，讲清依据，以及哪些待遇需要放在一起讨论。",
+    "variants": [
+      [
+        "What base salary range are you targeting?",
+        "你期望的基本工资范围是多少？"
+      ],
+      [
+        "How flexible are you on compensation?",
+        "薪酬方面你有多大的协商空间？"
+      ],
+      [
+        "What would you look for in the overall package?",
+        "你会考虑整体薪酬福利中的哪些部分？"
+      ]
+    ],
+    "cues": [
+      [
+        "base salary",
+        "明确税前基本工资和计薪周期"
+      ],
+      [
+        "flexible",
+        "说明哪些条件会影响你的选择"
+      ],
+      [
+        "overall package",
+        "区分固定工资、奖金和其他待遇"
+      ]
+    ],
+    "focus": "问基本工资就报同一口径的区间，问灵活度就说条件，问整体待遇就按自己看重的项目展开。",
+    "intent": [
+      "你对工资范围和计算口径有把握吗？",
+      "你对岗位责任的理解能支撑这个期望吗？",
+      "双方还需要澄清哪些条件？"
+    ],
+    "avoid": "混用月薪和年薪，或者把未确定的奖金算成固定收入。示范中的金额仅用于语言练习。",
+    "formula": "岗位依据 → 区间与口径 → 协商条件 → 询问预算",
+    "steps": [
+      "先核对工作地点、职级与职责。",
+      "给出符合自身情况的税前区间，讲清币种和周期。",
+      "指出你会一并考虑的一到两项待遇。",
+      "礼貌确认团队的预算范围。"
+    ],
+    "sampleEn": "Given the size of the client portfolio and my experience managing renewals, I'm looking for an annual base salary of 85,000 to 95,000 Australian dollars before tax. I'd also like to understand how the performance bonus works, especially in the first year. I can be flexible once I know more about the mix. How does that range compare with your budget for the role?",
+    "sampleZh": "考虑到要负责的客户规模和我管理续约的经验，我期望的税前年基本工资在 8.5 万至 9.5 万澳元之间。我也想了解绩效奖金如何计算，尤其是第一年的安排。等我了解薪酬构成后，还有商量的空间。这个范围和你们对该岗位的预算相比怎么样？",
+    "slots": [
+      [
+        "职责依据",
+        "选一项与你经验相符的岗位责任",
+        "managing renewals",
+        "管理续约"
+      ],
+      [
+        "基本工资",
+        "按当地币种和真实期望替换整个区间",
+        "annual base salary before tax",
+        "税前年基本工资"
+      ],
+      [
+        "协商条件",
+        "询问会影响决策的一项待遇",
+        "first-year performance bonus",
+        "第一年绩效奖金"
+      ]
+    ],
+    "follow": [
+      "What if our base salary is below that range?",
+      "如果我们的基本工资低于这个范围呢？",
+      "Could you share the base figure and how much of the bonus is guaranteed? I'd want to understand both before making a decision.",
+      "可以告诉我基本工资的具体金额，以及奖金中有多少是固定保证的吗？我想弄清这两项再做决定。"
+    ]
+  },
+  {
+    "number": "29",
+    "zh": "请讲一次你和直属经理意见不一致的经历。",
+    "en": "Tell me about a time you disagreed with your manager.",
+    "point": "解释经理当时要解决的问题，再还原你怎样提出不同建议，以及决定作出后如何执行。",
+    "variants": [
+      [
+        "How have you challenged a decision made by your manager?",
+        "你曾怎样对经理的决定提出异议？"
+      ],
+      [
+        "When did you raise a concern with your supervisor?",
+        "你什么时候向主管提出过顾虑？"
+      ],
+      [
+        "What did you do when your manager went with another option?",
+        "经理选择了别的方案后，你是怎么做的？"
+      ]
+    ],
+    "cues": [
+      [
+        "challenged a decision",
+        "讲清不同意见的依据和表达方式"
+      ],
+      [
+        "raise a concern",
+        "交代你何时提出了什么风险"
+      ],
+      [
+        "went with another option",
+        "重点讲决定作出后的行动"
+      ]
+    ],
+    "focus": "问异议就还原沟通过程，问顾虑就点出具体风险，问未被采纳就多讲后续执行。",
+    "intent": [
+      "你是否理解经理的目标和现实限制？",
+      "能否在合适的场合用证据提出替代办法？",
+      "个人建议没有完全采纳时，能否按约定交付？"
+    ],
+    "avoid": "把故事讲成一次证明领导判断失误的胜利，遗漏团队如何执行最终方案。",
+    "formula": "经理的目标 → 你的证据 → 商量方案 → 执行结果",
+    "steps": [
+      "说明双方想实现的共同目标。",
+      "具体描述你看见的风险和依据。",
+      "复述你在沟通中给出的可行选项。",
+      "讲清最终决定和你实际承担的工作。"
+    ],
+    "sampleEn": "My manager wanted to launch a course on Friday to meet a partner deadline. I asked for a delay because two lessons still had audio issues. In a private conversation, I played a short clip and suggested a Monday launch. She chose to release the first four lessons on Friday and the final two on Monday. I updated the course calendar and checked both recordings before the second release.",
+    "sampleZh": "为了赶上合作方的期限，经理想周五上线课程。我建议延期，因为还有两节课的录音有问题。我和她单独沟通时放了一小段录音，提议周一上线。她决定周五先发布前四节，最后两节放到周一。我更新了课程日历，并在第二批发布前检查了这两段录音。",
+    "slots": [
+      [
+        "共同约束",
+        "交代经理要守住的约定",
+        "meet a partner deadline",
+        "赶上合作方要求的期限"
+      ],
+      [
+        "异议依据",
+        "提供一件可以现场核实的材料",
+        "played a short clip",
+        "播放一小段录音"
+      ],
+      [
+        "执行动作",
+        "说出最终决定带给你的具体工作",
+        "updated the course calendar",
+        "更新课程日历"
+      ]
+    ],
+    "follow": [
+      "How did the discussion affect your working relationship?",
+      "这次讨论对你们的工作关系有什么影响？",
+      "We started checking a sample recording together earlier in each course. It gave us more time to fix problems before setting a release date.",
+      "从那以后，每门课我们都会更早一起抽听一段录音，这样确定发布日期前就有更多时间解决问题。"
+    ]
+  },
+  {
+    "number": "30",
+    "zh": "你有什么问题想问我们吗？",
+    "en": "Do you have any questions for us?",
+    "point": "抓住面试里提到的一个细节，追问成功标准或真实工作场景，给对方留出回答的时间。",
+    "variants": [
+      [
+        "What would you like to know about the team?",
+        "关于团队，你还想了解什么？"
+      ],
+      [
+        "Is there anything about the role you'd like me to clarify?",
+        "这个职位还有什么需要我解释的地方吗？"
+      ],
+      [
+        "Before we wrap up, what else can I tell you?",
+        "结束前，还有什么是你想了解的？"
+      ]
+    ],
+    "cues": [
+      [
+        "about the team",
+        "可以问协作习惯或任务分工"
+      ],
+      [
+        "clarify",
+        "核实尚不明确的一项职责"
+      ],
+      [
+        "wrap up",
+        "根据剩余时间选择最重要的一问"
+      ]
+    ],
+    "focus": "问团队就谈协作，问岗位就确认责任，接近结束时只挑一个最影响你判断的问题。",
+    "intent": [
+      "你听进去了哪些具体信息？",
+      "你怎样判断自己能否在这里做好工作？",
+      "能否提出一个对方适合回答的问题？"
+    ],
+    "avoid": "把官网已写明的内容再问一遍，或一口气读完准备好的整张问题清单。",
+    "formula": "引用面试细节 → 说明关注点 → 提一个开放问题 → 听完再追问",
+    "steps": [
+      "选一个刚才谈到、仍有疑问的业务细节。",
+      "一句话说明为什么想了解它。",
+      "请对方举例或给出明确的成功标准。",
+      "停下来听，再根据回答决定是否追问。"
+    ],
+    "sampleEn": "Yes, thank you. You mentioned that a lot of new customers need help setting up their first report. In my last role, I worked on a similar issue, so I'm curious about how you'd measure progress here. If I joined the team and we sat down after three months, what would you hope had changed for those customers?",
+    "sampleZh": "有的，谢谢。您刚才提到，很多新客户在创建第一份报告时需要帮助。我上一份工作也处理过类似的问题，所以很想了解你们会怎样衡量进展。如果我加入团队，三个月后我们坐下来回顾，您希望这些客户的体验有怎样的变化？",
+    "slots": [
+      [
+        "面试细节",
+        "引用对方刚刚分享的业务情境",
+        "setting up their first report",
+        "创建第一份报告"
+      ],
+      [
+        "个人关联",
+        "解释自己为什么关注这个问题",
+        "worked on a similar issue",
+        "处理过类似的问题"
+      ],
+      [
+        "观察周期",
+        "按团队的实际工作节奏提问",
+        "after three months",
+        "三个月后"
+      ]
+    ],
+    "follow": [
+      "We'd like customers to finish that report on their own. What else would you like to know?",
+      "我们希望客户能独立完成那份报告。你还想了解什么？",
+      "That helps, thank you. Where do customers tend to get stuck today?",
+      "这很有帮助，谢谢。目前客户一般会卡在哪一步？"
+    ]
+  },
+  {
+    "number": "L11",
+    "zh": "你在团队中通常扮演什么角色？",
+    "en": "What role do you usually play on a team?",
+    "point": "用一件队友经常委托给你的小事，说明你怎样帮助团队。",
+    "variants": [
+      [
+        "What do teammates count on you for?",
+        "队友通常指望你在哪些方面提供帮助？"
+      ],
+      [
+        "Where do you fit into a project team?",
+        "你在项目团队里通常承担哪部分工作？"
+      ],
+      [
+        "What do you bring to group discussions?",
+        "你在小组讨论中能发挥什么作用？"
+      ]
+    ],
+    "cues": [
+      [
+        "count on you",
+        "同事信任你做好的事"
+      ],
+      [
+        "fit into",
+        "你与别人怎样分工"
+      ],
+      [
+        "group discussions",
+        "你怎样推动讨论"
+      ]
+    ],
+    "focus": "问信任讲常见请求，问分工讲角色，问讨论讲一个发言动作。",
+    "intent": [
+      "能说出具体贡献吗？",
+      "知道同伴需要什么吗？",
+      "角色能调整吗？"
+    ],
+    "avoid": "给自己贴上“天生的领导者”标签，却举不出日常行为。",
+    "formula": "一个角色 → 一个场景 → 一项帮助",
+    "steps": [
+      "描述常承担的职责。",
+      "举一次很小的行动。",
+      "说出谁因此受益。"
+    ],
+    "sampleEn": "I'm usually the person who turns a discussion into a plan. At our last design review, I wrote down three decisions, checked who owned each one and sent the list to the people who couldn't attend.",
+    "sampleZh": "我通常负责把讨论变成计划。上次设计评审时，我记下三项决定，逐一确认了负责人，把清单发给没能参会的人。",
+    "slots": [
+      [
+        "角色",
+        "换成你常做的事",
+        "turn a discussion into a plan",
+        "把讨论变成计划"
+      ],
+      [
+        "场景",
+        "选一次真实会议",
+        "design review",
+        "设计评审"
+      ],
+      [
+        "动作",
+        "说清确认了什么",
+        "checked who owned each one",
+        "逐项确认负责人"
+      ]
+    ],
+    "follow": [
+      "What if someone else is already doing that?",
+      "如果已经有人在做这件事呢？",
+      "I'd ask what still needs attention. I often help by checking the plan against the original brief.",
+      "我会问还有什么需要关注的。我经常帮忙对照最初的要求核对计划。"
+    ]
+  },
+  {
+    "number": "L12",
+    "zh": "你更喜欢独立工作还是团队合作？",
+    "en": "Do you prefer working alone or as part of a team?",
+    "point": "说出你的偏好，再用任务中的两个阶段解释何时需要另一种方式。",
+    "variants": [
+      [
+        "When do you do your best work independently?",
+        "什么时候你独立工作效率最高？"
+      ],
+      [
+        "Which tasks do you prefer to tackle together?",
+        "哪些任务你更愿意和别人一起完成？"
+      ],
+      [
+        "How do you balance solo work and collaboration?",
+        "你如何平衡独立工作与协作？"
+      ]
+    ],
+    "cues": [
+      [
+        "independently",
+        "需要独自专注的步骤"
+      ],
+      [
+        "tackle together",
+        "需要别人的经验或视角"
+      ],
+      [
+        "balance",
+        "什么时候转为合作"
+      ]
+    ],
+    "focus": "问偏好给明确选择，问平衡补上你切换工作方式的时机。",
+    "intent": [
+      "偏好是否清楚？",
+      "能独立交付吗？",
+      "知道何时找人合作吗？"
+    ],
+    "avoid": "只说“都行”，没有讲出任何选择依据。",
+    "formula": "偏好 → 适用任务 → 协作节点",
+    "steps": [
+      "直接说更喜欢哪种方式。",
+      "举一个适合这种方式的任务。",
+      "补充需要切换的时刻。"
+    ],
+    "sampleEn": "I prefer working alone on a first draft. For a product description, I like to get the wording down quietly, then ask a salesperson to read it and point out anything a customer might misunderstand.",
+    "sampleZh": "写初稿时我喜欢独立工作。比如写产品说明，我会先安静地把文字写好，再请销售同事读一遍，指出客户可能误解的地方。",
+    "slots": [
+      [
+        "独立任务",
+        "选需要专注的一步",
+        "a first draft",
+        "初稿"
+      ],
+      [
+        "合作人",
+        "请哪类同事参与",
+        "a salesperson",
+        "销售同事"
+      ],
+      [
+        "合作目的",
+        "请对方检查什么",
+        "anything a customer might misunderstand",
+        "客户可能误解的内容"
+      ]
+    ],
+    "follow": [
+      "What if the brief is unclear?",
+      "如果任务说明不清楚呢？",
+      "I'd confirm the intended reader and the main message with the team before drafting.",
+      "动笔前我会先和团队确认目标读者和核心信息。"
+    ]
+  },
+  {
+    "number": "L13",
+    "zh": "你希望和什么样的上司共事？",
+    "en": "What kind of manager do you work best with?",
+    "point": "把理想管理方式说成可观察的沟通习惯，再补上你会如何配合。",
+    "variants": [
+      [
+        "How do you like to be managed?",
+        "你喜欢怎样的管理方式？"
+      ],
+      [
+        "What support do you need from a supervisor?",
+        "你需要主管提供什么支持？"
+      ],
+      [
+        "How often do you like to check in with your manager?",
+        "你希望多久和经理沟通一次进展？"
+      ]
+    ],
+    "cues": [
+      [
+        "managed",
+        "你偏好的授权方式"
+      ],
+      [
+        "support",
+        "你希望在哪些地方得到帮助"
+      ],
+      [
+        "how often",
+        "常规频率和例外情况"
+      ]
+    ],
+    "focus": "问管理方式讲自主空间，问支持讲需要确认的事，问频率就给实际安排。",
+    "intent": [
+      "能说明需要的支持吗？",
+      "会主动汇报吗？",
+      "能适应不同阶段吗？"
+    ],
+    "avoid": "把答案讲成对上一任主管的抱怨。",
+    "formula": "管理偏好 → 配合动作 → 例外情况",
+    "steps": [
+      "选一种具体的沟通习惯。",
+      "说明你会提供什么信息。",
+      "补充何时会主动联系。"
+    ],
+    "sampleEn": "I work best with a manager who sets clear priorities and gives me room to plan my week. I send a short Friday update and reach out sooner if a decision could affect a delivery date.",
+    "sampleZh": "我和能明确优先级、又给我空间安排一周工作的经理配合得最好。我会在周五发一份简短进展，如果某项决定可能影响交付日期，我会提前联系。",
+    "slots": [
+      [
+        "管理习惯",
+        "你希望先明确什么",
+        "sets clear priorities",
+        "明确优先级"
+      ],
+      [
+        "汇报节奏",
+        "换成真实沟通频率",
+        "a short Friday update",
+        "周五的简短进展汇报"
+      ],
+      [
+        "提前沟通",
+        "哪种情况要及时说",
+        "affect a delivery date",
+        "影响交付日期"
+      ]
+    ],
+    "follow": [
+      "How about during your first month?",
+      "入职第一个月呢？",
+      "I'd suggest two short check-ins a week while I learn how the team works.",
+      "熟悉团队工作方式期间，我会建议每周简短沟通两次。"
+    ]
+  },
+  {
+    "number": "L14",
+    "zh": "你最早什么时候可以到岗？",
+    "en": "When is the earliest you could start?",
+    "point": "给出能兑现的到岗日期，把仍需确认的条件单独说明。",
+    "variants": [
+      [
+        "How much notice do you need to give?",
+        "你离职需要提前多久通知？"
+      ],
+      [
+        "Would you be available to start next month?",
+        "你下个月可以入职吗？"
+      ],
+      [
+        "Is your start date flexible?",
+        "你的入职日期可以调整吗？"
+      ]
+    ],
+    "cues": [
+      [
+        "notice",
+        "现工作的通知期"
+      ],
+      [
+        "next month",
+        "核对对方给出的时间窗口"
+      ],
+      [
+        "flexible",
+        "可以商量的日期范围"
+      ]
+    ],
+    "focus": "问通知期给时长，问具体月份先回答是否可行，问调整空间就说能承诺的最早日期。",
+    "intent": [
+      "日期明确吗？",
+      "交接安排可行吗？",
+      "能及时告知变动吗？"
+    ],
+    "avoid": "为了显得积极，答应一个尚未确认能做到的日期。",
+    "formula": "可到岗日期 → 原因 → 可协商范围",
+    "steps": [
+      "先给确定日期。",
+      "一句话说明交接安排。",
+      "区分固定条件和可调整项。"
+    ],
+    "sampleEn": "I can start on May 12. My current contract ends on May 9, and I need two days to move. If your induction starts later that week, I can adjust to that schedule.",
+    "sampleZh": "我可以在 5 月 12 日到岗。现在的合同 5 月 9 日结束，我需要两天搬家。如果入职培训安排在那周晚些时候，我也可以配合。",
+    "slots": [
+      [
+        "到岗日期",
+        "换成可兑现的时间",
+        "start on May 12",
+        "5 月 12 日入职"
+      ],
+      [
+        "限制条件",
+        "简述必须完成的安排",
+        "my current contract ends",
+        "目前的合同到期"
+      ],
+      [
+        "调整范围",
+        "说明可以配合的时间",
+        "later that week",
+        "那周晚些时候"
+      ]
+    ],
+    "follow": [
+      "Could you start a week earlier?",
+      "可以提前一周入职吗？",
+      "I need to finish my current contract, so May 12 is the earliest date I can commit to.",
+      "我需要先履行完目前的合同，所以我能承诺的最早日期是 5 月 12 日。"
+    ]
+  },
+  {
+    "number": "L15",
+    "zh": "你和其他候选人相比有什么独特之处？",
+    "en": "What sets you apart from other candidates?",
+    "point": "选一组少见又相关的经历，用它能解决的岗位问题来说明价值。",
+    "variants": [
+      [
+        "What unique perspective would you bring to this team?",
+        "你能为团队带来什么独特视角？"
+      ],
+      [
+        "What combination of skills makes you a good fit?",
+        "你具备哪些技能组合，让你适合这个岗位？"
+      ],
+      [
+        "What should we remember about you?",
+        "你最希望我们记住你哪一点？"
+      ]
+    ],
+    "cues": [
+      [
+        "unique perspective",
+        "经历带来的观察角度"
+      ],
+      [
+        "combination of skills",
+        "两种能力如何一起发挥作用"
+      ],
+      [
+        "remember",
+        "让人记住的一项贡献"
+      ]
+    ],
+    "focus": "问视角讲经历，问组合讲配合，问记忆点就留下一件能复述的小事。",
+    "intent": [
+      "有清楚的个人特点吗？",
+      "能用例子支撑吗？",
+      "对团队有什么用？"
+    ],
+    "avoid": "猜测其他候选人的能力，或声称自己比所有人都努力。",
+    "formula": "两段经历 → 一个发现 → 具体改进",
+    "steps": [
+      "选择两种互补的经验。",
+      "讲出由此发现的细节。",
+      "点明你能改好哪件事。"
+    ],
+    "sampleEn": "I've worked both behind a café counter and on the team that designs ordering screens. When I watched staff struggle to change milk options during a rush, I moved that choice to the first screen and saved them two taps per order.",
+    "sampleZh": "我既在咖啡店柜台工作过，也参与过点单界面设计。看到高峰期店员切换奶类选项很费劲后，我把这个选项移到了首屏，让他们每单少点两下。",
+    "slots": [
+      [
+        "一线经验",
+        "选一次接触实际用户的经历",
+        "behind a café counter",
+        "在咖啡店柜台工作"
+      ],
+      [
+        "专业能力",
+        "说明你能改变什么",
+        "design ordering screens",
+        "设计点单界面"
+      ],
+      [
+        "效果",
+        "只用能核实的结果",
+        "saved two taps per order",
+        "每单少点两下"
+      ]
+    ],
+    "follow": [
+      "How would you use that experience here?",
+      "你会如何在这里运用这段经验？",
+      "I'd spend time watching staff use your system during a busy shift before proposing changes.",
+      "我会先观察店员在繁忙班次怎样使用你们的系统，再提出改进建议。"
+    ]
+  }
+]
