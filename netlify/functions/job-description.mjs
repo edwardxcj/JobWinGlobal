@@ -23,7 +23,16 @@ async function regionalJob(board,id){
   if(board.token==='rncss'){
     const html=await (await get('https://www.ncss.cn/student/jobs/'+id+'/detail.html')).text();
     if(!html.includes('name="jobId" type="hidden" value="'+id+'"')||!html.includes('投递简历'))return;
-    return html.match(/<div class="jobdetail-box">\s*<(pre|div) class="mainContent [^"]*">([\s\S]*?)<\/\1>\s*<\/div>/)?.[2];
+    const content=html.match(/<div class="jobdetail-box">\s*<(pre|div) class="mainContent [^"]*">([\s\S]*?)<\/\1>\s*<\/div>/)?.[2];
+    // Some listings put only the job title in the description box and
+    // publish actual eligibility criteria separately in the summary.
+    const title=html.match(/<li\b[^>]*\bid="jobName"[^>]*>([^<]{1,300})<\/li>/i)?.[1]?.trim();
+    const label=content?.replace(/<[^<>]*>/g,' ').trim();
+    const duties=label&&label!==title?content:'';
+    const salary=html.match(/<ul class="salary clearfix">([\s\S]*?)<\/ul>/)?.[1]||'';
+    const degree=salary.match(/<span>\s*((?:博士|硕士|研究生|本科|大专|专科|中专|高中|高职|学历不限)[^<\n]{0,22})\s*<\/span>/)?.[1]?.trim();
+    const major=html.match(/<div class="major"[^>]*>([^<>]{1,400})<\/div>/)?.[1]?.trim();
+    return [duties,degree?'学历要求 · '+degree:'',major?'专业要求 · '+major:''].filter(Boolean).join('\n');
   }
   const hotjob=board.template.match(/^https:\/\/(wecruit|faw-zhaopin)\.hotjob\.cn\/(SU[a-f0-9]{24})\/pb\/posDetail\.html\?postId=\{id\}&postType=(campus|society)$/);
   if(hotjob){

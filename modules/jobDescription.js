@@ -28,7 +28,11 @@ function plain(value){
 export async function jobDescription(job,signal){
   if(signal?.aborted)return '';
   // Civil-service datasets already carry the official description.
-  const included=plain(job?.description);
+  const detail=html=>{
+    const value=plain(html);
+    return value===job?.title?.trim()?'':value;
+  };
+  const included=detail(job?.description);
   if(included)return included;
   if(typeof job?.id!=='string')return '';
   const token=job.token||job.id.split('-',1)[0];
@@ -61,9 +65,9 @@ export async function jobDescription(job,signal){
     if(greenhouse){
       if(data.internal_job_id===null||data.active===false||data.published===false||
         data.closed===true||data.expired===true||Date.parse(data.application_deadline)<=Date.now())return '';
-      return plain(data.content);
+      return detail(data.content);
     }
-    return data.token===token?plain(data.description):'';
+    return data.token===token?detail(data.description):'';
   }catch{
     // Offline, expired posts, CORS, navigation and timeouts all allow manual JD entry.
     return '';

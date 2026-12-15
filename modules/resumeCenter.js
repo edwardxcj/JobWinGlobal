@@ -286,7 +286,9 @@ export function mountResumeCenter(container,state,market,signal,coach){
     const dismiss=tool('收起目标岗位','close',()=>{
       target=null;hiddenJob=doc.id;syncJob();
     });
-    const detail=loading?'正在读取公开职位描述…':job.description?'已带入岗位要求，可在优化时核对。':'暂无完整岗位描述，优化时可粘贴招聘原文。';
+    const detail=loading?'正在读取公开职位描述…':
+      /^(学历|专业)要求 · /.test(job.description)?'已带入报考或应聘条件，暂无具体职责，可在优化时补充。':
+      job.description?'已带入岗位要求，可在优化时核对。':'暂无完整岗位描述，优化时可粘贴招聘原文。';
     const hint=node('p','rc-job-hint',detail);
     hint.setAttribute('role','status');
     if(!loading&&!job.description&&job.token)hint.append(btn('读取岗位描述',null,loadDescription,'rc-inline'));

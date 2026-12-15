@@ -47,6 +47,8 @@ try{
     globalThis.fetch=async()=>Response.json({id:31672,content:'never show',...extra});
     assert.equal(await jobDescription(gh),'');
   }
+  globalThis.fetch=async()=>Response.json({id:31672,content:'<p>项目工程师</p>'});
+  assert.equal(await jobDescription({...gh,title:'项目工程师'}),'');
   globalThis.fetch=async()=>new Response('not JSON');
   assert.equal(await jobDescription(gh),'');
   globalThis.fetch=async()=>{throw Error('Offline')};
@@ -102,6 +104,13 @@ try{
     const description=await jobDescription(caller(b.token,id));
     assert.match(description,/库存管理[\s\S]+Excel/);
     assert.doesNotMatch(description,/投递简历|申请|<|>/);
+    if(prefix==='rncss'){
+      globalThis.fetch=async url=>url.startsWith('/jobs/description/')?request(b.token,id):
+        new Response('<li id="jobName">项目工程师</li><ul class="salary clearfix"><li><span>本科及以上</span></li></ul>'+
+          '<div class="major" title="机械类">机械类</div><div class="jobdetail-box"><div class="mainContent mainContent-geshi">项目工程师</div></div>'+
+          '<input name="jobId" type="hidden" value="'+id+'" />投递简历');
+      assert.equal(await jobDescription(caller(b.token,id)),'学历要求 · 本科及以上\n专业要求 · 机械类');
+    }
   }
 }finally{
   globalThis.fetch=original;
