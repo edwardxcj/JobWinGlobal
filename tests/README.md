@@ -5,6 +5,11 @@
     node tests/integration.cjs
     node tests/tool-test-dom.cjs
     node tests/docx.cjs
+    node tests/resume-signals.mjs
+    node tests/resume-checks.mjs
+    node tests/resume-polish.mjs
+    node tests/resume-translate.mjs
+    node tests/resume-engine.mjs
     node tests/resume-word.mjs
     node tests/resume-layout.mjs
     node tests/resume-pdf.mjs
@@ -36,3 +41,6 @@
 2. 打开全球职位地图，检查默认站点总数与构建输出一致。分别从国家区域和右侧搜索选择澳大利亚、新加坡，核对预览、下方列表与全部分页的导出结果。选择中国企业和外企与国际，分别确认默认选中该方向全部企业。点击「刷新实时职位」查看成功的来源数、更新时间、工作地点和招聘方链接。变更城市与关键词，不应再次自动发起查询。
 3. 切换网络离线后再次点击刷新。检查失败提示和官网入口，再点「查看失败站点的快照」恢复。题库与本地文件解析应继续可用。手机宽度下确认表单不溢出。
 4. 不填条件查询全部职位，筛选一家公司并记录申请。切到「我的申请」编辑进度，返回「可申请职位」确认筛选条件、位置对应的进度和结果仍在。用虚构测试信息补录一条记录，选择进度筛选后导出 CSV，确认导出包含全部记录。删除合成记录后刷新核对。
+
+
+运行 `node tests/resume-assistant.cjs` 检查构建后的智能工具、原文保护、访客与账号保存边界。可传入下载的正式版 HTML。测试使用模拟的语言模型和免下载词表。真实模型可用 `node tests/resume-engine.mjs <模型目录>` 离线验证，目录需含清单中八个原名文件。生产构建运行 `python3 netlify_build.py --language-packs`，也可设置环境变量 `JOBWIN_MODEL_DIR` 读取同一目录。

@@ -2,6 +2,7 @@ import { resumeData } from './resumeData.js';
 import { resumeLayout } from './resumeLayout.js';
 import { resumeWord } from './resumeWord.js';
 import { resumePdf } from './resumePdf.js';
+import { resumeAssistant } from './resumeAssistant.js';
 
 // Small scoped DOM helpers. Imported text and names always go through text nodes.
 function node(tag,cls,...children){
@@ -17,6 +18,10 @@ function svg(tag,attrs){
 }
 const data=resumeData;
 const paths={
+  spark:'M10 4l2.3 6.6L19 13l-6.7 2.4L10 22l-2.4-6.6L1 13l6.6-2.4zM19 2v6M16 5h6',
+  scan:'M3 8V4h5M16 4h5v4M21 16v4h-5M8 20H3v-4M7 9h10M7 13h7M7 16h4',
+  translate:'M3 5h12M9 2v3M13 5Q12 13 3 16M6 8q2 5 7 7M13 21l4.5-12L22 21M15 17h5',
+  ats:'M5 6h14M5 11h7M5 16h4M12 16l3 3 6-7',
   folder:'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18',
   new:'M12 5v14M5 12h14', save:'M4 3h13l4 4v13H4zM8 3v6h8V3M8 20v-7h9v7',
   file:'M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6M9 17h5',
@@ -190,7 +195,10 @@ export function mountResumeCenter(container,state,market,signal,coach){
   });
   editor.append(menu,content);
   const work=node('div','rc-work',editor,preview);
-  shell.append(top,toolbar,message,strip,work);
+  const assistant=resumeAssistant({node,btn,icon,modal,scope,
+    snapshot:()=>{flush();return {doc:data.normalize(doc),pages};},
+    focus:focusSection,apply:applySuggestion,createCopy:saveTranslation});
+  shell.append(top,toolbar,message,assistant,strip,work);
   container.replaceChildren(shell);
 
   function showPage(){
@@ -210,6 +218,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
   }
   function controls(){
     libraryButton.disabled=newButton.disabled=saving;
+    for(const b of assistant.querySelectorAll('button'))b.disabled=saving;
     count.textContent=String(library.items.length);
     const saved=library.items.some(d=>d.id===doc.id);
     status.textContent=saving?'保存中…':dirty?'有未保存的修改':saved?(scope==='guest'?'本页暂存':'已保存'):'新简历';
@@ -317,6 +326,63 @@ export function mountResumeCenter(container,state,market,signal,coach){
       }else alert('已保存上一次修改，新的编辑尚未保存。');
       controls();
     }
+  }
+  function focusSection(section,index=0){
+    showTab(section==='import'?'import':'edit');
+    const box=sectionNodes.get(section);
+    if(box?.querySelector('.rc-section-body').hidden)box.querySelector('.rc-toggle').click();
+    const field=section==='import'?panels.import.querySelector('textarea'):
+      box?.querySelectorAll('textarea')[index]||shell.querySelector('#'+id('name'));
+    field?.focus({preventScroll:true});
+    field?.scrollIntoView({block:'center'});
+  }
+  function applySuggestion(key,index,before,after){
+    const row=doc.groups[key]?.[index];
+    if(!row||row.details!==before||saving){alert('原文已变动，请重新打开润色工具。',true);return;}
+    const wasDirty=dirty;
+    const replace=value=>{
+      row.details=value;
+      buildFields();showTab('edit');mark();flush();
+    };
+    replace(after);
+    alert('已应用润色。请核对后保存简历。');
+    const undo=btn('撤销润色',null,()=>{
+      if(row.details!==after||saving)return;
+      replace(before);
+      dirty=wasDirty;controls();
+      alert('已恢复原文。');
+      focusSection(key,index);
+    },'rc-soft');
+    message.append(undo);
+    message.scrollIntoView({block:'nearest'});
+  }
+  async function saveTranslation(target,edits){
+    if(!edits.length||saving||signal?.aborted)return false;
+    const label=doc.title.trim()&&doc.title!=='未命名简历'?doc.title.trim():
+      [doc.contact.name,doc.contact.target].filter(Boolean).join(' · ')||'我的简历';
+    const title=label.slice(0,54);
+    const copy=data.normalize({...doc,id:data.uid(),language:target,updated:Date.now(),text:'',needsReview:false,
+      title:unique(title+(target==='en'?' · 英文版':' · 中文版'))});
+    for(const {path,before,after} of edits){
+      const [root,key,index,field]=path;
+      const contact=root==='contact'&&path.length===2&&['target','city'].includes(key);
+      const group=root==='groups'&&path.length===4&&copy.order.includes(key)&&Number.isInteger(index)&&
+        (['details','position'].includes(field)||key==='projects'&&field==='org');
+      const obj=contact?copy.contact:group?copy.groups[key][index]:null;
+      const prop=contact?key:field;
+      if(!obj||obj[prop]!==before||!after.trim())return false;
+      obj[prop]=after;
+    }
+    const items=[...library.items];
+    const exists=items.some(d=>d.id===doc.id);
+    if(!exists||dirty){
+      items.unshift(data.normalize({...doc,updated:Date.now(),id:exists?data.uid():doc.id,
+        title:unique(exists?title+' · 原文编辑版':label.slice(0,65))}));
+    }
+    if(!await write([copy,...items],copy.id)||signal?.aborted)return false;
+    start(copy,'edit',true);
+    alert((scope==='guest'?'已在本页暂存译文副本，刷新前请下载。':'译文已另存为副本。')+'原稿可在「我的简历」中打开。');
+    return true;
   }
   function start(next,view='edit',force=false){
     if(!force&&!mayLeave())return false;
@@ -533,7 +599,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
         input('所在城市',c,'city','city','如 杭州'),
         input('个人主页 / 作品集',c,'web','web','https://…',false,400)),
       select('简历栏目语言','language',[['zh','中文'],['en','English']]),
-      node('p','rc-muted','空栏自动省略。切换语言只改变栏目标题，正文由你填写。'));
+      node('p','rc-muted','空栏自动省略。此处只切换栏目标题，翻译正文请使用「中英翻译」。'));
     warning=node('div','rc-warning','导入原文尚未整理，预览和下载仅包含已填写的栏目。');
     warning.hidden=!doc.needsReview;
     panels.edit=node('div','rc-edit',warning,basics);

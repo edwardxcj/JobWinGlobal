@@ -7,7 +7,10 @@ const bundle=(name,bindings)=>'const {'+bindings+'}=(()=>{'+read('modules/'+name
 const toolJS=bundle('mainland','mainlandCities')+bundle('intlCities','intlCities')+bundle('cityNames','cityNames,indexedCityMatch,placeArea')+
   bundle('titles','titleZh,setTitles')+bundle('countries','jobCountries')+bundle('geolocate','locateRegion,mainlandCity')+bundle('nearby','nearbyCity')+
   bundle('atlas','createJobAtlas')+bundle('applications','createApplications')+bundle('live','jobBoards,fetchBoard,matchesJob')+bundle('docx','parseDocx,parseReceipts')+bundle('pdf','parsePdf')+
-  bundle('resumeData','resumeData')+bundle('resumeLayout','resumeLayout')+bundle('resumeWord','resumeWord')+bundle('resumePdf','resumePdf')+bundle('resumeCenter','mountResumeCenter')+
+  bundle('resumeData','resumeData')+bundle('resumeLayout','resumeLayout')+bundle('resumeWord','resumeWord')+bundle('resumePdf','resumePdf')+
+  bundle('resumeChecks','resumeChecks')+bundle('resumeSignals','resumeSignals')+bundle('resumePolish','resumePolish,reviewRewrite')+
+  bundle('resumeTranslate','resumeTranslate')+bundle('resumeEngine','resumeEngine')+bundle('resumeBrain','resumeBrain')+
+  bundle('resumeAssistant','resumeAssistant')+bundle('resumeCenter','mountResumeCenter')+
   read('modules/tools.js').replace(/^import .*?;$/gm,'').replaceAll('export function ','function ')
 w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions;window.ex=extractFacts');
 const main=w.document.querySelector('main'),banks=['foreign','chinese'].flatMap(market=>json(market).questions.map(q=>({...q,market})));

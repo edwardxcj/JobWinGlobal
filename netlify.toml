@@ -1,5 +1,5 @@
 [build]
-command = "python3 netlify_build.py"
+command = "python3 netlify_build.py --language-packs"
 publish = "dist"
 functions = "netlify/functions"
 

@@ -24,3 +24,27 @@ for batch in json.loads(Path('data/civil/index.json').read_text()):
     page=page[:match.start()]+f'<script type="text/plain" id="civil-{key}" data-file="{name}"></script>'+page[match.end():]
 (out/'index.html').write_text(page)
 shutil.copy('_headers', out/'_headers')
+
+# Serve the public translation assets as ordinary static files. No user text
+# reaches this step, and the files never enter the HTML or a server function.
+if '--language-packs' in sys.argv:
+    from concurrent.futures import ThreadPoolExecutor
+    import hashlib, os
+    models = json.loads(Path('vendor/bergamot/models.json').read_text())
+    folder = out/'data/resume'
+    folder.mkdir()
+    def bundle_pack(item):
+        name, info = item
+        url = info['url']
+        if not re.fullmatch(r'https://firefox-settings-attachments\.cdn\.mozilla\.net/main-workspace/translations-(models|wasm)/[-a-z0-9.]+', url):
+            raise ValueError(name)
+        local = os.getenv('JOBWIN_MODEL_DIR')
+        data = (Path(local)/name).read_bytes() if local else subprocess.check_output(
+            ['curl', '-fsS', '--retry', '2', '--max-time', '90', '--max-filesize', str(info['size']), url])
+        if len(data) != info['size'] or hashlib.sha256(data).hexdigest() != info['hash']:
+            raise ValueError('Invalid translation file ' + name)
+        dest = folder/(info['hash']+'.pack')
+        dest.write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
+        return dest.stat().st_size
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        print('Compressed language packs:', sum(pool.map(bundle_pack, models.items())), 'bytes')

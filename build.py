@@ -147,6 +147,12 @@ def standalone(data):
     license_text = '\n\n'.join(f.name + '\n' + f.read_text(encoding='utf-8') for f in sorted(folder.iterdir())
                                  if f.name.startswith('LICENSE') or f.name == 'README.md')
     license_text += '\n\n' + '\n\n'.join(read('vendor/world/' + f) for f in ('README.md','LICENSE','AreaCity-LICENSE'))
+    license_text += '\n\n' + '\n\n'.join(read('vendor/bergamot/' + f) for f in ('README.md','LICENSE'))
+    worker = read('vendor/bergamot/bergamot-translator.js') + '\n' + read('modules/resumeWorker.js')
+    packs = read('vendor/bergamot/models.json')
+    require('</script' not in worker.lower() and '<' not in packs, '翻译资源有误')
+    blocks.append(f'<script type="text/plain" id="resume-worker">{worker}</script>')
+    blocks.append(f'<script type="application/json" id="resume-packs">{packs}</script>')
     require('</script' not in license_text.lower(), '许可文件有误')
     blocks.append(f'<script type="text/plain" id="third-party-notices">{license_text}</script>')
     code = []
@@ -158,6 +164,9 @@ def standalone(data):
                           ('nearby', 'nearbyCity'), ('atlas', 'createJobAtlas'),
                           ('civil', 'createCivilPanel'), ('resumeData','resumeData'),
                           ('resumeLayout','resumeLayout'), ('resumePdf','resumePdf'), ('resumeWord','resumeWord'),
+                          ('resumeChecks','resumeChecks'), ('resumeSignals','resumeSignals'),
+                          ('resumePolish','resumePolish, reviewRewrite'), ('resumeTranslate','resumeTranslate'),
+                          ('resumeEngine','resumeEngine'), ('resumeBrain','resumeBrain'), ('resumeAssistant','resumeAssistant'),
                           ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)
