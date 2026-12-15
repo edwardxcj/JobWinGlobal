@@ -12,18 +12,21 @@
 .header-actions .account-bar button:not(.account-register):hover{background:#eef4ff;color:#194fc8}
 .header-actions .progress-link:is(:hover,[aria-current]) svg{color:inherit}
 .header-actions .account-bar{
-  display:flex;align-items:center;flex-wrap:nowrap;gap:5px;justify-content:flex-end;
-  background:none;padding:0;margin:0;border:0;min-width:153px;
+  display:flex;align-items:center;flex-wrap:nowrap;gap:10px;justify-content:flex-end;
+  background:none;padding:0;margin:0;border:0;min-width:0;
 }
-.header-actions .account-bar::before{content:"";height:21px;width:1px;background:#dbe3f0;margin:0 5px 0 11px;flex:none}
+.header-actions .account-bar::before{content:"";height:21px;width:1px;background:#dbe3f0;margin:0 9px 0 10px;flex:none}
+.header-actions .account-bar:empty{width:196px}
 .header-actions .account-bar:empty::before{display:none}
-.header-actions .account-bar:has(.account-logout){min-width:0}
+.header-actions .account-bar :is(.account-login,.account-register){min-width:78px;padding-inline:12px}
+.header-actions .account-bar .account-login{border-color:#4877ed;color:#1e55d6;background:#fff}
+.header-actions .account-bar .account-login:hover{border-color:#2054ce}
 .header-actions .account-bar .account-register{
-  min-width:78px;padding-inline:20px;background:var(--accent);color:#fff;
+  background:var(--accent);color:#fff;
   box-shadow:0 2px 4px #2356cc18,inset 0 1px 0 #ffffff1a;
 }
 .header-actions .account-bar .account-register:hover{background:#184fcf;box-shadow:0 3px 8px #2356cc26}
-.header-actions .account-bar .account-logout{border-color:var(--line);margin-left:5px;background:white}
+.header-actions .account-bar .account-logout{border-color:var(--line);background:white}
 .header-actions .account-bar button:active{transform:translateY(1px)}
 .header-actions :focus-visible{outline:3px solid #6996f4;outline-offset:2px}
 .account-notice{display:none}
@@ -34,8 +37,9 @@
   .header-inner .site-nav{gap:13px}
   .header-inner .site-nav a{font-size:.92rem;padding-inline:3px}
   .header-actions .account-bar button,.header-actions .progress-link{font-size:.9rem;padding-inline:9px}
-  .header-actions .account-bar .account-register{min-width:68px;padding-inline:14px}
-  .header-actions .account-bar{min-width:134px}
+  .header-actions .account-bar :is(.account-login,.account-register){min-width:68px}
+  .header-actions .account-bar{gap:8px}
+  .header-actions .account-bar:empty{width:163px}
   .header-actions .account-bar::before{margin-inline:5px}
 }
 @media(max-width:900px){
@@ -53,8 +57,9 @@
 }
 @media(max-width:460px){
   .header-actions .progress-link,.header-actions .account-bar button{font-size:.875rem}
-  .header-actions .account-bar{min-width:118px;gap:3px}
-  .header-actions .account-bar .account-register{min-width:60px;padding-inline:13px}
+  .header-actions .account-bar{gap:7px}
+  .header-actions .account-bar:empty{width:139px}
+  .header-actions .account-bar :is(.account-login,.account-register){min-width:60px;padding-inline:9px}
   .header-actions .progress-link{padding-inline:4px;gap:3px}
   .header-actions .progress-link svg{width:17px}
   .header-actions .account-bar::before{margin-inline:4px 0;height:18px}
@@ -65,13 +70,14 @@
   .header-inner .brand-wordmark{font-size:1.21rem}
   .header-inner .brand-cn{font-size:.94rem}
 }
+@media(max-width:374px){
+  .header-actions .account-bar:empty{width:115px}
+  .header-actions .account-bar :is(.account-login,.account-register){min-width:54px;padding-inline:7px}
+  .header-actions .account-bar::before{display:none}
+}
 @media(max-width:354px){
   .header-inner .brand-cn{display:none}
   .header-inner .brand img{width:29px;height:29px}
-  .header-actions .account-bar{min-width:0}
-  .header-actions .account-bar button{padding-inline:7px}
-  .header-actions .account-bar .account-register{min-width:54px;padding-inline:10px}
-  .header-actions .account-bar::before{display:none}
 }
 
 /* Account dialogs */
