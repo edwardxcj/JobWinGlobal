@@ -50,7 +50,7 @@ async function loadRows(batch,signal){
   });
 }
 
-export async function createCivilPanel(panel,state,saved,signal,route){
+export async function createCivilPanel(panel,state,saved,signal,route,tailor){
   const picker=item('div','civil-batches');
   picker.setAttribute('role','group');picker.setAttribute('aria-label','招录批次');
   const header=item('div','civil-overview'),content=item('div','civil-content');
@@ -192,6 +192,15 @@ export async function createCivilPanel(panel,state,saved,signal,route){
       }else{
         more.append(dl,item('p','civil-notes','完整条件与限制见本批次招录文件。'),external('官方公告',active.notice),'　',external(active.sourceLabel,active.source));
         article.append(more);
+      }
+      if(tailor){
+        const apply=button('为此岗位优化简历',()=>tailor({
+          id:r.id,title:r.name,company:r.unit||r.department||active.title,location:r.location,
+          url:r.announcement||'',notice:active.notice,
+          description:[r.description,r.major,r.education,r.degree,r.years,r.remarks].filter(Boolean).join('\n')
+        }));
+        apply.classList.add('jw-tailor');
+        article.append(apply);
       }
       return article;
     }

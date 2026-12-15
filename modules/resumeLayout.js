@@ -1,3 +1,4 @@
+import { resumeData } from './resumeData.js';
 // The preview and PDF share one layout in A4 points. Text coordinates are
 // alphabetic baselines; each text operation also carries its measured width.
 const PAGE = 595, BOTTOM = 804;
@@ -6,12 +7,15 @@ const SERIF = 'Georgia, "Times New Roman", "Songti SC", SimSun, serif';
 const SONG = '"Times New Roman", "Songti SC", SimSun, serif';
 const NAVY = '#162b41', INK = '#202c3a', MUTED = '#49596c', RULE = '#c5d1dd';
 const themes = {
-  classic:   {accent:'#234366', margin:43, font:SERIF, centered:true, size:26},
-  corporate: {accent:'#205abe', margin:40, font:SANS, size:25},
-  formal:    {accent:'#8b2935', margin:45, font:SONG, centered:true, size:25},
-  campus:    {accent:'#08796e', margin:40, font:SANS, size:25},
-  global:    {accent:'#222832', margin:46, font:SANS, size:26},
-  executive: {accent:'#be9554', margin:44, font:SERIF, size:27},
+  classic:   {font:SERIF, centered:true, size:26},
+  corporate: {font:SANS, size:25},
+  formal:    {font:SONG, centered:true, size:25},
+  campus:    {font:SANS, size:25},
+  global:    {font:SANS, size:26},
+  executive: {font:SERIF, size:27},
+  minimalInk:{font:SANS, size:28},
+  timeline:  {font:SANS, size:26},
+  editorial: {font:SERIF, size:29},
 };
 const clean = value => String(value ?? '').replace(/\r\n?/g,'\n').replace(/\t/g,'    ').trim();
 const rect = (x,y,w,h,color) => ({type:'rect',x,y,w,h,color});
@@ -60,17 +64,22 @@ function wrap(text, limit, width) {
 export function resumeLayout(model,measure) {
   const kind=Object.hasOwn(themes,model.template)?model.template:'classic';
   const theme=themes[kind];
-  const accent=/^#[\da-f]{6}$/i.test(model.accent)?model.accent:theme.accent;
+  const settings=resumeData.resolveStyle(kind,{accent:model.accent,...model.style});
+  const {accent,margin,size:bodySize,spacing}=settings;
   const executive=kind==='executive', formal=kind==='formal', corporate=kind==='corporate';
   const campus=kind==='campus', global=kind==='global';
-  const bodyFont=formal?SONG:SANS;
-  const left=theme.margin, right=PAGE-left, span=right-left;
-  const bodySize=formal?11:10.6, pitch=formal?17.7:16;
+  const minimal=kind==='minimalInk', timeline=kind==='timeline', editorial=kind==='editorial';
+  const overrideFont=settings.font==='serif'?SERIF:settings.font==='sans'?SANS:null;
+  const bodyFont=overrideFont||(formal?SONG:editorial?SERIF:SANS);
+  const titleFont=overrideFont||theme.font;
+  const left=margin+(timeline?17:0), right=PAGE-margin, span=right-left;
+  const pitch=bodySize*spacing;
+  const density=Math.min(1.15,pitch/16);
   const rows=[];
   const style=(size,bold,color,font=bodyFont)=>({size,bold,color,font});
   const width=(s,t)=>measure(t,s.size,s.bold,s.font);
   const text=(s,t,x,y)=>({type:'text',...s,text:t,x,y,width:width(s,t)});
-  const row=(h,gap,ops,keep=false,hero=false)=>rows.push({h,gap,ops,keep,hero});
+  const row=(h,gap,ops,keep=false,hero=false)=>rows.push({h,gap:gap*density,ops,keep,hero});
   const split=(s,t,w)=>t.split('\n').flatMap(p=>p.trim()?wrap(p.trim(),w,v=>width(s,v)):[]);
 
   // Put contact fields on the same line when possible. Never break a field
@@ -83,7 +92,7 @@ export function resumeLayout(model,measure) {
       row(s.size*1.24,rows.length?gap:0,[text(s,line,x,s.size*.95)],true,true);
     }
   }
-  header(model.name,style(theme.size,true,executive?'#ffffff':campus||theme.centered?accent:INK,theme.font),2);
+  header(model.name,style(theme.size,true,executive?'#ffffff':campus||theme.centered||minimal||editorial||timeline?accent:INK,titleFont),2);
   header(model.target,style(12.4,corporate||campus,executive?'#f4deaf':corporate?accent:INK),3);
   const contact=style(9.6,false,executive?'#e6edf4':MUTED);
   let fields=[], fieldWidth=0;
@@ -115,7 +124,7 @@ export function resumeLayout(model,measure) {
   }
 
   function sectionTitle(title) {
-    const s=style(formal?13.5:12.5,true,executive?NAVY:accent,theme.font);
+    const s=style(Math.max(bodySize+1.4,editorial?14:formal?13.5:12.5),true,executive?NAVY:accent,titleFont);
     const offset=corporate?11:campus?15:executive?10:0;
     const lines=split(s,title,span-offset);
     lines.forEach((t,i)=>{
@@ -124,10 +133,12 @@ export function resumeLayout(model,measure) {
       if(corporate)ops.push(rect(left,0,span,h,'#edf4fc'),rect(left,0,3,h,accent));
       if(campus)ops.push(rect(left,6,8,8,accent));
       if(executive)ops.push(rect(left,3,2.5,14,accent));
+      if(timeline)ops.push(rect(margin+1,7,7,7,accent),rect(margin+3,9,3,3,'#ffffff'));
+      if(editorial)ops.push(rect(left,0,span,.6,accent));
       if(global)ops.push(rect(left,h-1,span,.8,accent));
       if(formal && x-left>21){
         ops.push(rect(left,10,x-left-12,.65,accent),rect(PAGE-x+12,10,x-left-12,.65,accent));
-      }else if(!corporate&&!global&&!formal){
+      }else if(!corporate&&!global&&!formal&&!minimal&&!timeline&&!editorial){
         const end=x+width(s,t)+11;
         if(end<right-10)ops.push(rect(end,10,right-end,.7,RULE));
       }
@@ -140,14 +151,15 @@ export function resumeLayout(model,measure) {
     const first=rows.length;
     const heading=clean(item.heading), meta=clean(item.meta);
     const label=style(bodySize+.6,true,global?'#111820':INK);
+    const labelHeight=Math.max(15,bodySize+6.4), baseline=labelHeight*.735;
     const note=style(9.7,false,MUTED);
     const body=style(bodySize,false,INK);
     const side=heading && meta && !meta.includes('\n') && width(note,meta)<=span*.38;
     const lines=split(label,heading,span-(side?width(note,meta)+15:0));
     lines.forEach((line,i)=>{
-      const ops=[text(label,line,left,12.5)];
-      if(side&&i===lines.length-1)ops.push(text(note,meta,right-width(note,meta),12.5));
-      row(17,i?0:gap,ops,true);
+      const ops=[text(label,line,left,baseline)];
+      if(side&&i===lines.length-1)ops.push(text(note,meta,right-width(note,meta),baseline));
+      row(labelHeight,i?0:gap,ops,true);
     });
     if(!side)for(const t of split(note,meta,span)){
       row(15,rows.length===first?gap:0,[text(note,t,left,11)],true);
@@ -190,11 +202,18 @@ export function resumeLayout(model,measure) {
     r.need=r.h+(follow>180?next.h+next.gap:follow);
   }
   const pages=[[]];
-  let page=pages[0],y=executive?29:34, heroTop=y, heroBottom=0;
+  let page=pages[0],y=executive?29:34, heroTop=y, heroBottom=0, railStart=0;
   function decorate(){
+    if(railStart)page.unshift(rect(margin+4,railStart,1,y-railStart,'#c4ddd7'));
     if(!heroBottom)return;
     if(executive){
       page.unshift(rect(0,0,PAGE,heroBottom,NAVY),rect(0,heroBottom-2.5,PAGE,2.5,accent));
+    }else if(minimal){
+      page.unshift(rect(left,heroBottom-2,43,2,accent));
+    }else if(timeline){
+      page.unshift(rect(margin+1,heroTop+4,7,Math.max(10,heroBottom-heroTop-16),accent));
+    }else if(editorial){
+      page.unshift(rect(left,heroTop-11,span,4,accent));
     }else if(corporate){
       page.unshift(rect(left,heroTop+2,4,Math.max(8,heroBottom-heroTop-12),accent));
     }else if(campus){
@@ -208,9 +227,10 @@ export function resumeLayout(model,measure) {
     if(page.length&&y+r.gap+r.need>BOTTOM){
       decorate();
       page=[];pages.push(page);
-      y=heroTop=36;heroBottom=0;
+      y=heroTop=36;heroBottom=railStart=0;
     }
     if(page.length)y+=r.gap;
+    if(timeline&&!r.hero&&!railStart)railStart=y+6;
     for(const op of r.ops)page.push({...op,y:op.y+y});
     y+=r.h;
     if(r.hero)heroBottom=y;

@@ -7,7 +7,29 @@ const templates = [
   ['campus','应届校招','教育优先','#087967'],
   ['global','海外求职','单栏 · 极简','#232c36'],
   ['executive','管理精英','深蓝 · 金色','#9b712d'],
+  ['minimalInk','墨色简约','留白 · 无框','#283545'],
+  ['timeline','青绿履历','时间线 · 节点','#126856'],
+  ['editorial','典雅黑紫','书卷 · 衬线','#553878'],
 ];
+// Keep template defaults out of the saved overrides so switching templates
+// retains only the settings the author actually changed.
+const styleRanges={size:[9.5,12.5,.1],spacing:[1.25,1.9,.01],margin:[28,64,1]};
+function styleOverrides(raw){
+  const style={};
+  if(typeof raw?.accent==='string'&&/^#[a-f0-9]{6}$/i.test(raw.accent))style.accent=raw.accent.toLowerCase();
+  if(raw?.font==='sans'||raw?.font==='serif')style.font=raw.font;
+  for(const [key,[min,max,step]] of Object.entries(styleRanges)){
+    if(!Number.isFinite(raw?.[key]))continue;
+    const scale=1/step;
+    style[key]=Math.round(Math.max(min,Math.min(max,raw[key]))*scale)/scale;
+  }
+  return style;
+}
+function resolveStyle(template,raw){
+  const [key,,,accent]=templates.find(t=>t[0]===template)||templates[0];
+  const margin={classic:43,corporate:40,formal:45,campus:40,global:46,executive:44,minimalInk:49,timeline:42,editorial:46}[key];
+  return {accent,font:'auto',size:key==='formal'?11:10.6,spacing:key==='formal'?1.61:1.51,margin,...styleOverrides(raw)};
+}
 const sections = {
   summary: ['个人简介','Profile','用两三句话概括你的方向、经验和优势。'],
   experience: ['工作经历','Work Experience','每行写一项实际工作，说明行动和结果。','公司 / 组织','职位'],
@@ -30,6 +52,20 @@ function orderFor(template){
   if(template==='executive')return ['summary','achievements','experience','projects','education','skills','certificates','languages'];
   return [...sectionKeys];
 }
+// Persist only opening metadata. A pasted JD, imported file and application
+// notes are never part of a saved job reference.
+function jobInfo(raw){
+  if(!text(raw?.id)||!text(raw.title)||!text(raw.company))return null;
+  const link=s=>{
+    try{
+      const u=new URL(text(s));
+      if(u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048)return u.href;
+    }catch{}
+    return '';
+  };
+  return {id:text(raw.id).slice(0,320),token:text(raw.token).slice(0,90),title:text(raw.title).slice(0,300),
+    company:text(raw.company).slice(0,240),location:text(raw.location).slice(0,240),url:link(raw.url),notice:link(raw.notice)};
+}
 function normalize(raw={},market){
   const template=templates.some(t=>t[0]===raw.template)?raw.template:'classic';
   const keys=Array.isArray(raw.order)?raw.order.filter(k=>sectionKeys.includes(k)):[];
@@ -42,6 +78,7 @@ function normalize(raw={},market){
   }
   return {
     id:text(raw.id)||uid(),title:text(raw.title)||'未命名简历',updated:Number(raw.updated)||0,
+    style:styleOverrides(raw.style),job:jobInfo(raw.job),history:Array.isArray(raw.history)?raw.history.filter(x=>x&&x.groups&&x.contact).slice(0,5):[],
     language:raw.language==='en'?'en':'zh',role:text(raw.role),template,
     market:(market||raw.market)==='foreign'?'foreign':'chinese',
     text:text(raw.text),needsReview:!!raw.needsReview,order,groups,contact,
@@ -61,8 +98,8 @@ function library(raw){
 }
 function model(doc){
   const {template,language,contact}=doc;
-  const accent=templates.find(t=>t[0]===template)[3];
-  return {template,language,accent,name:contact.name.trim(),target:contact.target.trim(),
+  const style=styleOverrides(doc.style), {accent}=resolveStyle(template,style);
+  return {template,language,accent,style,name:contact.name.trim(),target:contact.target.trim(),
     contacts:[contact.city,contact.phone,contact.email,contact.web].map(s=>s.trim()).filter(Boolean),
     sections:doc.order.map(key=>({
       title:sections[key][language==='en'?1:0],
@@ -83,9 +120,9 @@ function practiceFacts(doc){
 function populated(doc){
   return Object.values(doc.contact).some(v=>v.trim())||doc.order.some(key=>doc.groups[key].some(hasEntry));
 }
-function example(template,language){
+function example(template,language,style){
   const en=language==='en';
-  const doc=normalize({template,language});
+  const doc=normalize({template,language,style});
   doc.contact=en?{name:'Lin Xia',target:'Product Analyst',city:'Shanghai',phone:'',email:'lin@example.com',web:''}:
     {name:'林知夏',target:'产品数据分析师',city:'上海',phone:'',email:'lin@example.com',web:''};
   const put=(key,...rows)=>{doc.groups[key]=rows.map(([org,position,dates,details])=>entry({org,position,dates,details}));};
@@ -100,4 +137,4 @@ function example(template,language){
   put('skills',['','','',en?'SQL, Python, Tableau, cohort analysis, A/B testing':'SQL、Python、Tableau、用户分群、A/B 测试']);
   return model(doc);
 }
-export const resumeData={templates,sections,entry,hasEntry,uid,orderFor,normalize,library,model,practiceFacts,populated,example};
+export const resumeData={jobInfo,templates,styleRanges,styleOverrides,resolveStyle,sections,entry,hasEntry,uid,orderFor,normalize,library,model,practiceFacts,populated,example};

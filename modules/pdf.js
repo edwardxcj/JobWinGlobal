@@ -1,4 +1,4 @@
-// PDF.js 仅用于提取文字。单文件版从内嵌数据加载，开发版读取项目同源资源。
+// PDF.js 提取文字，用户选择 OCR 后才渲染扫描页。单文件版从内嵌数据加载，开发版读取项目同源资源。
 const PDF_MAX_PAGES = 30;
 let pdfRuntime;
 function decodeBytes(value) {
@@ -207,7 +207,26 @@ function pageText(items) {
 
 class PdfHint extends Error {}
 
-export async function parsePdf(buffer, onProgress = () => {}, signal) {
+function brokenEncoding(symbols) {
+  return (symbols.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length > symbols.length*.15;
+}
+
+// Some scanners leave a page label or watermark in a thin text layer. Keep
+// genuine short native pages intact unless there is also a substantial image.
+async function needsRecognition(page, text, ops) {
+  const symbols = text.replace(/\s/g,'');
+  if (!/[\p{L}\p{N}]/u.test(symbols) || brokenEncoding(symbols)) return true;
+  if (symbols.length >= 45) return false;
+  const {fnArray, argsArray} = await page.getOperatorList();
+  return fnArray.some((op,i) => {
+    const args = argsArray[i];
+    if (op === ops.paintImageXObject) return args[1] * args[2] >= 180000;
+    if (op === ops.paintInlineImageXObject) return args[0].width * args[0].height >= 180000;
+    return false;
+  });
+}
+
+export async function parsePdf(buffer, onProgress = () => {}, signal, recognizePage) {
   const bytes = new Uint8Array(buffer);
   if (bytes.length > 10 * 1024 * 1024) throw new Error('PDF 超过 10 MB，请精简文件或粘贴文字。');
   if (!new TextDecoder().decode(bytes.slice(0,1024)).includes('%PDF-')) {
@@ -223,7 +242,7 @@ export async function parsePdf(buffer, onProgress = () => {}, signal) {
   const {pdf,LocalTables} = runtime;
   let task, timer;
   const timeout = new Promise((_,reject)=>{
-    timer = setTimeout(()=>reject(new PdfHint('PDF 解析超时。请精简文件，或改用 DOCX、粘贴文字。')), 30000);
+    timer = setTimeout(()=>reject(new PdfHint('PDF 解析超时。请精简文件，或改用 DOCX、粘贴文字。')), recognizePage ? 180000 : 30000);
   });
   const abort = () => { if (task) task.destroy().catch(()=>{}); };
   async function extract() {
@@ -232,18 +251,39 @@ export async function parsePdf(buffer, onProgress = () => {}, signal) {
       data:bytes, useWorkerFetch:false, BinaryDataFactory:LocalTables, cMapPacked:true,
       disableFontFace:true, useSystemFonts:false, isEvalSupported:false, useWasm:false,
       enableXfa:false, isOffscreenCanvasSupported:false, verbosity:0,
+      ...(recognizePage ? {maxImageSize:20000000, canvasMaxAreaInBytes:24000000} : {}),
     });
     const doc = await task.promise;
     if (doc.numPages > PDF_MAX_PAGES) throw new PdfHint('PDF 超过 30 页，请仅保留简历相关页面，或粘贴文字。');
-    const pages = [], horizontal = [], empty = [];
+    const pages = [], horizontal = [], empty = [], scanned = [];
     let length = 0;
     for (let i=1; i<=doc.numPages; i++) {
       signal?.throwIfAborted();
       onProgress(i,doc.numPages);
       const page = await doc.getPage(i);
-      const content = await page.getTextContent();
-      const part = pageText(content.items);
-      page.cleanup();
+      let part;
+      try {
+        const content = await page.getTextContent();
+        part = pageText(content.items);
+        if (recognizePage && await needsRecognition(page, part.text, pdf.OPS)) {
+          if (scanned.length >= 5) throw new PdfHint('一次最多识别 5 张扫描页，请拆分 PDF 后重试。');
+          scanned.push(i);
+          let text;
+          try {
+            text = await recognizePage(page, i, doc.numPages);
+          } catch (e) {
+            signal?.throwIfAborted();
+            throw new PdfHint(e.message || '扫描页识别失败，请改用清晰的图片。');
+          }
+          // A short but valid text layer can belong to a fully searchable
+          // canvas PDF. Prefer it when recognition adds no meaningful content.
+          const native = part.text.replace(/\s/g,'');
+          if (brokenEncoding(native) || !/[\p{L}\p{N}]/u.test(native) ||
+              text.replace(/\s/g,'').length > native.length) part = {text, rowText:text};
+        }
+      } finally {
+        page.cleanup();
+      }
       if (part.text) { pages.push(part.text); horizontal.push(part.rowText); }
       else empty.push(i);
       length += part.text.length;
@@ -251,12 +291,16 @@ export async function parsePdf(buffer, onProgress = () => {}, signal) {
     }
     const text = pages.join('\n\n').trim();
     const symbols = text.replace(/\s/g,'');
-    if (!/[\p{L}\p{N}]/u.test(text)) throw new PdfHint('未找到可提取的文字，可能是扫描件或图片。请先做文字识别，再粘贴或导入带文字层的 PDF。');
-    if ((symbols.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length > symbols.length*.15) {
+    if (!/[\p{L}\p{N}]/u.test(text)) throw new PdfHint(recognizePage
+      ? '扫描页没有识别出文字，请使用清晰、正向的扫描件，或粘贴文字。'
+      : '未找到可提取的文字，可能是扫描件。请开启文字识别（OCR）后重新导入，或粘贴文字。');
+    if (brokenEncoding(symbols)) {
       throw new PdfHint('PDF 字体编码导致文字无法可靠识别。请改用 DOCX，或核对原文后粘贴。');
     }
     const notes = [];
-    if (empty.length) notes.push('第 '+empty.join('、')+' 页没有提取到文字，可能包含扫描图片。');
+    if (scanned.length) notes.push('第 '+scanned.join('、')+' 页使用了本机文字识别，请核对姓名、联系方式、日期和数字。');
+    if (empty.length) notes.push('第 '+empty.join('、')+' 页没有提取到文字，'+
+      (recognizePage ? '请检查扫描页是否清晰、完整。' : '可能包含扫描图片。'));
     const rowText = horizontal.join('\n\n').trim();
     if (rowText !== text) notes.push('检测到双栏，请核对阅读顺序。');
     if (symbols.length < 45) notes.push('提取的文字较少，请对照原件检查图片中的内容。');
@@ -266,6 +310,7 @@ export async function parsePdf(buffer, onProgress = () => {}, signal) {
   try {
     return await Promise.race([extract(), timeout]);
   } catch (e) {
+    signal?.throwIfAborted();
     if (e instanceof PdfHint || e.name === 'AbortError') throw e;
     if (e.name === 'PasswordException') throw new Error('PDF 已加密，请在有权使用的前提下另存为无密码副本，或粘贴简历文字。');
     throw new Error('无法解析这份 PDF。请用原应用重新导出文字版 PDF，或直接粘贴简历。');

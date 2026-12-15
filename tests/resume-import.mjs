@@ -132,4 +132,4 @@ for(const lang of ['zh','en']){
   }
 }
 window.close();
-console.log('Structured imports passed. Text, labeled tables, dates and contacts, plus 24 Chinese and English DOCX/PDF round trips.');
+console.log('Structured imports passed. Text, labeled tables, dates and contacts, plus '+(resumeData.templates.length*4)+' Chinese and English DOCX/PDF round trips.');

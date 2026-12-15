@@ -1,13 +1,9 @@
+import { resumeData } from './resumeData.js';
 // Self-contained WordprocessingML export. Only the visible résumé model is
 // serialized. No file metadata, external relationships, images or macros.
 const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 const word = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
-const colors = {
-  classic: '234270', corporate: '225CD3', formal: '912E37',
-  campus: '087967', global: '232C36', executive: '9B712D',
-};
-
 // Stored (uncompressed) ZIP entries keep the writer small and work offline
 // even when CompressionStream is unavailable. Part names are fixed ASCII.
 function packageParts(parts) {
@@ -77,48 +73,60 @@ function relationships(type, target) {
 }
 
 export function resumeWord(model) {
-  const theme = Object.hasOwn(colors, model.template) ? model.template : 'classic';
-  const accent = /^#[\da-f]{6}$/i.test(model.accent) ? model.accent.slice(1).toUpperCase() : colors[theme];
+  const theme = resumeData.templates.some(t=>t[0]===model.template) ? model.template : 'classic';
+  const options = resumeData.resolveStyle(theme,{accent:model.accent,...model.style});
+  const accent = options.accent.slice(1).toUpperCase();
   const classic = theme === 'classic', corporate = theme === 'corporate', formal = theme === 'formal';
   const campus = theme === 'campus', executive = theme === 'executive', centered = classic || formal;
+  const minimal = theme === 'minimalInk', timeline = theme === 'timeline', editorial = theme === 'editorial';
   const navy = '152D48', ink = '1E293B', muted = '475569';
-  const east = formal ? 'SimSun' : 'Microsoft YaHei';
-  const bodyFont = font(formal ? 'Times New Roman' : 'Calibri', east);
-  const titleFont = classic || executive ? font('Georgia', 'SimSun') : bodyFont;
+  const serif = options.font === 'serif' || (options.font === 'auto' && (formal || editorial));
+  const bodyFont = serif ? font(formal ? 'Times New Roman' : 'Georgia', 'SimSun') : font('Arial', 'Microsoft YaHei');
+  const titleFont = options.font === 'auto' && (classic || executive) ? font('Georgia', 'SimSun') : bodyFont;
+  const bodySize = Math.round(2 * options.size);
+  // Word line spacing is a multiple of a font-dependent line box.
+  const line = Math.round(options.spacing * 188);
+  const density = Math.min(1.15, options.size*options.spacing/16);
+  const gap = points => Math.round(points*density);
   const rule = (edges, fill = '') => '<w:pBdr>' + edges + '</w:pBdr>' + (fill ? shade(fill) : '');
   const header = executive
     ? rule(border('top', navy, 64, 3) + border('left', navy, 64, 2) +
-           border('bottom', 'B89C63', 16, 7) + border('right', navy, 64, 2), navy)
+           border('bottom', accent, 16, 7) + border('right', navy, 64, 2), navy)
+    : editorial ? rule(border('top', accent, 32, 6))
+    : timeline ? rule(border('left', accent, 40, 10))
     : corporate ? rule(border('left', accent, 32, 8))
     : centered ? rule(border('bottom', accent, formal ? 10 : 6, 7)) : '';
   const section = corporate ? rule(border('left', accent, 24, 6), 'EBF2FC')
     : campus ? rule(border('left', accent, 36, 6), 'E6F5F1')
-    : executive ? rule(border('bottom', 'B89C63', 8, 3))
+    : executive ? rule(border('bottom', accent, 8, 3))
+    : minimal ? ''
+    : timeline ? rule(border('left', accent, 24, 10))
+    : editorial ? rule(border('top', accent, 5, 3))
     : rule(border('bottom', formal ? accent : 'C3CDD8', formal ? 6 : 4, 3));
 
-  // A4, 16 mm side margins. Sizes use half-points and indents use twips.
-  const width = 11906, margin = 907;
+  // A4. Sizes use half-points and margins use twips.
+  const width = 11906, margin = options.margin * 20, left = margin + (timeline ? 340 : 0);
   const style = (id, label, props, text) =>
     `<w:style w:type="paragraph"${id === 'Normal' ? ' w:default="1"' : ''} w:styleId="${id}">` +
     `<w:name w:val="${label}"/>` + (id === 'Normal' ? '' : '<w:basedOn w:val="Normal"/>') +
     `<w:next w:val="Normal"/><w:qFormat/><w:pPr>${props}</w:pPr><w:rPr>${text}</w:rPr></w:style>`;
   const styles = `<w:styles xmlns:w="${word}">` +
-    style('Normal', 'Normal', '<w:widowControl/>' + spacing(0, 65),
-      bodyFont + format(formal ? 23 : 22, ink) + `<w:lang w:val="${model.language === 'en' ? 'en-US' : 'zh-CN'}" w:eastAsia="zh-CN"/>`) +
-    style('Profile', 'Profile', '<w:keepLines/>' + header + spacing(0, 115, 274) +
+    style('Normal', 'Normal', '<w:widowControl/>' + spacing(0, gap(65), line),
+      bodyFont + format(bodySize, ink) + `<w:lang w:val="${model.language === 'en' ? 'en-US' : 'zh-CN'}" w:eastAsia="zh-CN"/>`) +
+    style('Profile', 'Profile', '<w:keepLines/>' + header + spacing(0, gap(115), 274) +
       (executive ? '<w:ind w:left="160" w:right="160"/>' : '') +
       (centered ? '<w:jc w:val="center"/>' : ''), format(22, executive ? 'FFFFFF' : ink)) +
     style('Heading1', 'heading 1', '<w:keepNext/><w:keepLines/>' + section +
-      spacing(205, 100, campus || corporate ? 323 : 268) + '<w:outlineLvl w:val="0"/>',
-      titleFont + format(formal ? 27 : 26, executive ? navy : accent, true)) +
+      spacing(gap(205), gap(100), campus || corporate ? 323 : 268) + '<w:outlineLvl w:val="0"/>',
+      titleFont + format(Math.max(bodySize+3, editorial ? 28 : formal ? 27 : 25), executive ? navy : accent, true)) +
     style('Position', 'Position', '<w:keepLines/>' +
-      `<w:tabs><w:tab w:val="right" w:pos="${width - margin * 2}"/></w:tabs>` +
-      spacing(92, 40), bodyFont + format(23, ink, true)) +
+      `<w:tabs><w:tab w:val="right" w:pos="${width - margin - left}"/></w:tabs>` +
+      spacing(gap(92), gap(40), line), bodyFont + format(bodySize+1, ink, true)) +
     style('Point', 'Point', '<w:ind w:left="260" w:hanging="260"/>', '') +
     '</w:styles>';
 
   const blocks = [], profile = [];
-  if (clean(model.name).trim()) profile.push(run(model.name, titleFont + format(47, executive ? 'FFFFFF' : accent, true)));
+  if (clean(model.name).trim()) profile.push(run(model.name, titleFont + format(editorial ? 58 : minimal ? 56 : 50, executive ? 'FFFFFF' : accent, true)));
   if (clean(model.target).trim()) profile.push(run(model.target, format(25, executive ? 'ECD8AE' : ink, true)));
   const contacts = (model.contacts || []).map(clean).filter(s => s.trim());
   if (contacts.length) profile.push(run(contacts.join('   ·   '), format(20, executive ? 'EBF2FC' : muted)));
@@ -146,7 +154,7 @@ export function resumeWord(model) {
     }
   }
   const document = `<w:document xmlns:w="${word}"><w:body>${blocks.join('')}` +
-    `<w:sectPr><w:pgSz w:w="${width}" w:h="16838"/><w:pgMar w:top="850" w:right="${margin}" w:bottom="850" w:left="${margin}" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr>` +
+    `<w:sectPr><w:pgSz w:w="${width}" w:h="16838"/><w:pgMar w:top="700" w:right="${margin}" w:bottom="760" w:left="${left}" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr>` +
     '</w:body></w:document>';
   const types = '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
     '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +

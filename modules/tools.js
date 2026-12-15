@@ -1,3 +1,5 @@
+import { recognizeResume } from './resumeOCR.js';
+import { jobDescription } from './jobDescription.js';
 import { mountResumeCenter } from './resumeCenter.js';
 import { createCivilPanel } from './civil.js';
 import { titleZh } from './titles.js';
@@ -227,6 +229,12 @@ function makeChannelCard(channel, saved, toggle, vacancies) {
 }
 
 // 只有用户主动查询时才联网。只请求公开列表，岗位、城市和关键词在内存中匹配。
+// Hand off a single opening in memory. No CV, job text or account ID in the route.
+let resumeIntent=null,selectedResumeId=null;
+function tailor(job,market){
+  resumeIntent={job,market,back:location.hash,selectedResumeId};
+  location.hash='#resume/target';
+}
 function createLiveResults(getFilters, state, routeSignal, applications, world, snapshot, clearPlaceFilters) {
   const boards=[...jobBoards,...(snapshot.companies||[]).map(({token,name,url,template,company,asOf,snapshotOnly,sector,regional})=>({
     token, name, url, postingTemplate:template, company, asOf, snapshotOnly, sector, regional, provider:'company', market:'chinese'
@@ -465,6 +473,9 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
       record.classList.toggle('live-recorded', !!entry);
       record.setAttribute('aria-label', (entry ? '编辑申请，当前' + entry.status : '记录申请') + ' ' + job.title);
     }
+    const customize=action('为此岗位优化简历','secondary',{'aria-label':'为此岗位优化简历 '+job.title});
+    customize.classList.add('jw-tailor');
+    customize.onclick=()=>tailor(job,source.market);
     record.addEventListener('click', () => applications.open(job));
     sync();
     const updated=job.updatedAt?el('time',{attrs:{datetime:job.updatedAt},text:'更新于 '+(job.updatedAt.length===10?job.updatedAt:dateFormat.format(new Date(job.updatedAt)))}):
@@ -482,7 +493,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
           el('span',{text:job.location}),
           job.mode ? el('span',{className:'live-mode', text:WORK_MODES[job.mode][0]}) : undefined,
           updated)),
-      el('div',{className:'jw-tool-actions'}, favorite, record, open));
+      el('div',{className:'jw-tool-actions'}, favorite, record, customize, open));
     rows.set(job.id, {item, sync, style});
     return item;
   }
@@ -831,7 +842,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   const applications = createApplications(state, change => {
     setCount();
     live.applicationChanged(change);
-  });
+  },job=>tailor(job));
   applications.panel.id = 'jw-application-list';
   routeSignal?.addEventListener('abort', applications.cleanup, {once:true});
   setCount();
@@ -1138,7 +1149,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     if (active !== available) live.cancelLocation();
     if(active===civilButton&&!civilReady){
       civilReady=true;
-      createCivilPanel(civilPanel,state,live.saved,routeSignal,employerRoute);
+      createCivilPanel(civilPanel,state,live.saved,routeSignal,employerRoute,job=>tailor(job,'chinese'));
     }
     const title=container.querySelector('.atlas-hero h1');
     if(title)title.textContent=active===civilButton?'公务员招录':'全球职位地图';
@@ -1433,7 +1444,7 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
     placeholder:'粘贴中英文简历，或在这里校正提取的文字。保留每段经历的公司、职位和时间。'
   }});
   resume.value=original;
-  const file=el('input',{attrs:{id:'jw-resume-file',type:'file',accept:'.txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document'}});
+  const file=el('input',{attrs:{id:'jw-resume-file',type:'file',accept:'.txt,.pdf,.docx,.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document'}});
   let currentImport=null,fileReadGeneration=0;
   const cancel=action('取消读取');
   cancel.hidden=true;
@@ -1442,17 +1453,21 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
     el('div',{className:'import-illustration',attrs:{'aria-hidden':'true'}},el('span')),
     el('div',{className:'import-prompt'},
       el('strong',{text:'拖放简历到这里'}),
-      el('small',{text:'文字版 PDF、DOCX ≤ 10 MB，TXT ≤ 120 KB'}),
+      el('small',{text:'PDF、Word (.docx)、JPG、PNG、WebP ≤ 10 MB · TXT ≤ 120 KB'}),
       el('label',{className:'ri-file',attrs:{for:file.id}},el('span',{text:'选择简历文件'}),file)),cancel);
   const edit=action('从空白开始');
   const count=el('span',{className:'ri-count'});
   const order=selectControl([['columns','按栏阅读'],['rows','逐行阅读']],'jw-resume-order','columns');
   order.setAttribute('aria-label','阅读顺序');
   order.hidden=true;
-  const format=el('p',{className:'ri-tip',text:'PDF 最多 30 页。扫描件请先识别文字。导入后将按所选模板重新排版。'});
+  const scan=el('input',{attrs:{id:'jw-resume-scan',type:'checkbox'}});
+  const ocr=el('div',{className:'ri-ocr'},
+    el('label',{},scan,'识别 PDF 中的扫描页'),
+    el('p',{},'图片会自动识别中英文。首次识别需下载约 8 MB 资源，文件留在本机。'));
+  const format=el('p',{className:'ri-tip',text:'PDF 最多 30 页，单份最多识别 5 个扫描页。请核对姓名、数字和分栏顺序，应用后将按模板重新排版。'});
   const panel=el('div',{className:'rc-import'},
     cardHeading('导入已有简历','文件在本机读取。核对结果并应用后，即可编辑、润色和下载。'),
-    dropZone,extractionStatus,
+    dropZone,ocr,extractionStatus,
     el('div',{className:'ri-source'},el('label',{text:'粘贴或编辑原文',attrs:{for:resume.id}}),order,count),
     resume,review.root,format,el('div',{className:'ri-write'},edit));
   let alternate=null;
@@ -1494,11 +1509,13 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
     cancelImport();
     const generation = fileReadGeneration;
     const extension=input.name.split('.').pop().toLowerCase();
-    const supported=['pdf','docx','txt'].includes(extension);
+    const image=['jpg','jpeg','png','webp'].includes(extension);
+    const supported=image||['pdf','docx','txt'].includes(extension);
+    const recognize=image||(extension==='pdf'&&scan.checked);
     const max=extension==='txt'?MAX_FILE_BYTES:10*1024*1024;
     extractionStatus.dataset.state='error';
     if (!supported || !input.name.includes('.')) {
-      extractionStatus.textContent='请选择 PDF、DOCX 或 TXT。旧版 DOC 请先另存为 DOCX，也可以直接粘贴文字。';
+      extractionStatus.textContent='请选择 PDF、DOCX、TXT 或 JPG、PNG、WebP 图片。旧版 DOC 请先另存为 DOCX，也可以直接粘贴文字。';
       return;
     }
     if (!input.size || input.size>max) {
@@ -1520,7 +1537,11 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
       const raw = await input.arrayBuffer();
       if (!valid()) return;
       let result;
-      if (extension==='pdf') {
+      if(recognize){
+        result=await recognizeResume(raw,extension,message=>{
+          if(valid())extractionStatus.textContent=message;
+        },controller.signal);
+      }else if (extension==='pdf') {
         result = await parsePdf(raw,(page,total)=>{
           if (valid()) extractionStatus.textContent='正在提取 PDF 文字，第 '+page+' / '+total+' 页…';
         },controller.signal);
@@ -1550,11 +1571,21 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
         '已读取 '+input.name+(pages?'（共 '+pages+' 页）':'')+'，'+(cut?'仅保留前 30,000 个字符。':'提取 '+resume.value.length.toLocaleString('zh-CN')+' 个字符。'),
         warning||'',alternate?'可切换阅读顺序后再改文字。':''
       ].join('');
+      if(extension==='pdf'&&!recognize&&warning?.includes('扫描图片')){
+        const retry=action('识别扫描页');
+        retry.onclick=()=>{scan.checked=true;importFile(input);};
+        extractionStatus.append(' ',retry);
+      }
       resume.scrollTop=0;
     } catch(error) {
       if (!valid())return;
       extractionStatus.dataset.state='error';
       extractionStatus.textContent= /[\u4e00-\u9fff]/.test(error.message) ? error.message : '文件读取失败，请检查文件或直接粘贴文字。';
+      if(extension==='pdf'&&!recognize&&/扫描|没有.*文字|无法提取/.test(extractionStatus.textContent)){
+        const retry=action('识别扫描页');
+        retry.onclick=()=>{scan.checked=true;importFile(input);};
+        extractionStatus.append(' ',retry);
+      }
     } finally {
       if(generation===fileReadGeneration) cancelImport();
     }
@@ -1587,7 +1618,10 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
 }
 
 export function renderResume(container, state, banks = [], defaultMarket, routeSignal) {
-  return mountResumeCenter(container,state,defaultMarket,routeSignal,{
+  const intent=location.hash==='#resume/target'?resumeIntent:null;
+  resumeIntent=null;selectedResumeId=null;
+  return mountResumeCenter(container,state,intent?.market||defaultMarket,routeSignal,{
+    intent,jobDescription,rememberSelection:id=>{selectedResumeId=id;},applications:notify=>createApplications(state,notify),
     importPanel:resumeImporter,roles:ROLE_OPTIONS,markets:MARKET_LABELS,
     guide(profile){
       const index=profile.language==='en'?1:0;

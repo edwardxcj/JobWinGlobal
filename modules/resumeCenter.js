@@ -1,3 +1,7 @@
+import { resumeStyle } from './resumeStyle.js';
+import { resumePlan } from './resumePlan.js';
+import { resumeVersions } from './resumeVersions.js';
+import { resumeMock } from './resumeMock.js';
 import { resumeReview } from './resumeReview.js';
 import { resumeData } from './resumeData.js';
 import { resumeLayout } from './resumeLayout.js';
@@ -61,7 +65,9 @@ function mini([key,,,ink]){
   const centered=['classic','formal'].includes(key);
   const full=key==='executive', dark=full?'#fff':ink;
   if(full)rect(0,0,44,15,'#152947');
-  if(key==='campus')rect(0,0,44,2,ink);
+  if(key==='campus'||key==='editorial')rect(0,0,44,2,ink);
+  if(key==='minimalInk')rect(5,13,11,1,ink);
+  if(key==='timeline')rect(2,18,1,33,ink);
   if(key==='corporate')rect(4,4,2,8,ink);
   const start=centered?15:key==='corporate'?8:5;
   rect(start,5,14,2.5,dark);
@@ -70,6 +76,7 @@ function mini([key,,,ink]){
   for(const y of [18,31,44]){
     if(key==='corporate')rect(4,y-1,36,4,'#e4efff');
     if(key==='campus')rect(4,y-1,1.8,4,ink);
+    if(key==='timeline')rect(1,y,3,3,ink);
     rect(key==='campus'?8:5,y,12,1.7,ink);
     if(['classic','executive','global'].includes(key))rect(19,y+1,20,.6,ink);
     rect(5,y+4,34,1.3,'#bdc9dc');
@@ -111,11 +118,12 @@ function saveFile(bytes,type,title,ext){
 export function mountResumeCenter(container,state,market,signal,coach){
   const scope=state.resumeScope||'local';
   const scopeNote=scope==='guest'?'访客简历仅留在当前页面，刷新或登录前请先下载。':
-    scope==='account'?'保存后，简历将同步到你的账号。新导入的原文默认不保存。':'手动保存的简历保存在此浏览器。';
+    scope==='account'?'保存时同步简历及最近 5 次历史。新导入的原文默认不保存。':'手动保存的简历保存在此浏览器。';
   let library;
   try{library=data.library(state.get('resumeDraft',null));}
   catch(error){container.replaceChildren(node('p','rc-error',error.message));return;}
-  let doc=data.normalize(library.items.find(d=>d.id===library.activeId),market);
+  const linked=library.items.find(d=>d.id===(coach.intent?.job.resumeId||coach.intent?.selectedResumeId));
+  let doc=data.normalize(linked||library.items.find(d=>d.id===library.activeId),market);
   let dirty=false,saving=false,downloading=false,importer=null,tab='edit',page=0,pages=[],timer;
   let source=doc.text,original=source,candidate=null,reviewReady=false;
   const measure=measureText();
@@ -172,6 +180,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     return button;
   });
   function syncTemplates(){
+    chosen.textContent=templateName(doc.template);
     for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.template===doc.template));
   }
   const menu=node('div','rc-nav');
@@ -201,10 +210,188 @@ export function mountResumeCenter(container,state,market,signal,coach){
   });
   editor.append(menu,content);
   const work=node('div','rc-work',editor,preview);
-  const assistant=resumeAssistant({node,btn,icon,modal,scope,
+  const jobbar=node('section','rc-job');
+  const planButton=btn('整份优化','spark',openPlan,'rc-soft');
+  planButton.id=id('plan');
+  const versions=btn('版本对比','copy',openHistory);
+  versions.id=id('versions');
+  const styleButton=btn('排版与页数','edit',()=>{
+    resumeStyle({node,btn,modal,doc:data.normalize(doc),measure,drawPage,apply(style){
+      doc.style=style;page=0;mark();flush();
+    }});
+  });
+  styleButton.id=id('style');
+  const mock=btn('模拟面试','practice',openMock);
+  mock.id=id('mock');
+  const browse=node('a','rc-btn rc-browse','选岗位');browse.href='#recruitment';
+  async function chooseJob(event){
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const hash=event.currentTarget.hash;
+    event.preventDefault();
+    if(!ready())return;
+    if(dirty){
+      if(!confirm('先保存当前简历，再去选择岗位？取消后将留在编辑器中。'))return;
+      await save();
+      if(dirty||signal?.aborted)return;
+    }
+    coach.rememberSelection?.(doc.id);
+    location.hash=hash;
+  }
+  browse.onclick=chooseJob;
+  const extra=node('div','rc-extras',planButton,styleButton,versions,mock,browse);
+  const templates=node('details','rc-picker');
+  const chosen=node('strong','');
+  templates.append(node('summary','',node('span','',icon('file'),'简历模板',chosen),node('span','',data.templates.length+' 款可选',icon('down'))),strip);
+  let target=data.jobInfo(coach.intent?.job);
+  let activeJob=null,loading=false,request=null,launch=null,hiddenJob='',applications=null;
+  const descriptions=new Map();
+  if(target&&coach.intent.job.description)descriptions.set(target.id,coach.intent.job.description.slice(0,20000));
+  function jobLink(url,text,external=false){
+    const anchor=node('a','rc-btn',text);
+    anchor.href=url;
+    if(external){anchor.target='_blank';anchor.rel='noopener noreferrer';}
+    return anchor;
+  }
+  function jobView(){
+    const job=activeJob;
+    browse.hidden=!!job;
+    jobbar.replaceChildren();
+    const returnLink=jobLink(coach.intent?.back||'#recruitment',coach.intent?.back?.includes('applications')?'返回我的申请':'全球职位');
+    returnLink.onclick=chooseJob;
+    if(!job){
+      jobbar.hidden=tab!=='import';
+      jobbar.className='rc-job rc-invite';
+      jobbar.append(node('p','','在「全球职位」选中岗位，就能用这份简历生成定制副本。'),returnLink);
+      return;
+    }
+    jobbar.hidden=false;
+    jobbar.className='rc-job rc-target';
+    const saved=applications?.get(job.id);
+    const associated=doc.job?.id===job.id;
+    const summary=node('div','rc-opening',node('small','',associated?'已关联岗位':'目标岗位'),
+      node('strong','',job.title),node('span','',[job.company,job.location].filter(Boolean).join(' · ')));
+    const prepare=btn(data.populated(doc)?'为此岗位优化简历':'导入或填写简历','spark',()=>{
+      if(!data.populated(doc)){showTab('import');importer.panel.scrollIntoView({block:'center'});return;}
+      openPlan();
+    },'rc-primary rc-tailor');
+    const actions=node('div','rc-actions',prepare);
+    if(job.url||job.notice)actions.append(jobLink(job.url||job.notice,job.url?'查看与申请 ↗':'官方公告 ↗',true));
+    const record=btn(saved?'编辑申请 · '+saved.status:'记录申请','check',()=>{
+      const linkable=!dirty&&associated&&library.items.some(d=>d.id===doc.id);
+      applications.open(job,linkable?{id:doc.id,title:doc.title}:null);
+    });
+    record.id=id('record');
+    actions.append(record,returnLink);
+    if(saved&&!coach.intent?.back?.includes('applications'))actions.append(jobLink('#recruitment/applications','我的申请'));
+    const dismiss=tool('收起目标岗位','close',()=>{
+      target=null;hiddenJob=doc.id;syncJob();
+    });
+    const detail=loading?'正在读取公开职位描述…':job.description?'已带入岗位要求，可在优化时核对。':'暂无完整岗位描述，优化时可粘贴招聘原文。';
+    const hint=node('p','rc-job-hint',detail);
+    hint.setAttribute('role','status');
+    if(!loading&&!job.description&&job.token)hint.append(btn('读取岗位描述',null,loadDescription,'rc-inline'));
+    if(!data.populated(doc)&&library.items.length)hint.append(btn('选择已有简历','folder',openList,'rc-inline'));
+    jobbar.append(summary,actions,dismiss,hint);
+    if(associated&&dirty)hint.append(' 保存后才能关联到申请记录。');
+    if(launch)prepare.disabled=true;
+  }
+  function syncJob(){
+    const next=target||(doc.id===hiddenJob?null:doc.job);
+    if(next?.id!==activeJob?.id){
+      request?.abort();
+      request=null;loading=false;launch=null;
+    }
+    activeJob=next?{...next,description:descriptions.get(next.id)||''}:null;
+    if(next&&!applications){
+      applications=coach.applications(({message})=>{alert(message);jobView();});
+      signal?.addEventListener('abort',applications.cleanup,{once:true});
+    }
+    jobView();
+  }
+  async function loadDescription(){
+    if(!activeJob||loading)return;
+    const job=activeJob;
+    const task=request=new AbortController();
+    loading=true;jobView();
+    try{
+      const value=await coach.jobDescription(job,task.signal);
+      if(!task.signal.aborted)descriptions.set(job.id,String(value||'').slice(0,20000));
+    }catch{if(!task.signal.aborted)descriptions.set(job.id,'');}
+    if(task.signal.aborted||signal?.aborted)return;
+    loading=false;request=null;
+    const pending=launch;
+    launch=null;
+    syncJob();
+    if(pending===doc.id&&!shell.querySelector('dialog[open]')&&!document.querySelector('.jw-app-dialog[open]'))openPlan();
+  }
+  function ready(){
+    if(saving)return false;
+    if(source!==original){
+      showTab('import');
+      alert('请先核对并应用导入内容，避免丢失尚未整理的原文。',true);
+      message.append(btn('放弃待导入内容',null,()=>{
+        if(!confirm('放弃尚未应用的导入文字？已编辑的简历内容会保留。'))return;
+        source=original;buildFields();showTab('edit');alert();
+      }));
+      message.scrollIntoView({block:'nearest'});return false;
+    }
+    return true;
+  }
+  function openPlan(){
+    if(!ready())return;
+    if(loading){
+      launch=doc.id;jobView();
+      alert('正在读取岗位描述，完成后会自动打开优化窗口。');
+      return;
+    }
+    alert();
+    resumePlan({node,btn,modal,doc:data.normalize(doc),pages:resumeLayout(data.model(doc),measure),
+      job:activeJob,saveCopy:savePlan,focus:focusSection});
+  }
+  function openMock(){
+    if(ready())resumeMock({node,btn,modal,doc:data.normalize(doc),job:activeJob});
+  }
+  function openHistory(){
+    if(!ready())return;
+    resumeVersions.compare({node,btn,modal,doc,items:library.items,dirty,
+      restore:async prior=>{
+        const copy=data.normalize({...prior,id:data.uid(),title:unique(prior.title.slice(0,56)+' · 恢复版'),
+          history:[],text:'',needsReview:false,updated:Date.now()});
+        return saveVariant(copy,'已另存恢复版。');
+      },
+      clear:async()=>{
+        const ok=await write(library.items.map(d=>d.id===doc.id?{...d,history:[]}:d),library.activeId);
+        if(ok){doc.history=[];alert('已清空这份简历的历史快照。');}
+        return ok;
+      }});
+  }
+  async function savePlan(edited,job){
+    const label=[job?.company,edited.contact.target||job?.title].filter(Boolean).join(' · ')||doc.title;
+    const copy=data.normalize({...edited,id:data.uid(),title:unique(label.slice(0,58)+(job?' · 定制版':' · 优化版')),
+      job,history:[],text:'',needsReview:false,updated:Date.now()});
+    if(!await saveVariant(copy,'已保存优化副本。'))return false;
+    target=null;syncJob();
+    return true;
+  }
+  async function saveVariant(copy,notice){
+    if(saving||signal?.aborted||original!==source)return false;
+    const items=[...library.items];
+    const exists=items.some(d=>d.id===doc.id);
+    if((!exists||dirty)&&(data.populated(doc)||doc.text.trim())){
+      const label=doc.title==='未命名简历'?[doc.contact.name,doc.contact.target].filter(Boolean).join(' · ')||'我的简历':doc.title;
+      items.unshift(data.normalize({...doc,history:[],updated:Date.now(),id:exists?data.uid():doc.id,
+        title:unique(exists?label.slice(0,54)+' · 原文编辑版':label.slice(0,65))}));
+    }
+    if(!await write([copy,...items],copy.id)||signal?.aborted)return false;
+    start(copy,'edit',true);
+    alert(notice+'原稿可在「我的简历」中打开。'+(scope==='guest'?'访客副本仅在本页暂存，刷新前请下载。':''));
+    return true;
+  }
+  const assistant=resumeAssistant({node,btn,icon,modal,scope,plan:openPlan,
     snapshot:()=>({doc:data.normalize(doc),pages:resumeLayout(data.model(doc),measure)}),
     focus:focusSection,apply:applySuggestion,createCopy:saveTranslation});
-  shell.append(top,toolbar,message,assistant,strip,work);
+  const options=node('div','rc-options',templates,extra);
+  shell.append(top,jobbar,toolbar,message,assistant,options,work);
   container.replaceChildren(shell);
 
   function showPage(){
@@ -220,13 +407,20 @@ export function mountResumeCenter(container,state,market,signal,coach){
     const importing=tab==='import';
     const render=importing?candidate:doc;
     const model=render&&data.populated(render)?data.model(render):
-      importing&&source.trim()?data.model(data.normalize({})):data.example(importing?layoutChoice.value:doc.template,doc.language);
+      importing&&source.trim()?data.model(data.normalize({})):data.example(importing?layoutChoice.value:doc.template,doc.language,doc.style);
     pages=resumeLayout(model,measure);
     showPage();
     controls();
   }
   function controls(){
     libraryButton.disabled=newButton.disabled=saving;
+    for(const b of extra.querySelectorAll('button'))b.disabled=saving;
+    const stateKey=[dirty,saving,data.populated(doc),tab].join();
+    if(jobbar.dataset.status!==stateKey){
+      jobbar.dataset.status=stateKey;
+      jobView();
+    }
+    jobbar.inert=saving;
     for(const b of assistant.querySelectorAll('button'))b.disabled=saving;
     count.textContent=String(library.items.length);
     importer.edit.textContent=data.populated(doc)?'返回当前简历':'从空白开始';
@@ -258,7 +452,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
   }
   window.addEventListener('beforeunload',warnLeave);
   signal?.addEventListener('abort',()=>{
-    clearTimeout(timer);importer?.cancelImport();
+    request?.abort();clearTimeout(timer);importer?.cancelImport();
     window.removeEventListener('beforeunload',warnLeave);
     for(const el of shell.querySelectorAll('dialog[open]'))el.close();
   },{once:true});
@@ -302,6 +496,10 @@ export function mountResumeCenter(container,state,market,signal,coach){
     if(saving)return false;
     const next={version:2,items,activeId};
     const value=items.length?next:undefined;
+    if(state.canStoreResumes&&!state.canStoreResumes(value)){
+      alert('账号存储空间不足，本次未保存。请先下载备份，可在「版本对比」清空不需要的历史快照。',true);
+      return false;
+    }
     saving=true;
     controls();
     shell.setAttribute('aria-busy','true');
@@ -329,11 +527,12 @@ export function mountResumeCenter(container,state,market,signal,coach){
     }else doc.title=unique(name,doc.id);
     title.value=doc.title;
     const copy=data.normalize({...doc,updated:Date.now()});
+    copy.history=resumeVersions.remember(library.items.find(d=>d.id===doc.id),copy);
     const before=JSON.stringify(doc);
     if(await write([copy,...library.items.filter(d=>d.id!==doc.id)],copy.id)){
       if(JSON.stringify(doc)===before){
         dirty=false;
-        doc.updated=copy.updated;
+        doc.updated=copy.updated;doc.history=copy.history;
         alert(scope==='guest'?'已暂存在本页，关闭或刷新前请下载文件。':scope==='account'?'简历已保存到当前账号。':'简历已保存到此浏览器。');
       }else alert('已保存上一次修改，新的编辑尚未保存。');
       controls();
@@ -373,7 +572,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     const label=doc.title.trim()&&doc.title!=='未命名简历'?doc.title.trim():
       [doc.contact.name,doc.contact.target].filter(Boolean).join(' · ')||'我的简历';
     const title=label.slice(0,54);
-    const copy=data.normalize({...doc,id:data.uid(),language:target,updated:Date.now(),text:'',needsReview:false,
+    const copy=data.normalize({...doc,id:data.uid(),language:target,history:[],updated:Date.now(),text:'',needsReview:false,
       title:unique(title+(target==='en'?' · 英文版':' · 中文版'))});
     for(const {path,before,after} of edits){
       const [root,key,index,field]=path;
@@ -385,21 +584,13 @@ export function mountResumeCenter(container,state,market,signal,coach){
       if(!obj||obj[prop]!==before||!after.trim())return false;
       obj[prop]=after;
     }
-    const items=[...library.items];
-    const exists=items.some(d=>d.id===doc.id);
-    if(!exists||dirty){
-      items.unshift(data.normalize({...doc,updated:Date.now(),id:exists?data.uid():doc.id,
-        title:unique(exists?title+' · 原文编辑版':label.slice(0,65))}));
-    }
-    if(!await write([copy,...items],copy.id)||signal?.aborted)return false;
-    start(copy,'edit',true);
-    alert((scope==='guest'?'已在本页暂存译文副本，刷新前请下载。':'译文已另存为副本。')+'原稿可在「我的简历」中打开。');
-    return true;
+    return saveVariant(copy,'译文已另存为副本。');
   }
   function start(next,view='edit',force=false){
     if(!force&&!mayLeave())return false;
     importer?.cancelImport();
-    doc=data.normalize(next);
+    doc=data.normalize(next);launch=null;
+    syncJob();
     original=source=doc.text;
     layoutChoice.value=doc.template;
     dirty=false;page=0;
@@ -434,7 +625,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
         });
         const copy=btn('复制','copy',async()=>{
           if(!mayLeave())return;
-          const clone=data.normalize({...item,id:data.uid(),title:unique(item.title.slice(0,60)+' 副本'),updated:Date.now()});
+          const clone=data.normalize({...item,history:[],id:data.uid(),title:unique(item.title.slice(0,60)+' 副本'),updated:Date.now()});
           dialog.close();
           if(await write([clone,...library.items],clone.id)){
             start(clone,'edit',true);
@@ -470,7 +661,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     work.dataset.tab=key;
     const importing=key==='import';
     shell.classList.toggle('rc-importing',importing);
-    toolbar.hidden=assistant.hidden=strip.hidden=importing;
+    toolbar.hidden=assistant.hidden=options.hidden=strip.hidden=importing;
     layoutChoice.hidden=!importing;
     if(importing){
       if(!reviewReady)layoutChoice.value=doc.template;
@@ -596,7 +787,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
       id:forPreview||!hasDocument()?doc.id:undefined,template,language});
     if(!merge&&!hasDocument())base.title=doc.title;
     if(!keepOrder||!merge)base.order=data.orderFor(template);
-    base.template=template;
+    base.template=template;base.style=doc.style;
     Object.assign(base.contact,contact);
     for(const [key,rows] of Object.entries(groups))base.groups[key]=rows.map(data.entry);
     base.text=saveText?source:'';
@@ -610,7 +801,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     if(merge&&!confirm('用勾选的内容替换当前简历中的对应栏目和基本信息？未选栏目会保留，原文按本次选择处理。'))return;
     if(!merge&&hasDocument()&&dirty&&!confirm('当前简历有未保存的修改。要放弃这些修改并导入为新简历吗？'))return;
     const next=imported(proposal);
-    doc=next;
+    doc=next;syncJob();
     original=source=proposal.source;
     title.value=doc.title;
     page=0;syncTemplates();
@@ -619,11 +810,12 @@ export function mountResumeCenter(container,state,market,signal,coach){
       (omitted?'有 '+omitted+' 行未归类，未写入正文。':'')+'请核对后保存。');
     message.append(btn('撤销导入',null,()=>{
       if(doc!==next||saving)return;
-      doc=old;dirty=wasDirty;original=oldSource;source=priorPending;
+      doc=old;syncJob();dirty=wasDirty;original=oldSource;source=priorPending;
       title.value=doc.title;page=0;syncTemplates();buildFields();showTab('import');
       alert('已恢复导入前的简历，可重新核对。');
     },'rc-soft'));
     message.scrollIntoView({block:'nearest'});
+    if(activeJob)message.append(btn('定制岗位简历','spark',openPlan,'rc-primary'));
     if(polish){
       const key=['experience','projects','summary',...doc.order].find(k=>groups[k]?.some(r=>r.details.trim()));
       if(key)assistant.polishSection(key,groups[key].findIndex(r=>r.details.trim()));
@@ -684,6 +876,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     confirmation.onchange=()=>{run.disabled=!confirmation.checked;answers.replaceChildren();};
     panels.practice=node('div','rc-coach',
       node('h2','','用这份简历练面试'),tips,
+      btn('开始 5 题模拟面试','practice',openMock,'rc-soft'),
       node('div','rc-grid',select('求职方向','market',Object.entries(coach.markets)),
         select('岗位方向','role',[['','通用岗位'],...coach.roles.map(r=>[r,r])])),
       node('label','rc-verify',confirmation,'我已核对简历中的经历和成果'),run,answers,
@@ -696,5 +889,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
   compact?.addEventListener?.('change',screenChange);
   signal?.addEventListener('abort',()=>compact?.removeEventListener?.('change',screenChange),{once:true});
   start(doc,data.populated(doc)?'edit':'import',true);
+  if(target&&!descriptions.has(target.id))loadDescription();
+  if(coach.intent?.job.resumeId&&!linked)alert('关联的简历已移除，请重新选择一份简历。');
   return mayLeave;
 }

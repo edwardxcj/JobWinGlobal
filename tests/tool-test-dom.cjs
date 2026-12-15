@@ -10,7 +10,7 @@ const toolJS=bundle('mainland','mainlandCities')+bundle('intlCities','intlCities
   bundle('resumeData','resumeData')+bundle('resumeLayout','resumeLayout')+bundle('resumeWord','resumeWord')+bundle('resumePdf','resumePdf')+
   bundle('resumeChecks','resumeChecks, resumeKeywords')+bundle('resumeSignals','resumeSignals')+bundle('resumePolish','resumePolish,reviewRewrite')+
   bundle('resumeTranslate','resumeTranslate')+bundle('resumeEngine','resumeEngine')+bundle('resumeBrain','resumeBrain')+
-  bundle('resumeTarget','resumeTarget')+bundle('resumeAssistant','resumeAssistant')+bundle('resumeImport','parseResume')+bundle('resumeReview','resumeReview')+bundle('resumeCenter','mountResumeCenter')+
+  bundle('resumeTarget','resumeTarget')+bundle('resumeAssistant','resumeAssistant')+bundle('resumeImport','parseResume')+bundle('resumeReview','resumeReview')+bundle('resumeOCR','recognizeResume')+bundle('jobDescription','jobDescription')+bundle('resumePlan','resumePlan')+bundle('resumeStyle','resumeStyle')+bundle('resumeVersions','resumeVersions')+bundle('resumeMock','resumeMock')+bundle('resumeCenter','mountResumeCenter')+
   read('modules/tools.js').replace(/^import .*?;$/gm,'').replaceAll('export function ','function ')
 w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions');
 const main=w.document.querySelector('main'),banks=['foreign','chinese'].flatMap(market=>json(market).questions.map(q=>({...q,market})));

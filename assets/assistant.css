@@ -93,3 +93,39 @@
  .ra-dialog .rt-source blockquote{max-height:150px}
  .rt-box input[type=text]{font-size:16px}
 }
+
+/* Full résumé review and job-specific copy */
+.rc-dialog.rp-dialog{width:min(860px,94vw);scroll-padding:76px 0 120px;overflow-wrap:anywhere}
+.rp-panel,.rp-compare,.rp-work,.rp-content,.rp-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+.rp-panel{padding:16px;background:#f4f8ff;border:1px solid #dce8fc;border-radius:14px}
+.rp-panel .rp-target{width:100%;background:#fff;border:1px solid #c9d6e9;border-radius:9px;padding:10px 12px;font:inherit;font-size:.95rem;color:var(--ink)}
+.rp-target:focus{outline:0;border-color:#417af0;box-shadow:0 0 0 3px #2865e51b}
+.rp-dialog textarea{resize:vertical;min-height:76px}
+.rp-compare{gap:8px;padding-top:12px;border-top:1px solid var(--rc-border)}
+.rp-compare:empty,.rp-hits:empty{display:none}
+.rp-links{display:flex;gap:6px;flex-wrap:wrap}
+.rp-dialog .rc-btn.rp-evidence{background:#e0f6ee;color:#036358;border:1px solid #b5eada;border-radius:8px;padding:6px 9px;min-height:32px;white-space:normal;font-size:.83rem}
+.rp-dialog .rc-btn.rp-evidence:hover{background:#cff1e7;border-color:#86d7bf}
+.rp-checks>.ra-help{padding:12px 0}
+.rp-card[open]{border-color:#c3d7f4}
+.rp-card summary{display:flex;gap:9px;align-items:center}
+.rp-card summary::before{content:'';flex:none;width:8px;height:8px;transform:rotate(-45deg);border:solid currentColor;border-width:0 2px 2px 0}
+.rp-card[open] summary::before{transform:rotate(45deg)}
+.rp-label{flex:1}
+.rp-state{padding:3px 8px;font-size:.78rem;border-radius:7px;background:#f3f6fa;color:#52637c}
+.rp-state.rp-changed{background:#eaf1ff;color:#2158c3}
+.rp-content{padding:14px 0}
+.rp-hits{font-size:.88rem;color:#06685a;font-weight:600}
+.rp-signal{background:#f6f9fd;padding:11px 13px;border-radius:9px;font-size:.88rem;line-height:1.6}
+.rp-signal q{margin-left:8px;color:#344869}
+.rp-dialog .rp-content .ra-row{justify-content:flex-end}
+.rp-footer{position:sticky;bottom:0;padding:12px 0;background:#fff;border-top:1px solid var(--rc-border);z-index:1}
+.rp-footer .ra-live{color:#984515}
+@media(max-width:620px){
+ .rp-panel,.rp-card,.rp-checks{padding-inline:11px}
+ .rp-dialog .rp-target{font-size:16px}
+ .rp-dialog .rp-footer .ra-row .rc-btn{flex:auto}
+ .rp-card summary{font-size:.88rem}
+ .rp-footer{padding:9px 0;gap:7px}
+ .rp-dialog .rp-footer .ra-agree{font-size:.81rem}
+}

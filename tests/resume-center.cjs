@@ -78,7 +78,7 @@ async function open(owner){
   a.set('fact-experience-1-position','采购主管');
   a.set('fact-experience-1','审查采购申请');
   a.click('[aria-label="上移第 2 条工作经历"]');
-  for(const k of ['corporate','formal','global','campus','executive','classic']){
+  for(const k of ['corporate','formal','global','campus','executive','minimalInk','timeline','editorial','classic']){
     a.click('[data-template='+k+']');
     await wait(110);
     assert.equal(a.q('[data-template='+k+']').getAttribute('aria-pressed'),'true');
@@ -141,5 +141,5 @@ async function open(owner){
   assert.equal(attempts.length,old);assert.equal(g.w.localStorage.length,0);
   assert.match(g.q('.rc-message').textContent,/本页/);
   g.w.close();assert.deepEqual(errors,[]);
-  console.log('Resume center passed. Legacy draft, six templates, downloads, multi-version edits, isolation, import, practice, pagination, guest and conflict handling.');
+  console.log('Resume center passed. Legacy draft, nine templates, downloads, multi-version edits, isolation, import, practice, pagination, guest and conflict handling.');
 })().catch(e=>{console.error(e);process.exit(1);});

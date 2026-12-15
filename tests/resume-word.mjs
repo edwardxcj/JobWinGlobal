@@ -1,3 +1,4 @@
+import {resumeData} from '../modules/resumeData.js';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {crc32} from 'node:zlib';
@@ -45,7 +46,7 @@ function inspect(bytes) {
 
 for (const language of ['zh', 'en']) {
   const styles = new Set(), zh = language === 'zh';
-  for (const template of ['classic','corporate','formal','campus','global','executive']) {
+  for (const [template] of resumeData.templates) {
     const model = {
       template, language, name: zh ? '林安 👩‍💻' : 'Sam Lee', target: zh ? '产品经理' : 'Product Manager',
       contacts: ['sam@example.com', '', zh ? '上海' : 'Sydney'],
@@ -73,11 +74,18 @@ for (const language of ['zh', 'en']) {
     assert(text.endsWith('SQL, Figma, Python'));
     assert(!text.includes('Hidden empty section'));
   }
-  assert.equal(styles.size, 6);
+  assert.equal(styles.size, resumeData.templates.length);
 }
 const empty = inspect(resumeWord({template:'__proto__',accent:'#112233" />', sections:[]}));
 assert(!empty.get('word/document.xml').includes('<w:t '));
 const custom = inspect(resumeWord({accent:'#123abc', name:'Name'}));
 assert(custom.get('word/document.xml').includes('123ABC'));
+const edited=inspect(resumeWord(resumeData.example('editorial','en',
+  {font:'sans',accent:'#123abc',margin:37,spacing:1.25,size:9.5})));
+assert.match(edited.get('word/document.xml'),/w:right="740".*w:left="740"/);
+assert.match(edited.get('word/styles.xml'),/w:ascii="Arial"/);
+assert.match(edited.get('word/styles.xml'),/<w:sz w:val="19"/);
+assert.match(edited.get('word/styles.xml'),/w:line="235"/);
+assert.match(edited.get('word/styles.xml'),/123ABC/);
 window.close();
-console.log('DOCX export passed for six editable A4 templates in Chinese and English, including ZIP CRC, XML validation and text round trips.');
+console.log('DOCX export passed for '+resumeData.templates.length+' editable A4 templates in Chinese and English, including ZIP CRC, XML validation and text round trips.');

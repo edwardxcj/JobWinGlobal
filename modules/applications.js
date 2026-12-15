@@ -55,7 +55,7 @@ function readRecords(state) {
     records.set(item.id, {
       id: item.id, manual: item.manual === true, company: clean(item.company), title: clean(item.title),
       location: clean(item.location), url: safeUrl(clean(item.url)),
-      status: item.status, notes: clean(item.notes), updatedAt: item.updatedAt,
+      status: item.status, notes: clean(item.notes), resumeId: clean(item.resumeId), resumeTitle: clean(item.resumeTitle), updatedAt: item.updatedAt,
       appliedOn: /^\d{4}-\d{2}-\d{2}$/.test(item.appliedOn) ? item.appliedOn : '',
     });
   }
@@ -65,7 +65,7 @@ function readRecords(state) {
 function toCsv(records) {
   const rows = [['职位', '中文译名', '公司', '地点', '申请进度', '申请日期', '职位链接', '备注']];
   for (const item of records) {
-    rows.push([item.title, titleZh(item.title), item.company, item.location, item.status, item.appliedOn, item.url, item.notes]);
+    rows.push([item.title, titleZh(item.title), item.company, item.location, item.status, item.appliedOn, item.url, [item.notes,item.resumeTitle?'简历版本 · '+item.resumeTitle:''].filter(Boolean).join('\n')]);
   }
   function cell(value) {
     // 包住多行备注、转义引号，并避免电子表格将外部职位名或备注识别为公式。
@@ -75,7 +75,7 @@ function toCsv(records) {
   return '\ufeff' + rows.map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 
-export function createApplications(state, onChange) {
+export function createApplications(state, onChange, tailor) {
   let records = readRecords(state);
   let filter = '', dialog = null;
   const add = button('补录申请', 'primary');
@@ -128,6 +128,12 @@ export function createApplications(state, onChange) {
     const edit = button('编辑');
     edit.setAttribute('aria-label', '编辑申请 ' + item.company + ' ' + item.title);
     edit.addEventListener('click', () => open(item));
+    if(tailor){
+      const customize=button(item.resumeId?'打开岗位简历':'为此岗位优化简历');
+      customize.classList.add('jw-tailor');
+      customize.onclick=()=>tailor(item);
+      company.append(node('div', {class:'jw-resume-ref'},customize,item.resumeTitle||''));
+    }
     const date = item.appliedOn ? node('time', {datetime: item.appliedOn}, item.appliedOn) : '—';
     return node('tr', {},
       node('td', {class: 'jw-app-job'}, label, titleZh(item.title)?node('span',{class:'job-zh'},titleZh(item.title)):'', company),
@@ -142,7 +148,7 @@ export function createApplications(state, onChange) {
     const all = ordered();
     const matching = all.filter(item => {
       if (filter && item.status !== filter) return false;
-      const text = normalize([item.title,titleZh(item.title), item.company, item.location, item.notes].join(' '));
+      const text = normalize([item.title,titleZh(item.title), item.company, item.location, item.notes, item.resumeTitle].join(' '));
       return terms.every(term => text.includes(term));
     });
     for (const {stage, count, pill} of pills) {
@@ -191,7 +197,7 @@ export function createApplications(state, onChange) {
     active.remove();
   }
 
-  function open(job = {}) {
+  function open(job = {}, resume = null) {
     cleanup();
     const original = records.get(job.id);
     const source = original || job;
@@ -232,6 +238,9 @@ export function createApplications(state, onChange) {
       form.append(node('div', {class: 'jw-app-brief'}, node('strong', {}, source.title),titleZh(source.title)?node('span',{class:'job-zh'},titleZh(source.title)):'',
         node('p', {}, [source.company, source.location].filter(Boolean).join(' · '))));
     }
+    const resumeId=resume?.id||original?.resumeId||'';
+    const resumeTitle=resume?.title||original?.resumeTitle||'';
+    if(resumeTitle)form.append(node('p',{class:'jw-resume-ref'},'关联简历 · '+resumeTitle));
     const status = node('select', {}, ...stages.map(stage => node('option', {value: stage}, stage)));
     status.value = original?.status || stages[0];
     const date = node('input', {type: 'date', max: localDay()});
@@ -260,7 +269,7 @@ export function createApplications(state, onChange) {
     form.append(node('div', {class: 'jw-app-pair'}, field('status', '申请进度', status),
       field('appliedOn', '申请日期（选填）', date)),
       field('notes', '备注（选填）', notes),
-      node('p', {class: 'muted'}, '仅保存到当前浏览器。请在招聘方官网完成实际投递。'), error, actions);
+      node('p', {class: 'muted'}, '只记录进度。实际投递请在招聘方官网完成。'), error, actions);
 
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -279,7 +288,7 @@ export function createApplications(state, onChange) {
         'manual-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) : source.id;
       const item = {
         id, manual, company: value('company'), title: value('title'), location: value('location'), url,
-        status: status.value, notes: clean(notes.value), appliedOn: date.disabled ? '' : date.value, updatedAt: Date.now(),
+        status: status.value, notes: clean(notes.value), resumeId, resumeTitle, appliedOn: date.disabled ? '' : date.value, updatedAt: Date.now(),
       };
       const duplicate = [...records.values()].some(other => other.id !== original?.id &&
         (item.id === other.id || (url && url === other.url) ||

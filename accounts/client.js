@@ -26,6 +26,11 @@ function save(key,value){
 }
 const state={
   get resumeScope(){return account.owner||account.name?'account':'guest';},
+  canStoreResumes(value){
+    // Mirror the hosted profile limit before enqueuing a write. A rejected
+    // write would otherwise stop all subsequent saves, including cleanup.
+    return !account.owner||new Blob([JSON.stringify({...account.data,resumeDraft:value})]).size<=1800000;
+  },
   async writeResumes(value){
     const previous=account.data.resumeDraft;
     if(!save('resumeDraft',value))return false;

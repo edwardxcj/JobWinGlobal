@@ -50,3 +50,14 @@
 运行 `node tests/resume-assistant.cjs` 检查构建后的智能工具、原文保护、访客与账号保存边界。可传入下载的正式版 HTML。测试使用模拟的语言模型和免下载词表。真实模型可用 `node tests/resume-engine.mjs <模型目录>` 离线验证，目录需含清单中八个原名文件。生产构建运行 `python3 netlify_build.py --language-packs`，也可设置环境变量 `JOBWIN_MODEL_DIR` 读取同一目录。
 
 在正式站构建后运行 `node tests/resume-flow.cjs`，也可传入已发布 HTML 的本地文件路径。覆盖文件上传、分段预览、勾选与归类、原文保留范围、撤销、岗位匹配和单次发送确认。所有账号和模型请求都在进程内模拟。结构化解析另有 24 个中英文 PDF 和 Word 往返样本，运行 `node tests/resume-import.mjs` 验证。
+
+## 岗位定制、版本与识别
+
+在项目根目录运行 python3 netlify_build.py --language-packs，然后执行以下测试。Node 24 需要能加载 jsdom 与 @napi-rs/canvas。测试使用合成简历、隔离账号和模拟请求，OCR 测试直接运行构建后的本地识别引擎。
+
+    node tests/resume-jobs.cjs
+    node tests/job-description.mjs
+    node tests/resume-plan.mjs
+    node tests/resume-style.mjs
+    node tests/resume-mock.mjs
+    node tests/ocr.mjs

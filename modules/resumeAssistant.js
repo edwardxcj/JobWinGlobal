@@ -21,7 +21,7 @@ function descriptions(doc){
   })).filter(item=>item.row.details.trim()));
 }
 
-export function resumeAssistant({node,btn,icon,modal,snapshot,focus,apply,createCopy,scope}){
+export function resumeAssistant({node,btn,icon,modal,snapshot,focus,apply,createCopy,scope,plan}){
   const text=(value,cls='ra-help')=>node('p',cls,value);
   const heading=(value)=>node('h3','ra-heading',value);
   function field(label,input){
@@ -151,6 +151,7 @@ export function resumeAssistant({node,btn,icon,modal,snapshot,focus,apply,create
       const issueNode=c=>node('div','ra-check',node('div','',node('strong','',c.label),text(c.detail)),
         c.pass?icon('check'):btn('去修改',null,()=>go(c.section),'rc-soft'));
       if(diagnostic){
+        if(plan)body.append(btn('逐段优化并另存副本','spark',()=>{close();plan();},'rc-soft'));
         const signals=resumeSignals(doc);
         const snippets=descriptions(doc);
         body.append(heading('逐句诊断 · 本机轻量模型'));

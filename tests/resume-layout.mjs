@@ -1,3 +1,4 @@
+import {resumeData} from '../modules/resumeData.js';
 import assert from 'node:assert/strict';
 import {resumeLayout} from '../modules/resumeLayout.js';
 
@@ -8,7 +9,7 @@ const noSpaces=s=>s.replace(/\s/g,'');
 const content=pages=>pages.flat().filter(o=>o.type==='text').map(t=>t.text).join('');
 const source=m=>[m.name,m.target,...m.contacts,...m.sections.flatMap(s=>
   [s.title,...s.items.flatMap(i=>[i.heading,i.meta,i.details])])].join('');
-const templates=['classic','corporate','formal','campus','global','executive'];
+const templates=resumeData.templates.map(([key])=>key);
 const model={
   name:'王雅  Evelyn Wang',target:'数据产品经理  ·  Data Product Manager',
   contacts:['南京','evelyn@example.com','+86 123 4567 8901'],
@@ -68,5 +69,5 @@ for(const template of templates){
     }
   }
 }
-assert.equal(distinct.size,6);
-console.log('Six résumé layouts passed bilingual, long URL, grapheme, content, pagination and boundary checks.');
+assert.equal(distinct.size,templates.length);
+console.log(templates.length+' résumé layouts passed bilingual, long URL, grapheme, content, pagination and boundary checks.');

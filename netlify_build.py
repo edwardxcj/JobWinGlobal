@@ -48,3 +48,4 @@ if '--language-packs' in sys.argv:
         return dest.stat().st_size
     with ThreadPoolExecutor(max_workers=3) as pool:
         print('Compressed language packs:', sum(pool.map(bundle_pack, models.items())), 'bytes')
+    subprocess.run([sys.executable, 'ocr_build.py'], check=True)
