@@ -4,8 +4,9 @@ import {localeResume, resumePatterns} from './localeResume.js';
 import {localeJobs, jobsPatterns} from './localeJobs.js';
 
 const common={
+  '这段 AI 语音暂不可用，请在朗读设置中选择设备语音。':'This AI recording is unavailable. Choose a device voice in Voice settings.',
   '练习面试问答，跟读 AI 对话':'Listen and practice with AI voices',
-  'AI 对话 · 美式英语':'AI voices · US English','AI 对话':'AI voices',
+  'AI 对话 · 美式英语':'AI voices · US English','AI 人声':'AI voices',
   '面试官和应聘者分别由两种 AI 人声朗读。':'Two AI voices play the interviewer and the candidate.',
   'AI 语音加载失败，请重试或在朗读设置里选择设备语音。':'Couldn’t load the audio. Try again or choose a device voice in Voice settings.',
   '面试问答':'Interview Q&A','面试主题':'Topic','全部主题':'All topics',

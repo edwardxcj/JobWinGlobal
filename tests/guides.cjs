@@ -169,7 +169,12 @@ async function ui(guest=false){
       await go(market+"/follow");
       assert(q(".guide-start").hidden);
       await go(market+"/"+id);
-      assert(q(".question[open] .wb-guide"));
+      // Opening a pinned card queues a native toggle event after navigation.
+      // Wait for the actual guide rather than relying on a 30 ms timer.
+      const ready=()=>q('.question[open][data-id="'+id+'"] .wb-guide');
+      for(let i=0;i<50&&!ready()&&!errors.length;i++)await pause();
+      assert.deepEqual(errors,[]);
+      assert(ready(),"The pinned question did not open its guide: "+id);
     }
     await go("guide/foreign/"+previous);
     assert(q(".wb-example .wb-more"));

@@ -1,6 +1,6 @@
 """校验两套题库，生成含本地文档解析库的单文件体验版。"""
 import base64
-from voice_build import voice_index
+from voice_build import voice_index, bank_clips
 import gzip
 import hashlib
 import json
@@ -196,7 +196,8 @@ def standalone(data):
     html = re.sub(r'<link rel="stylesheet" href="(assets/[\w-]+.css)">',
                   lambda match: '<style>\n' + read(match[1]) + '</style>', html)
     blocks = []
-    for name, obj in {**data, 'voices':voice_index(data['english'],data['workbook'])}.items():
+    for name, obj in {**data, 'voices':voice_index(data['english'],data['workbook']),
+                      'bank-voices':''.join(bank_clips().values())}.items():
         js = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
         blocks.append(f'<script type="application/json" id="data-{name}">{js}</script>')
     # Public translations are indexed on first use, separately from account data.
@@ -276,7 +277,7 @@ def standalone(data):
                           ('resumePhrasing','resumePhrasing'), ('resumeRelevance','resumeRelevance'), ('resumeTailor','resumeTailor'),
                           ('resumePlan','resumePlan'), ('resumeStyle','resumeStyle'), ('resumeVersions','resumeVersions'), ('resumeMock','resumeMock'),
                           ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
-                          ('roleExamples','roleExamples'), ('tutorials','attachTutorials'),
+                          ('roleExamples','roleExamples'), ('tutorials','attachTutorials'), ('foreignSpeech','foreignSpeech'),
                           ('workbook', 'createWorkbook, workbookQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
         module = re.sub(r'^import .*?;\s*', '', module, flags=re.M)

@@ -92,3 +92,8 @@
  .ie-audio .icon{width:15px}
  .ie-audio{gap:4px;font-size:.81rem}
 }
+.speech-settings .ie-ai{flex:none;white-space:nowrap}
+.speech-settings .ie-ai[hidden]{display:none}
+.question-actions .secondary.voice-playing{color:#1749bb;background:#edf4ff;border-color:#9ebdf9}
+.question-actions .secondary.voice-playing svg{display:none}
+.question-actions .secondary.voice-playing::before{content:"";width:10px;height:10px;border-radius:2px;background:currentColor;margin-inline:3.5px}

@@ -1,3 +1,4 @@
+import { foreignSpeech } from "./foreignSpeech.js";
 import { setTitles } from "./titles.js";
 import { publicQuestions } from "./access.js";
 import { createWorkbook, workbookQuestions } from "./workbook.js";
@@ -324,7 +325,7 @@ function showPractice(market, raw, signal) {
   const group = bank && Array.from(ids, id=>bank.questions.find(q=>q.id === id)).filter(Boolean);
   if (!group?.length) { root.replaceChildren(pageHead("这组题暂时无法打开","请回到首页重新选择练习范围。"),link("回到首页","home")); return; }
   const bilingual=market==="foreign";
-  const speech=makeSpeech(signal,!bilingual,group.every(q=>q.lesson||q.parent?.lesson));
+  const speech=makeSpeech(signal,!bilingual,bilingual);
   const frame=h("section",{class:"practice-frame"});
   const drafts = new Map();
   let clock;
@@ -425,20 +426,36 @@ function showPractice(market, raw, signal) {
 // English interview drills always play their source audio. In the local
 // company bank, match the language of the displayed question and answer.
 let voiceIndex;
+function loadVoices(){
+  if(voiceIndex)return voiceIndex;
+  const clips=new Map(Object.entries(JSON.parse(document.getElementById('data-voices')?.textContent||'{}')));
+  const ids=JSON.parse(document.getElementById('data-bank-voices')?.textContent||'""');
+  if(ids){
+    const bank=foreignSpeech(data.banks.foreign.primary);
+    if(ids.length!==bank.size*16)throw Error('Inconsistent interview audio index');
+    let offset=0;
+    for(const text of bank.keys()){
+      clips.set(text,ids.slice(offset,offset+16));
+      offset+=16;
+    }
+  }
+  return voiceIndex=clips;
+}
 function makeSpeech(signal, localized=false, recorded=false) {
   const aiId='jobwin-interview-ai';
-  if(!voiceIndex)voiceIndex=JSON.parse(document.getElementById('data-voices')?.textContent||'{}');
   const audio=recorded&&window.Audio?new Audio():null;
-  const hasAI=!!(audio?.canPlayType?.('audio/mpeg')&&Object.keys(voiceIndex).length);
+  const hasAI=!!(audio?.canPlayType?.('audio/mpeg')&&loadVoices().size);
   const canPlayAI=()=>hasAI&&!chinese();
   let useAI=hasAI;
   if(audio)audio.preload='none';
   const chinese=()=>localized&&document.documentElement.lang!=="en";
+  const badge=hasAI?h('span',{class:'ie-ai'},'AI 人声'):null;
   const synth = window.speechSynthesis;
   const supportsSpeech = Boolean(synth && window.SpeechSynthesisUtterance);
   const status = statusLine();
   const select = renderNode("select", { "aria-label": localized?"语音":"英语语音" });
-  const rate = renderNode("input", { type: "range", min: "0.7", max: "1.2", step: "0.05", value: state.get("speechRate", 0.95) || 0.95 });
+  const defaultRate=hasAI?1:0.95;
+  const rate = renderNode("input", { type: "range", min: "0.7", max: "1.2", step: "0.05", value: state.get("speechRate", defaultRate) || defaultRate });
   const rateText = renderNode("span", { "aria-live": "off" }, rate.value + " 倍");
   let voices = [], chineseVoice = "";
   let sequence = 0;
@@ -477,7 +494,6 @@ function makeSpeech(signal, localized=false, recorded=false) {
 
   const stopButton = button("停止朗读", "secondary", () => stop());
 
-  const panelBadge=()=>select.closest('details')?.querySelector('.ie-ai');
   function updateVoices() {
     const lang=chinese()?/^zh(?:[-_]|$)/i:/^en(?:[-_]|$)/i;
     voices = supportsSpeech ? synth.getVoices().filter((voice) => lang.test(voice.lang)) : [];
@@ -500,7 +516,6 @@ function makeSpeech(signal, localized=false, recorded=false) {
       select.value = canPlayAI()&&(useAI||!preferred)?aiId:selectedKey(preferred);
       if (!speaking) status.textContent = "已找到 " + voices.length + (chinese()?" 个中文语音。":" 个英语语音。");
     }
-    const badge=panelBadge();
     if(badge)badge.hidden=select.value!==aiId;
     if(canPlayAI()&&select.value===aiId&&!speaking)status.textContent='面试官和应聘者分别由两种 AI 人声朗读。';
     select.disabled = !voices.length&&!canPlayAI();
@@ -531,7 +546,12 @@ function makeSpeech(signal, localized=false, recorded=false) {
     if (control && control === activeControl) { stop(false); return; }
     stop(false);
     updateVoices();
-    const clip=canPlayAI()&&select.value===aiId&&Object.hasOwn(voiceIndex,text)?voiceIndex[text]:null;
+    const useRecorded=canPlayAI()&&select.value===aiId;
+    const clip=useRecorded?voiceIndex.get(text):null;
+    if(useRecorded&&!clip){
+      feedback.textContent=status.textContent='这段 AI 语音暂不可用，请在朗读设置中选择设备语音。';
+      return;
+    }
     if(!clip&&!voices.length){
       feedback.textContent = status.textContent + (chinese()?" 可继续阅读中文内容。":" 可继续阅读英文内容。");
       return;
@@ -619,6 +639,7 @@ function makeSpeech(signal, localized=false, recorded=false) {
       renderNode("label", { class: "field-label" }, "语速 ", rateText, rate),
       stopButton),
     status);
+  if(badge)panel.querySelector('summary').append(badge);
   panel.addEventListener("toggle", () => { if (panel.open && !speaking) updateVoices(); });
   function stopWithin(area) {
     if (activeStatus && area.contains(activeStatus)) stop(false);
@@ -677,12 +698,18 @@ function actionsFor(question, speech, onAction, practiceLink = false, prompt=()=
     actionArea.append(action);
   }
   if (speech) {
-    actionArea.append(button([icon("play",17),"朗读问题"],"secondary",()=>speech.play(prompt(),status)));
-    if(question.sampleAnswerEn||question.sampleAnswerZh)actionArea.append(button([icon("play",17),"朗读答案"],"secondary",()=>{
+    function appendRead(label, getText){
+      const control=button([icon('play',17),label],'secondary',()=>speech.play(getText(),status,control));
+      control.dataset.labelled='1';
+      control.dataset.playLabel=label;
+      actionArea.append(control);
+    }
+    appendRead('朗读问题',prompt);
+    if(question.sampleAnswerEn||question.sampleAnswerZh)appendRead('朗读答案',()=>{
       const selector=question.parent?".wb-follow-answer p":".wb-example .answer-block p";
       const visible=actionArea.closest(".question-body,.practice-body").querySelector(selector)?.textContent;
-      speech.play(question.sampleAnswerEn||visible||question.sampleAnswerZh,status);
-    }));
+      return question.sampleAnswerEn||visible||question.sampleAnswerZh;
+    });
     actionArea.append(speech.stopButton());
   }
   if (practiceLink) {
@@ -761,7 +788,7 @@ function showBank(market, mode, signal) {
   const bank=data.banks[market];
   const items=bank.questions;
   const bilingual=market==="foreign";
-  const speech=makeSpeech(signal,!bilingual);
+  const speech=makeSpeech(signal,!bilingual,bilingual);
   const specific=items.find(q=>q.id===mode);
   const placeholder=bilingual?"搜索中英文问题、岗位或关键词":"搜索问题、岗位或关键词";
   const search=h("input",{type:"search",name:"query",placeholder,autocomplete:"off","aria-label":placeholder});
@@ -1067,7 +1094,6 @@ function showEnglish(signal) {
   unlearned.addEventListener('change',refresh);
   const sound=speech.panel.querySelector('summary');
   sound.prepend(icon('voice',19));
-  if(speech.hasAI)sound.append(h('span',{class:'ie-ai'},'AI 对话'));
   root.replaceChildren(h('section',{class:'ie-studio'},
     h('div',{class:'ie-top'},firstLine,info),bar,h('div',{class:'ie-results'},count,speech.panel),grid,pages));
   refresh();
@@ -1174,7 +1200,8 @@ async function init() {
       attachTutorials(primary,market,tutorials,sources,bank.contentNoticeZh);
       const prompts=primary.flatMap(parent=>(parent.followUpsZh||[]).map((questionZh,index)=>({
         id:followId(parent,index),kind:"follow",market,parent,questionZh,index,
-        sampleAnswerEn:parent.tutorial?.follows[index][2],sampleAnswerZh:parent.tutorial?.follows[index][3],
+        sampleAnswerEn:parent.tutorial?.follows[index][2]??parent.lesson?.follow[2],
+        sampleAnswerZh:parent.tutorial?.follows[index][3]??parent.lesson?.follow[3],
         questionEn:parent.followUpsEn?.[index],title:questionZh,
         roleFamily:parent.roleFamily,position:parent.position,companyType:parent.companyType,
         industry:parent.industry,round:parent.round,module:parent.module,
