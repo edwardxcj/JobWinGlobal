@@ -181,3 +181,12 @@ html:lang(en) .live-row .jw-tool-actions{grid-template-columns:repeat(2,minmax(0
  html:lang(en) .atlas-page .atlas-refresh:has(button:not([hidden])+button:not([hidden])){grid-row:4;grid-column:1/-1}
  html:lang(en) .atlas-page .atlas-fields:has(.atlas-refresh button:not([hidden])+button:not([hidden])) .jw-tool-field:nth-child(4){grid-column:1/-1}
 }
+
+[data-jw-translation]::after{display:inline-block;font:500 .74rem/1.4 system-ui;color:#50678c;margin-inline-start:.5rem}
+[data-jw-translation=loading]::after{content:'翻译中…'}
+[data-jw-translation=original]::after{content:'原文'}
+html:lang(en) [data-jw-translation=loading]::after{content:'Translating…'}
+html:lang(en) [data-jw-translation=original]::after{content:'Original'}
+
+.translation-note{display:none;margin-block:0 1.25rem;font-size:.82rem;line-height:1.6;overflow-wrap:anywhere}
+main:has(.live-row,.civil-card,.question-list,.wb-guide,.practice-body,.wb-row)~.site-footer .translation-note{display:block}

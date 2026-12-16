@@ -4,6 +4,7 @@ import { createWorkbook, workbookQuestions } from "./workbook.js";
 import { attachTutorials } from "./tutorials.js";
 import { renderRecruitment, renderResume } from "./tools.js";
 
+import { studyEnglish, loadContent } from "./contentLanguage.js";
 import { installLanguage, englishLabel, confirmUI } from "./language.js";
 
 const routes = {
@@ -309,12 +310,21 @@ function choosePractice(defaultMarket, pool) {
   else dialog.setAttribute("open","");
 }
 
+// Keep the study locale in the view. The same question, speech source and
+// draft IDs survive a language change, including a mid-round switch.
+const pairedChinese={translate:"no",lang:"zh-CN",class:"study-secondary"};
+function studyTitle(q,tag="span",prefix="",englishPrefix=prefix) {
+  const native=(q.title===q.questionZh&&q.questionEn)||studyEnglish(q.title);
+  return h(tag,{"data-jw-study":true,"data-jw-en":native&&englishPrefix+native},prefix+q.title);
+}
+
 function showPractice(market, raw, signal) {
   const bank = Object.hasOwn(paths,market) && data.banks[market];
   const ids = new Set((raw || "").split(",").slice(0,10));
   const group = bank && Array.from(ids, id=>bank.questions.find(q=>q.id === id)).filter(Boolean);
   if (!group?.length) { root.replaceChildren(pageHead("这组题暂时无法打开","请回到首页重新选择练习范围。"),link("回到首页","home")); return; }
-  const speech=market === "foreign" ? makeSpeech(signal) : null;
+  const bilingual=market==="foreign";
+  const speech=makeSpeech(signal,!bilingual);
   const frame=h("section",{class:"practice-frame"});
   const drafts = new Map();
   let clock;
@@ -335,7 +345,7 @@ function showPractice(market, raw, signal) {
       const ratings=storedIds("learned");
       const review=group.filter(item=>ratings.has("review:"+item.id));
       frame.replaceChildren(bar, progress, pageHead("本组练习回顾", "本组共 "+group.length+" 题，已学 "+totalLearned(group)+" 题，待复习 "+review.length+" 题。"),
-        h("div",{class:"review-list"},group.map((item,i)=>button([h("span",{},(i+1)+". "+item.title),h("span",{},
+        h("div",{class:"review-list"},group.map((item,i)=>button([studyTitle(item,"span",(i+1)+". "),h("span",{},
           ratings.has(item.id)?"已学":review.includes(item)?"待复习":"再练习"),icon("chevron")],"review-row",()=>step(i)))),
         h("div",{class:"button-row"},button("再选一组","primary",()=>choosePractice(market)),link("查看我的进度","progress")));
     } else {
@@ -362,8 +372,8 @@ function showPractice(market, raw, signal) {
         updateFooter();
       });
       const answer=h("details",{class:"practice-answer"},h("summary",{},q.parent?"查看追问示范回答":"查看精讲与参考回答"),answerContent(q,speech,true));
-      const heading=h("h1",{lang:speech?"en":"zh-CN"},speech?q.questionEn:q.questionZh);
-      const translation=speech&&h("p",{},q.questionZh);
+      const heading=h("h1",bilingual?{lang:"en"}:{"data-jw-study":true},bilingual?q.questionEn:q.questionZh);
+      const translation=bilingual&&h("p",pairedChinese,q.questionZh);
       const lesson=q.tutorial||q.lesson;
       const variants=lesson&&[[q.questionEn,q.questionZh],...lesson.variants];
       let phrasing=0;
@@ -382,7 +392,7 @@ function showPractice(market, raw, signal) {
         if(answer.open&&answer.isConnected){idle();speech?.stop(false);}
       });
       const original=variants&&h("details",{class:"wb-more wb-original",hidden:true},
-        h("summary",{},"核对原题条件"),speech&&h("p",{lang:"en"},q.questionEn),h("p",{},q.questionZh));
+        h("summary",{},"核对原题条件"),bilingual&&h("p",{lang:"en"},q.questionEn),h("p",bilingual?pairedChinese:{"data-jw-study":true},q.questionZh));
       const change=variants&&button([icon("shuffle"),"换个问法"],"mini-link",()=>{
         idle();
         speech?.stop(false);
@@ -400,7 +410,7 @@ function showPractice(market, raw, signal) {
         index>0 && button("上一题","secondary",()=>step(current-1)),
         button([index===group.length-1?"本组回顾":"下一题",icon("arrow")],"primary",()=>step(current+1)));
       frame.replaceChildren(bar,progress,h("div",{class:"practice-body "+market},
-        h("div",{class:"practice-meta"},q.position+" / "+q.module),questionContext(q),
+        h("div",{class:"practice-meta"},q.position," / ",q.module),questionContext(q),
         heading,translation,h("div",{class:"guide-practice-options"},change,clockArea),original,
         actionsFor(q,speech,()=>{},false,()=>heading.textContent),
         h("label",{class:"field-label"},"我的回答",input),
@@ -412,14 +422,17 @@ function showPractice(market, raw, signal) {
   step(0,false);
 }
 
-function makeSpeech(signal) {
+// English interview drills always play their source audio. In the local
+// company bank, match the language of the displayed question and answer.
+function makeSpeech(signal, localized=false) {
+  const chinese=()=>localized&&document.documentElement.lang!=="en";
   const synth = window.speechSynthesis;
   const supportsSpeech = Boolean(synth && window.SpeechSynthesisUtterance);
   const status = statusLine();
-  const select = renderNode("select", { "aria-label": "英语语音" });
+  const select = renderNode("select", { "aria-label": localized?"语音":"英语语音" });
   const rate = renderNode("input", { type: "range", min: "0.7", max: "1.2", step: "0.05", value: state.get("speechRate", 0.95) || 0.95 });
   const rateText = renderNode("span", { "aria-live": "off" }, rate.value + " 倍");
-  let voices = [];
+  let voices = [], chineseVoice = "";
   let sequence = 0;
   let speaking = null;
   let activeStatus = null;
@@ -450,22 +463,24 @@ function makeSpeech(signal) {
   const stopButton = button("停止朗读", "secondary", () => stop());
 
   function updateVoices() {
-    voices = supportsSpeech ? synth.getVoices().filter((voice) => /^en(?:[-_]|$)/i.test(voice.lang)) : [];
+    const lang=chinese()?/^zh(?:[-_]|$)/i:/^en(?:[-_]|$)/i;
+    voices = supportsSpeech ? synth.getVoices().filter((voice) => lang.test(voice.lang)) : [];
     select.replaceChildren();
     if (!voices.length) {
-      select.append(renderNode("option", {}, "暂无可用英语语音"));
+      select.append(renderNode("option", {}, chinese()?"暂无可用中文语音":"暂无可用英语语音"));
       status.textContent = supportsSpeech
-        ? "当前浏览器没有提供可用的英语语音。"
+        ? (chinese()?"当前浏览器没有提供可用的中文语音。":"当前浏览器没有提供可用的英语语音。")
         : "当前浏览器不支持朗读。";
     } else {
       select.append(...voices.map((voice) => renderNode("option", { value: selectedKey(voice) },
         voice.name + "（" + voice.lang + "）")));
-      const preference = state.get("speechVoice", "");
+      const preference = chinese()?chineseVoice:state.get("speechVoice", "");
       const preferred = voices.find((voice) => selectedKey(voice) === preference)
+        ?? (chinese()?voices.find(voice=>/^zh[-_](?:CN|Hans)(?:[-_]|$)/i.test(voice.lang)):undefined)
         ?? voices.find((voice) => voice.default)
         ?? voices[0];
       select.value = selectedKey(preferred);
-      if (!speaking) status.textContent = "已找到 " + voices.length + " 个英语语音。";
+      if (!speaking) status.textContent = "已找到 " + voices.length + (chinese()?" 个中文语音。":" 个英语语音。");
     }
     select.disabled = !voices.length;
     rate.disabled = !voices.length;
@@ -473,9 +488,16 @@ function makeSpeech(signal) {
   }
 
   updateVoices();
+  document.getElementById("jw-language")?.addEventListener("click",()=>{
+    stop(false);
+    if(localized)updateVoices();
+  },{signal});
   synth?.addEventListener?.("voiceschanged", updateVoices, { signal });
   signal.addEventListener("abort", () => stop(false));
-  select.addEventListener("change", () => state.set("speechVoice", select.value));
+  select.addEventListener("change", () => {
+    if(chinese())chineseVoice=select.value;
+    else state.set("speechVoice",select.value);
+  });
   rate.addEventListener("input", () => {
     rateText.textContent = rate.value + " 倍";
     state.set("speechRate", Number(rate.value));
@@ -486,10 +508,14 @@ function makeSpeech(signal) {
     stop(false);
     updateVoices();
     if (!voices.length) {
-      feedback.textContent = status.textContent + " 可继续阅读英文内容。";
+      feedback.textContent = status.textContent + (chinese()?" 可继续阅读中文内容。":" 可继续阅读英文内容。");
       return;
     }
     const token = sequence;
+    if(localized&&!chinese()&&/[\u3400-\u9fff]/.test(text)){
+      feedback.textContent = "英文译文暂不可用。";
+      return;
+    }
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voices.find((voice) => selectedKey(voice) === select.value) ?? voices[0];
     utterance.lang = utterance.voice.lang;
@@ -530,7 +556,7 @@ function makeSpeech(signal) {
   }
 
   const panel = renderNode("details", { class: "speech-settings" },
-    renderNode("summary", {}, "英语朗读设置"),
+    renderNode("summary", {}, localized?"朗读设置":"英语朗读设置"),
     renderNode("div", { class: "speech-fields" },
       renderNode("label", { class: "field-label" }, "语音", select),
       renderNode("label", { class: "field-label" }, "语速 ", rateText, rate),
@@ -595,7 +621,11 @@ function actionsFor(question, speech, onAction, practiceLink = false, prompt=()=
   }
   if (speech) {
     actionArea.append(button([icon("play",17),"朗读问题"],"secondary",()=>speech.play(prompt(),status)));
-    if(question.sampleAnswerEn)actionArea.append(button([icon("play",17),"朗读答案"],"secondary",()=>speech.play(question.sampleAnswerEn,status)));
+    if(question.sampleAnswerEn||question.sampleAnswerZh)actionArea.append(button([icon("play",17),"朗读答案"],"secondary",()=>{
+      const selector=question.parent?".wb-follow-answer p":".wb-example .answer-block p";
+      const visible=actionArea.closest(".question-body,.practice-body").querySelector(selector)?.textContent;
+      speech.play(question.sampleAnswerEn||visible||question.sampleAnswerZh,status);
+    }));
     actionArea.append(speech.stopButton());
   }
   if (practiceLink) {
@@ -613,8 +643,8 @@ function followId(parent,index) {
 function questionContext(q) {
   if(!q.parent)return null;
   const p=q.parent;
-  return h("div",{class:"case-context"},h("strong",{},p.title===p.questionZh?"原题背景":"原题背景 · "+p.title),
-    p.questionEn&&h("p",{lang:"en"},p.questionEn),h("p",{},p.questionZh),
+  return h("div",{class:"case-context"},p.title===p.questionZh?h("strong",{},"原题背景"):studyTitle(p,"strong","原题背景 · ","Original question · "),
+    p.questionEn&&h("p",{lang:"en"},p.questionEn),h("p",p.questionEn?pairedChinese:{"data-jw-study":true},p.questionZh),
     link("查看原题和示范回答",questionRoute(p),"mini-link"));
 }
 
@@ -622,7 +652,7 @@ function answerContent(q,speech,inRound=false) {
   if(!q.parent)return workbook.guide(q,speech,inRound);
   if(q.parent.lesson)return workbook.followAnswer(q.parent,speech);
   const w=q.parent.tutorial;
-  return h("div",{class:"answer-content wb-guide wb-follow-guide"},
+  return h("div",{class:"answer-content wb-guide wb-follow-guide","data-jw-study":true},
     h("p",{class:"wb-note"},h("strong",{},"原题要点"),w.point),
     h("section",{},h("h3",{},"追问怎么答"),h("p",{},w.followTips[q.index]),
       workbook.followAnswer(q.parent,speech,q.index)),
@@ -631,6 +661,7 @@ function answerContent(q,speech,inRound=false) {
 }
 
 function questionCard(question, bank, speech, onAction) {
+  const bilingual=question.market==="foreign";
   const status = h("span", {class:"status-tag"});
   const refresh = () => {
     const tags=[];
@@ -642,8 +673,10 @@ function questionCard(question, bank, speech, onAction) {
   };
   const card = h("details", {class:"question",name:"bank-questions","data-id":question.id},
     h("summary", {}, h("span",{class:"question-summary-copy"},
-      h("strong", {},question.parent?"追问 · "+question.parent.title:question.title),
-      (speech||question.kind!=="quick")&&h("span",{class:"subtle",lang:speech?"en":"zh-CN"},speech?question.questionEn:question.questionZh),
+      question.parent?studyTitle(question.parent,"strong","追问 · ","Follow-up · "):studyTitle(question,"strong"),
+      (bilingual||question.kind!=="quick")&&h("span",bilingual?
+        {class:"subtle"+(!question.parent&&question.title===question.questionZh?" study-secondary":""),lang:"en"}:
+        {class:"subtle","data-jw-study":true},bilingual?question.questionEn:question.questionZh),
       h("span",{class:"question-meta"},h("span",{},question.companyType),h("span",{},question.module), h("span",{},question.position),
         !question.parent&&h("span",{class:"guide-label "+question.market},icon("book",14),"精讲"),status)),
       h("span",{class:"question-chevron"},icon("chevron"))));
@@ -653,10 +686,12 @@ function questionCard(question, bank, speech, onAction) {
     if (!card.open) { speech?.stopWithin(card); return; }
     if(state.resumeScope!=="guest")state.set("lastQuestion",question.id);
     if (!card.querySelector(".question-body")) card.append(h("div",{class:"question-body "+question.market},
-      speech && (question.parent||question.title!==question.questionZh) && h("p",{},question.questionZh),
+      bilingual && (question.parent||question.title!==question.questionZh) && h("p",pairedChinese,question.questionZh),
       questionContext(question),
       h("div",{class:"muted"},[question.industry,question.format,question.tier,question.round && "建议阶段 · "+question.round].filter(Boolean).join(" / ")),
-      actionsFor(question,speech,key=>{refresh(); onAction(key);},true),answerContent(question,speech)));
+      actionsFor(question,speech,key=>{refresh(); onAction(key);},true,()=>
+        question.questionEn||(card.querySelector(".question-summary-copy>.subtle")||card.querySelector("summary strong")).textContent),
+      answerContent(question,speech)));
     if (card.getBoundingClientRect().top < 0) card.scrollIntoView({block:"start"});
   });
   return card;
@@ -668,9 +703,10 @@ function showBank(market, mode, signal) {
   openRoute.reading=null;
   const bank=data.banks[market];
   const items=bank.questions;
-  const speech=market==="foreign"?makeSpeech(signal):null;
+  const bilingual=market==="foreign";
+  const speech=makeSpeech(signal,!bilingual);
   const specific=items.find(q=>q.id===mode);
-  const placeholder=speech?"搜索中英文问题、岗位或关键词":"搜索问题、岗位或关键词";
+  const placeholder=bilingual?"搜索中英文问题、岗位或关键词":"搜索问题、岗位或关键词";
   const search=h("input",{type:"search",name:"query",placeholder,autocomplete:"off","aria-label":placeholder});
   const select=(name,key)=>selectOptions(name,key,sortedValues(items,key));
   const [roleField,role]=select("岗位方向","roleFamily");
@@ -709,16 +745,20 @@ function showBank(market, mode, signal) {
   const heading=h("header",{class:"page-head bank-head "+market},
     h("div",{},h("div",{class:"path-type",lang:"en"},icon(paths[market].icon,19), paths[market].english),
       h("h1",{},routes[market]), stats),
-    h("div",{class:"button-row bank-actions"}, speech && link([icon("voice"),"面试英语"],"english"),
+    h("div",{class:"button-row bank-actions"}, bilingual && link([icon("voice"),"面试英语"],"english"),
       link([icon("note"),"简历中心"],"resume/"+market),link([icon("compass"),"全球职位"],"recruitment/"+market)));
   const count=h("p",{role:"status","aria-live":"polite"});
   const listHeading=h("h2",{tabindex:"-1"},market==="foreign"?"外企总题库":"中国企业总题库");
   const results=h("div",{class:"question-list"});
   const moreResults=h("div",{class:"more-results"});
   const normalize=(s)=>s.normalize("NFKC").toLowerCase().trim();
-  const searchIndex = items.map(question=>({
+  // Build once per bank. Include both languages to preserve a search
+  // across toggles and keep returning from a guide inexpensive.
+  const searchIndex = bank.searchIndex ??= items.map(question=>({
     question,
-    terms:normalize([...["companyType","roleFamily","position","module","industry"].map(k=>englishLabel(question[k])),
+    terms:normalize([...["companyType","roleFamily","position","module","industry","title"].map(k=>englishLabel(question[k])),
+      ...(bilingual?[]:[question.questionZh,question.sampleAnswerZh,question.parent?.questionZh,
+        ...(question.tutorial?.variants||[]).map(([,zh])=>zh)].map(studyEnglish)),
       question.parent?.title,question.parent?.questionZh,question.parent?.questionEn,
       question.lesson?.variants.flat().join(" "), question.lesson?.cues.flat().join(" "),
       question.tutorial?.variants.flat().join(" "), question.tutorial?.cues.flat().join(" "),
@@ -786,7 +826,7 @@ function showBank(market, mode, signal) {
     readGuide.hidden=!firstGuide;
     if(firstGuide) {
       readGuide.href="#"+questionRoute(firstGuide);
-      readGuide.title="阅读本页第一道主问题的精讲 · "+firstGuide.title;
+      readGuide.title="阅读本页第一道主问题的精讲";
     }
     count.textContent=matches.length===items.length?"共 "+items.length+" 题":"匹配 "+matches.length+" / "+items.length+" 题";
     results.replaceChildren();
@@ -856,7 +896,7 @@ function showBank(market, mode, signal) {
   }
   updatePositions();
   if(restore)position.value=restore.filters.position;
-  root.replaceChildren(heading,...(speech ? [workbook.entry()] : []),form,h("div",{class:"result-head"},
+  root.replaceChildren(heading,...(bilingual ? [workbook.entry()] : []),form,h("div",{class:"result-head"},
     h("div",{class:"title-count"},listHeading,count),
     h("div",{class:"button-row"},speech?.panel || "",readGuide,practice)),results,moreResults);
   populate();
@@ -903,10 +943,10 @@ function showEnglish(signal) {
     readWord.setAttribute("aria-label","朗读 "+p.expression);
     return h("article",{class:"phrase-card"},
       h("div",{class:"word-line"},h("h2",{lang:"en"},p.expression),readWord),
-      h("p",{},p.meaning),
-      h("div",{class:"phrase-example"},h("p",{lang:"en"},p.example),h("p",{class:"muted"},p.translation)),
+      h("p",pairedChinese,p.meaning),
+      h("div",{class:"phrase-example"},h("p",{lang:"en"},p.example),h("p",{...pairedChinese,class:"muted study-secondary"},p.translation)),
       h("div",{class:"button-row"},button("朗读例句","secondary",()=>speech.play(p.example,status)),speech.stopButton(),learn),
-      status,q&&link(["相关练习",q.title,icon("chevron",15)],"foreign/"+q.id,"mini-link"));
+      status,q&&link(["相关练习",studyTitle(q),icon("chevron",15)],"foreign/"+q.id,"mini-link"));
   }
   function update() {
     speech.stop(false);
@@ -938,7 +978,7 @@ function showProgress(mode, message = "") {
         link("继续练习",market+"/unlearned","primary")),
       link("待复习 "+items.filter(q=>rating.has("review:"+q.id)).length+" 题",market+"/review","mini-link wb-progress"),
       market==="foreign" && workbook.progressLink(),
-      mode==="favorite" && (favorites.length?h("div",{class:"favorites"},favorites.map(q=>link([q.title,icon("chevron",16)],questionRoute(q),"mini-link"))):h("p",{class:"muted"},"这个方向还没有收藏。")));
+      mode==="favorite" && (favorites.length?h("div",{class:"favorites"},favorites.map(q=>link([studyTitle(q),icon("chevron",16)],questionRoute(q),"mini-link"))):h("p",{class:"muted"},"这个方向还没有收藏。")));
   });
   const status=statusLine();
   status.textContent=message;
@@ -1005,6 +1045,7 @@ function navigate(focus = true) {
 
 async function init() {
   try {
+    await loadContent(getData);
     const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies, regional, lessons, tutorials] = await Promise.all([
       getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"), getData("companies"), getData("regional"),
       getData("workbook"),getData("guides"),

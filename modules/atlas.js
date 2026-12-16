@@ -345,7 +345,16 @@ export function createJobAtlas(world, onChange, browse, signal, clearPlaceFilter
     for(const j of jobs.slice(0,3)){
       const a=el('a','atlas-post');
       a.href=j.url;a.target='_blank';a.rel='noreferrer noopener';a.referrerPolicy='no-referrer';
-      a.append(el('b','',j.title+' ↗'));if(titleZh(j.title))a.append(el('span','job-zh',titleZh(j.title)));a.append(el('span','',j.company+' · '+j.location));localList.append(a);
+      const title=el('b','',j.title),company=el('span','',j.company),location=el('span','',j.location);
+      title.dataset.jwJob='title';
+      const zh=titleZh(j.title);
+      if(zh)title.dataset.jwZh=zh;
+      company.dataset.jwJob='company';
+      location.dataset.jwJob='location';
+      const info=el('span');
+      info.append(company,' · ',location);
+      a.append(title,info);
+      localList.append(a);
     }
     if(!jobs.length)localList.append(el('p','atlas-quiet',fix?.cityOnly?'可放宽筛选条件，或查看'+label(chosen)+'全部职位。':'可清除部分筛选条件，或选择其他国家。'));
     seeAll.hidden=!jobs.length;

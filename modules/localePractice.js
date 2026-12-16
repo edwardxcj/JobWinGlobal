@@ -1,5 +1,6 @@
-// Practice controls and filter labels only. The original interview materials
-// stay bilingual, and select values and question IDs keep their source keys.
+import { localeGuides } from "./localeGuides.js";
+// Guide copy and controls share one lookup. Filters and question IDs keep
+// their original values in either language.
 const jobGroups = {
   '通用':'General',
   '产品':'Product',
@@ -502,6 +503,7 @@ const facets = {
 };
 
 export const localePractice = {
+  ...localeGuides,
   ...jobGroups, ...jobTitles, ...employers, ...topics, ...facets,
   '面试练习':'Interview practice',
   '双语面试精练':'Bilingual practice',
@@ -577,6 +579,10 @@ export const localePractice = {
   '这次朗读未能播放，请试用另一语音。':'Playback failed. Try another voice.',
   '这次朗读未能播放。':'Playback failed.',
   '英语朗读设置':'Voice settings',
+  '当前浏览器没有提供可用的中文语音。 可继续阅读中文内容。':'No Chinese voice is available. You can still read the text.',
+  '当前浏览器不支持朗读。 可继续阅读中文内容。':'Read-aloud is unavailable. You can still read the text.',
+  '朗读设置':'Voice settings',
+  '英文译文暂不可用。':'English audio is unavailable until this text has been translated.',
   '语音':'Voice',
   '语速':'Speed',
   '停止':'Stop',
@@ -635,6 +641,7 @@ export const localePractice = {
   '清除筛选':'Clear filters',
   '抽题练习':'Practice a set',
   '开始精讲':'Open guide',
+  '阅读本页第一道主问题的精讲':'Read the first guide on this page',
   '学习状态':'Study status',
   '还没有收藏。展开感兴趣的题目，点击「收藏」。':'No saved questions yet. Open a question and select Save.',
   '在练习中保存回答后，可以在这里找到。':'Save an answer during practice to see it here.',
@@ -652,7 +659,7 @@ export const localePractice = {
   '学习记录已更新。':'Progress updated.',
   '相关练习':'Related practice · ',
   '这一组已经全部掌握，可以取消筛选再复习。':'You’ve mastered this set. Clear the filter to review it.',
-  '听例句、看中文对照，再试着把这些表达用在面试回答里。':'Listen to each example, check the Chinese translation and use the expression in an interview answer.',
+  '听例句、看中文对照，再试着把这些表达用在面试回答里。':'Listen to each example, then try the expression in your own interview answer.',
   '常用表达':'Useful phrases',
   '职场词汇':'Workplace vocabulary',
   '外企求职中心学习进度':'International interview progress',
@@ -717,8 +724,14 @@ export const localePractice = {
   '追问示范回答':'Sample follow-up answer',
   '回答替换清单':'Answer customization checklist',
   '替换项':'What to change',
+  '题目线索':'Prompt cue',
+  '工作素材':'Work example',
+  '结果依据':'Evidence',
+  '用这处原文确认题意，再补充自己遇到的具体情况。':'Use this phrase to identify the question, then describe a situation you experienced.',
+  '讲你经手的任务，交代自己负责的范围。':'Name a task you handled and the part you were responsible for.',
+  '用你能说明来源的记录或反馈验证结果。':'Support the result with records or feedback you can trace to a source.',
   '换成你的经历':'Use your own experience',
-  '英文参考与中文释义':'English example & Chinese meaning',
+  '英文参考与中文释义':'Example',
   '本题参考':'Example',
   '回答示范':'Sample answer',
   '中文翻译':'Chinese translation',
@@ -751,7 +764,7 @@ export const localePractice = {
   '关键词':'Keywords',
   '考察点':'Intent',
   '回答结构':'Structure',
-  '双语示范':'Bilingual example',
+  '双语示范':'Sample answer',
   '核心面试题':'Core questions',
   '岗位精讲':'Role guide',
   '暂停':'Pause',
@@ -798,6 +811,7 @@ const questionCount=n=>n+' question'+(n==='1'?'':'s');
 const practiceLabel=s=>Object.hasOwn(localePractice,s)?localePractice[s]:s;
 const storageWarning='当前浏览器限制了存储，本次更改仅保留到页面关闭。';
 export const practicePatterns = [
+  [/^查阅于 (\d{4}-\d{2}-\d{2})。$/, 'Accessed $1.'],
   [/^(\d+) 题$/, (_,n)=>questionCount(n)],
   [/^(\d+) 题（可练 (\d+) 题）$/, (_,n,total)=>questionCount(n)+' ('+total+' available)'],
   [/^共匹配 (\d+) 题，优先练习未学题目。$/, (_,n)=>questionCount(n)+' found. New questions come first.'],

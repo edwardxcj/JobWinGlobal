@@ -6,8 +6,9 @@ const errors=[]; w.addEventListener('error',e=>{console.error(e.error);errors.pu
 const bundle=(name,bindings)=>'const {'+bindings+'}=(()=>{'+read('modules/'+name+'.js').replace(/^import .*?;$/gm,'').replaceAll('export ','')+';return {'+bindings+'};})();'
 const toolJS=bundle('mainland','mainlandCities')+bundle('intlCities','intlCities')+bundle('cityNames','cityNames,indexedCityMatch,placeArea')+
   bundle('titles','titleZh,setTitles')+bundle('countries','jobCountries')+bundle('geolocate','locateRegion,mainlandCity')+bundle('nearby','nearbyCity')+
-  bundle('localePractice','localePractice,practicePatterns')+bundle('localeResume','localeResume,resumePatterns')+
-  bundle('localeJobs','localeJobs,jobsPatterns')+bundle('language','confirmUI')+
+  bundle('localeGuides','localeGuides')+bundle('localePractice','localePractice,practicePatterns')+bundle('localeResume','localeResume,resumePatterns')+
+  bundle('localeJobs','localeJobs,jobsPatterns,postingLabel')+bundle('jobEnglish','jobEnglish')+
+  bundle('contentLanguage','studyEnglish,postingEnglish,postingChinese,contentQueue')+bundle('language','confirmUI')+
   bundle('atlas','createJobAtlas')+bundle('applications','createApplications')+bundle('live','jobBoards,fetchBoard,matchesJob')+bundle('docx','parseDocx,parseReceipts')+bundle('pdf','parsePdf')+
   bundle('resumeData','resumeData')+bundle('resumeLayout','resumeLayout')+bundle('resumeWord','resumeWord')+bundle('resumePdf','resumePdf')+
   bundle('resumeChecks','resumeChecks, resumeKeywords')+bundle('resumeSignals','resumeSignals')+bundle('resumePolish','resumePolish,reviewRewrite')+

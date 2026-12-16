@@ -117,7 +117,7 @@ export function resumeMock({node,btn,modal,doc,job}){
   target.autocomplete='off';
   target.value=excerpt(job?.title||doc.contact.target,80);
   target.placeholder='如 产品数据分析师';
-  const mode=select([['zh','中文'],['both','中英双语']],doc.language==='en'?'both':'zh');
+  const mode=select([['zh','中文'],['en','English'],['both','中英双语']],el.ownerDocument.documentElement.lang==='en'?'en':doc.language==='en'?'both':'zh');
   const duration=select([[0,'不限时'],[60,'60 秒'],[90,'90 秒'],[120,'120 秒']],90);
   function start(){
     questionsList=questions(doc,job,excerpt(target.value,80)||'目标岗位');
@@ -139,7 +139,7 @@ export function resumeMock({node,btn,modal,doc,job}){
       btn('开始模拟','practice',start,'rc-primary'));
   }
   function prompt(zh,en,tag='h3'){
-    return node('div','rm-prompt',node(tag,'',bilingual?en:zh),bilingual?node('p','rm-translation',zh):null);
+    return node('div','rm-prompt',node(tag,'',bilingual||mode.value==='en'?en:zh),bilingual?node('p','rm-translation',zh):null);
   }
   function check(q,a){
     const text=(a.main+' '+a.more).trim().normalize('NFKC');

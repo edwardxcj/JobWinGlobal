@@ -1,0 +1,12 @@
+/* Allow long translated titles and agency names to wrap within the result column. */
+.live-copy,.live-meta,.live-meta>*,
+.civil-cardhead>div,.civil-facts>span,.civil-card dd,.civil-card dt,
+.jw-app-job,.jw-app-company,.jw-app-brief,
+[data-jw-job] { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.live-copy { grid-template-columns:minmax(0,1fr); }
+.atlas-post>b::after,.jw-app-job>a::after { content:" ↗"; white-space:nowrap; }
+@media(max-width:670px) {
+  .civil-card>dl { display:grid; gap:5px; }
+  .civil-cardhead { flex-wrap:wrap; }
+  .civil-cardhead>div { flex:1 1 12rem; }
+}

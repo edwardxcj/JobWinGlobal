@@ -1,0 +1,50 @@
+{
+  "study": [
+    "study-01",
+    "study-02",
+    "study-03",
+    "study-04",
+    "study-05",
+    "study-06",
+    "study-07",
+    "study-08",
+    "study-09",
+    "study-10",
+    "study-11",
+    "study-12",
+    "study-13",
+    "study-14",
+    "study-15",
+    "study-16",
+    "study-17",
+    "study-18",
+    "study-19",
+    "study-20",
+    "study-21"
+  ],
+  "jobs": [
+    "jobs-01",
+    "jobs-02",
+    "jobs-03",
+    "jobs-04",
+    "jobs-05",
+    "jobs-06",
+    "jobs-07",
+    "jobs-08",
+    "jobs-09",
+    "jobs-10",
+    "jobs-11",
+    "jobs-12",
+    "jobs-13",
+    "jobs-14",
+    "jobs-15",
+    "jobs-16"
+  ],
+  "civil": [
+    "civil-01",
+    "civil-02",
+    "civil-03",
+    "civil-04",
+    "civil-05"
+  ]
+}

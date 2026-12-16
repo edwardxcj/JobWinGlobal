@@ -121,10 +121,22 @@ export function createApplications(state, onChange, tailor) {
       (sort.value === 'applied' && b.appliedOn.localeCompare(a.appliedOn)) || b.updatedAt - a.updatedAt);
   }
 
+  // Only public listings opt into translation. Keep manually entered records verbatim.
+  function jobInfo(item,linked) {
+    const manual=item.manual||item.id?.startsWith('manual-');
+    const field=kind=>manual?{translate:'no'}:{'data-jw-job':kind};
+    const label=linked&&item.url?node('a',{href:item.url,target:'_blank',rel:'noopener noreferrer',
+      'aria-label':'打开职位原页 '+item.title+'（新标签页）',...field('title')},item.title):
+      node('strong',field('title'),item.title);
+    const zh=!manual&&titleZh(item.title);
+    if(zh)label.dataset.jwZh=zh;
+    const company=node(linked?'div':'p',{class:'jw-app-company'},node('span',field('company'),item.company));
+    if(item.location)company.append(' · ',node('span',field('location'),item.location));
+    return [label,company];
+  }
+
   function row(item) {
-    const label = item.url ? node('a', {href: item.url, target: '_blank', rel: 'noopener noreferrer',
-      'aria-label': '打开职位原页 ' + item.title + '（新标签页）'}, item.title + ' ↗') : node('strong', {}, item.title);
-    const company = node('div', {class: 'jw-app-company'}, [item.company, item.location].filter(Boolean).join(' · '));
+    const [label,company]=jobInfo(item,true);
     const stage = node('span', {class: 'jw-app-stage', 'data-stage': item.status}, item.status);
     const edit = button('编辑');
     edit.setAttribute('aria-label', '编辑申请 ' + item.company + ' ' + item.title);
@@ -137,7 +149,7 @@ export function createApplications(state, onChange, tailor) {
     }
     const date = item.appliedOn ? node('time', {datetime: item.appliedOn}, item.appliedOn) : '—';
     return node('tr', {},
-      node('td', {class: 'jw-app-job'}, label, titleZh(item.title)?node('span',{class:'job-zh'},titleZh(item.title)):'', company),
+      node('td', {class: 'jw-app-job'}, label, company),
       node('td', {class: 'jw-app-progress'}, stage),
       node('td', {class: 'jw-app-date'}, node('span', {}, '申请日期 '), date),
       node('td', {class: 'jw-app-notes'}, item.notes || node('span', {}, '—')),
@@ -236,8 +248,7 @@ export function createApplications(state, onChange, tailor) {
         node('div', {class: 'jw-app-pair'}, input('company', '公司名称', 200, true),
           input('location', '地点（选填）', 180)), url);
     } else {
-      form.append(node('div', {class: 'jw-app-brief'}, node('strong', {}, source.title),titleZh(source.title)?node('span',{class:'job-zh'},titleZh(source.title)):'',
-        node('p', {}, [source.company, source.location].filter(Boolean).join(' · '))));
+      form.append(node('div', {class: 'jw-app-brief'}, ...jobInfo(source,false)));
     }
     const resumeId=resume?.id||original?.resumeId||'';
     const resumeTitle=resume?.title||original?.resumeTitle||'';

@@ -8,6 +8,11 @@ function item(tag,style,text){
   if(text!==undefined)node.textContent=text;
   return node;
 }
+function posting(tag,style,field,text){
+  const node=item(tag,style,text);
+  node.dataset.jwJob=field;
+  return node;
+}
 function button(label,run){
   const b=item('button','jw-tool-button jw-tool-button--secondary',label);
   b.type='button';
@@ -160,7 +165,12 @@ export async function createCivilPanel(panel,state,saved,signal,route,tailor){
       const article=item('article','civil-card');
       const head=item('div','civil-cardhead');
       const body=item('div');
-      body.append(item('h3','',r.name),item('p','civil-unit',[...new Set([r.department,r.unit].filter(Boolean))].join(' · ')));
+      const unit=item('p','civil-unit');
+      for(const name of new Set([r.department,r.unit].filter(Boolean))){
+        if(unit.childNodes.length)unit.append(' · ');
+        unit.append(posting('span','','company',name));
+      }
+      body.append(posting('h3','','title',r.name),unit);
       const favorite=button('',()=>{
         if(saved.has(r.id))saved.delete(r.id);else saved.add(r.id);
         const ok=state.set('savedJobs',[...saved]);
@@ -175,14 +185,16 @@ export async function createCivilPanel(panel,state,saved,signal,route,tailor){
       }
       sync();head.append(body,favorite);
       const facts=item('div','civil-facts');
-      for(const value of [r.location,r.headcount?'招录 '+number(r.headcount)+' 人':'',r.education,r.kind])if(value)facts.append(item('span','',value));
+      if(r.location)facts.append(posting('span','','location',r.location));
+      if(r.headcount)facts.append(item('span','','招录 '+number(r.headcount)+' 人'));
+      for(const value of [r.education,r.kind])if(value)facts.append(posting('span','','body',value));
       const codes=item('p','civil-codes',(r.departmentCode?'部门代码 '+r.departmentCode+'　':'')+'职位代码 '+r.code);
       const more=item('details','civil-more');
       more.append(item('summary','','专业及报考要求'));
       const dl=item('dl');
       for(const [title,key] of [['专业','major'],['学位','degree'],['职位简介','description'],['政治面貌','party'],['基层工作最低年限','years'],
         ['服务基层项目经历','service'],['考试类别','exam'],['落户地点','residence'],['备注','remarks']]){
-        if(r[key])dl.append(item('dt','',title),item('dd','',r[key]));
+        if(r[key])dl.append(item('dt','',title),posting('dd','',key==='residence'?'location':'body',r[key]));
       }
       article.append(head,facts,codes);
       if(r.announcement){

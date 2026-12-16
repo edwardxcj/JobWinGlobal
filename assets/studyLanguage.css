@@ -1,0 +1,37 @@
+/* Pair authored bilingual material once, keeping speech controls available. */
+html:lang(en) .study-secondary{display:none}
+html:lang(en) .wb-row{min-height:64px}
+html:lang(en) .wb-reader .wb-paper>header:has(.wb-title-en),.wb-reader .wb-paper>header:has(.wb-title-local){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:start
+}
+.wb-reader .wb-paper>header>:is(.wb-kicker,.button-row,.action-status){grid-column:1/-1}
+/* Give speech feedback its own row. Long unavailable-voice messages
+   otherwise float over the next question on small screens. */
+.wb-pair,.wb-section-title,html:lang(zh) .wb-title-en{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:4px
+}
+.wb-audio,html:lang(en) .wb-reader .wb-title-en,.wb-reader .wb-title-local{display:contents}
+html:lang(en) .wb-title-en .wb-sound,.wb-title-local .wb-sound{margin-top:9px}
+.wb-audio .action-status{
+  position:static;grid-column:1/-1;justify-self:start;width:fit-content;max-width:100%
+}
+.wb-sound:has(.wb-stop)+.action-status{position:absolute;clip-path:inset(100%);width:1px;height:1px}
+html:lang(en) .wb-reader h1{font-size:clamp(1.36rem,2.7vw,1.94rem);line-height:1.38}
+html:lang(en) .wb-guide p[lang=en]{margin-bottom:0}
+html:lang(en) .wb-guide :is(.wb-table span,.wb-follow-answer p){font-size:inherit;color:inherit}
+html:lang(en) .wb-guide .wb-table td:last-child{font-weight:550}
+html:lang(en) .phrase-example p{margin-bottom:0}
+html:lang(en) .phrase-card>.mini-link{display:block}
+html:lang(en) .phrase-card>.mini-link svg{vertical-align:middle}
+:is(.wb-reader,.wb-train,.wb-dashboard,.practice-body,.question,.review-row,.phrase-card,.favorites){overflow-wrap:anywhere}
+:is(.wb-pair,.wb-row,.wb-cues>div,.wb-section-title,.favorites a,.review-row,.wb-summary summary)>:not(svg){min-width:0}
+.wb-pager,.wb-round-line,.step-head{flex-wrap:wrap}
+.wb-pager>span{white-space:nowrap}
+@media(max-width:485px){
+  html:lang(en) .wb-reader .wb-pager{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+  html:lang(en) .wb-reader .wb-back{grid-column:1/-1;white-space:normal;text-align:left;padding-block:0}
+  html:lang(en) .wb-summary>details>summary span:last-child{white-space:normal;min-width:4.5em;text-align:right}
+  html:lang(en) .review-row{grid-template-columns:minmax(0,1fr) auto}
+  html:lang(en) .review-row span+span{grid-row:2}
+  html:lang(en) .review-row svg{grid-row:1 / span 2;grid-column:2}
+}

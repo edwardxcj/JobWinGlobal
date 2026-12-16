@@ -483,15 +483,19 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
       el('span',{text:'来源未提供更新时间'});
     const open=external(job.url,'查看与申请 ↗','jw-tool-button jw-tool-button--primary');
     open.setAttribute('aria-label',(source.regional?'在职位详情页':'在招聘官网')+'查看与申请 '+job.title+'（新标签页）');
+    const title=el('h3',{text:job.title,attrs:{'data-jw-job':'title'}});
+    const zh=titleZh(job.title);
+    if(zh)title.dataset.jwZh=zh;
+    const company=external(source.regional?job.url:source.url,job.company);
+    company.dataset.jwJob='company';
     const item = el('article', {className:'live-row'},
       el('div',{className:'live-copy'},
-        el('h3',{text:job.title}),
-        titleZh(job.title)?el('span',{className:'job-zh',text:titleZh(job.title)}):undefined,
+        title,
         el('div',{className:'live-meta'}, job.sector?el('span',{className:'atlas-sector-tag',text:sectors.get('sector:'+job.sector)}):undefined,
-          external(source.regional?job.url:source.url,job.company),
+          company,
           (job.sector||source.regional)&&job.company!==source.name?el('span',{text:source.name}):undefined,
           job.deadline?el('time',{attrs:{datetime:job.deadline},text:'截止 '+dateFormat.format(new Date(job.deadline))}):undefined,
-          el('span',{text:job.location}),
+          el('span',{text:job.location,attrs:{'data-jw-job':'location'}}),
           job.mode ? el('span',{className:'live-mode', text:WORK_MODES[job.mode][0]}) : undefined,
           updated)),
       el('div',{className:'jw-tool-actions'}, favorite, record, customize, open));

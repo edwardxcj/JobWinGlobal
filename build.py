@@ -197,6 +197,18 @@ def standalone(data):
     for name, obj in data.items():
         js = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
         blocks.append(f'<script type="application/json" id="data-{name}">{js}</script>')
+    # Public translations are indexed on first use, separately from account data.
+    index = json.loads(read('data/translations/index.json'))
+    require(set(index) == {'study', 'jobs', 'civil'}, '译文目录有误')
+    for subject, parts in index.items():
+        pairs = {}
+        for part_name in parts:
+            part = json.loads(read(f'data/translations/{part_name}.json'))
+            require(not pairs.keys() & part.keys(), '重复译文 ' + part_name)
+            require(all(isinstance(t,str) and t.strip() for t in part.values()), '缺少译文 ' + part_name)
+            pairs.update(part)
+        js = json.dumps(pairs, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+        blocks.append(f'<script type="application/json" id="content-{subject}">{js}</script>')
     for batch in data['civil']:
         key = batch['key']
         require(re.fullmatch('[a-z]+[0-9]{4}',key), '无效批次')
@@ -245,8 +257,10 @@ def standalone(data):
     code = []
     for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
                           ('mainland','mainlandCities'), ('intlCities','intlCities'),
-                          ('localeJobs','localeJobs, jobsPatterns'), ('localeResume','localeResume, resumePatterns'),
-                          ('localePractice','localePractice, practicePatterns'), ('language','installLanguage, englishLabel, confirmUI'),
+                          ('localeJobs','localeJobs, jobsPatterns, postingLabel'), ('localeResume','localeResume, resumePatterns'),
+                          ('localeGuides','localeGuides'), ('localePractice','localePractice, practicePatterns'),
+                          ('jobEnglish','jobEnglish'), ('contentLanguage','loadContent, studyEnglish, postingEnglish, postingChinese, contentQueue'),
+                          ('language','installLanguage, englishLabel, confirmUI'),
                           ('cityNames','cityNames, indexedCityMatch, placeArea'), ('countries', 'jobCountries'),
                           ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
                           ('applications', 'createApplications'), ('geolocate', 'locateRegion, mainlandCity'),

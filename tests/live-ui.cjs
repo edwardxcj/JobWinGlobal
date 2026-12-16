@@ -157,7 +157,11 @@ const requestDone=()=>!get('#jw-jobs-board').disabled;
  click('外企与国际');assert.equal(rows().length,firstPage(foreign.length*3));
  assert.equal(get('#jw-jobs-board').options.length,foreign.length+1);
  set('jobs-region','澳大利亚');assert.equal(rows().length,firstPage(foreign.length*2));
+ await until(()=>rows().every(row=>row.textContent.includes('悉尼')),'澳大利亚职位地点中文显示');
+ get('#jw-language').click();
  assert(rows().every(row=>row.textContent.includes('Sydney')));
+ get('#jw-language').click();
+ assert(rows().every(row=>row.textContent.includes('悉尼')));
  assert.equal(requests.length,jobBoards.length);
  click('刷新实时职位');
  await until(()=>requestDone()&&requests.length===jobBoards.length+foreign.length,'刷新选定企业');
@@ -168,6 +172,7 @@ const requestDone=()=>!get('#jw-jobs-board').disabled;
  // 刷新外企后扩大范围，未刷新的中国企业记录应保留。
  set('jobs-board','xpengmotors');assert.equal(rows().length,3);
  set('jobs-board','');
+ await wait(); // Let the locale observer process newly rendered locations.
  const cached=rows().map(row=>row.textContent);
  hold=jobBoards[0].token;
  click('刷新实时职位');

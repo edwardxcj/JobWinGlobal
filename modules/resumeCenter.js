@@ -269,8 +269,15 @@ export function mountResumeCenter(container,state,market,signal,coach){
     jobbar.className='rc-job rc-target';
     const saved=applications?.get(job.id);
     const associated=doc.job?.id===job.id;
+    const jobField=(tag,kind)=>{
+      const text=node(tag,'',job[kind]);
+      if(!job.manual&&!job.id?.startsWith('manual-'))text.dataset.jwJob=kind;
+      else text.setAttribute('translate','no');
+      return text;
+    };
     const summary=node('div','rc-opening',node('small','',associated?'已关联岗位':'目标岗位'),
-      node('strong','',job.title),node('span','',[job.company,job.location].filter(Boolean).join(' · ')));
+      jobField('strong','title'),node('span','',job.company?jobField('span','company'):null,
+        job.company&&job.location?' · ':'',job.location?jobField('span','location'):null));
     const prepare=btn(data.populated(doc)?'为此岗位优化简历':'导入或填写简历','spark',()=>{
       if(!data.populated(doc)){showTab('import');importer.panel.scrollIntoView({block:'center'});return;}
       openPlan();
@@ -420,7 +427,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     const importing=tab==='import';
     const render=importing?candidate:doc;
     const model=render&&data.populated(render)?data.model(render):
-      importing&&source.trim()?data.model(data.normalize({})):data.example(importing?layoutChoice.value:doc.template,doc.language,doc.style);
+      importing&&source.trim()?data.model(data.normalize({})):data.example(importing?layoutChoice.value:doc.template,document.documentElement.lang==="en"?"en":doc.language,doc.style);
     pages=resumeLayout(model,measure);
     showPage();
     controls();
@@ -897,6 +904,12 @@ export function mountResumeCenter(container,state,market,signal,coach){
     refreshGuide();
     content.replaceChildren(panels.edit,panels.import,panels.practice);
   }
+  const switchLanguage=document.getElementById('jw-language');
+  const updateExample=()=>{
+    if(!source.trim()&&!candidate&&!data.populated(doc))flush();
+  };
+  switchLanguage?.addEventListener('click',updateExample);
+  signal?.addEventListener('abort',()=>switchLanguage?.removeEventListener('click',updateExample),{once:true});
   const compact=window.matchMedia?.('(max-width: 820px)');
   const screenChange=()=>{if(!compact?.matches&&tab==='preview')showTab('edit');};
   compact?.addEventListener?.('change',screenChange);

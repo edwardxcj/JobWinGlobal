@@ -14,7 +14,15 @@ const html = fs.readFileSync(require('node:path').join(__dirname, '../preview.ht
 const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
 (async()=>{
   const {jobCountries}=await import('../modules/countries.js');
-  const {jobBoards}=await import('../modules/live.js');
+  const {jobBoards,matchesJob}=await import('../modules/live.js');
+  const {postingEnglish,postingChinese}=await import('../modules/contentLanguage.js');
+  const sample=Object.freeze({title:'数据分析师',company:'腾讯',location:'广东省深圳市南山区，中国大陆'});
+  assert.equal(postingEnglish(sample.title,'title'),'Data Analyst');
+  assert.equal(postingEnglish(sample.location,'location'),'Nanshan District, Shenzhen, Guangdong, Mainland China');
+  assert(matchesJob(sample,{keyword:'data analyst tencent nanshan'}));
+  assert.equal(postingChinese('Market Manager, Europe','title'),'市场经理（欧洲）');
+  assert.equal(postingChinese('San Francisco, CA, US','location'),'旧金山，加利福尼亚州，美国');
+  assert(matchesJob({title:'Manager',location:'Berlin, Germany',company:'Test'},{keyword:'柏林'}));
   const urls=new Set(), groups=new Map(), problems=[];
   for(const b of [...jobBoards,...extra.map(b=>({...b,postingTemplate:b.template}))]) {
     for(const [id,title,location] of data.groups[b.token]){
@@ -93,7 +101,15 @@ const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
   assert.equal(num(q('.live-head h2')),urls.size);
   assert.equal(q('.atlas-detail').hidden,true);
   input('#jw-jobs-keyword','运营基础平台方向');await wait(360);
-  assert(all('.live-row').some(n=>n.querySelector('h3').textContent==='Senior Software Engineer, Operations Foundations' && n.querySelector('.job-zh')?.textContent==='高级软件工程师（运营基础平台方向）'));
+  const wolt=q('.live-row h3[data-jw-zh="高级软件工程师（运营基础平台方向）"]');
+  assert(wolt);
+  assert.equal(wolt.textContent,'高级软件工程师（运营基础平台方向）');
+  const originalLink=wolt.closest('article').querySelector('.jw-tool-actions a').href;
+  q('#jw-language').click();
+  assert.equal(wolt.textContent,'Senior Software Engineer, Operations Foundations');
+  assert.equal(wolt.closest('article').querySelector('.jw-tool-actions a').href,originalLink);
+  q('#jw-language').click();
+  assert.equal(wolt.textContent,'高级软件工程师（运营基础平台方向）');
   input('#jw-jobs-keyword','腾讯');await wait(360);
   assert(links().some(url=>/^https:\/\/careers.tencent.com\/jobdesc.html\?postId=\d{19}$/.test(url)));
   q('.atlas-actions button[type=reset]').click();

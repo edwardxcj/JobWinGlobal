@@ -1,4 +1,6 @@
 import { titleZh } from './titles.js';
+import { postingEnglish } from './contentLanguage.js';
+import { postingLabel } from './localeJobs.js';
 import { indexedCityMatch, placeArea } from './cityNames.js';
 import { jobCountries } from './countries.js';
 // Greenhouse Job Board API — https://docs.greenhouse.io/job-board
@@ -377,10 +379,37 @@ function cityMatches(location, city) {
   return pattern ? pattern.test(location) : location.includes(city);
 }
 
+// Search the same translated labels that a candidate can see. Only build a
+// dictionary index when a keyword needs it; never start a translator on search.
+const englishIndex=new WeakMap(),placeIndex=new Map();
+function localizedKeyword(job,word){
+  if(/[a-z]/.test(word)&&typeof postingEnglish==='function'){
+    if(!englishIndex.has(job)){
+      const fields=[];
+      for(const kind of ['title','company','location']){
+        const source=job[kind];
+        if(!source||!/[\u3400-\u9fff]/.test(source))continue;
+        const target=postingEnglish(source,kind);
+        if(target)fields.push(target);
+      }
+      englishIndex.set(job,normalize(fields.join(' ')));
+    }
+    return englishIndex.get(job).includes(word);
+  }
+  if(/[\u3400-\u9fff]/.test(word)&&/[a-z]/i.test(job.location)&&typeof postingLabel==='function'){
+    if(!placeIndex.has(job.location)){
+      if(placeIndex.size>=5000)placeIndex.clear();
+      placeIndex.set(job.location,normalize(postingLabel(job.location,'location',false)));
+    }
+    return placeIndex.get(job.location).includes(word);
+  }
+  return false;
+}
 function keywordMatches(job, word, title, location) {
   if (job.sector && (word==='国企'||word==='国有企业'||normalize(job.channel).includes(word)||
       (job.sector==='central'?word==='央企'||word==='中央企业':word==='地方国企'))) return true;
   if (title.includes(word) || normalize(titleZh(job.title)).includes(word) || normalize(job.company).includes(word) || cityMatches(location, word)) return true;
+  if (localizedKeyword(job,word)) return true;
   if (word === '远程' || word === '混合办公' || word === '现场办公') {
     return job.mode === ({远程: 'remote', 混合办公: 'hybrid', 现场办公: 'onsite'})[word];
   }

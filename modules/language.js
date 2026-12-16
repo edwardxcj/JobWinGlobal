@@ -1,3 +1,4 @@
+import {studyEnglish, postingEnglish, postingChinese, contentQueue} from './contentLanguage.js';
 import {localePractice, practicePatterns} from './localePractice.js';
 import {localeResume, resumePatterns} from './localeResume.js';
 import {localeJobs, jobsPatterns} from './localeJobs.js';
@@ -15,6 +16,7 @@ const common={
   '按目标企业和岗位选题，练习回答，打磨你的面试表达。':'Choose a role, practice your answers and refine your delivery.',
   '开始准备':'Start practicing','双语面试精练':'Bilingual drills','查看上次的题':'Resume practice',
   '选择求职方向':'Choose a career path','外企求职中心':'Global companies','中国企业求职中心':'Chinese companies',
+  '部分题目和职位使用机器翻译，招聘要求以用人单位原文为准。':'Some questions and job listings use machine translation. Check the original posting for requirements.',
   '求职工具':'Career tools','面试英语':'Interview English','跟读例句，积累常用表达':'Practice useful phrases out loud',
   '制作简历，导出 PDF 和 Word':'Build and export a PDF or Word resume',
   '按国家找工作，跟进申请进度':'Explore jobs and track applications',
@@ -72,7 +74,7 @@ const common={
 const entries=Object.assign(Object.create(null),localePractice,localeJobs,localeResume,common);
 const patterns=[
   [/^(.+)｜JobWin 职得$/,(_,title)=>(entries[title]||title)+' | JobWin'],
-  [/^(\d+) 道双语题$/,'$1 bilingual questions'],[/^(\d+) 道中文题$/,'$1 Chinese questions'],
+  [/^(\d+) 道双语题$/,'$1 bilingual questions'],[/^(\d+) 道中文题$/,'$1 interview questions'],
   [/^(\d+) 道追问$/,'$1 follow-ups'],[/^已学 (\d+) 题$/,'$1 studied'],
   [/^(\d+) 个岗位方向 · 主问题均含精讲$/,'$1 career paths with answer guides'],
   [/^(显示|隐藏)(当前密码|新密码|确认密码|密码)$/,(_,action,field)=>(action==='显示'?'Show ':'Hide ')+entries[field].toLowerCase()],
@@ -87,13 +89,10 @@ export function englishLabel(key){
 const nav={home:'Home',foreign:'Global firms',chinese:'Chinese firms',recruitment:'Jobs',resume:'Resume'};
 const excluded=[
   'script','style','noscript','textarea','[translate=no]','[contenteditable=true]',
-  '.job-zh','.live-copy h3','.jw-app-notes','.jw-app-job>a','.jw-app-job>strong','.jw-app-brief','.jw-receipt-note',
-  '.atlas-post>b','.civil-card h3','.civil-card dd','.rc-sheet','.rc-opening strong','.rc-entry-info strong',
+  '.job-zh','.jw-app-notes','.jw-receipt-note','.rc-sheet','.rc-entry-info strong',
   '.ri-check small','.ri-remap>span','.rm-answer','.rm-prompt','.rm-translation','.rp-signal q','.ri-source-dialog pre',
   '.jw-tool-evidence blockquote','.ra-before','.ra-finding blockquote','.ra-answer','.ra-details pre',
   '.rp-excerpt','.rt-source blockquote','.rv-pair p','.rv-pair pre','.rm-source',
-  '.question-summary-copy>.subtle','.wb-row strong','.wb-paper header h1','.practice-body h1',
-  '.wb-pair p','.answer-block p','.wb-follow-answer p','.phrase-example p','.wb-table tbody','.wb-cues',
 ].join(',');
 const attrs=['placeholder','title','aria-label','aria-valuetext','label','alt'];
 const pref='jw-ui-language';
@@ -107,7 +106,7 @@ function translate(text,parent,attr){
     if(parent.matches('.rc-tab'))return ({导入简历:'Import',编辑内容:'Edit',面试练习:'Practice',预览:'Preview'})[key]||entries[key]||text;
     if(key==='收藏'&&parent.matches('.wb-stat'))return 'Saved';
     if(parent.matches('.site-nav a'))return nav[parent.dataset.route]||text;
-    if(parent.matches('.path-type'))return key==='Foreign Companies'?'Bilingual practice':'Mandarin practice';
+    if(parent.matches('.path-type'))return key==='Foreign Companies'?'Bilingual practice':'Interview practice';
     if(parent.matches('.atlas-label[data-iso]'))return parent.dataset.iso;
     if(parent.matches('.jw-app-company,.jw-resume-ref'))return text;
   }
@@ -139,15 +138,52 @@ export function installLanguage(){
   const label=control.querySelector('span');
   const originals=new WeakMap();
   let english=false;
+  const queue=contentQueue(node=>apply(node));
+  function localize(input,parent,node,attr){
+    if(attr){
+      const ui=english?translate(input,parent,attr):input;
+      if(attr!=='aria-label'||!parent.matches('a,button'))return ui;
+      const row=parent.closest('.live-row,.civil-card,tr');
+      if(!row)return ui;
+      const heading=row.querySelector('[data-jw-job=title]');
+      const source=heading&&originals.get(heading.firstChild)?.['']?.source||heading?.textContent;
+      if(!source||!ui.includes(source))return ui;
+      const replacement=english?postingEnglish(source,'title'):heading.dataset.jwZh||postingChinese(source,'title');
+      return replacement?ui.replace(source,()=>replacement):ui;
+    }
+    const key=input.trim();
+    const kind=parent.dataset.jwJob;
+    const direct=english?parent.dataset.jwEn:parent.dataset.jwZh;
+    if(direct)return input.replace(key,()=>direct);
+    if(kind){
+      const label=english?postingEnglish(key,kind):postingChinese(key,kind);
+      if(label)return input.replace(key,()=>label);
+      const chinese=/[\u3400-\u9fff]/.test(key);
+      if((english&&chinese)||(!english&&kind==='title'&&!chinese&&/[a-z]{3}/i.test(key))){
+        const result=queue.request(node,key,input,english);
+        if(result)return input.replace(key,()=>result);
+      }
+      return input;
+    }
+    if(!english)return input;
+    const ui=translate(input,parent,attr);
+    if(!/[\u3400-\u9fff]/.test(ui)||!parent.closest('[data-jw-study]'))return ui;
+    const result=studyEnglish(key)||queue.request(node,key,input,true);
+    return result?input.replace(key,()=>result):ui;
+  }
   function apply(node,attr=''){
     const live=attr?node.getAttribute(attr):node.data;
     const saved=originals.get(node);
     const pair=saved?.[attr];
-    if(!live||pair&&english&&live===pair.output)return;
+    if(!live||pair&&english===pair.en&&live===pair.output)return;
     const input=pair&&live===pair.output?pair.source:live;
     if(saved)delete saved[attr];
     const parent=attr?node:node.parentElement;
-    const output=english?translate(input,parent,attr):input;
+    if(!attr){
+      queue.remove(node);
+      if(parent.dataset.jwTranslation)delete parent.dataset.jwTranslation;
+    }
+    const output=localize(input,parent,node,attr);
     if(output!==live){
       if(attr)node.setAttribute(attr,output);
       else {
@@ -158,7 +194,7 @@ export function installLanguage(){
     }
     if(output!==input){
       const record=saved||Object.create(null);
-      record[attr]={source:input,output};
+      record[attr]={source:input,output,en:english};
       originals.set(node,record);
     }
   }
@@ -178,6 +214,7 @@ export function installLanguage(){
         for(const node of addedNodes)if(node.isConnected)changed.add(node);
       }else changed.add(target);
     }
+    queue.prune();
     if(!changed.size)return;
     watcher.disconnect();
     try{
@@ -192,6 +229,7 @@ export function installLanguage(){
   }
   function setLanguage(en){
     watcher.disconnect();
+    queue.reset();
     english=en;
     document.documentElement.lang=en?'en':'zh-CN';
     control.lang=en?'zh-CN':'en';
@@ -210,5 +248,5 @@ export function installLanguage(){
   });
   let initial;
   try{const preferences=window.localStorage;initial=preferences.getItem(pref);}catch{}
-  if(initial==='en')setLanguage(true);
+  setLanguage(initial==='en');
 }

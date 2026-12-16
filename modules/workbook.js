@@ -32,6 +32,10 @@ export function createWorkbook(items, ui) {
   const groups={core:"核心 30 题",short:"快答 15 题",done:"已练",review:"待复习",favorite:"收藏"};
   const types={mock:"正式模拟",listen:"听题训练",rapid:"快问快答",again:"复习练习"};
   const en=(tag,text,cls="")=>h(tag,{lang:"en",class:cls},text);
+  // Authored pairs remain together in Chinese study mode. English mode
+  // promotes the English prompt and hides just the redundant second line.
+  const secondary={lang:"zh-CN",translate:"no",class:"study-secondary"};
+  const titlePair=(w,prefix="")=>({"data-jw-study":true,"data-jw-en":w.en&&prefix+w.en});
   const badge=(glyph)=>h("span",{class:"wb-glyph"},icon(glyph,24));
   const back=(label,route)=>link([icon("chevron",16),label],route,"mini-link wb-back");
   let lastNotice;
@@ -40,7 +44,7 @@ export function createWorkbook(items, ui) {
     const b=button(icon("play",18),"wb-sound",()=>{
       if(lastNotice)lastNotice.textContent="";
       lastNotice=notice;
-      speech.play(text,notice,b);
+      speech.play(typeof text==="string"?text:text.textContent,notice,b);
     });
     b.dataset.playLabel="朗读"+label;
     b.setAttribute("aria-label","朗读"+label);
@@ -123,7 +127,7 @@ export function createWorkbook(items, ui) {
         const w=q.lesson;
         const flag=sets.learned.has(q.id)?"已学":sets.learned.has("review:"+q.id)?"待复习":"";
         return link([h("span",{class:"wb-no"},w.number),
-          h("span",{},h("strong",{},w.zh),en("span",w.en)),
+          h("span",{},h("strong",titlePair(w),w.zh),en("span",w.en,"study-secondary")),
           h("span",{class:"wb-hint"},sets.saved.has(q.id)&&icon("bookmark",16),flag),icon("chevron",17)],
           "workbook/"+w.number+"/"+(term?(q.kind==="full"?"core":"short"):active),"wb-row");
       }));
@@ -156,9 +160,10 @@ export function createWorkbook(items, ui) {
 
   function followAnswer(q,speech,index=0,embedded=false) {
     const [, ,answer,zh]=q.lesson ? q.lesson.follow : q.tutorial.follows[index];
-    return h("div",{class:"wb-follow-answer"},
-      (!embedded||speech)&&h("div",{class:"wb-section-title"},h("h4",{},embedded?"参考答法":"追问示范回答"),speech&&read(answer,speech,"追问回答")),
-      speech&&en("p",answer),h("p",{},zh));
+    const local=h("p",answer?secondary:{},zh);
+    return h("div",{class:"wb-follow-answer","data-jw-study":true},
+      h("div",{class:"wb-section-title"},h("h4",{},embedded?"参考答法":"追问示范回答"),read(answer||local,speech,"追问回答")),
+      answer&&en("p",answer),local);
   }
   function guide(q,speech,inRound=false) {
     const w=q.lesson||q.tutorial;
@@ -166,22 +171,26 @@ export function createWorkbook(items, ui) {
     const part=(title, ...content)=>h("section",{},h("h3",{},title),...content);
     const note=(label,text,style="")=>h("p",{class:"wb-note "+style},h("strong",{},label),text);
     const list=(texts,tag="ul")=>h(tag,{},texts.map(t=>h("li",{},t)));
-    const spoken=(english,chinese,label)=>h("div",{class:"wb-pair"},
-      h("div",{},speech&&en("p",english),h("p",{},chinese)),speech&&read(english,speech,label));
+    const bilingual=q.market==="foreign";
+    const spoken=(english,chinese,label)=>{
+      const local=h("p",english?secondary:{},chinese);
+      return h("div",{class:"wb-pair"},h("div",{},english&&en("p",english),local),read(english||local,speech,label));
+    };
     const slots=h("table",{class:"wb-table","aria-label":"回答替换清单"},
-      h("thead",{},h("tr",{},["替换项","换成你的经历",speech?"英文参考与中文释义":"本题参考"].map(t=>h("th",{scope:"col"},t)))),
+      h("thead",{},h("tr",{},["替换项","换成你的经历",bilingual?"英文参考与中文释义":"本题参考"].map(t=>h("th",{scope:"col"},t)))),
       h("tbody",{},w.slots.map(([title,tip,example,zh])=>h("tr",{},
-        h("th",{scope:"row"},title),h("td",{},tip),h("td",{},speech&&en("div",example),h("span",{},zh))))));
+        h("th",{scope:"row"},title),h("td",{},tip),h("td",{},bilingual&&en("div",example),h("span",bilingual?secondary:{"data-jw-en":example},zh))))));
+    const sample=h("p",bilingual?secondary:{},w.sampleZh);
     const example=h("section",{class:"wb-example"},
-      h("div",{class:"wb-section-title"},h("h3",{},"回答示范"),speech&&read(w.sampleEn,speech,"示范回答")),
-      h("div",{class:"answer-block"},speech&&[en("p",w.sampleEn),h("h4",{},"中文翻译")],h("p",{},w.sampleZh)),
-      speech&&q.shortAnswerEn&&h("details",{class:"wb-more"},h("summary",{},"易背版与进阶版"),
+      h("div",{class:"wb-section-title"},h("h3",{},"回答示范"),read(w.sampleEn||sample,speech,"示范回答")),
+      h("div",{class:"answer-block"},bilingual&&[en("p",w.sampleEn),h("h4",secondary,"中文翻译")],sample),
+      bilingual&&q.shortAnswerEn&&h("details",{class:"wb-more"},h("summary",{},"易背版与进阶版"),
         [["易背版",q.shortAnswerEn],["进阶版",q.advancedAnswerEn]].map(([label,text])=>
           h("div",{},h("div",{class:"wb-section-title"},h("h4",{},label),read(text,speech,label)),en("p",text)))));
     const sections=[
       part("3 种常见问法", w.variants.map(([english,zh],i)=>spoken(english,zh,"问法 "+(i+1)))),
-      part(speech?"听题关键词":"审题关键词",h("dl",{class:"wb-cues"},w.cues.map(([word,meaning])=>
-        h("div",{},h("dt",{lang:speech?"en":"zh-CN"},word),h("dd",{},meaning)))),note("快速判断",w.focus)),
+      part(bilingual?"听题关键词":"审题关键词",h("dl",{class:"wb-cues"},w.cues.map(([word,meaning])=>
+        h("div",{},h("dt",bilingual?{lang:"en"}:{},word),h("dd",{},meaning)))),note("快速判断",w.focus)),
       part("面试官想了解什么",list(w.intent),note("常见错误",w.avoid,"wb-avoid")),
       part("组织回答",h("p",{class:"wb-formula"},w.formula),list(w.steps,"ol")),
       !inRound&&example,
@@ -195,14 +204,16 @@ export function createWorkbook(items, ui) {
       w.sources?.length>0&&h("details",{class:"answer-extra"},h("summary",{},"公开资料与使用说明"),
         h("p",{class:"muted"},w.notice),list(w.sources.map(source=>[
           h("a",{href:source.url,target:"_blank",rel:"noopener noreferrer"},source.title),
-          h("div",{class:"muted"},source.usage+" 查阅于 "+source.accessedOn+"。")
+          h("div",{class:"muted"},source.usage," 查阅于 "+source.accessedOn+"。")
         ])))];
     const point=note("回答要点",w.point);
-    return h("div",{class:"wb-guide answer-content"},point,inRound ? [example,
+    return h("div",{class:"wb-guide answer-content","data-jw-study":true},point,inRound ? [example,
       h("details",{class:"wb-more"},h("summary",{},"看问法、回答结构、替换清单与追问"),sections)] : sections);
   }
   function detail(q,group,signal,bank) {
-    const w=q.lesson||q.tutorial, speech=q.market==="foreign"?makeSpeech(signal):null, status=statusLine();
+    const w=q.lesson||q.tutorial, bilingual=q.market==="foreign", status=statusLine();
+    const speech=makeSpeech(signal,!bilingual);
+    const heading=h("h1",titlePair(w),w.zh);
     const sets=records(), key=Object.hasOwn(groups,group)?group:q.kind==="quick"?"short":"core";
     const series=bank ? bank.primary.filter(item=>!item.lesson&&item.position===q.position) :
       sets[key].includes(q)?sets[key]:q.kind==="quick"?quick:core;
@@ -231,17 +242,17 @@ export function createWorkbook(items, ui) {
     refresh();
     const content=guide(q,speech);
     const nav=h("nav",{class:"wb-jump","aria-label":"本题内容"},
-      ["常见问法","关键词","考察点","回答结构",speech?"双语示范":"回答示范","替换清单","追问"].map((label,i)=>
+      ["常见问法","关键词","考察点","回答结构",bilingual?"双语示范":"回答示范","替换清单","追问"].map((label,i)=>
         button(label,"text-button",()=>{
           const target=content.children[i+1].querySelector("h3");
           target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start"});
         })));
     const practice=()=>link([icon("note",17),state.get("notes",{})?.[q.id]?"继续写回答":"自己练习"],"practice/"+q.market+"/"+q.id,"primary");
-    document.title=w.zh+"｜JobWin "+(bank?"岗位精讲":"双语面试精练");
+    document.title=(bank?"岗位面试精讲":"双语面试精练")+"｜JobWin 职得";
     root.replaceChildren(h("div",{class:"wb wb-reader "+q.market},pager(),h("article",{class:"wb-paper"},
-      h("header",{},h("span",{class:"wb-kicker"},bank?[q.companyType,q.roleFamily,q.position].join(" · "):
+      h("header",{},h("span",{class:"wb-kicker"},bank?[q.companyType," · ",q.roleFamily," · ",q.position]:
         [(q.kind==="quick"?"快问快答":"核心面试题")," · "+w.number]),
-        h("h1",{},w.zh),speech&&h("div",{class:"wb-title-en"},en("p",w.en),read(w.en,speech,"原题")),
+        heading,h("div",{class:bilingual?"wb-title-en":"wb-title-local"},bilingual&&en("p",w.en,"study-secondary"),read(w.en||heading,speech,"原题")),
         h("div",{class:"button-row"},practice(), saveButton(q,status),ratings),status),
       nav,content,h("div",{class:"button-row wb-end"},practice(),speech?.panel)),pager()));
     if (state.resumeScope!=="guest") state.set("lastQuestion",q.id);
@@ -359,7 +370,7 @@ export function createWorkbook(items, ui) {
         function present(){
           const [english,zh]=options[index];
           const title=h("h1",listening?{}:{lang:"en"},listening?"听一听，面试官在问什么？":english);
-          const translation=h("p",{class:"wb-zh",hidden:true},zh);
+          const translation=h("p",{class:"wb-zh",hidden:true,translate:"no",lang:"zh-CN"},zh);
           const transcript=button(listening?"显示原文与中文":"显示中文","text-button",()=>{
             translation.hidden=!translation.hidden;
             if(listening){
@@ -409,11 +420,11 @@ export function createWorkbook(items, ui) {
           results.some(r=>!r.saved)&&h("p",{role:"status"},storageStatus()||"有进度未更新，请检查同步状态。"),
           results.map(({q,asked,rating},i)=>{
             const detail=h("details",{},h("summary",{},
-              h("span",{},(i+1)+". "+q.lesson.zh),h("span",{class:rating==="review"?"wb-needs":""},rating==="review"?"待复习":"已掌握")));
+              h("span",titlePair(q.lesson,(i+1)+". "),(i+1)+". "+q.lesson.zh),h("span",{class:rating==="review"?"wb-needs":""},rating==="review"?"待复习":"已掌握")));
             detail.addEventListener("toggle",()=>{
               if(!detail.open){speech.stopWithin(detail);return;}
               if(detail.children.length!==1)return;
-              const recap=h("div",{},h("p",{class:"wb-note"},q.lesson.point),en("p",q.lesson.sampleEn),h("p",{},q.lesson.sampleZh));
+              const recap=h("div",{},h("p",{class:"wb-note","data-jw-study":true},q.lesson.point),en("p",q.lesson.sampleEn),h("p",secondary,q.lesson.sampleZh));
               const full=h("div",{hidden:true});
               const expand=button("展开完整精讲","text-button",()=>{
                 speech.stopWithin(detail);
@@ -424,7 +435,7 @@ export function createWorkbook(items, ui) {
                 expand.setAttribute("aria-expanded",String(!full.hidden));
               });
               expand.setAttribute("aria-expanded","false");
-              detail.append(en("p",asked[0]),h("p",{},asked[1]),
+              detail.append(en("p",asked[0]),h("p",secondary,asked[1]),
                 h("div",{class:"button-row"},read(asked[0],speech,"本轮问法"),expand),recap,full);
             });
             return detail;
