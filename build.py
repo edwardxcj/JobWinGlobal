@@ -254,7 +254,9 @@ def standalone(data):
                           ('resumeChecks','resumeChecks, resumeKeywords'), ('resumeSignals','resumeSignals'),
                           ('resumePolish','resumePolish, reviewRewrite'), ('resumeTranslate','resumeTranslate'),
                           ('resumeEngine','resumeEngine'), ('resumeBrain','resumeBrain'), ('resumeTarget','resumeTarget'), ('resumeAssistant','resumeAssistant'),
-                          ('resumeImport','parseResume'), ('resumeReview','resumeReview'), ('resumeOCR','recognizeResume'), ('jobDescription','jobDescription'), ('resumePlan','resumePlan'), ('resumeStyle','resumeStyle'), ('resumeVersions','resumeVersions'), ('resumeMock','resumeMock'),
+                          ('resumeImport','parseResume'), ('resumeReview','resumeReview'), ('resumeOCR','recognizeResume'), ('jobDescription','jobDescription'),
+                          ('resumePhrasing','resumePhrasing'), ('resumeRelevance','resumeRelevance'), ('resumeTailor','resumeTailor'),
+                          ('resumePlan','resumePlan'), ('resumeStyle','resumeStyle'), ('resumeVersions','resumeVersions'), ('resumeMock','resumeMock'),
                           ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
                           ('roleExamples','roleExamples'), ('tutorials','attachTutorials'),
                           ('workbook', 'createWorkbook, workbookQuestions')]:

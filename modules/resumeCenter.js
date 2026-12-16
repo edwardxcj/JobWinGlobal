@@ -348,14 +348,17 @@ export function mountResumeCenter(container,state,market,signal,coach){
     }
     alert();
     resumePlan({node,btn,modal,doc:data.normalize(doc),pages:resumeLayout(data.model(doc),measure),
-      job:activeJob,saveCopy:savePlan,focus:focusSection});
+      job:activeJob,saveCopy:savePlan,focus:focusSection,
+      linkOriginal:activeJob&&!dirty&&library.items.some(item=>item.id===doc.id)?
+        ()=>applications.open(activeJob,{id:doc.id,title:doc.title}):null});
   }
   function openMock(){
     if(ready())resumeMock({node,btn,modal,doc:data.normalize(doc),job:activeJob});
   }
-  function openHistory(){
+  function openHistory(compareId){
     if(!ready())return;
-    resumeVersions.compare({node,btn,modal,doc,items:library.items,dirty,
+    resumeVersions.compare({node,btn,modal,doc,items:compareId&&typeof compareId==='string'?
+      library.items.slice().sort((a,b)=>Number(b.id===compareId)-Number(a.id===compareId)):library.items,dirty,
       restore:async prior=>{
         const copy=data.normalize({...prior,id:data.uid(),title:unique(prior.title.slice(0,56)+' · 恢复版'),
           history:[],text:'',needsReview:false,updated:Date.now()});
@@ -367,12 +370,19 @@ export function mountResumeCenter(container,state,market,signal,coach){
         return ok;
       }});
   }
-  async function savePlan(edited,job){
+  async function savePlan(edited,job,changeSummary){
+    const sameBody=doc.order.every(k=>JSON.stringify(edited.groups[k])===JSON.stringify(doc.groups[k]));
+    if(sameBody)return false;
+    const sourceId=doc.id;
+    const savedIds=new Set(library.items.map(item=>item.id));
     const label=[job?.company,edited.contact.target||job?.title].filter(Boolean).join(' · ')||doc.title;
     const copy=data.normalize({...edited,id:data.uid(),title:unique(label.slice(0,58)+(job?' · 定制版':' · 优化版')),
       job,history:[],text:'',needsReview:false,updated:Date.now()});
-    if(!await saveVariant(copy,'已保存优化副本。'))return false;
+    if(!await saveVariant(copy,'已另存新版。'+changeSummary+'。'))return false;
+    const prior=library.items.find(item=>item.id!==copy.id&&!savedIds.has(item.id));
     target=null;syncJob();
+    message.append(btn('对比原稿与新版','copy',()=>openHistory(prior?.id||sourceId),'rc-soft'));
+    message.scrollIntoView({block:'nearest'});
     return true;
   }
   async function saveVariant(copy,notice){
