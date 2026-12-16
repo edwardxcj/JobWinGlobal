@@ -178,5 +178,1205 @@
     "example": "I explained the trade-off between a lower price and a longer wait.",
     "translation": "我说明了价格更低与等待更久之间的取舍。",
     "questionId": "foreign-a-supplier-cost-case"
+  },
+  {
+    "id": "speak-intro",
+    "expression": "Could you tell me a little about yourself?",
+    "meaning": "请简单介绍一下自己。",
+    "example": "I started out in customer support. When I kept seeing the same billing questions, I rewrote our help page and tracked which questions came back. That project got me interested in the content role you're hiring for.",
+    "kind": "自我介绍与动机",
+    "translation": "我最早做客户支持。发现用户总在问同样的账单问题后，我重写了帮助页面，还追踪了哪些问题仍然反复出现。正是这个项目让我对贵公司在招的内容岗位产生了兴趣。",
+    "type": "interview",
+    "questionId": "foreign-intro-operations-coordinator"
+  },
+  {
+    "id": "speak-background",
+    "expression": "What does a typical day in your current role look like?",
+    "meaning": "你现在的工作中，平常一天是怎么安排的？",
+    "example": "I coordinate deliveries for six stores. Most mornings I check overnight changes with the warehouse. In the afternoon, I call store managers about exceptions and adjust the next day's schedule.",
+    "kind": "自我介绍与动机",
+    "translation": "我负责协调六家门店的配送。大多数时候，上午先跟仓库核对前一晚的变动，下午再联系店长处理异常，调整第二天的配送计划。",
+    "type": "interview",
+    "questionId": "foreign-quick-e7691922f7bfe9"
+  },
+  {
+    "id": "speak-motivation",
+    "expression": "What attracted you to this position?",
+    "meaning": "这个岗位最吸引你的地方是什么？",
+    "example": "I'd get to follow a product from the first customer interview through launch. I already run interviews, and I'd like to see how the decisions we make affect customers once the product is live.",
+    "kind": "自我介绍与动机",
+    "translation": "我可以从第一次用户访谈一直跟到产品上线。我现在就负责做访谈，也想亲眼看看产品上线后，我们做的决定会给用户带来什么影响。",
+    "type": "interview",
+    "questionId": "foreign-a-role-motivation"
+  },
+  {
+    "id": "speak-company",
+    "expression": "Why do you want to work with us?",
+    "meaning": "你为什么想来我们公司工作？",
+    "example": "I tried your scheduling app while organizing a volunteer event. People could swap shifts without calling me. I'd love to bring my experience running events to a team that understands those small frustrations.",
+    "kind": "自我介绍与动机",
+    "translation": "我组织志愿活动时用过你们的排班应用。志愿者可以自己调班，不用再给我打电话。我想把组织活动的经验带到这样一个懂得用户日常烦恼的团队。",
+    "type": "interview",
+    "questionId": "foreign-quick-83ece8ff5c9cec"
+  },
+  {
+    "id": "speak-strength",
+    "expression": "What's a strength your teammates rely on?",
+    "meaning": "队友最倚重你的哪项能力？",
+    "example": "I'm good at spotting gaps in a plan. At our last launch, I noticed nobody was covering weekend returns. I arranged a rota with support before the first order went out.",
+    "kind": "自我介绍与动机",
+    "translation": "我善于发现计划里的疏漏。上次新品上线前，我注意到周末没人处理退货，就在第一单发出前和客服团队排好了值班表。",
+    "type": "interview",
+    "questionId": "foreign-experience-sales-report-ownership"
+  },
+  {
+    "id": "speak-weakness",
+    "expression": "What's one skill you're still working on?",
+    "meaning": "你还在提升哪项能力？",
+    "example": "I used to give too much background in meetings. Now I open with the decision we need and keep the details handy for questions. Our last budget review finished ten minutes early.",
+    "kind": "自我介绍与动机",
+    "translation": "我过去开会时会花太多时间交代背景。现在我会先说明要做什么决定，把细节留到答疑时再讲。上次预算评审提前十分钟就结束了。",
+    "type": "interview",
+    "questionId": "foreign-culture-useful-feedback"
+  },
+  {
+    "id": "speak-first-job",
+    "expression": "What would you bring to this role as a recent graduate?",
+    "meaning": "作为应届毕业生，你能为这个岗位带来什么？",
+    "example": "I know how to keep a group on schedule. For our final exhibition, I coordinated twelve student teams, booked installation slots and found a replacement printer when our usual supplier canceled.",
+    "kind": "自我介绍与动机",
+    "translation": "我知道怎样让多方按计划推进。筹办毕业展时，我协调了十二个学生小组，安排布展时段，还在原供应商临时取消后找到了替代印刷商。",
+    "type": "interview",
+    "questionId": "foreign-practice-first-project"
+  },
+  {
+    "id": "speak-career-change",
+    "expression": "What made you decide to change careers?",
+    "meaning": "是什么让你决定转行？",
+    "example": "As a teacher, I enjoyed designing lessons for new staff. I tested that interest by building a short course for a local charity. Their volunteers still use it, and I'm ready to pursue training full time.",
+    "kind": "自我介绍与动机",
+    "translation": "当老师时，我很喜欢为新同事设计课程。为了验证这份兴趣，我给当地一家公益机构开发了一门短课。志愿者至今还在用，我也准备好全职做培训了。",
+    "type": "interview",
+    "questionId": "foreign-quick-31f6052bd98012"
+  },
+  {
+    "id": "speak-ambitions",
+    "expression": "Where would you like to be in three years?",
+    "meaning": "你希望三年后自己能发展到什么程度？",
+    "example": "I'd like to manage a small client portfolio independently. My first step would be to learn how your team handles renewals, then take responsibility for a few accounts with support from a senior colleague.",
+    "kind": "自我介绍与动机",
+    "translation": "我希望能独立管理一小批客户。第一步是学习你们团队如何处理续约，再在资深同事的指导下接手几个客户。",
+    "type": "interview",
+    "questionId": "foreign-career-development-project-coordinator"
+  },
+  {
+    "id": "speak-learning",
+    "expression": "What have you taught yourself recently?",
+    "meaning": "你最近自学了什么？",
+    "example": "I learned to build pivot tables because I was sorting survey responses by hand. I checked my first table against a manual count. These days I can answer questions by region during the meeting.",
+    "kind": "自我介绍与动机",
+    "translation": "以前我靠手工整理问卷，所以最近学了数据透视表。做完第一张表后，我用人工统计结果做了核对。现在开会时有人问各地区的数据，我当场就能回答。",
+    "type": "interview",
+    "questionId": "foreign-quick-60e7cd292f0003"
+  },
+  {
+    "id": "speak-team-fit",
+    "expression": "What kind of team brings out your best work?",
+    "meaning": "你在什么样的团队里最能发挥优势？",
+    "example": "I work well when people share early drafts. In my last team, we spent fifteen minutes every Tuesday reviewing work in progress. That helped me catch unclear instructions before we printed them.",
+    "kind": "自我介绍与动机",
+    "translation": "我适合会互相分享初稿的团队。上个团队每周二都会花十五分钟看大家正在做的东西，这帮我在材料付印前就发现了几处表述不清的说明。",
+    "type": "interview",
+    "questionId": "foreign-quick-49c0478fa3e7cc"
+  },
+  {
+    "id": "speak-hiring-case",
+    "expression": "What sets you apart from other candidates?",
+    "meaning": "和其他候选人相比，你的独特优势是什么？",
+    "example": "I've worked on both sides of a software rollout. I've trained store staff, and I've used the same system during a busy shift. I can design training around the problems people actually face.",
+    "kind": "自我介绍与动机",
+    "translation": "我既负责过软件推广培训，也做过一线使用者。我培训过门店员工，自己也在忙碌的班次里用过这套系统，因此能围绕员工实际遇到的问题设计培训。",
+    "type": "interview",
+    "questionId": "foreign-retail-to-onboarding"
+  },
+  {
+    "id": "speak-mistake",
+    "expression": "Tell me about a mistake you made at work.",
+    "meaning": "谈谈你工作中犯过的一个错误。",
+    "example": "I sent the warehouse an outdated order list. I called before packing started, sent the corrected file and set up a single shared list for future orders.",
+    "kind": "行为面试",
+    "translation": "我发给仓库的是旧版订单表。我赶在打包前打电话说明并补发了正确文件，之后把订单都放在一张共享表上维护。",
+    "type": "interview",
+    "questionId": "foreign-behavioral-recruiting-missed-handoff"
+  },
+  {
+    "id": "speak-initiative",
+    "expression": "When have you taken the initiative without being asked?",
+    "meaning": "有哪件事是没人要求、你主动去做的？",
+    "example": "Every Monday, three people copied figures into the same report. I built a shared template that pulled in the totals automatically. We now use that time to investigate unusual figures.",
+    "kind": "行为面试",
+    "translation": "每周一都有三个人往同一份报告里抄数字。我做了一个能自动汇总的共享模板，大家现在可以把这段时间用来查找数据异常的原因。",
+    "type": "interview",
+    "questionId": "foreign-quick-251659adaa5262"
+  },
+  {
+    "id": "speak-deadline",
+    "expression": "How did you handle a deadline that suddenly moved up?",
+    "meaning": "截止日期突然提前时，你是怎么应对的？",
+    "example": "A buyer needed our proposal a day early. I checked which sections mattered for the meeting, sent the pricing and delivery plan that morning, and followed up with photos the next day.",
+    "kind": "行为面试",
+    "translation": "采购方临时要求提前一天收到方案。我先确认开会要用哪些内容，当天上午发了报价和交付计划，第二天再补上照片。",
+    "type": "interview",
+    "questionId": "foreign-a-competing-deadlines"
+  },
+  {
+    "id": "speak-setback",
+    "expression": "Describe a change you made that didn't work out.",
+    "meaning": "说说你做过的一次没达到预期的改动。",
+    "example": "I added a review step to reduce errors, but it doubled our response time. I checked which cases needed a second opinion and kept the review for those cases only.",
+    "kind": "行为面试",
+    "translation": "为了减少错误，我增加了一道复核流程，结果响应时间翻了一倍。我重新梳理了哪些情况需要第二个人把关，只保留了这部分复核。",
+    "type": "interview",
+    "questionId": "foreign-ops-batch-pilot"
+  },
+  {
+    "id": "speak-feedback",
+    "expression": "Tell me about some feedback that was hard to hear.",
+    "meaning": "说说一次你起初很难接受的反馈。",
+    "example": "My supervisor said my research was thorough but hard to follow. I'd spent weeks on it, so that stung. I asked where she'd lost the thread and rebuilt the opening around one question.",
+    "kind": "行为面试",
+    "translation": "导师说我的研究很扎实，但思路难跟上。我为此花了好几周，听到这话有点难受。我问清她是从哪里开始跟不上的，随后围绕一个问题重写了开头。",
+    "type": "interview",
+    "questionId": "foreign-quick-108ee664e21c5a"
+  },
+  {
+    "id": "speak-ambiguity",
+    "expression": "What did you do when a task was poorly defined?",
+    "meaning": "遇到要求不明确的任务时，你采取了什么行动？",
+    "example": "My manager asked for a customer overview. I brought her a sample page and asked what decision it should support. She needed renewal risks, so I added usage trends and unresolved issues.",
+    "kind": "行为面试",
+    "translation": "经理让我做一份客户概况。我拿着一页样稿问她准备用它做什么决策。她想看续约风险，我就补充了使用趋势和未解决的问题。",
+    "type": "interview",
+    "questionId": "foreign-quick-3cdc96004b733e"
+  },
+  {
+    "id": "speak-adaptability",
+    "expression": "When did you last have to change plans at short notice?",
+    "meaning": "上一次临时调整计划是什么情况？",
+    "example": "A train cancellation put our client visit at risk. I moved the presentation online and arranged for a local colleague to lead the site tour. The client completed both sessions that morning.",
+    "kind": "行为面试",
+    "translation": "列车停运差点耽误客户来访。我把演示改到线上，请当地同事带客户参观现场。两项安排都在那天上午完成了。",
+    "type": "interview",
+    "questionId": "foreign-practice-travel-disruption"
+  },
+  {
+    "id": "speak-unpopular",
+    "expression": "Have you ever had to defend an unpopular decision?",
+    "meaning": "你有没有为一个不受欢迎的决定作过解释？",
+    "example": "I postponed a release after our tests showed missing invoices. I showed the team an affected account and explained how we'd verify the fix. We released the next morning.",
+    "kind": "行为面试",
+    "translation": "测试发现发票缺失后，我推迟了发布。我给团队看了一个受影响的账户，说明修复后怎样验证。第二天早上我们完成了发布。",
+    "type": "interview",
+    "questionId": "foreign-b-decision-record-reopen"
+  },
+  {
+    "id": "speak-detail",
+    "expression": "Can you give an example of a small detail that mattered?",
+    "meaning": "能举一个小细节影响结果的例子吗？",
+    "example": "Two columns both said “total,” but only one included tax. I checked the original invoices and relabeled the columns before finance used the file to prepare a quote.",
+    "kind": "行为面试",
+    "translation": "有两列都叫“合计”，但只有一列含税。我核对了原始发票，在财务用这份文件报价前重新标明了两列的含义。",
+    "type": "interview",
+    "questionId": "foreign-practice-audit-population"
+  },
+  {
+    "id": "speak-integrity",
+    "expression": "How have you handled an ethical dilemma at work?",
+    "meaning": "工作中面临职业道德上的两难时，你是怎么处理的？",
+    "example": "A supplier offered me event tickets while we were reviewing bids. I declined, recorded the offer and told the procurement lead so the panel could decide whether I should continue reviewing bids.",
+    "kind": "行为面试",
+    "translation": "评标期间，一家供应商送我活动门票。我婉拒并记录了这件事，也告知了采购负责人，请评审组决定我是否适合继续参与评标。",
+    "type": "interview",
+    "questionId": "foreign-a-vendor-gift"
+  },
+  {
+    "id": "speak-pressure",
+    "expression": "How do you stay effective under pressure?",
+    "meaning": "压力大的时候，你怎么保证工作效率？",
+    "example": "During our holiday rush, I sorted shipments by pickup time and checked progress every hour. When one line fell behind, I moved two trained colleagues over before the truck arrived.",
+    "kind": "行为面试",
+    "translation": "节日高峰期，我按提货时间安排出货，每小时检查一次进度。发现一条线落后时，我在货车到达前调了两名熟手过去支援。",
+    "type": "interview",
+    "questionId": "foreign-ops-shift-gap"
+  },
+  {
+    "id": "speak-proud",
+    "expression": "Which achievement are you most proud of, and why?",
+    "meaning": "哪项成绩最让你自豪？为什么？",
+    "example": "I helped cut returned applications from twenty a week to five. We rewrote two confusing questions after watching applicants fill out the form. I'm proud that such a small change saved people a second trip.",
+    "kind": "行为面试",
+    "translation": "我参与把每周退回的申请从二十份降到五份。观察申请人填表后，我们重写了两个容易误解的问题。一个小改动就让不少人少跑一趟，这让我很自豪。",
+    "type": "interview",
+    "questionId": "foreign-ops-measure-rework"
+  },
+  {
+    "id": "speak-disagreement",
+    "expression": "Tell me about a disagreement you had with a colleague.",
+    "meaning": "讲讲一次你和同事意见不一致的经历。",
+    "example": "We disagreed about how much to put on a signup form. We watched five customers try both versions. Two fields caused most of the confusion, so we moved them to a later step.",
+    "kind": "团队与沟通",
+    "translation": "我们对注册表该填多少内容有分歧。我们观察了五位客户试用两个版本的过程，发现大多数困惑都来自两个字段，就把它们移到了后面的步骤。",
+    "type": "interview",
+    "questionId": "foreign-a-disagreement"
+  },
+  {
+    "id": "speak-influence",
+    "expression": "How have you influenced a team you didn't manage?",
+    "meaning": "你是怎么影响一个不归你管理的团队的？",
+    "example": "I asked one branch to try my handover checklist for a week. They caught three missed deliveries and shared the results at a regional meeting. Two other branches asked for the template.",
+    "kind": "团队与沟通",
+    "translation": "我请一家分店试用一周我的交接清单。他们发现了三笔漏送的订单，在区域例会上分享了结果，另外两家分店随后主动来要模板。",
+    "type": "interview",
+    "questionId": "foreign-a-influence-without-authority"
+  },
+  {
+    "id": "speak-plain-language",
+    "expression": "How would you explain a technical issue to a customer?",
+    "meaning": "你会怎样向客户解释技术问题？",
+    "example": "I'd say, “Your payment went through. The receipt is delayed because our systems are catching up. There's no need to pay again. I'll send you a copy as soon as it's ready.”",
+    "kind": "团队与沟通",
+    "translation": "我会说：“您已经付款成功。我们的系统还在同步，所以收据会晚一点。您不用再付一次，收据一生成我就发给您。”",
+    "type": "interview",
+    "questionId": "foreign-english-interview-explain-technical-issue"
+  },
+  {
+    "id": "speak-time-zones",
+    "expression": "How do you work with colleagues across time zones?",
+    "meaning": "你如何与不同时区的同事协作？",
+    "example": "I rotate meeting times and share the agenda a day ahead. After each call, I post decisions with names and deadlines so anyone who missed it can pick up their part.",
+    "kind": "团队与沟通",
+    "translation": "我会轮换会议时段，提前一天发议程。每次会后，我都会发出决定、负责人和截止时间，让没参会的同事也能接着做自己的部分。",
+    "type": "interview",
+    "questionId": "foreign-practice-team-rotation"
+  },
+  {
+    "id": "speak-listening",
+    "expression": "How do you make sure you've understood someone correctly?",
+    "meaning": "你怎样确认自己准确理解了对方的意思？",
+    "example": "I put the request in my own words and check one concrete example. For instance, “When you say active customers, do you mean anyone who's placed an order this month?”",
+    "kind": "团队与沟通",
+    "translation": "我会用自己的话复述需求，再举一个具体例子核实。比如：“您说的活跃客户，是指本月下过单的所有客户吗？”",
+    "type": "interview",
+    "questionId": "foreign-quick-1de5ebd63ad944"
+  },
+  {
+    "id": "speak-bad-news",
+    "expression": "How would you tell a stakeholder their report will be late?",
+    "meaning": "你会怎么通知相关负责人，报告无法按时交付？",
+    "example": "I'd call as soon as I knew. “The final sales figures won't be ready until three. I can send you the confirmed orders now. Would that help with your noon meeting?”",
+    "kind": "团队与沟通",
+    "translation": "我一确认就会打电话：“最终销售数据要到三点才能出来。我现在可以先把已确认的订单发给您，这对中午的会有帮助吗？”",
+    "type": "interview",
+    "questionId": "foreign-b-dashboard-stale"
+  },
+  {
+    "id": "speak-giving-feedback",
+    "expression": "How do you give a teammate constructive feedback?",
+    "meaning": "你如何给队友提建设性的反馈？",
+    "example": "I speak to them privately and describe what I noticed. Last week, a handover was missing two dates. We talked through the impact and added a date field to the template.",
+    "kind": "团队与沟通",
+    "translation": "我会私下和对方谈，具体说清我观察到的情况。上周有份交接记录漏了两个日期，我们一起梳理了影响，给模板加了日期栏。",
+    "type": "interview",
+    "questionId": "foreign-quick-f93b6a59603ca8"
+  },
+  {
+    "id": "speak-quiet-voices",
+    "expression": "What do you do when only a few people speak in meetings?",
+    "meaning": "如果开会时总是只有少数人发言，你会怎么办？",
+    "example": "I give everyone a minute to write down ideas before we discuss them. I also invite comments afterward. One of our best suggestions came from a colleague who prefers writing.",
+    "kind": "团队与沟通",
+    "translation": "讨论前我会留一分钟，让大家先写下想法。会后也欢迎继续补充。我们收到过的一个特别好的建议就来自一位更习惯书面表达的同事。",
+    "type": "interview",
+    "questionId": "foreign-cross-cultural-local-launch-concerns"
+  },
+  {
+    "id": "speak-handoff",
+    "expression": "What makes a handover effective?",
+    "meaning": "怎样的工作交接才算有效？",
+    "example": "The next person should know what's finished, what's blocked and who can help. For urgent work, I ask them to walk me through their first step before I sign off.",
+    "kind": "团队与沟通",
+    "translation": "接手的人要知道哪些已经完成、哪里还卡着、谁能帮忙。遇到急事，我会在下线前请对方说一遍准备先做什么。",
+    "type": "interview",
+    "questionId": "foreign-remote-handoff-release-blocker"
+  },
+  {
+    "id": "speak-meeting",
+    "expression": "How do you prevent misunderstandings after a meeting?",
+    "meaning": "你怎样避免会后大家理解不一致？",
+    "example": "I read the decisions back before we finish. Once, two teams had different launch dates in mind. Reading the dates aloud gave us a chance to resolve that on the call.",
+    "kind": "团队与沟通",
+    "translation": "散会前我会把决定复述一遍。有一次两个团队记的上线日期不同，念出具体日期后，我们当场就把这件事说清楚了。",
+    "type": "interview",
+    "questionId": "foreign-practice-decision-recap"
+  },
+  {
+    "id": "speak-apology",
+    "expression": "How would you apologize for missing a scheduled call?",
+    "meaning": "如果你错过了约好的电话会议，你会怎么道歉？",
+    "example": "I'd say, “I'm sorry I kept you waiting. I entered the wrong time on my calendar. I'm free this afternoon, or I can work around your schedule tomorrow.”",
+    "kind": "团队与沟通",
+    "translation": "我会说：“抱歉让您久等了，是我在日历里记错了时间。我今天下午有空，也可以明天配合您的时间安排。”",
+    "type": "interview",
+    "questionId": "foreign-practice-missed-interview"
+  },
+  {
+    "id": "speak-escalation",
+    "expression": "How do you decide when to bring in your manager?",
+    "meaning": "你怎么判断何时需要请经理介入？",
+    "example": "I bring my manager in when a decision affects another team's commitments or exceeds my authority. I explain the consequences of waiting and recommend a next step.",
+    "kind": "团队与沟通",
+    "translation": "当决定会影响其他团队已经作出的承诺，或超出我的权限时，我就会请经理介入。我会说明继续等待有什么后果，并建议下一步怎么做。",
+    "type": "interview",
+    "questionId": "foreign-quick-b158ff06a23367"
+  },
+  {
+    "id": "speak-kickoff",
+    "expression": "How do you get a new project off the ground?",
+    "meaning": "你怎样启动一个新项目？",
+    "example": "I ask who will use the result and what success looks like to them. Then I agree on the first deliverable with the team and book a short review with the user.",
+    "kind": "项目与管理",
+    "translation": "我会先问谁会使用项目成果、他们怎样判断项目是否成功。然后和团队约定第一项交付内容，并和用户约一次简短的评审。",
+    "type": "interview",
+    "questionId": "foreign-quick-a71e91b8e477cb"
+  },
+  {
+    "id": "speak-priorities",
+    "expression": "How do you choose between competing priorities?",
+    "meaning": "多项任务争夺资源时，你怎么决定先做哪项？",
+    "example": "I look at deadlines, customer impact and who else is waiting. Yesterday I approved a supplier change before writing my weekly update because the team couldn't start production without it.",
+    "kind": "项目与管理",
+    "translation": "我会看截止时间、对客户的影响，以及还有谁在等。昨天我先审批了供应商变更，才写周报，因为不批的话，团队就没法开工。",
+    "type": "interview",
+    "questionId": "foreign-b-integration-roadmap"
+  },
+  {
+    "id": "speak-scope",
+    "expression": "A client wants extra work within the original timeline. What would you say?",
+    "meaning": "客户想加需求，但交期不变。你会怎么回应？",
+    "example": "I'd ask what they need most for launch. Then I'd offer a choice. We could swap out a lower priority feature or deliver the extra work in a second release.",
+    "kind": "项目与管理",
+    "translation": "我会先问客户上线时最需要什么，再给出两个选择。可以换掉一个优先级较低的功能，也可以把新增需求放到第二个版本交付。",
+    "type": "interview",
+    "questionId": "foreign-b-say-no-to-scope"
+  },
+  {
+    "id": "speak-budget",
+    "expression": "How would you respond if a project were running over budget?",
+    "meaning": "项目出现超支时你会怎么处理？",
+    "example": "I'd compare actual spending with the original estimates by workstream. Once I knew what was driving the gap, I'd present a revised forecast and explain which costs we could still control.",
+    "kind": "项目与管理",
+    "translation": "我会按工作模块对比实际支出和原先的估算。找出差额来源后，再给出更新后的预测，说明哪些成本还有控制空间。",
+    "type": "interview",
+    "questionId": "foreign-quick-e6c38fb8b59539"
+  },
+  {
+    "id": "speak-ownership",
+    "expression": "How do you keep tasks from falling through the cracks?",
+    "meaning": "你怎么防止团队漏掉任务？",
+    "example": "Every task on our board has one owner and a due date. At the end of each planning meeting, we check handoffs together, especially when two teams share a deadline.",
+    "kind": "项目与管理",
+    "translation": "我们任务板上的每项工作都有一名负责人和一个截止日期。每次计划会结束前，大家会一起检查交接环节，特别是两个团队交期相同的时候。",
+    "type": "interview",
+    "questionId": "foreign-b-dependency-owner"
+  },
+  {
+    "id": "speak-delegation",
+    "expression": "What do you consider when delegating work?",
+    "meaning": "分派工作时，你会考虑哪些因素？",
+    "example": "I consider workload, experience and what people want to learn. When a junior analyst led her first client review, we rehearsed together and agreed which questions I'd handle.",
+    "kind": "项目与管理",
+    "translation": "我会考虑工作量、经验和个人想学的东西。一位初级分析师第一次主持客户复盘时，我们先一起彩排，也商量好哪些问题由我来回答。",
+    "type": "interview",
+    "questionId": "foreign-leadership-delegation"
+  },
+  {
+    "id": "speak-coaching",
+    "expression": "How would you coach someone who's struggling with a new task?",
+    "meaning": "新人一时做不好新任务，你会怎么辅导？",
+    "example": "I'd watch them work through one example and ask where they feel unsure. Then we'd practice that step together before they tried a fresh example on their own.",
+    "kind": "项目与管理",
+    "translation": "我会先看对方做一遍，问清楚哪一步没把握。我们一起练习那个环节，再换一个新例子让对方独立完成。",
+    "type": "interview",
+    "questionId": "foreign-quick-18ef7c9f185ddf"
+  },
+  {
+    "id": "speak-morale",
+    "expression": "How do you keep a team motivated after missing a target?",
+    "meaning": "团队没达成目标，你怎么帮大家重拾动力？",
+    "example": "After a slow quarter, we reviewed a few lost deals together. The team picked one problem we could fix that week. Seeing faster responses from prospects helped rebuild confidence.",
+    "kind": "项目与管理",
+    "translation": "有个季度业绩不理想，我们一起复盘了几笔没谈成的订单，挑了一个当周能解决的问题。看到潜在客户回复得更快，大家逐渐找回了信心。",
+    "type": "interview",
+    "questionId": "foreign-quick-49ccb5d799eb29"
+  },
+  {
+    "id": "speak-risk",
+    "expression": "How do you spot risks before they turn into delays?",
+    "meaning": "你如何在工期受到影响前发现风险？",
+    "example": "I work backward from the delivery date and look for steps with little room for error. For custom parts, I schedule an early sample check so we have time to make changes.",
+    "kind": "项目与管理",
+    "translation": "我从交货日倒排，找出没有多少缓冲时间的环节。遇到定制零件，我会提早安排样品检查，给修改留出时间。",
+    "type": "interview",
+    "questionId": "foreign-situational-supplier-delay"
+  },
+  {
+    "id": "speak-progress",
+    "expression": "What goes into a good project update?",
+    "meaning": "一份好的项目进度汇报应该包括什么？",
+    "example": "I lead with what's changed since the last update. Then I flag any decision we need, who's making it and when. I link to the detailed plan for anyone who needs it.",
+    "kind": "项目与管理",
+    "translation": "我会先讲上次汇报以来的变化，再指出需要做哪些决定、谁来拍板、何时决定。需要看详细计划的人可以点附上的链接。",
+    "type": "interview",
+    "questionId": "foreign-quick-934f569e182e08"
+  },
+  {
+    "id": "speak-leadership",
+    "expression": "Tell me about a time you stepped into a leadership role.",
+    "meaning": "讲讲一次你主动站出来带领团队的经历。",
+    "example": "Our project lead went on leave just before a pilot. I brought the team together, confirmed what each person could cover and ran daily check-ins until the pilot was complete.",
+    "kind": "项目与管理",
+    "translation": "试点开始前，项目负责人临时休假。我召集团队，确认每个人能承担哪些工作，每天开一次短会跟进，直到试点完成。",
+    "type": "interview",
+    "questionId": "foreign-quick-adcc2cde854940"
+  },
+  {
+    "id": "speak-lessons",
+    "expression": "How do you know a project is ready to close?",
+    "meaning": "你怎样判断项目可以结项了？",
+    "example": "I ask the team taking over to run a normal task and handle one common exception. Once they can do both independently, we document any remaining issues and agree on sign-off.",
+    "kind": "项目与管理",
+    "translation": "我会请接手团队完成一项日常操作，再处理一个常见异常。等他们都能独立应对，我们就记录遗留问题，商定验收签字事宜。",
+    "type": "interview",
+    "questionId": "foreign-quick-a6759c8b2e358c"
+  },
+  {
+    "id": "speak-discovery",
+    "expression": "How do you decide which customer problem to solve first?",
+    "meaning": "你怎么决定先解决哪个客户问题？",
+    "example": "I look at how often the problem occurs and what it prevents people from doing. A checkout error affecting a small group could take priority over a common cosmetic issue.",
+    "kind": "产品与运营",
+    "translation": "我会看问题出现的频率，以及它会妨碍用户完成什么操作。即使结账报错只影响少数人，也可能要比常见的界面美观问题优先处理。",
+    "type": "interview",
+    "questionId": "foreign-b-research-missing-segment"
+  },
+  {
+    "id": "speak-user-research",
+    "expression": "What makes a user interview useful?",
+    "meaning": "什么样的用户访谈才有价值？",
+    "example": "I ask people to walk me through the last time they tried a task. Seeing where they paused or reached for another tool tells me what to investigate next.",
+    "kind": "产品与运营",
+    "translation": "我会请用户还原上次做这件事的过程。他们在哪里停顿、什么时候改用别的工具，能帮我判断下一步该研究什么。",
+    "type": "interview",
+    "questionId": "foreign-practice-prototype-test"
+  },
+  {
+    "id": "speak-request",
+    "expression": "A customer asks for a new feature. What's your first question?",
+    "meaning": "客户提出新功能需求，你会先问什么？",
+    "example": "I'd ask, “What were you trying to do when you realized you needed this?” A request for a download button once turned out to be a need for a weekly email.",
+    "kind": "产品与运营",
+    "translation": "我会问：“您当时想完成什么操作，才发现需要这个功能？”有位客户曾想增加下载按钮，聊完才知道，他其实需要的是每周一封汇总邮件。",
+    "type": "interview",
+    "questionId": "foreign-practice-feature-friction"
+  },
+  {
+    "id": "speak-launch",
+    "expression": "How would you measure the success of a new feature?",
+    "meaning": "你会怎样评估新功能是否成功？",
+    "example": "For a self-service booking tool, I'd track completed bookings, how long they took and how many customers still needed help. I'd compare those figures with the old process.",
+    "kind": "产品与运营",
+    "translation": "以自助预约工具为例，我会追踪完成的预约量、预约耗时和仍然需要帮助的客户数，并和原先流程的数据比较。",
+    "type": "interview",
+    "questionId": "foreign-b-self-service-outcome"
+  },
+  {
+    "id": "speak-sunset",
+    "expression": "How would you retire a feature that a few customers still use?",
+    "meaning": "一个功能还有少数客户在用，你会怎么安排下线？",
+    "example": "I'd find out which tasks depend on it and test an alternative with those customers. Then I'd give them a migration date, written instructions and a contact for help.",
+    "kind": "产品与运营",
+    "translation": "我会先弄清哪些任务还依赖这个功能，和这些客户一起测试替代方案，再告知迁移日期，提供书面指引和求助联系人。",
+    "type": "interview",
+    "questionId": "foreign-b-feature-retirement"
+  },
+  {
+    "id": "speak-pricing",
+    "expression": "How would you test interest in a new subscription plan?",
+    "meaning": "你会怎么验证用户对新订阅方案的兴趣？",
+    "example": "I'd show the price and limits to customers whose usage fits the plan. Then I'd offer a small paid pilot and check how many chose to renew.",
+    "kind": "产品与运营",
+    "translation": "我会向使用量符合方案的客户展示价格和使用限制，再小范围推出付费试用，看看有多少人愿意续订。",
+    "type": "interview",
+    "questionId": "foreign-b-bundle-prototype"
+  },
+  {
+    "id": "speak-bottleneck",
+    "expression": "How would you find the bottleneck in an order process?",
+    "meaning": "你会怎么找出订单流程里的瓶颈？",
+    "example": "I'd follow a sample of late orders from payment to dispatch. Comparing time spent working with time spent waiting would show where orders were getting stuck.",
+    "kind": "产品与运营",
+    "translation": "我会抽取一批延误订单，从付款一路追踪到发货。对比实际处理时间和等待时间，就能看出订单卡在哪个环节。",
+    "type": "interview",
+    "questionId": "foreign-practice-queue-progress"
+  },
+  {
+    "id": "speak-demand",
+    "expression": "How do you forecast demand for a promotion?",
+    "meaning": "你怎么预测促销期间的需求？",
+    "example": "I start with similar promotions and adjust for price, season and the number of stores involved. I also check when we can reorder if sales beat our forecast.",
+    "kind": "产品与运营",
+    "translation": "我会参考过去的同类促销，再根据价格、季节和参与门店数量做调整。我也会确认销量超出预期时最快能何时补货。",
+    "type": "interview",
+    "questionId": "foreign-a-inventory-demand"
+  },
+  {
+    "id": "speak-capacity",
+    "expression": "Orders have doubled this week. How would you plan staffing?",
+    "meaning": "本周订单量翻了一倍，你会如何安排人手？",
+    "example": "I'd check when orders arrive and how many each shift can process. If the extra work is concentrated in the evening, I'd try staggered shifts before hiring more people.",
+    "kind": "产品与运营",
+    "translation": "我会看订单集中在哪些时段、每班能处理多少。如果新增工作量集中在晚上，我会先尝试错峰排班，再考虑增员。",
+    "type": "interview",
+    "questionId": "foreign-quick-49e44a1e148493"
+  },
+  {
+    "id": "speak-supplier",
+    "expression": "How do you compare two competing supplier quotes?",
+    "meaning": "你怎样比较两家供应商的报价？",
+    "example": "I compare the total cost of getting usable goods to our warehouse. Freight, minimum orders and replacement times can make the lower unit price more expensive overall.",
+    "kind": "产品与运营",
+    "translation": "我会比较合格商品送达仓库的总成本。运费、最低起订量和换货周期都可能让单价较低的方案反而更贵。",
+    "type": "interview",
+    "questionId": "foreign-a-supplier-cost-case"
+  },
+  {
+    "id": "speak-pilot",
+    "expression": "What would you check before expanding a pilot to all locations?",
+    "meaning": "把试点推广到所有网点前，你会检查什么？",
+    "example": "I'd compare pilot sites with the rest of the network. If the pilot used experienced staff at quiet stores, I'd test it with new hires at a busy branch too.",
+    "kind": "产品与运营",
+    "translation": "我会比较试点和其他网点的情况。如果试点都在客流少的门店，由老员工操作，我还会到繁忙的分店请新人试一遍。",
+    "type": "interview",
+    "questionId": "foreign-quick-0e0eda751f33e4"
+  },
+  {
+    "id": "speak-process",
+    "expression": "How do you get people to adopt a new process?",
+    "meaning": "你怎样让同事真正用起新流程？",
+    "example": "I watch someone try it during a normal shift. When our new form kept getting overlooked, we put the link inside the order screen and removed the outdated shortcut.",
+    "kind": "产品与运营",
+    "translation": "我会在正常班次里观察同事怎么操作。之前大家总是忘用新表单，我们就把链接放进订单页面，同时移除了旧版快捷方式。",
+    "type": "interview",
+    "questionId": "foreign-practice-withdraw-form"
+  },
+  {
+    "id": "speak-metric",
+    "expression": "How would you define a daily active user?",
+    "meaning": "你会如何定义日活跃用户？",
+    "example": "For a messaging app, I'd count each account that sends or reads a message during the day. I'd agree on a time zone and count the same account only once across devices.",
+    "kind": "数据与分析",
+    "translation": "对一款聊天应用，我会统计当天发送或阅读过消息的账号数。团队要先统一时区，同一个账号跨设备使用也只算一次。",
+    "type": "interview",
+    "questionId": "foreign-quick-748a51c8f0d5c7"
+  },
+  {
+    "id": "speak-quality",
+    "expression": "A dashboard shows zero sales. What would you check first?",
+    "meaning": "看板显示销售额为零，你先检查什么？",
+    "example": "I'd check the last refresh time and compare a recent receipt with the source data. That would help me tell whether the problem started at checkout or later in the reporting process.",
+    "kind": "数据与分析",
+    "translation": "我会查看上次刷新时间，拿一张最近的小票和源数据核对，借此判断问题出在收银环节，还是之后生成报表的过程中。",
+    "type": "interview",
+    "questionId": "foreign-quick-c181535451efdc"
+  },
+  {
+    "id": "speak-sql",
+    "expression": "Why might a table join inflate revenue figures?",
+    "meaning": "为什么连接两张数据表后，收入可能被高估？",
+    "example": "An order can have several line items. If I join the tables and sum the order total, I count it several times. I'd aggregate the items by order before joining.",
+    "kind": "数据与分析",
+    "translation": "一笔订单可能有多条商品明细。连接后直接汇总订单总额，同一笔金额就会重复计算。我会先按订单汇总明细，再连接两张表。",
+    "type": "interview",
+    "questionId": "foreign-b-join-row-grain"
+  },
+  {
+    "id": "speak-outlier",
+    "expression": "How do you handle an unusually high value in a dataset?",
+    "meaning": "数据里出现异常高的数值时，你怎么处理？",
+    "example": "I trace it back to the source. One store's sales spike turned out to be a genuine bulk order. I kept it in the total and showed its effect separately.",
+    "kind": "数据与分析",
+    "translation": "我会追溯到原始记录。一次门店销售额激增，查下来是笔真实的大宗订单。我把它计入总额，同时单独展示了它的影响。",
+    "type": "interview",
+    "questionId": "foreign-quick-2651cc158c4969"
+  },
+  {
+    "id": "speak-missing-data",
+    "expression": "How do you deal with missing survey responses?",
+    "meaning": "问卷里有缺失的回答，你怎么处理？",
+    "example": "I check whether people skipped the question or never saw it. Then I compare response rates across groups and explain whose views may be missing from the results.",
+    "kind": "数据与分析",
+    "translation": "我会先分清受访者是跳过了这道题，还是根本没看到。再比较各组的作答率，并说明结果里可能缺少哪些人的意见。",
+    "type": "interview",
+    "questionId": "foreign-quick-c8ca734958a9b0"
+  },
+  {
+    "id": "speak-experiment",
+    "expression": "How would you test a change to a team workspace?",
+    "meaning": "你会怎样测试团队共享工作区的一项改动？",
+    "example": "I'd randomly assign whole teams to the old or new version so teammates see the same interface. Then I'd compare the share of teams that complete their first shared project.",
+    "kind": "数据与分析",
+    "translation": "我会以团队为单位随机分配新旧版本，让队友看到同一套界面。然后比较两组中完成首个协作项目的团队比例。",
+    "type": "interview",
+    "questionId": "foreign-b-workspace-randomization"
+  },
+  {
+    "id": "speak-early-results",
+    "expression": "A new design is winning after two days. Would you stop the test?",
+    "meaning": "测试两天后新设计领先，你会结束测试吗？",
+    "example": "I'd check the stopping rule we agreed on beforehand. If we planned to include a full week, I'd wait. Weekend customers may behave differently from weekday customers.",
+    "kind": "数据与分析",
+    "translation": "我会查看事先定好的停止规则。如果计划覆盖完整的一周，我就继续等。周末客户的行为可能和工作日的客户不同。",
+    "type": "interview",
+    "questionId": "foreign-quick-5410ce0419fb22"
+  },
+  {
+    "id": "speak-mix-shift",
+    "expression": "How can overall conversion fall when every channel improves?",
+    "meaning": "每个渠道的转化率都提高了，为什么整体反而下降？",
+    "example": "More traffic may have shifted to a channel with a lower conversion rate. I'd recalculate the total using last month's traffic mix to isolate the effect of that shift.",
+    "kind": "数据与分析",
+    "translation": "可能有更多流量转向了转化率较低的渠道。我会按上个月的流量占比重新计算整体转化率，单独看渠道占比变化带来的影响。",
+    "type": "interview",
+    "questionId": "foreign-practice-cohort-shift"
+  },
+  {
+    "id": "speak-presentation",
+    "expression": "How would you explain a rise from four percent to six percent?",
+    "meaning": "从百分之四涨到百分之六，你会怎么解释？",
+    "example": "That's an increase of two percentage points, or fifty percent relative to the starting rate. For a hundred visitors, it means six signups instead of four.",
+    "kind": "数据与分析",
+    "translation": "这意味着上升了两个百分点，相对于原来的水平提高了百分之五十。以每一百名访客为例，注册人数从四人增至六人。",
+    "type": "interview",
+    "questionId": "foreign-quick-39bdb3610902d6"
+  },
+  {
+    "id": "speak-model",
+    "expression": "When can accuracy be a misleading measure of model performance?",
+    "meaning": "什么情况下，准确率会让人误判模型表现？",
+    "example": "If only one item in a hundred is defective, a model that approves everything is ninety-nine percent accurate. I'd check how many defects it catches and how many false alarms it raises.",
+    "kind": "数据与分析",
+    "translation": "如果每一百件产品里只有一件次品，把所有产品都判为合格的模型也有百分之九十九的准确率。我会看它能找出多少次品，以及会误报多少次。",
+    "type": "interview",
+    "questionId": "foreign-quick-75fb5165d01b47"
+  },
+  {
+    "id": "speak-forecast",
+    "expression": "How would you evaluate a sales forecast before using it?",
+    "meaning": "采用一份销售预测前，你会如何评估它？",
+    "example": "I'd train on earlier months and predict the following month. I'd repeat that across several periods and compare the errors with a simple forecast based on last year's sales.",
+    "kind": "数据与分析",
+    "translation": "我会用较早月份的数据训练，预测下一个月。再选几个时期重复验证，把误差和基于去年销量的简单预测做比较。",
+    "type": "interview",
+    "questionId": "foreign-quick-d826ba44452f3a"
+  },
+  {
+    "id": "speak-dashboard",
+    "expression": "What belongs on the first screen of a store manager's dashboard?",
+    "meaning": "店长看板的首屏应该放什么？",
+    "example": "I'd ask which decisions the manager makes each morning. If staffing and stock are the priorities, I'd show expected foot traffic, shift coverage and products likely to sell out.",
+    "kind": "数据与分析",
+    "translation": "我会先问店长每天早上要做哪些决定。如果重点是人手和库存，我会展示预计客流、各班次人员安排和可能售罄的商品。",
+    "type": "interview",
+    "questionId": "foreign-quick-2815917be6e711"
+  },
+  {
+    "id": "speak-latency",
+    "expression": "How would you investigate an intermittent slowdown?",
+    "meaning": "系统偶尔变慢，你怎么排查？",
+    "example": "I'd compare slow requests with normal ones from the same period. A trace can show whether the extra time went into a database query, a network call or waiting in a queue.",
+    "kind": "技术与研发",
+    "translation": "我会把慢请求和同一时段的正常请求做比较。通过链路追踪，可以看出多出来的时间花在数据库查询、网络调用还是排队等待上。",
+    "type": "interview",
+    "questionId": "foreign-b-noon-latency"
+  },
+  {
+    "id": "speak-cache",
+    "expression": "How would you explain a cache to a new teammate?",
+    "meaning": "你会怎么向新同事解释缓存？",
+    "example": "Think of a printed menu. It's quicker to read than asking the kitchen about every dish, but prices can change. A cache works much the same way, so we need a plan for refreshing it.",
+    "kind": "技术与研发",
+    "translation": "可以把缓存想成一张印好的菜单。看菜单比逐道菜去问厨房快，但价格会变。缓存也是这个道理，所以我们得有更新机制。",
+    "type": "interview",
+    "questionId": "foreign-quick-30afa5b0cb897d"
+  },
+  {
+    "id": "speak-code-review",
+    "expression": "What do you look for in a code review?",
+    "meaning": "评审代码时你关注什么？",
+    "example": "I check whether the change solves the problem and how it handles failure. I flag anything that could break existing behavior, and I label suggestions about naming or style as optional.",
+    "kind": "技术与研发",
+    "translation": "我会检查改动能否解决问题、失败时如何处理。可能破坏现有功能的地方会明确指出，命名或风格方面的建议则标为可选。",
+    "type": "interview",
+    "questionId": "foreign-quick-56497700d45dbd"
+  },
+  {
+    "id": "speak-testing",
+    "expression": "Why write a test for a small bug fix?",
+    "meaning": "一个很小的缺陷修复，为什么也要写测试？",
+    "example": "A test lets me reproduce the bug before I change the code. Once the fix is in place, that same test can catch the problem if it comes back.",
+    "kind": "技术与研发",
+    "translation": "先写测试，我就能在改代码之前复现问题。修复之后，如果同样的问题再次出现，这条测试也能及时发现。",
+    "type": "interview",
+    "questionId": "foreign-quick-2caa6eb430ebb8"
+  },
+  {
+    "id": "speak-compatibility",
+    "expression": "How would you change an interface without breaking older clients?",
+    "meaning": "怎么修改接口，才能让旧版客户端继续正常使用？",
+    "example": "I'd add the new field alongside the old one and test both client versions. Before removing the old field, I'd confirm that the teams using it had finished migrating.",
+    "kind": "技术与研发",
+    "translation": "我会保留原字段，同时增加新字段，并测试新旧版本的客户端。移除旧字段前，我会确认依赖它的团队都已完成迁移。",
+    "type": "interview",
+    "questionId": "foreign-b-api-response-shape"
+  },
+  {
+    "id": "speak-retry",
+    "expression": "How would you prevent duplicate orders when a customer retries?",
+    "meaning": "客户重试时，你如何防止重复下单？",
+    "example": "I'd give each checkout attempt a unique key and reuse it on retries. The server would store the order against that key and return the existing result for repeated requests.",
+    "kind": "技术与研发",
+    "translation": "我会为每次结账生成一个唯一标识，重试时沿用它。服务器按这个标识保存订单，遇到重复请求时返回已有结果。",
+    "type": "interview",
+    "questionId": "foreign-b-safe-export-retry"
+  },
+  {
+    "id": "speak-frontend",
+    "expression": "Why might a search box show results for an earlier query?",
+    "meaning": "搜索框为什么可能显示上一次查询的结果？",
+    "example": "Two requests can finish out of order. I'd attach a sequence number to each search and update the screen only if the response belongs to the latest query.",
+    "kind": "技术与研发",
+    "translation": "两个请求返回的顺序可能和发出的顺序不同。我会为每次搜索分配序号，只有响应对应最新一次查询时才更新页面。",
+    "type": "interview",
+    "questionId": "foreign-quick-cb0f3be00929b7"
+  },
+  {
+    "id": "speak-accessibility",
+    "expression": "How would you test a dialog using only the keyboard?",
+    "meaning": "你会如何只用键盘测试弹窗？",
+    "example": "I'd open it from the keyboard, tab through every control and check that focus stays visible inside the dialog. After closing it, I'd expect focus to return to the button that opened it.",
+    "kind": "技术与研发",
+    "translation": "我会用键盘打开弹窗，用制表键逐一访问控件，检查焦点是否始终在弹窗内清晰可见。关闭后，焦点应该回到打开弹窗的按钮上。",
+    "type": "interview",
+    "questionId": "foreign-b-keyboard-filter-dialog"
+  },
+  {
+    "id": "speak-flaky-test",
+    "expression": "A test passes on its own but fails in the full suite. Where do you start?",
+    "meaning": "一条测试单独运行能通过，放进整套测试却失败，你先查哪里？",
+    "example": "I'd run it with the test that came just before it. If that reproduces the failure, I'd look for shared data, settings or a clock that wasn't reset.",
+    "kind": "技术与研发",
+    "translation": "我会把它和前一条测试放在一起运行。如果能复现失败，就检查它们是否共用了数据、配置，或是测试时钟没有重置。",
+    "type": "interview",
+    "questionId": "foreign-quick-ecc2ef8dc49203"
+  },
+  {
+    "id": "speak-large-export",
+    "expression": "How would you handle a report that's too large to generate in one request?",
+    "meaning": "报表太大，一次请求无法生成，你会如何处理？",
+    "example": "I'd queue the work and return a job reference right away. Users could check progress, leave the page and come back for the download once the file was ready.",
+    "kind": "技术与研发",
+    "translation": "我会把任务放入队列，立即返回任务编号。用户可以查看进度，也可以先离开页面，文件准备好后再回来下载。",
+    "type": "interview",
+    "questionId": "foreign-quick-5c3a6bf0b9d7f6"
+  },
+  {
+    "id": "speak-performance",
+    "expression": "How would you diagnose a slow first page load?",
+    "meaning": "网页首次打开很慢，你会怎么诊断？",
+    "example": "I'd record a first visit with an empty cache and compare it with a repeat visit. Then I'd check which resources delayed the first piece of useful content on screen.",
+    "kind": "技术与研发",
+    "translation": "我会清空缓存，记录首次访问的过程，再和重复访问比较。然后检查是哪些资源拖慢了首屏有效内容的显示。",
+    "type": "interview",
+    "questionId": "foreign-quick-1a0101b054d087"
+  },
+  {
+    "id": "speak-refactor",
+    "expression": "How do you keep a large refactor manageable?",
+    "meaning": "大规模重构时，你怎么控制改动范围？",
+    "example": "I capture current behavior in tests, then change one component at a time. Small reviews make it easier to spot unintended changes and roll back a single step if needed.",
+    "kind": "技术与研发",
+    "translation": "我会先用测试记录现有行为，再一次改一个组件。每次只评审一小批改动，更容易发现意外变化，必要时也能单独回退某一步。",
+    "type": "interview",
+    "questionId": "foreign-quick-65ae45b66640d3"
+  },
+  {
+    "id": "speak-campaign",
+    "expression": "How do you decide whether a campaign was worth the investment?",
+    "meaning": "你如何判断一场营销活动是否值得投入？",
+    "example": "For our last trade show, I compared the total cost with the value of deals we could trace back to the event. I also checked how many new buyers returned.",
+    "kind": "市场与销售",
+    "translation": "上次参加展会后，我把总成本与能追溯到这场展会的成交金额做了比较，也看了有多少新客户后来再次购买。",
+    "type": "interview",
+    "questionId": "foreign-practice-event-audience"
+  },
+  {
+    "id": "speak-channel",
+    "expression": "Which would you choose, cheaper leads or fewer qualified leads?",
+    "meaning": "成本更低的销售线索和数量较少但符合条件的线索，你会选哪种？",
+    "example": "I'd compare the cost of winning a customer through each channel, including sales time. Cheap leads can get expensive if the team spends hours screening out poor fits.",
+    "kind": "市场与销售",
+    "translation": "我会比较通过各渠道拿下一个客户的成本，把销售人员的时间也算进去。如果团队需要花大量时间剔除不合适的客户，便宜的线索也可能很贵。",
+    "type": "interview",
+    "questionId": "foreign-b-paid-lead-quality"
+  },
+  {
+    "id": "speak-audience",
+    "expression": "Who would you contact first after a trade show?",
+    "meaning": "展会结束后，你会先联系哪些人？",
+    "example": "I'd start with people who described a specific problem and asked for a next step. I'd refer to our conversation and suggest a short call about their use case.",
+    "kind": "市场与销售",
+    "translation": "我会先联系那些讲清了具体问题、主动询问后续安排的人。联系时会提到现场聊过的内容，再提议打个简短的电话讨论他们的使用场景。",
+    "type": "interview",
+    "questionId": "foreign-quick-4daaed1f0822fc"
+  },
+  {
+    "id": "speak-localization",
+    "expression": "How would you adapt a campaign for a new market?",
+    "meaning": "你会怎么调整一套营销方案，让它适合新市场？",
+    "example": "I start with the benefit we want people to remember. Then I work with local writers on examples and wording, and ask a few customers what message they took away.",
+    "kind": "市场与销售",
+    "translation": "我会先明确希望大家记住的核心卖点，再和当地文案人员一起打磨例子与措辞，最后请几位客户说说他们接收到的信息。",
+    "type": "interview",
+    "questionId": "foreign-quick-0727d7916e2fe1"
+  },
+  {
+    "id": "speak-email",
+    "expression": "Your email list is growing, but so are unsubscribes. What would you check?",
+    "meaning": "邮件订阅名单在增长，退订人数也在增加。你会查什么？",
+    "example": "I'd look at the unsubscribe rate per delivery and break it down by signup source. A spike among new subscribers might mean the emails don't match what we promised.",
+    "kind": "市场与销售",
+    "translation": "我会先用退订数除以成功送达的邮件数，算出退订率，再按订阅来源拆分。如果新用户的退订率突增，可能是邮件内容和订阅时的承诺不一致。",
+    "type": "interview",
+    "questionId": "foreign-quick-bdd3d0948406e5"
+  },
+  {
+    "id": "speak-webinar",
+    "expression": "How would you improve attendance at a webinar?",
+    "meaning": "你会怎样提高线上讲座的到场率？",
+    "example": "I'd check time zones and see when people registered. For a session booked weeks ahead, I'd test a calendar invitation and a short reminder with a direct link.",
+    "kind": "市场与销售",
+    "translation": "我会核对时区和报名时间。如果大家提前几周就报了名，我会尝试发送日历邀请，再发一条带直接入会链接的简短提醒。",
+    "type": "interview",
+    "questionId": "foreign-quick-3bfc16e6843a54"
+  },
+  {
+    "id": "speak-sales-call",
+    "expression": "How do you open a first conversation with a prospect?",
+    "meaning": "第一次联系潜在客户时，你会怎么开场？",
+    "example": "I might say, “I saw you're opening three new stores. How are you planning to train the new teams?” That gives us a concrete starting point and lets them set the direction.",
+    "kind": "市场与销售",
+    "translation": "我可能会问：“看到你们准备开三家新店，新团队的培训打算怎么安排？”这样既有具体的切入点，也让对方有空间决定接下来聊什么。",
+    "type": "interview",
+    "questionId": "foreign-sales-discovery-opener"
+  },
+  {
+    "id": "speak-price",
+    "expression": "What would you say if a buyer asked for a bigger discount?",
+    "meaning": "采购方要求更大折扣，你会怎么说？",
+    "example": "I'd ask, “Is the main constraint your total budget or what you can spend this quarter?” Depending on the answer, we could discuss a smaller package or a phased rollout.",
+    "kind": "市场与销售",
+    "translation": "我会问：“主要是总预算有限，还是这个季度能动用的资金有限？”根据回答，我们可以讨论缩小套餐规模或分阶段实施。",
+    "type": "interview",
+    "questionId": "foreign-a-client-discount"
+  },
+  {
+    "id": "speak-pipeline",
+    "expression": "How do you decide which deals belong in a monthly forecast?",
+    "meaning": "你怎样判断哪些商机可以计入本月销售预测？",
+    "example": "I look for a confirmed budget, a decision maker and a realistic signing date. If the buyer is still waiting for internal approval, I list the deal separately as a possibility.",
+    "kind": "市场与销售",
+    "translation": "我会确认预算、决策人和切实可行的签约日期。如果买方还在等内部审批，我会把这笔业务单独列为可能成交的商机。",
+    "type": "interview",
+    "questionId": "foreign-sales-forecast-evidence"
+  },
+  {
+    "id": "speak-lost-deal",
+    "expression": "What have you learned from losing a sale?",
+    "meaning": "有哪次丢单让你学到了东西？",
+    "example": "We lost a deal because the buyer needed weekend support. I'd spent the demo on features and missed their staffing constraints. Now I ask who will use the product and when.",
+    "kind": "市场与销售",
+    "translation": "有次客户需要周末支持，我们因此丢了单。演示时我一直在讲功能，没注意到对方的人手限制。现在我会先问谁在什么时间使用产品。",
+    "type": "interview",
+    "questionId": "foreign-practice-lost-sale"
+  },
+  {
+    "id": "speak-follow-up",
+    "expression": "How would you follow up on a proposal that got no response?",
+    "meaning": "方案发出后一直没有回音，你会怎么跟进？",
+    "example": "I'd send a brief note. “You mentioned delivery dates were important. I've attached two options for October. Would either work for your team, or has the timeline changed?”",
+    "kind": "市场与销售",
+    "translation": "我会发一条简短的消息：“您提到交付时间很重要，我附上了十月份的两个方案。哪个更适合你们团队？还是时间安排有了变化？”",
+    "type": "interview",
+    "questionId": "foreign-quick-f8e2c77f16cd39"
+  },
+  {
+    "id": "speak-renewal",
+    "expression": "How would you prepare for a renewal conversation if usage had dropped?",
+    "meaning": "客户使用量下降时，你会如何准备续约沟通？",
+    "example": "I'd check which teams stopped using the service and when. Then I'd ask the client what changed and bring one practical way to help them get value from the service again.",
+    "kind": "市场与销售",
+    "translation": "我会查清哪些团队从什么时候开始停用服务，再向客户了解发生了什么变化，并准备一个切实可行的办法，帮他们重新从服务中获益。",
+    "type": "interview",
+    "questionId": "foreign-a-renewal-adoption"
+  },
+  {
+    "id": "speak-frustrated",
+    "expression": "How would you help a customer who's already explained the issue three times?",
+    "meaning": "客户已经把问题说了三遍，你会怎么接手？",
+    "example": "I'd read the previous notes first. Then I'd say, “I can see why this has been frustrating. Let me summarize what I've found so you only need to fill in any gaps.”",
+    "kind": "客户与服务",
+    "translation": "我会先看之前的记录，然后说：“能理解您为什么这么着急。我把目前了解的情况说一遍，有遗漏的地方再麻烦您补充。”",
+    "type": "interview",
+    "questionId": "foreign-practice-customer-repeat"
+  },
+  {
+    "id": "speak-queue",
+    "expression": "How do you prioritize several customer requests at once?",
+    "meaning": "同时收到多个客户请求时，你怎样排优先级？",
+    "example": "I check urgency, impact and how long each person has waited. I'd help someone stuck at checkout right away and give the others a realistic estimate of when I'll respond.",
+    "kind": "客户与服务",
+    "translation": "我会看紧急程度、影响范围和每个人已等待的时间。正在结账却无法继续的客户，我会马上协助，也会告诉其他人预计何时能得到回复。",
+    "type": "interview",
+    "questionId": "foreign-quick-c709793b14fd2e"
+  },
+  {
+    "id": "speak-outage",
+    "expression": "What would you tell customers during an outage with no confirmed fix time?",
+    "meaning": "服务中断、恢复时间还不确定时，你会怎么跟客户说？",
+    "example": "I'd say, “We're investigating a problem with online bookings. You can still book by phone. I'll update you by two this afternoon, even if we're still working on it.”",
+    "kind": "客户与服务",
+    "translation": "我会说：“我们正在排查线上预约故障，目前仍可通过电话预约。今天下午两点前我会同步进展，即使到时还没完全修复。”",
+    "type": "interview",
+    "questionId": "foreign-a-outage-customer-update"
+  },
+  {
+    "id": "speak-unknown",
+    "expression": "What do you do if you don't know the answer to a customer's question?",
+    "meaning": "客户问了一个你答不上来的问题，怎么办？",
+    "example": "I explain what I need to check and agree on a time to get back to them. I keep the case open until I've confirmed the answer and contacted the customer.",
+    "kind": "客户与服务",
+    "translation": "我会说明还需要核实哪些信息，跟客户约定回复时间。在查清答案并联系客户之前，我会让这张工单保持待处理状态。",
+    "type": "interview",
+    "questionId": "foreign-quick-8cc46d63982e54"
+  },
+  {
+    "id": "speak-correction",
+    "expression": "How would you correct inaccurate advice you gave a customer?",
+    "meaning": "如果你给了客户错误的建议，会怎样补救？",
+    "example": "I'd contact them immediately, apologize and explain the correct next step. If they'd already acted on my advice, I'd work out how to reverse the impact and follow up personally.",
+    "kind": "客户与服务",
+    "translation": "我会立即联系客户，道歉并说明正确的做法。如果对方已经按我的建议操作，我会想办法挽回影响，并亲自跟进。",
+    "type": "interview",
+    "questionId": "foreign-quick-1c526bfa068ada"
+  },
+  {
+    "id": "speak-stockout",
+    "expression": "A replacement item is out of stock. What would you offer the customer?",
+    "meaning": "要换给客户的商品缺货了，你会提供哪些选择？",
+    "example": "I'd check the next delivery date and available alternatives. Then I'd ask whether they prefer to wait, switch to a similar item or explore a refund under our policy.",
+    "kind": "客户与服务",
+    "translation": "我会核对下次到货时间和现有替代品，再询问客户是愿意等货、换类似商品，还是想了解按现行政策能否退款。",
+    "type": "interview",
+    "questionId": "foreign-quick-e1c5ddd0c1372f"
+  },
+  {
+    "id": "speak-case-tracking",
+    "expression": "How would you trace a return that's missing from your system?",
+    "meaning": "系统里查不到客户寄回的商品，你怎么追查？",
+    "example": "I'd get the tracking number and check the delivery confirmation against our warehouse records. If the parcel arrived without a case number, I'd ask the receiving team to check unmatched returns.",
+    "kind": "客户与服务",
+    "translation": "我会获取快递单号，把签收信息与仓库记录核对。如果包裹上没有工单号，我会请收货团队检查还没匹配到工单的退货。",
+    "type": "interview",
+    "questionId": "foreign-quick-2f54dbdca2e137"
+  },
+  {
+    "id": "speak-retention",
+    "expression": "How would you respond to a customer who wants to cancel?",
+    "meaning": "客户提出取消服务，你会怎么回应？",
+    "example": "I'd say, “I can help with that. Would you mind sharing what prompted the decision?” If they want to proceed, I'd confirm the cancellation date and explain any final charges.",
+    "kind": "客户与服务",
+    "translation": "我会说：“我可以帮您办理。方便说说是什么让您决定取消吗？”如果对方确定要取消，我会确认生效日期，并解释最后可能产生的费用。",
+    "type": "interview",
+    "questionId": "foreign-quick-add3d893d8cd72"
+  },
+  {
+    "id": "speak-repeat-issue",
+    "expression": "When would you escalate a recurring customer complaint?",
+    "meaning": "客户反复反映同一个问题，什么时候需要上报？",
+    "example": "I'd escalate immediately if people couldn't access a paid service. For a less urgent pattern, I'd collect a few examples and show the product team how often it happens.",
+    "kind": "客户与服务",
+    "translation": "如果客户无法使用已经付费的服务，我会立刻上报。对于不太紧急的重复问题，我会收集几个实例，向产品团队说明发生频率。",
+    "type": "interview",
+    "questionId": "foreign-quick-4ee89cd71cf13c"
+  },
+  {
+    "id": "speak-onboarding",
+    "expression": "How do you know a customer is ready to use a new tool independently?",
+    "meaning": "怎么判断客户已经能独立使用新工具？",
+    "example": "I ask them to complete a real task while I watch. If they get stuck, we practice that step again. Then I send a short guide they can refer to later.",
+    "kind": "客户与服务",
+    "translation": "我会请客户自己完成一个实际任务，在旁边观察。如果某一步卡住，我们就再练一次。之后我会发一份简短指南供他们随时查阅。",
+    "type": "interview",
+    "questionId": "foreign-quick-75980ec12be80c"
+  },
+  {
+    "id": "speak-handover-client",
+    "expression": "How do you introduce a customer to their new account manager?",
+    "meaning": "你会怎样把新任客户经理介绍给客户？",
+    "example": "I arrange a joint call and summarize the open items. The new manager confirms the next steps with the customer, and we follow up in writing with contact details.",
+    "kind": "客户与服务",
+    "translation": "我会安排一次三方通话，简要说明待办事项。新任客户经理和客户确认下一步安排后，我们再发书面纪要和联系方式。",
+    "type": "interview",
+    "questionId": "foreign-quick-516545cbe347ed"
+  },
+  {
+    "id": "speak-coaching-service",
+    "expression": "How would you coach an agent who was friendly but gave the wrong answer?",
+    "meaning": "客服态度很好却答错了问题，你会怎样辅导？",
+    "example": "I'd point out where their tone helped, then replay the moment the information went off track. We'd find the correct guidance together and practice explaining it in plain language.",
+    "kind": "客户与服务",
+    "translation": "我会指出哪些地方的语气起到了好作用，再回放信息开始出错的那一段。我们会一起找到正确指引，练习怎样用通俗的话讲清楚。",
+    "type": "interview",
+    "questionId": "foreign-quick-14e4b1b22ad077"
+  },
+  {
+    "id": "speak-leaving",
+    "expression": "Why are you looking to leave your current job?",
+    "meaning": "你为什么打算离开现在的工作？",
+    "example": "I've learned a lot managing local accounts. I'd like to work with customers in several markets, and my current team focuses on one region. That's what drew me to this opening.",
+    "kind": "人力与求职",
+    "translation": "管理本地客户让我学到了很多。我希望有机会服务多个市场的客户，而现在的团队专注于一个地区。这正是这个岗位吸引我的地方。",
+    "type": "interview",
+    "questionId": "foreign-a-leaving"
+  },
+  {
+    "id": "speak-gap",
+    "expression": "Could you walk me through the gap in your employment history?",
+    "meaning": "能介绍一下这段工作空档期的情况吗？",
+    "example": "I took eight months off to care for a family member. Once I was ready to return, I refreshed my accounting skills through a short course and a volunteer bookkeeping project.",
+    "kind": "人力与求职",
+    "translation": "我用了八个月照顾家人。准备重返职场后，我参加了一门短期课程，还为一个公益项目义务记账，借此温习会计技能。",
+    "type": "interview",
+    "questionId": "foreign-a-career-break"
+  },
+  {
+    "id": "speak-salary",
+    "expression": "What are your salary expectations?",
+    "meaning": "你期望的薪资是多少？",
+    "example": "Based on the responsibilities we've discussed, I'd be looking at a base salary of eighty to ninety thousand Australian dollars a year. I'd also like to understand how the annual bonus works.",
+    "kind": "人力与求职",
+    "translation": "根据我们刚才讨论的职责，我期望的年基本工资是八万到九万澳元。我也想了解一下年度奖金是怎么算的。",
+    "type": "interview",
+    "questionId": "foreign-compensation-recruiter-screen"
+  },
+  {
+    "id": "speak-start-date",
+    "expression": "How soon could you start if we made you an offer?",
+    "meaning": "如果我们发出录用通知，你最早什么时候能入职？",
+    "example": "My notice period is four weeks. Once we've agreed on the terms in writing, I can confirm my last day with my manager and give you a firm start date.",
+    "kind": "人力与求职",
+    "translation": "我需要提前四周通知现单位。双方书面确认录用条件后，我就能和经理确定最后一个工作日，给您一个明确的入职日期。",
+    "type": "interview",
+    "questionId": "foreign-agree-start-date"
+  },
+  {
+    "id": "speak-travel",
+    "expression": "Are you comfortable traveling for work?",
+    "meaning": "你能接受出差吗？",
+    "example": "Yes, I can travel a few days each month. Could you tell me how often trips involve overnight stays and how much notice the team usually gets?",
+    "kind": "人力与求职",
+    "translation": "可以，我每个月能安排几天出差。想请问出差需要在外过夜的情况多吗？团队通常会提前多久收到通知？",
+    "type": "interview",
+    "questionId": "foreign-practice-travel-pattern"
+  },
+  {
+    "id": "speak-other-interviews",
+    "expression": "Are you interviewing with any other companies?",
+    "meaning": "你还在参加其他公司的面试吗？",
+    "example": "I'm in a second round with another company, but I haven't committed to anything. I'm particularly interested in this role because I'd get to work directly with the implementation team.",
+    "kind": "人力与求职",
+    "translation": "我在另一家公司进行到第二轮面试，还没作出承诺。我对这个岗位特别感兴趣，因为有机会和实施团队直接合作。",
+    "type": "interview",
+    "questionId": "foreign-quick-b9c877bbd0d9df"
+  },
+  {
+    "id": "speak-offers",
+    "expression": "How would you choose between two similar offers?",
+    "meaning": "两个录用机会条件相近时，你会怎样选择？",
+    "example": "I'd ask what I'd own in the first six months and how my manager would support me. At this stage, the chance to lead a small project would carry a lot of weight.",
+    "kind": "人力与求职",
+    "translation": "我会问清前六个月由我负责哪些工作，以及经理会提供什么支持。现阶段，有机会独立带一个小项目对我很重要。",
+    "type": "interview",
+    "questionId": "foreign-quick-56301cb425983d"
+  },
+  {
+    "id": "speak-work-mode",
+    "expression": "How do you stay connected when working remotely?",
+    "meaning": "远程办公时，你怎么和团队保持联系？",
+    "example": "I post a short update when I finish a task and tag whoever needs to act next. If a written discussion starts going in circles, I suggest a quick call.",
+    "kind": "人力与求职",
+    "translation": "每完成一项任务，我都会发一条简短的进展，提醒下一位需要行动的同事。如果文字讨论开始打转，我会提议打个简短的电话。",
+    "type": "interview",
+    "questionId": "foreign-quick-9242e01cbd0c5c"
+  },
+  {
+    "id": "speak-individual-role",
+    "expression": "Would you be happy in a role without direct reports?",
+    "meaning": "如果岗位不需要带下属，你能接受吗？",
+    "example": "Yes. What I enjoyed most about managing a team was helping people solve difficult problems. I can still do that as a senior specialist by reviewing work and mentoring new colleagues.",
+    "kind": "人力与求职",
+    "translation": "可以。我带团队时最喜欢的是帮大家解决难题。做资深专业人员时，也可以通过评审工作成果和指导新同事来发挥这个优势。",
+    "type": "interview",
+    "questionId": "foreign-quick-9f5eb5336b04bc"
+  },
+  {
+    "id": "speak-reapply",
+    "expression": "What's changed since you last applied for this role?",
+    "meaning": "和上次申请这个岗位相比，你有了哪些变化？",
+    "example": "Last time, I'd only supported client presentations. Since then, I've led three workshops and handled the follow-up myself. I can now take a client from the first discussion through to a clear plan.",
+    "kind": "人力与求职",
+    "translation": "上次申请时，我只协助过客户演示。后来我主持了三场研讨会，也独立完成了后续跟进。现在我能从初次沟通开始，一直带着客户梳理出清晰的方案。",
+    "type": "interview",
+    "questionId": "foreign-quick-066c18bb33f008"
+  },
+  {
+    "id": "speak-interviewer",
+    "expression": "What would you like to know about the role?",
+    "meaning": "关于这个岗位，你还想了解什么？",
+    "example": "I'd like to understand how you measure success. If we sat down three months after I joined, what would you hope I'd achieved by then?",
+    "kind": "人力与求职",
+    "translation": "我想了解您如何衡量这个岗位的工作成效。假设入职三个月后我们坐下来回顾，您希望到那时我已经取得哪些成果？",
+    "type": "interview",
+    "questionId": "foreign-a-questions-to-manager"
+  },
+  {
+    "id": "speak-next-steps",
+    "expression": "Do you have any questions about the next stage of the interview process?",
+    "meaning": "关于接下来的面试流程，你有什么想问的吗？",
+    "example": "Yes. Who would I meet in the next round, and would it be useful to bring a sample of my work? I'd also appreciate a rough idea of the timeline.",
+    "kind": "人力与求职",
+    "translation": "有的。想请问下一轮会和哪些人交流，带一份作品是否有帮助？如果方便，也想了解一下大致的时间安排。",
+    "type": "interview",
+    "questionId": "foreign-quick-10f0ed508c89e7"
   }
 ]

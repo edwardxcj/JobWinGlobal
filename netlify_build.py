@@ -24,6 +24,8 @@ for batch in json.loads(Path('data/civil/index.json').read_text()):
     page=page[:match.start()]+f'<script type="text/plain" id="civil-{key}" data-file="{name}"></script>'+page[match.end():]
 (out/'index.html').write_text(page)
 shutil.copy('_headers', out/'_headers')
+from voice_build import publish_audio
+publish_audio(out/'data/voice')
 
 # Serve the public translation assets as ordinary static files. No user text
 # reaches this step, and the files never enter the HTML or a server function.

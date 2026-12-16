@@ -1,3 +1,4 @@
+import { postingParagraphs } from './contentLanguage.js';
 import { confirmUI } from './language.js';
 import { resumeData } from './resumeData.js';
 import { resumeChecks, resumeKeywords } from './resumeChecks.js';
@@ -425,6 +426,18 @@ export function resumePlan({node,btn,modal,doc,pages,job=null,saveCopy,focus,lin
       btn('改原稿',null,()=>go(c.section),'rc-soft'))):help('当前检查项均已通过。'));
   const jobInfo=[job?.company,job?.location].filter(Boolean).join(' · ');
   const panel=node('div','rp-panel',field('岗位描述（选填）',jd),hints,compare,orderHint);
+  // Never translate a user's draft or hand-entered job description.
+  if(job?.description&&!job.manual&&!job.id?.startsWith('manual-')&&/[\u3400-\u9fff]/.test(job.description)){
+    const translation=node('details','rp-translation',node('summary','','岗位要求译文'),
+      help('译文仅供参考。编辑和分析使用上方原文。'));
+    for(const line of postingParagraphs(job.description)){
+      const piece=node('p','',line);
+      piece.dataset.jwJob='body';
+      translation.append(piece);
+    }
+    panel.insertBefore(translation,hints);
+    jd.addEventListener('input',()=>{translation.hidden=jd.value!==job.description;});
+  }
   work.append(...items.map(card));
   const roleHeader=node('div','rp-role',jobInfo?heading(jobInfo):null,field('新版目标岗位',target));
   body.append(roleHeader,preview,include,detailsHint,panel,overview,

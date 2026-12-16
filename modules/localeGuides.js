@@ -1,3 +1,4 @@
+import {guideCopy} from './guideCopy.js';
 // Full-length cases have a short title in addition to the interview prompt.
 const caseTitles = {
   "没有实习经历时怎样证明自己适合岗位": "Showing you fit the role without an internship",
@@ -824,4 +825,5 @@ export const localeGuides = {
   ...openingGuides,
   ...openingCases,
   ...foundationGuides, ...coaching, ...answerMethods, ...caseTitles,
+  ...guideCopy,
 };

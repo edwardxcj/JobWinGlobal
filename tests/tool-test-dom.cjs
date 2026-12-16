@@ -6,14 +6,14 @@ const errors=[]; w.addEventListener('error',e=>{console.error(e.error);errors.pu
 const bundle=(name,bindings)=>'const {'+bindings+'}=(()=>{'+read('modules/'+name+'.js').replace(/^import .*?;$/gm,'').replaceAll('export ','')+';return {'+bindings+'};})();'
 const toolJS=bundle('mainland','mainlandCities')+bundle('intlCities','intlCities')+bundle('cityNames','cityNames,indexedCityMatch,placeArea')+
   bundle('titles','titleZh,setTitles')+bundle('countries','jobCountries')+bundle('geolocate','locateRegion,mainlandCity')+bundle('nearby','nearbyCity')+
-  bundle('localeGuides','localeGuides')+bundle('localePractice','localePractice,practicePatterns')+bundle('localeResume','localeResume,resumePatterns')+
-  bundle('localeJobs','localeJobs,jobsPatterns,postingLabel')+bundle('jobEnglish','jobEnglish')+
-  bundle('contentLanguage','studyEnglish,postingEnglish,postingChinese,contentQueue')+bundle('language','confirmUI')+
+  bundle('guideCopy','guideCopy')+bundle('localeGuides','localeGuides')+bundle('localePractice','localePractice,practicePatterns')+bundle('localeResume','localeResume,resumePatterns')+
+  bundle('localeJobs','localeJobs,jobsPatterns,postingLabel,civilEnglish')+bundle('jobEnglish','jobEnglish')+
+  bundle('contentLanguage','studyEnglish,postingEnglish,postingChinese,contentQueue,postingParagraphs')+bundle('language','confirmUI')+
   bundle('atlas','createJobAtlas')+bundle('applications','createApplications')+bundle('live','jobBoards,fetchBoard,matchesJob')+bundle('docx','parseDocx,parseReceipts')+bundle('pdf','parsePdf')+
   bundle('resumeData','resumeData')+bundle('resumeLayout','resumeLayout')+bundle('resumeWord','resumeWord')+bundle('resumePdf','resumePdf')+
   bundle('resumeChecks','resumeChecks, resumeKeywords')+bundle('resumeSignals','resumeSignals')+bundle('resumePolish','resumePolish,reviewRewrite')+
   bundle('resumeTranslate','resumeTranslate')+bundle('resumeEngine','resumeEngine')+bundle('resumeBrain','resumeBrain')+
-  bundle('resumeTarget','resumeTarget')+bundle('resumeAssistant','resumeAssistant')+bundle('resumeImport','parseResume')+bundle('resumeReview','resumeReview')+bundle('resumeOCR','recognizeResume')+bundle('jobDescription','jobDescription')+bundle('resumePhrasing','resumePhrasing')+bundle('resumeRelevance','resumeRelevance')+bundle('resumeTailor','resumeTailor')+bundle('resumePlan','resumePlan')+bundle('resumeStyle','resumeStyle')+bundle('resumeVersions','resumeVersions')+bundle('resumeMock','resumeMock')+bundle('resumeCenter','mountResumeCenter')+
+  bundle('resumeTarget','resumeTarget')+bundle('resumeAssistant','resumeAssistant')+bundle('resumeImport','parseResume')+bundle('resumeReview','resumeReview')+bundle('resumeOCR','recognizeResume')+bundle('jobDescription','jobDescription,descriptionSource')+bundle('resumePhrasing','resumePhrasing')+bundle('resumeRelevance','resumeRelevance')+bundle('resumeTailor','resumeTailor')+bundle('resumePlan','resumePlan')+bundle('resumeStyle','resumeStyle')+bundle('resumeVersions','resumeVersions')+bundle('resumeMock','resumeMock')+bundle('resumeCenter','mountResumeCenter')+
   read('modules/tools.js').replace(/^import .*?;$/gm,'').replaceAll('export function ','function ')
 w.eval(toolJS+';window.prep=renderResume;window.jobs=renderRecruitment;window.matches=chooseQuestions');
 const main=w.document.querySelector('main'),banks=['foreign','chinese'].flatMap(market=>json(market).questions.map(q=>({...q,market})));

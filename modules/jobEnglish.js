@@ -238,6 +238,90 @@ glossary(`
 四川=Sichuan|贵州=Guizhou|云南=Yunnan|陕西=Shaanxi|甘肃=Gansu|青海=Qinghai|内蒙古=Inner Mongolia|广西=Guangxi|西藏=Tibet|宁夏=Ningxia|新疆=Xinjiang|香港=Hong Kong|澳门=Macao|台湾=Taiwan
 `);
 
+
+// Preserve the recruiting team's scope and separate it from the role and grade.
+glossary(`
+大模型=Foundation Model|大模型安全运营=AI Model Security Operations|大模型数据技术专家=Foundation Model Data Specialist|大模型网关=AI Model Gateway|算法产品=Algorithm Products|专家=Specialist|高级专家=Senior Specialist|资深专家=Senior Specialist
+智能化运维资深专家=Senior AIOps Specialist|多维数据库内核研发专家=Multidimensional Database Engine Specialist|金融反欺诈行业专家=Financial Fraud Prevention Specialist|知识工程专家=Knowledge Engineering Specialist
+销售岗=Sales Representative|财务管理岗=Financial Management Specialist|新媒体运营=Social Media Specialist|项目管理岗=Project Management Specialist|文案策划=Copywriter|视频剪辑=Video Editor|游戏文案策划=Game Narrative Designer
+策略运营=Strategy and Operations|策略产品经理=Product Manager, Strategy|广告业务拓展专家=Advertising Business Development Specialist|用户增长=User Growth|红人运营=Influencer Partnerships
+产品运营实习生=Product Operations Intern|策略运营实习生=Strategy and Operations Intern|软件研发工程师=Software Development Engineer|后台开发工程师=Backend Engineer|商业基建=Commerce Infrastructure|售前技术架构师=Presales Solutions Architect
+法务顾问=Legal Counsel|专利=Patents|资深赛事宣发策划=Senior Esports Marketing Planner|资深内容策略运营=Senior Content Strategist|资深达人传播=Senior Influencer Marketing Specialist|系统策划=Game Systems Designer|战斗玩法策划=Combat Designer
+总队机关业务处室=Headquarters Operations Division|基层单位=Local Office|白山边境管理支队=Baishan Border Management Detachment|延边边境管理支队=Yanbian Border Management Detachment
+政策法规股=Policy and Regulations Unit|危险化学品监管=Hazardous Chemicals Oversight|办公综合=Office Administration|国库支付中心=Treasury Payment Center|第一检察部=First Prosecution Department|法规管理=Regulatory Affairs
+审判业务庭=Trial Division|纪检监察室=Discipline Inspection and Supervision Office|第三税务分局=Third Tax Branch|政工室=Political Affairs Office|派驻纪检监察组=Resident Discipline Inspection and Supervision Team
+执法科=Enforcement Section|呼伦贝尔边境管理支队=Hulunbuir Border Management Detachment|办事处=Branch Office|特种设备安全监察股=Special Equipment Safety Unit|长白山边境管理支队=Changbaishan Border Management Detachment
+农业农村办公室=Agriculture and Rural Affairs Office|财务股=Finance Unit|综合保障=Administrative Support|综合规划股=Strategic Planning Unit|经济犯罪侦查大队=Economic Crime Investigation Unit|财务科=Finance Section|综合科=General Affairs Section
+平安法治办公室=Public Safety and Legal Affairs Office|查验=Inspection|税收征管=Tax Administration|白云出入境边防检查站=Baiyun Immigration Inspection Station|适航维修处=Airworthiness and Maintenance Division|飞行标准处=Flight Standards Division
+阳江监狱=Yangjiang Prison|英德监狱=Yingde Prison|机关党委=Agency Party Committee|人事股=Personnel Unit|人事处=Personnel Division|执法监督股=Enforcement Oversight Unit|稽查=Inspection|旅客检疫=Passenger Health Screening
+执法监督科=Enforcement Oversight Section|第四稽查局=Fourth Inspection Bureau|第五稽查局=Fifth Inspection Bureau|空中交通管理处=Air Traffic Management Division|北江监狱=Beijiang Prison|财政和公有资产管理办公室=Finance and Public Assets Office
+督察室=Inspectorate|辖区管理局=Regional Administration|预算股=Budget Unit|政治部=Political Affairs Department|人事科=Personnel Section|崇左边境管理支队=Chongzuo Border Management Detachment|克州边境管理支队=Kizilsu Border Management Detachment
+看守所=Detention Center|四会监狱=Sihui Prison|韶关监狱=Shaoguan Prison|女子监狱=Women’s Prison|卫生健康办公室=Health Office|内设股室=Internal Unit|航空安全办公室=Aviation Safety Office|航务处=Flight Operations Division
+机场处=Airports Division|规划计划处=Planning Division|防汛办公室=Flood Control Office|研究室=Research Office|参政议政工作处=Political Consultation Division|社会服务处=Social Services Division|辖区会计类监管岗位=Regional Accounting Oversight
+辖区法律类监管岗位=Regional Legal Oversight|辖区财金类监管岗位=Regional Financial Oversight|审计业务处=Audit Division|党建和组织人事办公室=Party Affairs and Personnel Office|检察业务岗=Prosecution|机关综合管理=General Administration
+科技管理（电子信息化类）=Technology Management (Electronic Information Systems)|食品、化妆品检验=Food and Cosmetics Inspection|政治部（督察室）=Political Affairs Department (Inspectorate)
+政治部（机关党委、督察室）=Political Affairs Department (Agency Party Committee and Inspectorate)|第一税务分局（重点税源企业税收服务和管理局）=First Tax Branch (Key Taxpayer Services and Administration)
+`);
+const reviewedTitles=new Map([
+  ['微信小店-后台开发工程师-商业基建','Backend Engineer, Commerce Infrastructure – WeChat Shop'],
+  ['训推平台售前技术架构师','Presales Solutions Architect, AI Training and Inference Platform'],
+  ['开放世界-游戏客户端开发工程师-战斗方向(上海)','Game Client Engineer, Open-World Combat Systems (Shanghai)'],
+  ['开放世界-研发项目管理-世界/IP/产能/战斗/版本(上海)','R&D Project Manager, Open-World Games – World Design, IP, Production Capacity, Combat and Releases (Shanghai)'],
+  ['混元Agent后训练算法工程师（北京/上海/深圳）','Machine Learning Engineer, Hunyuan Agent Post-Training (Beijing/Shanghai/Shenzhen)'],
+  ['腾讯云市场部市场研究经理（AI C端产品方向）','Market Research Manager, Consumer AI Products – Tencent Cloud Marketing'],
+  ['和平精英-资深2D角色设计师（英雄设计）','Senior 2D Character Designer, Heroes – Peacekeeper Elite'],
+  ['《三角洲行动》-系统策划（活动向）','Game Systems Designer, Events – Delta Force'],
+  ['企业发展分析员（实习生）','Corporate Development Analyst Intern'],
+  ['AI Coding软件教练','AI Coding Coach'],
+  ['AI安全技术研究专家','AI Security Research Specialist'],
+  ['AI安全验证技术专家','AI Security Validation Specialist'],
+  ['大语言模型Code Agent算法工程师-Seed','Machine Learning Engineer, LLM Coding Agents – Seed'],
+  ['大语言模型通用Agent算法工程师-Seed','Machine Learning Engineer, General-Purpose LLM Agents – Seed'],
+  ['大语言模型强化学习算法工程师-Seed','Machine Learning Engineer, Reinforcement Learning for LLMs – Seed'],
+  ['大语言模型预训练算法工程师-Seed','Machine Learning Engineer, LLM Pretraining – Seed'],
+  ['高通量系统工程师 - AI for Science','High-Throughput Systems Engineer – AI for Science'],
+  ['Seedance推理服务架构研发工程师 - Seed Model','Software Engineer, Seedance Inference Infrastructure – Seed Model'],
+  ['具身智能数据开发工程师-Seed','Data Engineer, Embodied AI – Seed'],
+  ['平台及用户产品事业部-策略产品经理-短视频团队','Product Manager, Short-Form Video Strategy – Platform and Consumer Products'],
+  ['平台及用户产品事业部-内容营销策划专家-大事件策划传播方向-杭州','Content Marketing Specialist, Major Events and Communications – Platform and Consumer Products (Hangzhou)'],
+  ['智能算法产品事业部-大模型&agent算法工程师-北京&杭州','Machine Learning Engineer, Foundation Models and AI Agents – AI Products (Beijing/Hangzhou)'],
+  ['ATH事业群-大模型安全运营-上海','AI Model Security Operations Specialist – ATH Business Group (Shanghai)'],
+  ['千问事业部-移动端AI应用开发专家-杭州/深圳','Mobile AI Application Development Specialist – Qwen (Hangzhou/Shenzhen)'],
+  ['全球速卖通事业部(AliExpress)-AI PMO专家-杭州','AI Project Management Office Specialist – AliExpress (Hangzhou)'],
+  ['高德销服科技-休闲玩乐SKA业务拓展专家-北京/上海/广州/杭州/深圳','Business Development Specialist, Strategic Accounts in Leisure and Entertainment – Amap (Beijing/Shanghai/Guangzhou/Hangzhou/Shenzhen)'],
+  ['高德销服科技-药企广告业务拓展专家-上海/杭州/北京','Business Development Specialist, Pharmaceutical Advertising – Amap (Shanghai/Hangzhou/Beijing)'],
+  ['天猫校园-商业发展部-红人运营-商业发展部','Influencer Partnerships Specialist, Business Development – Tmall Campus'],
+  ['高级法务顾问（专利方向）','Senior Legal Counsel, Patents'],
+  ['辅导策略-学科运营方向（理科）','Tutoring Strategy and Academic Operations, Science Subjects'],
+  ['系统策划-PVP玩法（天下3）','Game Systems Designer, PvP – Tianxia III'],
+  ['资深内容策略运营（工作室）','Senior Content Strategist, Studio Operations'],
+  ['战斗玩法策划（天下手游）','Combat Designer – Tianxia Mobile'],
+  ['系统策划（天下3）','Game Systems Designer – Tianxia III'],
+  ['文案策划实习生（在研项目）','Narrative Design Intern, Game in Development'],
+  ['系统策划实习生（在研项目）','Game Systems Design Intern, Game in Development'],
+  ['程序类实习生（天下）','Game Programming Intern – Tianxia'],
+  ['关卡玩法策划实习生（在研项目）','Level Design Intern, Game in Development'],
+  ['效果投放负责人（AI互动影游）','Performance Marketing Lead, AI Interactive Entertainment'],
+  ['资深整合营销经理（AI互动影游）','Senior Integrated Marketing Manager, AI Interactive Entertainment'],
+  ['资深系统策划（率土之滨）','Senior Game Systems Designer – Infinite Borders'],
+  ['资深达人传播（率土之滨）','Senior Influencer Marketing Specialist – Infinite Borders'],
+  ['资深赛事宣发策划（明日之后）','Senior Esports Marketing Planner – LifeAfter'],
+  ['海外HRBP','HR Business Partner, International Markets'],
+  ['策略中台高阶 - 电商','Senior Strategy Specialist, E-commerce'],
+  ['经营政策和激励 - 交易策略中台','Business Policy and Incentives Specialist, Transaction Strategy'],
+  ['Agent 算法工程师-UG 广告投放','Machine Learning Engineer, AI Agents for User Acquisition Advertising'],
+  ['增长算法工程师-用户触达','Growth Algorithm Engineer, User Engagement'],
+  ['搜索算法工程师-召回','Search Algorithm Engineer, Retrieval'],
+  ['社区搜索算法工程师 - 相关性方向 （处理快！）','Search Algorithm Engineer, Community Search Relevance (Expedited Review)'],
+  ['半熟调研发采购','R&D Procurement Specialist, Partially Prepared Foods'],
+  ['业务分析目标管理专家','Business Analysis and Performance Management Specialist'],
+  ['高级策略运营专家-增长策略负责人','Senior Strategy and Operations Specialist, Growth Strategy Lead'],
+  ['AI产品经理-导购方向','AI Product Manager, Shopping Assistance'],
+  ['派驻自治区发展和改革委员会纪检监察组','Resident Discipline Inspection and Supervision Team, Regional Development and Reform Commission'],
+  ['自治区纪委监委','Regional Commission for Discipline Inspection and Supervisory Commission']
+]);
+
+
 const chinese=/[\u3400-\u9fff]/;
 const digits=['零','一','二','三','四','五','六','七','八','九','十'];
 function ordinal(s){
@@ -305,6 +389,15 @@ export function jobEnglish(text,kind='title',label){
   if(typeof text!=='string'||!chinese.test(text)||text.length>220)return '';
   const source=text.trim();
   if(companies.has(source))return companies.get(source);
+  if(reviewedTitles.has(source))return reviewedTitles.get(source);
+  if(kind==='title'&&/[一二三四五六七八九]级/.test(source)){
+    const group=/^(.+?)(?:[（(]([一二三四五六七八九十]+|[0-9]+)[）)])?$/.exec(source);
+    const role=group&&phrase(group[1],label);
+    if(role&&role.includes('(Grade ')){
+      const number=group[2]&&(/^[0-9]+$/.test(group[2])?group[2]:ordinal(group[2]));
+      if(!group[2]||number>0)return role+(number?' · Position '+number:'');
+    }
+  }
   if(kind==='company'){
     const company=source.split(/\s*·\s*/).map(part=>companies.get(part)||known(part,label)||agency(part,label));
     if(company.every(Boolean))return company.join(' · ');

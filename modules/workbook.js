@@ -212,7 +212,7 @@ export function createWorkbook(items, ui) {
   }
   function detail(q,group,signal,bank) {
     const w=q.lesson||q.tutorial, bilingual=q.market==="foreign", status=statusLine();
-    const speech=makeSpeech(signal,!bilingual);
+    const speech=makeSpeech(signal,!bilingual,!!q.lesson);
     const heading=h("h1",titlePair(w),w.zh);
     const sets=records(), key=Object.hasOwn(groups,group)?group:q.kind==="quick"?"short":"core";
     const series=bank ? bank.primary.filter(item=>!item.lesson&&item.position===q.position) :
@@ -284,7 +284,7 @@ export function createWorkbook(items, ui) {
   }
 
   function training(mode,signal) {
-    const speech=makeSpeech(signal);
+    const speech=makeSpeech(signal,false,true);
     const listening=mode==="listen", mock=mode==="mock", rapid=mode==="rapid";
     const frame=h("div",{class:"wb wb-train"});
     root.replaceChildren(frame);

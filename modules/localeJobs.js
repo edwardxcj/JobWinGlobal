@@ -100,7 +100,329 @@ const tags={
   金融科技:'Fintech',银行:'Banking',音乐:'Music',驻外:'Overseas assignments',
 };
 
+
+// Public-sector terminology is kept separate from general job-board copy.
+// Full fields take precedence over translated fragments (which can be ambiguous).
+const publicPosts={
+  '公务员及参公 · 县级以上机关':'Civil service and equivalent posts · County-level agencies and above',
+  '公务员 · 乡镇机关':'Civil service · Township authorities',
+  '公务员 · 普通职位':'Civil service · General recruitment',
+  '公务员 · 公安':'Civil service · Public security',
+  '公务员 · 法院':'Civil service · Courts',
+  '参公 · 普通职位':'Equivalent public service · General recruitment',
+  '公务员 · 检察院':'Civil service · Prosecutors’ offices',
+  '公务员 · 乡镇级':'Civil service · Township level',
+  '公务员 · 监狱戒毒':'Civil service · Prisons and drug rehabilitation centers',
+  '公务员 · 县区级':'Civil service · County and district level',
+  '公务员 · 地市级':'Civil service · Prefecture and city level',
+  '公务员 · 自治区级':'Civil service · Autonomous region level',
+  '公务员 · 特殊职位':'Civil service · Specialized roles',
+  '人民警察 · 地市级':'Police · Prefecture and city level',
+  '人民警察 · 县区级':'Police · County and district level',
+  '人民警察 · 乡镇级':'Police · Township level',
+  '验船主任（船舶）':'Surveyor of Ships (Ship)',
+  '验船主任（轮机及船舶）':'Surveyor of Ships (Marine Engineer and Ship)',
+  海事处:'Marine Department',二级监工:'Works Supervisor II',二级工人:'Workman II',
+  政府物流服务署:'Government Logistics Department',
+  '造船或相关科技，另须相应的专业会员资格和经验。':'Naval architecture or a related technical field. Relevant professional membership and experience are also required.',
+  '机械、轮机工程等，另有适任证书与相关经验要求。':'Mechanical engineering, marine engineering or a related field. Additional certification and relevant experience are required.',
+  '需要符合公告列明的中英文沟通、读写等要求。':'Applicants must meet the spoken and written Chinese and English requirements in the official notice.',
+  老干部局:'Retired Officials Bureau',文字综合岗:'Policy Writing and Correspondence Officer',
+  '经济金融类（不含统计、国际商务、资产评估、经济与贸易类、国际贸易等专业）':'Economics and Finance (excluding Statistics, International Business, Asset Valuation, Economics and Trade, International Trade and related majors)',
+  '经济金融类（不含统计、国际商务、资产评估、经济与贸易类、国际贸易等专业）或会计学':'Economics and Finance (excluding Statistics, International Business, Asset Valuation, Economics and Trade, International Trade and related majors), or Accounting',
+  '法学、管理学及相关专业':'Law, Management and related fields',
+  '乡镇机关一级科员':'Township Government · Staff Member (Grade 1)',
+  '报名时请在专业栏中同时填写专业名称和专业代码':'Enter both the name and code of your major in the field of study section.',
+};
+for(const [group,prefix] of [['公务员','Civil service'],['参公','Equivalent public service']]){
+  for(const [key,term] of Object.entries({
+    面向退役大学生士兵职位:'College-educated veterans',
+    面向残疾人职位:'Applicants with disabilities',
+    面向乡村振兴协理员等服务基层项目人员职位:'Participants in community service programs, including rural revitalization assistants'
+  }))publicPosts[group+' · '+key]=prefix+' · '+term;
+}
+
+const duties={
+  从事税务相关工作:'Handle tax administration and related duties.',
+  从事税收相关工作:'Handle tax collection and related duties.',
+  综合税费管理:'Oversee the administration of taxes and fees.',
+  '从事基层税务机关税收征收管理、纳税服务、行政管理等工作':'Administer tax collection, assist taxpayers and handle daily operations at a local tax office.',
+  '主要从事金融非现场监管、现场检查及其他金融监管工作':'Monitor financial institutions remotely, conduct on-site inspections and carry out other regulatory duties.',
+  '主要从事金融非现场监管、现场检查及其他金融监管综合工作':'Monitor financial institutions remotely, conduct on-site inspections and coordinate related regulatory work.',
+  '从事税费征收管理、纳税服务及相关行政工作':'Administer taxes and fees, assist taxpayers and handle related administrative work.',
+  负责税费征收相关工作:'Collect taxes and fees and handle related tasks.',
+  '主要从事货币政策、金融稳定、金融服务、外汇管理、综合管理等工作':'Support monetary policy, financial stability, financial services, foreign exchange administration and day-to-day operations.',
+  '主要从事税收征管、纳税服务和行政事务工作':'Administer tax collection, assist taxpayers and perform administrative duties.',
+  '从事税收、社会保险费和非税收入征管工作':'Administer the collection of taxes, social insurance contributions and non-tax revenue.',
+  从事税费分析和风险管理工作:'Analyze tax and fee data and manage collection risks.',
+  '从事税费征收管理、纳税服务及相关工作':'Administer the collection of taxes and fees and provide taxpayer services.',
+  从事税费征收管理及相关工作:'Administer the collection of taxes and fees.',
+  '主要从事税收征收管理、纳税服务、行政管理等工作':'Oversee tax collection, provide taxpayer services and support daily operations.',
+  从事税务征收管理工作:'Administer tax collection.',
+  从事税费征管和执法工作:'Collect taxes and fees and enforce the relevant regulations.',
+  '主要从事金融科技建设和管理、综合管理等工作':'Develop and manage financial technology systems and support general operations.',
+  '从事基层税务分局（所）税收、社会保险费和有关非税收入的征收、检查、服务、基础事项管理及其风险应对工作':'Handle collections, inspections, public inquiries, routine administration and risk management at a local tax office. The role covers taxes, social insurance contributions and related non-tax revenue.',
+  '从事税费征收管理、纳税服务、行政管理等工作':'Oversee the collection of taxes and fees, assist taxpayers and support daily operations.',
+  '主要从事会计财务、会计核算、综合管理等工作':'Manage finances, maintain accounting records and provide administrative support.',
+  主要从事金融监管法律法规事务工作:'Handle legal and regulatory matters related to financial supervision.',
+  '主要从事相关金融法律法规事务、综合管理等工作':'Handle matters involving financial laws and regulations and support daily operations.',
+  主要从事内部财会管理工作及相关监管工作:'Manage internal finance and accounting and carry out related oversight duties.',
+  '从事一线入户调查、数据处理、统计分析、统计研究等工作':'Conduct household surveys, process data and carry out statistical analysis and research.',
+  '主要从事金融信息科技风险监管、电子设备软硬件管理及信息系统运行维护等工作':'Monitor IT risks in the financial sector, manage hardware and software, and maintain information systems.',
+  '在办税服务厅从事税收、社会保险费和非税收入的征收、服务工作':'Collect taxes, social insurance contributions and non-tax revenue, and assist visitors at a taxpayer service center.',
+  基层税收管理:'Administer taxes at a local tax office.',
+  '从事基层税务机关税收、社会保险费和有关非税收入征收管理服务等':'Handle collections and public inquiries on taxes, social insurance contributions and related non-tax revenue at a local tax office.',
+  '主要从事经济金融信息统计分析、综合管理等工作':'Analyze economic and financial data and provide administrative support.',
+  主要从事基层海事执法工作:'Enforce maritime regulations in the field.',
+  基层海事执法:'Enforce maritime regulations in the field.',
+  从事海关口岸一线监管工作:'Carry out customs inspections at ports of entry.',
+  '主要从事内部综合管理、文字材料撰写等工作':'Coordinate internal operations and draft official documents.',
+  从事海关口岸一线监管及智慧海关建设工作:'Carry out inspections at ports of entry and help modernize customs systems.',
+  '从事税务纪检、办公室、组织人事、党建等工作':'Support internal discipline reviews, office operations, personnel management and Party affairs at a tax authority.',
+  '从事税费征收管理、纳税服务、行政管理等相关工作':'Oversee the collection of taxes and fees, assist taxpayers and handle related administrative work.',
+  从事税务稽查工作:'Conduct tax audits.',
+  '从事纳税人、缴费人日常税收相关工作':'Help taxpayers and fee payers with routine tax matters.',
+  '从事税收风险管理、税务评估、基础税源管理和纳税服务以及社会保险费、非税收入征管等工作':'Assess tax liabilities, monitor compliance risks and the local tax base, assist taxpayers, and administer social insurance contributions and non-tax revenue.',
+  '从事税收、社会保险费和有关非税收入征收管理等工作':'Manage the collection of taxes, social insurance contributions and related non-tax revenue.',
+  '从事基层税务系统税收征管、纳税服务、行政管理等工作':'Administer tax collection, provide taxpayer services and support local tax authorities.',
+  税费征收与服务:'Collect taxes and fees and provide taxpayer services.',
+  从事税务稽查相关工作:'Conduct tax audits and related reviews.',
+  '从事税务机关行政管理、党建等工作':'Handle administration and Party affairs at a tax authority.',
+  主要从事金融监管数据统计分析工作:'Compile and analyze financial regulatory data.',
+  '从事基层税务机关税收征管、纳税服务、行政管理、信息化建设等工作':'Administer tax collection, assist taxpayers, handle daily operations and improve IT systems at a local tax office.',
+  从事矿山安全监察执法工作:'Inspect mines for safety and enforce mining regulations.',
+  '从事基层税费征收管理、纳税服务及行政综合事务等工作':'Administer taxes and fees, assist taxpayers and manage administrative tasks at a local office.',
+  税收政策执行:'Implement tax policy.',
+  从事税收信息化管理工作:'Manage IT systems for tax administration.',
+  从事综合业务管理工作:'Coordinate day-to-day operations.',
+  '主要从事文字材料撰写、综合管理等工作':'Draft official documents and provide administrative support.',
+  从事海关一线监管工作:'Perform frontline customs inspections.',
+  主要从事税务稽查相关工作:'Conduct tax audits and related reviews.',
+  主要从事海事综合管理工作:'Coordinate maritime administration.',
+  邮政行业监督管理:'Monitor and regulate the postal sector.',
+  主要从事基层海事执法或综合管理工作:'Enforce maritime regulations locally or handle general administrative duties.',
+  从事党务工作:'Handle Party affairs.',
+  从事财政监管业务工作:'Oversee public finances.',
+  从事国家审计工作:'Audit public funds and government activities.'
+};
+
+
+const fieldsOfStudy={
+  研究生:'Postgraduate',本科:'Undergraduate',专科:'Associate degree',大专:'Associate degree',
+  不限:'Any field',限制:'Restrictions',硕士研究生:'Master’s',博士研究生:'Doctoral',
+  以研究生专业报考:'Applying with a postgraduate degree',以本科专业报考:'Applying with a bachelor’s degree',
+  财政学:'Public Finance',经济学:'Economics',金融学:'Finance',财会审计:'Accounting and Auditing',法学:'Law',计算机:'Computing',
+  统计学:'Statistics',经济与贸易:'Economics and Trade',数学:'Mathematics',电子信息:'Electronic Information Engineering',
+  中国语言文学:'Chinese Language and Literature',计算机科学与技术:'Computer Science and Technology',
+  新闻传播学:'Journalism and Communication',工商管理:'Business Administration',会计学:'Accounting',社会保障:'Social Security',
+  管理科学与工程:'Management Science and Engineering',公共管理:'Public Administration',财务管理:'Financial Management',
+  软件工程:'Software Engineering',电子商务:'E-commerce',审计:'Auditing',法律:'Law',审计学:'Auditing',
+  马克思主义理论:'Marxist Theory',土木工程:'Civil Engineering',网络空间安全:'Cybersecurity',信息与通信工程:'Information and Communication Engineering',
+  电子科学与技术:'Electronic Science and Technology',政治学:'Political Science',新闻学:'Journalism',英语:'English',
+  信息管理与信息系统:'Information Management and Information Systems',外国语言文学:'Foreign Languages and Literature',
+  自动化:'Automation',应用经济学:'Applied Economics',资产评估:'Asset Valuation',机械:'Mechanical Engineering',建筑学:'Architecture',建筑:'Architecture',
+  国际商务:'International Business',数据科学与大数据技术:'Data Science and Big Data Technology',
+  智能科学与技术:'Intelligent Science and Technology',英语相关专业:'English and related fields',能源动力:'Energy and Power Engineering',
+  城乡规划学:'Urban and Rural Planning',人工智能:'Artificial Intelligence',城乡规划:'Urban and Rural Planning',网络工程:'Network Engineering',
+  社会学:'Sociology',机械工程:'Mechanical Engineering',食品科学与工程:'Food Science and Engineering',电气:'Electrical Engineering',
+  汉语言文学:'Chinese Language and Literature',知识产权:'Intellectual Property',信息安全:'Information Security',
+  农业经济管理:'Agricultural Economics and Management',环境科学与工程:'Environmental Science and Engineering',
+  计算机技术:'Computer Technology',工程管理:'Engineering Management',哲学:'Philosophy',金融:'Finance',会计:'Accounting',
+  大数据技术与工程:'Big Data Technology and Engineering',教育学:'Education',工学:'Engineering',化学:'Chemistry',土地资源管理:'Land Resource Management',
+  经济法学:'Economic Law',电子信息工程:'Electronic Information Engineering',临床医学:'Clinical Medicine',诉讼法学:'Procedural Law',
+  '法律（法学）':'Law (for law graduates)','法律（非法学）':'Law (for non-law graduates)',宪法学与行政法学:'Constitutional and Administrative Law',
+  公安学:'Public Security Studies',安全科学与工程:'Safety Science and Engineering',应用统计:'Applied Statistics',
+  水利工程:'Water Resources Engineering',心理学:'Psychology',海关稽查:'Customs Auditing',海关管理:'Customs Administration',
+  海关检验检疫安全:'Customs Inspection and Quarantine Safety',农学:'Agriculture',通信工程:'Communications Engineering',
+  图书情报与档案管理:'Library, Information and Archival Management',材料:'Materials Science',
+  刑法学:'Criminal Law',管理学:'Management',交通运输:'Transportation',电子与计算机工程:'Electronic and Computer Engineering',
+  理学:'Natural Sciences',植物保护:'Plant Protection',大数据管理与应用:'Big Data Management and Applications',
+  水利水电工程:'Water Resources and Hydropower Engineering',化工与制药:'Chemical and Pharmaceutical Engineering',矿业:'Mining',
+  测绘:'Surveying and Mapping',社会工作:'Social Work',行政管理:'Public Administration',公共管理学:'Public Administration',
+  物理学:'Physics',电气工程:'Electrical Engineering',新闻与传播:'Journalism and Communication',产业经济学:'Industrial Economics',
+  交通运输工程:'Transportation Engineering',食品质量与安全:'Food Quality and Safety',工程造价:'Construction Cost Management',
+  材料科学与工程:'Materials Science and Engineering',应用统计学:'Applied Statistics',林学:'Forestry',数字经济:'Digital Economy',
+  信息工程:'Information Engineering',经济统计学:'Economic Statistics',动力工程及工程热物理:'Power Engineering and Engineering Thermophysics',
+  核科学与技术:'Nuclear Science and Technology',风景园林:'Landscape Architecture',园林:'Landscape Gardening',
+  园林植物与观赏园艺:'Landscape Plants and Ornamental Horticulture',专业硕士:'Professional master’s degree',
+  信息与计算科学:'Information and Computing Science',数学与应用数学:'Mathematics and Applied Mathematics',税收学:'Taxation',新闻传播:'Journalism and Communication',
+  经济金融:'Economics and Finance',文秘:'Secretarial Studies',财政:'Public Finance',计算机应用技术:'Computer Applications',
+  计算机软件与理论:'Computer Software and Theory',计算机系统结构:'Computer Architecture',教育:'Education',国际贸易学:'International Trade',
+  经济法:'Economic Law',财务会计:'Financial Accounting',会计与审计:'Accounting and Auditing',财务会计教育:'Accounting Education',
+  '法学、管理学及相关专业':'Law, Management and related fields'
+};
+const programs={
+  大学生村官:'College Graduate Village Officials Program',
+  农村义务教育阶段学校教师特设岗位计划:'Special Teaching Posts Program for Rural Schools',
+  '“三支一扶”计划':'Three Supports and One Assistance Program',
+  大学生志愿服务西部计划:'College Volunteers for Western China Program',
+  '在军队服役5年（含）以上的高校毕业生退役士兵':'College graduates who completed at least 5 years of military service'
+};
+const conditions={
+  '报名时请在专业栏中同时填写专业名称和专业代码':'Enter the full name and code of your major on the application',
+  '专业考试信息参见《2027年度国家金融监督管理总局招考职位专业科目笔试考试大纲》':'See the National Financial Regulatory Administration’s 2027 written examination syllabus for specialist roles',
+  '专业考试信息参见《2027年度国家金融监督管理总局招考职位专业科目笔试大纲》':'See the National Financial Regulatory Administration’s 2027 written examination syllabus for specialist roles',
+  '职位要求专业条件为报考者最高学历对应专业':'The major for your highest qualification must meet the listed requirements',
+  '高等学历教育各阶段均需同时取得相应学历学位':'Both a graduation certificate and a degree are required for each level of higher education completed',
+  '高等学历教育各阶段均需取得相应学历和学位':'Both a graduation certificate and a degree are required for each level of higher education completed',
+  '限应届高校毕业生报考':'Open only to new university graduates',
+  '请在备注栏中注明本人具有应届高校毕业生身份':'State in the remarks section that you are a new university graduate',
+  '请在备注栏中注明本人具有2027届高校毕业生身份':'State in the remarks section that you are a 2027 university graduate',
+  现场一线岗位:'Frontline role involving fieldwork',
+  考生必须具备与填报学历及专业相应的学位:'You must hold a degree matching the level and field of study on your application',
+  考生须具备与填报学历及专业相应的学位:'You must hold a degree matching the level and field of study on your application',
+  本职位所指专业为具体专业名称:'The listed fields refer to specific majors',
+  '身体条件须符合《公务员录用体检特殊标准（试行）》':'Applicants must meet the provisional special medical standards for civil service recruitment',
+  '父母、配偶或子女已移居国（境）外的，不得报考':'Applicants whose parents, spouse or children have emigrated are ineligible',
+  '非公派原因，曾六个月以上在国（境）外留学、工作、生活的，不得报考':'Applicants who have studied, worked or lived overseas for six months or more other than on an official assignment are ineligible',
+  '具有《公安机关录用人民警察政治考察工作办法》第八条、第九条情形的，不得报考':'The exclusions in Articles 8 and 9 of the political vetting rules for police recruitment apply',
+  '符合公安部网站补充公告有关要求':'Applicants must meet the additional requirements published by the Ministry of Public Security',
+  '按照招录人民警察要求开展体能测评':'A physical fitness test is required under police recruitment standards',
+  '需24小时倒班':'Rotating shifts provide 24-hour coverage',
+  '考生报名前，请查看海事局官网www.msa.gov.cn人事信息专栏中有关本次公务员招考的具体说明':'Before applying, check the personnel section of www.msa.gov.cn for instructions from the Maritime Safety Administration',
+  '住宿自理':'Applicants must arrange their own accommodation',
+  '职位要求专业为职位要求最低学历及以上各学历阶段对应专业之一即可':'A qualifying major at the minimum education level or any higher level is sufficient',
+  '工作强度大、任务重':'This role involves a demanding workload',
+  '按《公务员录用考察办法（试行）》《公安机关录用人民警察政治考察工作办法》开展考察':'Vetting follows the provisional civil service recruitment rules and the political vetting rules for police recruitment',
+  '按《公安机关录用人民警察体能测评项目和标准》进行体能测评':'The physical fitness test follows police recruitment standards',
+  '请按照“移民管理警察招考小助手”微信小程序发布的《报名信息填报指南》规范填写报名信息':'Follow the application instructions in the immigration police recruitment mini program on WeChat',
+  '按《公务员录用体检特殊标准（试行）》进行体检，对《公务员录用体检特殊标准（试行）》未作规定的项目，按《公务员录用体检通用标准（试行）》执行，视力标准可询招录单位':'Special civil service medical standards apply. The general standards cover items outside their scope. Contact the hiring agency for vision requirements',
+  服从处内二次分配:'Applicants must accept reassignment within the division',
+  须服从二次分配:'Applicants must accept reassignment',
+  '专业能力测试安排，详见海关总署网站（www.customs.gov.cn）':'See www.customs.gov.cn for the skills assessment schedule',
+  本单位不提供宿舍:'Staff housing is unavailable',
+  '请在外语水平栏注明已获得的英语等级证书及成绩':'List your English qualifications and scores in the language section',
+  '报名时请写明大学英语级别和具体分数':'Include your CET level and score on the application',
+  '要求具有2年以上基层工作经历，请在简历栏中注明相关经历':'At least 2 years of grassroots work experience are required. Include this experience in the résumé section',
+  '有固定的探亲假和休假安排':'Annual leave and home visits follow a fixed schedule',
+  '非应届高校毕业生报考，应具有2年以上商业性金融机构、经济部门或相关专业工作经历':'Applicants other than new graduates need at least 2 years of experience with a commercial financial institution, an economic affairs department or a related field',
+  '应具有2年以上商业性金融机构、经济部门或相关专业工作经历':'At least 2 years of experience with a commercial financial institution, an economic affairs department or a related field are required',
+  '须以最高学历所学主修专业报考':'Apply using the major for your highest qualification',
+  '毕业证书和学位证书上的专业名称要求一致':'Your graduation and degree certificates must show the same major',
+  '现场一线岗位，须节假日值班及倒班工作，室外作业，条件艰苦':'This frontline role requires shift work, holiday duty and outdoor work in challenging conditions',
+  '落户需符合当地有关政策，单位无法办理集体户口':'Local household registration rules apply. The employer cannot arrange collective household registration',
+  '报名时请写明各阶段专业准确名称':'Enter the exact name of your major at each education level',
+  '研究生学历报考者须同时具有本科和研究生学历学位':'Postgraduate applicants must hold both graduation and degree certificates at undergraduate and postgraduate levels',
+  '掌握一定的党内法规知识，有较强的专业素养、文字表达能力和组织协调能力':'Applicants should be familiar with internal Party regulations and have strong professional, writing and coordination skills',
+  '个人经历填写要求连续准确、没有断档（待业请注明）':'Provide a complete and accurate activity history, including any periods of unemployment',
+  '工资待遇按人民警察标准执行':'Police pay scales apply',
+  '享受加班补贴和值勤岗位津贴':'Overtime and duty allowances are provided',
+  '单位提供食宿':'Meals and accommodation are provided',
+  '每年有固定探亲假和休假安排':'Annual leave and home visits follow a fixed schedule each year'
+};
+
+
+function civilClause(text){
+  const line=text.replace(/^专业考试信息请参见/,'专业考试信息参见');
+  if(conditions[line])return conditions[line];
+  let match;
+  if((match=/^限?(20\d\d)?届?高校毕业生(?:报考)?$/.exec(line))&&match[1])return 'Open to the university graduating class of '+match[1];
+  if(/^限?应届高校毕业生(?:报考)?$/.test(line))return 'Open only to new university graduates';
+  if((match=/^限?(20\d\d)届毕业生(?:报考)?$/.exec(line)))return 'Open to the graduating class of '+match[1];
+  if((match=/^限?([男女])性(?:报考)?$/.exec(line)))return match[1]==='男'?'Male applicants only':'Female applicants only';
+  if((match=/^(?:在?本(?:单位|职位|岗位))?(?:最低服务(?:年限|期)|服务期至少)为?(\d+|五)年(（含试用期）)?$/.exec(line))){
+    const years=match[1]==='五'?'5':match[1];
+    return 'Minimum service commitment of '+years+(years==='1'?' year':' years')+(match[2]?', including probation':'');
+  }
+  if((match=/^(?:咨询|联系)电话[：:]\s*([\d /,，-]+)$/.exec(line)))return 'Contact number '+match[1].replace(/，/g,', ');
+  if((match=/^有(\d+)年及以上与职位简介相关的工作经历$/.exec(line)))return 'At least '+match[1]+' years of work experience related to the listed duties are required';
+  if((match=/^专业能力测试的内容为对党的大政方针的理解把握能力和相应专业能力，占综合成绩的(\d+)%$/.exec(line)))return 'The assessment covers your understanding of major Party policies and your professional skills. It accounts for '+match[1]+'% of the overall score';
+  if((match=/^(?:要求)?(本科生|研究生|全国)?大学英语([四六])级(?:考试)?(?:成绩达到|成绩在)?(\d+)分及以上$/.exec(line))){
+    const group=match[1]==='本科生'?' for undergraduate applicants':match[1]==='研究生'?' for postgraduate applicants':'';
+    return 'Minimum CET-'+(match[2]==='四'?4:6)+' score of '+match[3]+group;
+  }
+  if((match=/^大学英语([四六])级60分（100分制）或425分（710分制）及以上（雅思成绩在6.5分及以上或托福成绩在90分及以上符合），并在外语水平一栏注明已获得的英语等级证书及成绩$/.exec(line))){
+    return 'Minimum CET-'+(match[1]==='四'?4:6)+' score of 60/100 or 425/710. IELTS 6.5 or TOEFL 90 also meets the minimum. List your English qualifications and scores in the language section';
+  }
+  if((match=/^要求大学英语([四六])级成绩在425分及以上（雅思成绩在6分及以上、托福成绩在80分及以上、取得英语专业四级或专业八级合格证书亦可），请在外语水平栏注明已获得的英语等级证书及成绩$/.exec(line))){
+    return 'Minimum CET-'+(match[1]==='四'?4:6)+' score of 425. Alternatives include IELTS 6 or above, TOEFL 80 or above, or a pass in TEM-4 or TEM-8. Include your qualifications and scores in the language section';
+  }
+  return '';
+}
+function civilSubject(value){
+  const key=value.replace(/类$/,'');
+  if(fieldsOfStudy[key])return fieldsOfStudy[key];
+  const professional=/^(.+?)(硕士)?[（(]专业硕士[）)]$/.exec(key);
+  if(professional&&fieldsOfStudy[professional[1]])return 'Professional Master’s in '+fieldsOfStudy[professional[1]];
+  return '';
+}
+
+// Never infer eligibility from partial fragments. Keep codes, grade levels,
+// dates, percentages and qualifiers from the original text in the same order.
+export function civilEnglish(text,lookup){
+  const clean=text.trim().replace(/[。；]+$/,'');
+  if(publicPosts[text])return publicPosts[text];
+  if(duties[clean])return duties[clean];
+  const eligible=clean.split('、');
+  if(eligible.every(part=>programs[part]))return eligible.map(part=>programs[part]).join(' · ');
+  const subject=civilSubject(clean);
+  if(subject)return subject;
+  function fragment(raw){
+    const original=raw.trim();
+    if(!original)return '';
+    if(!/[\u3400-\u9fff]/.test(original))return original;
+    const direct=civilSubject(original)||civilClause(original);
+    if(direct)return direct;
+    const pieces=original.split(/([A-Za-z]?\d[\d.\-]*(?:[A-Za-z](?![A-Za-z]))?)/);
+    const result=[];
+    for(const piece of pieces){
+      const block=piece.trim();
+      if(!block)continue;
+      if(!/[\u3400-\u9fff]/.test(block)){result.push(block);continue;}
+      const key=block.replace(/^[， ,（()）\s。]+|[， ,（()）\s。]+$/g,'');
+      const target=civilSubject(key)||civilClause(key)||lookup(key);
+      if(!target)return '';
+      result.push(block.replace(key,()=>target.replace(/^Category(?: of|:)\s*/i,'')));
+    }
+    return result.join(' ').replace(/（/g,' (').replace(/）/g,')').replace(/，/g,', ')
+      .replace(/([a-z])\(/gi,'$1 (').replace(/\s+([,)%])/g,'$1').replace(/\(\s+/g,'(').replace(/\. \./g,'.').replace(/\s+/g,' ').trim();
+  }
+  function section(raw){
+    const line=raw.trim();
+    if(!line)return '';
+    const numbering=/^(\d+)[.、](?=[^0-9])/.exec(line);
+    const actual=numbering?line.slice(numbering[0].length).trim():line;
+    const prefix=numbering?numbering[1]+'. ':'';
+    let translated=civilClause(actual)||duties[actual]||publicPosts[actual];
+    if(!translated&&actual.includes('，')){
+      const clauses=actual.split('，').map(civilClause);
+      if(clauses.every(Boolean))translated=clauses.join('. ');
+    }
+    if(!translated){
+      const parts=actual.split(/([、：:,])/);
+      const labels=[];
+      for(const part of parts){
+        if(!part)continue;
+        const separators={'、':', ','：':': ',':':': ',',':', '};
+        const label=separators[part]||fragment(part);
+        if(!label)return '';
+        labels.push(label);
+      }
+      translated=labels.join('').replace(/([)])\s*(?=Postgraduate|Undergraduate|Master’s|Doctoral|Associate degree)/g,'$1\n');
+    }
+    return prefix+translated;
+  }
+  const chunks=clean.split(/[。；;\n]/).map(s=>s.trim()).filter(Boolean);
+  const translated=chunks.map(section);
+  if(!translated.length||!translated.every(Boolean))return '';
+  const output=translated.join('\n');
+  if((text.match(/\d{2,}/g)||[]).some(id=>!output.includes(id)))return '';
+  return output;
+}
+
+
 export const localeJobs={
+  '岗位详细说明':'Job description','正在读取岗位说明…':'Loading job description…',
+  '暂时无法读取岗位说明，请点「查看与申请」查看招聘原文。':'The description is unavailable here. Select “View & apply” to read the original posting.',
+  '查看招聘原文':'Show original','查看译文':'Show translation','岗位要求译文':'Job description in English',
+  '译文仅供参考。编辑和分析使用上方原文。':'This translation is for reference. Edits and analysis use the original text above.',
+  '岗位职责':'Responsibilities','岗位职责：':'Responsibilities','职位职责':'Responsibilities','工作职责':'Responsibilities',
+  '任职要求':'Qualifications','任职要求：':'Qualifications','职位要求':'Qualifications','岗位要求':'Job requirements',
+  '工作内容':'What you’ll do','岗位描述':'Job description','加分项':'Preferred qualifications',
+  '工作地点':'Location','岗位亮点':'Role highlights','申请条件':'Eligibility','福利待遇':'Benefits',
+  '本科及以上学历':'Bachelor’s degree or higher','工作经验不限':'No prior experience required',
+
+  ...publicPosts,
   ...places,...sources,...tags,
   全球职位地图:'Global job map',全球职位:'Global Jobs',可申请职位:'Open jobs',公务员:'Civil service',我的申请:'Applications',邮箱回执:'Email receipts',
   职位和申请记录:'Jobs and applications',招聘体系:'Employer type',全部企业:'All employers',中国企业:'Chinese companies',外企与国际:'International',
@@ -211,8 +533,8 @@ export const localeJobs={
   不限:'Any',职位或机关:'Job or agency','职位、部门、城市或代码':'Job, agency, city or code',专业要求:'Field of study',专业名称或专业代码:'Subject or code',
   工作地区:'Location','学历要求（原文）':'Education',职位类别:'Category',只看本批次收藏:'Saved in this round',
   '保存失败，请检查当前登录状态。':'Save failed. Check your sign-in status.',专业及报考要求:'Fields of study & eligibility',
-  专业:'Field of study',学位:'Degree',职位简介:'Description',政治面貌:'Political affiliation',基层工作最低年限:'Minimum local service',
-  服务基层项目经历:'Local service experience',考试类别:'Exam category',落户地点:'Registered residence',
+  专业:'Field of study',学位:'Degree',职位简介:'Responsibilities',政治面貌:'Political affiliation',基层工作最低年限:'Minimum grassroots work experience',
+  服务基层项目经历:'Eligible community service programs',考试类别:'Exam category',落户地点:'Household registration location',
   '完整条件与限制见本批次招录文件。':'See the notice for full terms and restrictions.',
   '没有符合条件的收藏。':'No saved jobs match.', '没有匹配的职位，请更换关键词或清除筛选。':'No matching jobs. Change your search or clear filters.',招录职位页码:'Civil service page number',
   香港特区:'Hong Kong',香港特区政府公务员:'Hong Kong civil service',香港特别行政区政府公务员招聘:'Hong Kong Government civil service jobs',
@@ -224,7 +546,7 @@ export const localeJobs={
   安徽快丫网络科技有限公司:'Anhui Kuaiya Network Technology Co., Ltd.',
   档案管理岗:'Records Management Officer',综合文字岗:'General Correspondence Officer',
   '综合业务处室一级主任科员及以下职位10':'General Affairs Division · Principal Staff Member (Grade 1 or below), Position 10',
-  中共党员:'Communist Party of China member',中共党员或共青团员:'Member of the CPC or the Communist Youth League',
+  中共党员:'Member of the Communist Party of China',中共党员或共青团员:'Member of the CPC or the Communist Youth League',
   与最高学历相对应的学位:'A degree corresponding to your highest qualification',硕士:'Master’s',学士:'Bachelor’s',博士:'Doctorate',
   无要求:'None required',无限制:'No restriction',一年:'1 year',二年:'2 years',三年:'3 years',五年以上:'5 years or more',
   中央机关及其省级直属机构综合管理类:'General administration in central agencies and their provincial branches',
@@ -305,8 +627,8 @@ export const jobsPatterns=[
   [/^(\d+) 个招聘平台(?: 当前浏览器无法保存收藏。)?$/,text=>text.replace(' 个招聘平台',' job boards').replace('当前浏览器无法保存收藏。','Cannot save in this browser.')],
   [/^(.+)官方招聘入口，关注(.+)等方向的招聘信息。$/,(_,name,topics)=>term(name)+' careers in '+topics.split('、').map(v=>term(v)).join(', ')+'.'],
   [/^(\d+) 个职位报名中$/,(_,n)=>count(n)+' open'],
-  [/^([\d,]+) 个职位\s+·\s+招录 ([\d,]+) 人$/,'$1 roles · $2 openings'],
-  [/^([\d,]+) 个匹配职位(?: · 招录 ([\d,]+) 人)?$/,(_,n,seats)=>n+' matches'+(seats?' · '+seats+' openings':'')],
+  [/^([\d,]+) 个职位\s+·\s+招录 ([\d,]+) 人$/,(_,n,seats)=>n+(n==='1'?' role':' roles')+' · '+seats+(seats==='1'?' opening':' openings')],
+  [/^([\d,]+) 个匹配职位(?: · 招录 ([\d,]+) 人)?$/,(_,n,seats)=>n+(n==='1'?' match':' matches')+(seats?' · '+seats+(seats==='1'?' opening':' openings'):'')],
   [/^招录 ([\d,]+) 人$/,(_,n)=>n+(n==='1'?' opening':' openings')],
   [/^报名时间（北京时间） (.+) 至 (.+)$/,'Apply $1 – $2 (Beijing time)'],
   [/^截止时间 (.+)（香港时间）$/,'Closes $1 (Hong Kong time)'],

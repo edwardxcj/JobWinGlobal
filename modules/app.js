@@ -230,7 +230,7 @@ function showHome() {
     );
   });
   const tools = [
-    ["voice", "面试英语", "跟读例句，积累常用表达", "english"],
+    ["voice", "面试英语", "练习面试问答，跟读 AI 对话", "english"],
     ["note", "简历中心", "制作简历，导出 PDF 和 Word", "resume"],
     ["compass", "全球职位", "按国家找工作，跟进申请进度", "recruitment"],
   ].map(([symbol, title, description, route]) => h("a", {href: "#" + route, class: "quick " + route},
@@ -324,7 +324,7 @@ function showPractice(market, raw, signal) {
   const group = bank && Array.from(ids, id=>bank.questions.find(q=>q.id === id)).filter(Boolean);
   if (!group?.length) { root.replaceChildren(pageHead("这组题暂时无法打开","请回到首页重新选择练习范围。"),link("回到首页","home")); return; }
   const bilingual=market==="foreign";
-  const speech=makeSpeech(signal,!bilingual);
+  const speech=makeSpeech(signal,!bilingual,group.every(q=>q.lesson||q.parent?.lesson));
   const frame=h("section",{class:"practice-frame"});
   const drafts = new Map();
   let clock;
@@ -424,7 +424,15 @@ function showPractice(market, raw, signal) {
 
 // English interview drills always play their source audio. In the local
 // company bank, match the language of the displayed question and answer.
-function makeSpeech(signal, localized=false) {
+let voiceIndex;
+function makeSpeech(signal, localized=false, recorded=false) {
+  const aiId='jobwin-interview-ai';
+  if(!voiceIndex)voiceIndex=JSON.parse(document.getElementById('data-voices')?.textContent||'{}');
+  const audio=recorded&&window.Audio?new Audio():null;
+  const hasAI=!!(audio?.canPlayType?.('audio/mpeg')&&Object.keys(voiceIndex).length);
+  const canPlayAI=()=>hasAI&&!chinese();
+  let useAI=hasAI;
+  if(audio)audio.preload='none';
   const chinese=()=>localized&&document.documentElement.lang!=="en";
   const synth = window.speechSynthesis;
   const supportsSpeech = Boolean(synth && window.SpeechSynthesisUtterance);
@@ -439,7 +447,8 @@ function makeSpeech(signal, localized=false) {
   let activeControl = null;
   function resetControl() {
     if (!activeControl) return;
-    activeControl.replaceChildren(icon("play",18));
+    activeControl.classList.remove('voice-playing');
+    if(!activeControl.dataset.labelled)activeControl.replaceChildren(icon("play",18));
     activeControl.setAttribute("aria-label",activeControl.dataset.playLabel);
     activeControl.title=activeControl.dataset.playLabel;
     activeControl=null;
@@ -448,6 +457,12 @@ function makeSpeech(signal, localized=false) {
 
   function stop(announce = true) {
     sequence++;
+    if(audio&&speaking===audio){
+      audio.onplaying=audio.onended=audio.onerror=null;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
     resetControl();
     if (synth?.speaking || synth?.pending) synth.cancel();
     if (speaking && activeStatus && !announce) activeStatus.textContent = "";
@@ -462,11 +477,13 @@ function makeSpeech(signal, localized=false) {
 
   const stopButton = button("停止朗读", "secondary", () => stop());
 
+  const panelBadge=()=>select.closest('details')?.querySelector('.ie-ai');
   function updateVoices() {
     const lang=chinese()?/^zh(?:[-_]|$)/i:/^en(?:[-_]|$)/i;
     voices = supportsSpeech ? synth.getVoices().filter((voice) => lang.test(voice.lang)) : [];
     select.replaceChildren();
-    if (!voices.length) {
+    if(canPlayAI())select.append(renderNode('option',{value:aiId},'AI 对话 · 美式英语'));
+    if (!voices.length&&!canPlayAI()) {
       select.append(renderNode("option", {}, chinese()?"暂无可用中文语音":"暂无可用英语语音"));
       status.textContent = supportsSpeech
         ? (chinese()?"当前浏览器没有提供可用的中文语音。":"当前浏览器没有提供可用的英语语音。")
@@ -476,15 +493,18 @@ function makeSpeech(signal, localized=false) {
         voice.name + "（" + voice.lang + "）")));
       const preference = chinese()?chineseVoice:state.get("speechVoice", "");
       const preferred = voices.find((voice) => selectedKey(voice) === preference)
+        ?? voices.find(voice=>/natural|neural|premium|enhanced|自然|神经网络/i.test(voice.name))
         ?? (chinese()?voices.find(voice=>/^zh[-_](?:CN|Hans)(?:[-_]|$)/i.test(voice.lang)):undefined)
         ?? voices.find((voice) => voice.default)
         ?? voices[0];
-      select.value = selectedKey(preferred);
+      select.value = canPlayAI()&&(useAI||!preferred)?aiId:selectedKey(preferred);
       if (!speaking) status.textContent = "已找到 " + voices.length + (chinese()?" 个中文语音。":" 个英语语音。");
     }
-    select.disabled = !voices.length;
-    rate.disabled = !voices.length;
-    stopButton.disabled = !voices.length;
+    const badge=panelBadge();
+    if(badge)badge.hidden=select.value!==aiId;
+    if(canPlayAI()&&select.value===aiId&&!speaking)status.textContent='面试官和应聘者分别由两种 AI 人声朗读。';
+    select.disabled = !voices.length&&!canPlayAI();
+    rate.disabled = stopButton.disabled = select.disabled;
   }
 
   updateVoices();
@@ -495,10 +515,14 @@ function makeSpeech(signal, localized=false) {
   synth?.addEventListener?.("voiceschanged", updateVoices, { signal });
   signal.addEventListener("abort", () => stop(false));
   select.addEventListener("change", () => {
+    stop(false);
+    if(canPlayAI())useAI=select.value===aiId;
     if(chinese())chineseVoice=select.value;
-    else state.set("speechVoice",select.value);
+    else if(select.value!==aiId)state.set("speechVoice",select.value);
+    updateVoices();
   });
   rate.addEventListener("input", () => {
+    if(audio&&speaking===audio)audio.playbackRate=Number(rate.value);
     rateText.textContent = rate.value + " 倍";
     state.set("speechRate", Number(rate.value));
   });
@@ -507,13 +531,45 @@ function makeSpeech(signal, localized=false) {
     if (control && control === activeControl) { stop(false); return; }
     stop(false);
     updateVoices();
-    if (!voices.length) {
+    const clip=canPlayAI()&&select.value===aiId&&Object.hasOwn(voiceIndex,text)?voiceIndex[text]:null;
+    if(!clip&&!voices.length){
       feedback.textContent = status.textContent + (chinese()?" 可继续阅读中文内容。":" 可继续阅读英文内容。");
       return;
     }
     const token = sequence;
     if(localized&&!chinese()&&/[\u3400-\u9fff]/.test(text)){
       feedback.textContent = "英文译文暂不可用。";
+      return;
+    }
+    if(clip){
+      speaking=audio;
+      activeStatus=feedback;
+      if(control){
+        activeControl=control;
+        control.classList.add('voice-playing');
+        control.setAttribute('aria-label','停止朗读');
+        control.title='停止朗读';
+        if(!control.dataset.labelled)control.replaceChildren(h('span',{class:'wb-stop','aria-hidden':'true'}));
+      }
+      feedback.textContent='正在准备朗读。';
+      const finish=error=>{
+        if(sequence!==token||speaking!==audio)return;
+        resetControl();
+        speaking=activeStatus=null;
+        status.textContent=error?'AI 语音加载失败，请重试或在朗读设置里选择设备语音。':'朗读结束。';
+        feedback.textContent=error||!control?status.textContent:'';
+      };
+      audio.onplaying=()=>{
+        if(sequence===token)status.textContent=feedback.textContent='正在朗读。';
+      };
+      audio.onended=()=>finish(false);
+      audio.onerror=()=>finish(true);
+      // Only published text may select a static clip. Never send text to a TTS service.
+      const host=location.protocol==='file:'?'https://www.jobwinglobal.com':'';
+      audio.src=host+'/data/voice/'+clip+'.mp3';
+      audio.playbackRate=Number(rate.value);
+      audio.preservesPitch=true;
+      try{audio.play()?.catch(()=>finish(true));}catch{finish(true);}
       return;
     }
     const utterance = new SpeechSynthesisUtterance(text);
@@ -523,7 +579,8 @@ function makeSpeech(signal, localized=false) {
     activeStatus = feedback;
     if (control) {
       activeControl=control;
-      control.replaceChildren(h("span",{class:"wb-stop","aria-hidden":"true"}));
+      control.classList.add('voice-playing');
+      if(!control.dataset.labelled)control.replaceChildren(h("span",{class:"wb-stop","aria-hidden":"true"}));
       control.setAttribute("aria-label","停止朗读");
       control.title="停止朗读";
     }
@@ -566,7 +623,7 @@ function makeSpeech(signal, localized=false) {
   function stopWithin(area) {
     if (activeStatus && area.contains(activeStatus)) stop(false);
   }
-  return { panel, play, stop, stopWithin, stopButton: () => button("停止", "secondary", () => stop()) };
+  return { panel, play, stop, stopWithin, hasAI, stopButton: () => button("停止", "secondary", () => stop()) };
 }
 
 function selectOptions(label, key, items, getLabel = (entry) => entry) {
@@ -909,57 +966,111 @@ function showBank(market, mode, signal) {
 }
 
 function showEnglish(signal) {
-  const speech = makeSpeech(signal);
-  const count = statusLine();
-  const grid = h("div",{class:"phrase-grid"});
-  const learnedOnly = h("input",{type:"checkbox"});
-  const kinds = [...new Set(phrases.map(p=>p.kind))];
-  let current = kinds[0];
-  const buttons = kinds.map(kind=>button(kind,"mode",()=>{
-    current=kind;
-    update();
+  const speech=makeSpeech(signal,false,true);
+  const groups=[
+    ['interview','面试问答',phrases.filter(p=>p.type==='interview')],
+    ...[...new Set(phrases.filter(p=>!p.type).map(p=>p.kind))].map(kind=>[kind,kind,phrases.filter(p=>p.kind===kind)])
+  ];
+  const topic=h('select',{'aria-label':'面试主题'},h('option',{value:''},'全部主题'),
+    [...new Set(groups[0][2].map(p=>p.kind))].map(k=>h('option',{value:k},k)));
+  const search=h('input',{type:'search',placeholder:'搜索中英文题目或回答','aria-label':'搜索面试英语',autocomplete:'off'});
+  const unlearned=h('input',{type:'checkbox'});
+  const grid=h('div',{class:'phrase-grid'});
+  const done=h('strong',{}),meter=h('progress',{max:phrases.length,value:0,'aria-label':'面试英语掌握进度'});
+  const info=h('div',{class:'ie-score'},h('div',{},h('span',{},'已掌握'),done),meter);
+  const count=h('span',{role:'status','aria-live':'polite'}),pages=h('div',{class:'ie-pages'});
+  const pageSize=8;
+  let group=0,limit=pageSize;
+  const firstLine=pageHead('面试英语','先听问题，自己试答，再听示范回答，练习语气和停顿。');
+  const tabs=groups.map(([,name,rows],i)=>button([h('span',{},name),h('b',{},rows.length)],'mode',()=>{
+    group=i;topic.value='';search.value='';refresh();
   }));
-  const controls=h("div",{class:"result-head"},
-    h("div",{class:"modes",role:"group","aria-label":"内容类型"},buttons),
-    h("label",{class:"vocabulary-filter"},learnedOnly,"只看未掌握"));
-  function refreshCount() {
-    const saved=storedIds("vocabulary");
-    count.textContent="已掌握 "+phrases.filter(p=>saved.has(p.id)).length+" / "+phrases.length+" 条";
+  const bar=h('div',{class:'ie-bar'},
+    h('div',{class:'modes',role:'group','aria-label':'内容类型'},tabs),
+    h('div',{class:'ie-controls'},search,topic,h('label',{class:'vocabulary-filter'},unlearned,'只看未掌握')));
+  function progress() {
+    const saved=storedIds('vocabulary');
+    meter.value=phrases.reduce((n,p)=>n+Number(saved.has(p.id)),0);
+    done.textContent=meter.value+' / '+phrases.length;
+    return saved;
   }
-  function card(p) {
-    const status=statusLine();
-    const selected=storedIds("vocabulary").has(p.id);
-    const learn=button(selected?"已掌握":"标为掌握","secondary",()=>{
-      const on=toggleId("vocabulary",p.id);
-      learn.textContent=on?"已掌握":"标为掌握";
-      learn.setAttribute("aria-pressed",String(on));
-      refreshCount(); updateFooter();
-      status.textContent="学习记录已更新。"+storageStatus();
-      if (learnedOnly.checked) { update(); learnedOnly.focus(); }
-    });
-    learn.setAttribute("aria-pressed",String(selected));
+  function card(p,saved){
+    const interview=p.type==='interview';
     const q=data.banks.foreign.questions.find(q=>q.id===p.questionId);
-    const readWord=button(icon("play",19),"icon-button",()=>speech.play(p.expression,status));
-    readWord.setAttribute("aria-label","朗读 "+p.expression);
-    return h("article",{class:"phrase-card"},
-      h("div",{class:"word-line"},h("h2",{lang:"en"},p.expression),readWord),
-      h("p",pairedChinese,p.meaning),
-      h("div",{class:"phrase-example"},h("p",{lang:"en"},p.example),h("p",{...pairedChinese,class:"muted study-secondary"},p.translation)),
-      h("div",{class:"button-row"},button("朗读例句","secondary",()=>speech.play(p.example,status)),speech.stopButton(),learn),
-      status,q&&link(["相关练习",studyTitle(q),icon("chevron",15)],"foreign/"+q.id,"mini-link"));
+    const status=statusLine();
+    const show=h('details',{class:'ie-example'},h('summary',{},interview?'示范回答':'例句'),
+      h('div',{class:'phrase-example'},h('p',{lang:'en'},p.example),h('p',{...pairedChinese,class:'muted study-secondary'},p.translation)));
+    function play(text,label,answer=false){
+      const b=button([icon('play',18),h('span',{class:'ie-play-label'},label),h('span',{class:'ie-stop-label'},'停止')],answer?'ie-audio ie-secondary':'ie-audio',()=>{
+        if(answer)show.open=true;
+        speech.play(text,status,b);
+      });
+      b.dataset.labelled='1';
+      b.dataset.playLabel=label;
+      b.setAttribute('aria-label',label);
+      return b;
+    }
+    const learn=button('', 'ie-mark',()=>{
+      const active=toggleId('vocabulary',p.id);
+      mark(active);
+      progress();updateFooter();
+      status.textContent='学习记录已更新。'+storageStatus();
+      if(unlearned.checked){render();unlearned.focus();}
+    });
+    function mark(on){
+      learn.replaceChildren(icon('check',15),on?'已掌握':'标为掌握');
+      learn.setAttribute('aria-pressed',String(on));
+    }
+    mark(saved.has(p.id));
+    const item=h('article',{class:'phrase-card','data-phrase':p.id},
+      h('div',{class:'ie-meta'},h('span',{},p.kind),learn),
+      h('h2',{lang:'en'},p.expression),h('p',pairedChinese,p.meaning),
+      h('div',{class:'ie-listen'},play(p.expression,interview?'听问题':'听发音'),play(p.example,interview?'听回答':'朗读例句',true)),
+      status,show,
+      q&&link([h('span',{},'相关练习'),studyTitle(q),icon('chevron',14)],'foreign/'+q.id,'mini-link ie-more'));
+    return item;
   }
-  function update() {
+  function refresh(){limit=pageSize;render();}
+  function render(){
     speech.stop(false);
-    refreshCount();
-    const saved=storedIds("vocabulary");
-    const entries=phrases.filter(p=>p.kind===current && (!learnedOnly.checked||!saved.has(p.id)));
-    grid.replaceChildren(...entries.map(card));
-    if (!entries.length) grid.append(h("p",{class:"empty"},"这一组已经全部掌握，可以取消筛选再复习。"));
-    buttons.forEach((b,i)=>b.setAttribute("aria-pressed", String(current===kinds[i])));
+    const saved=progress(),regular=group===0;
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
+    topic.hidden=!regular;
+    const words=search.value.normalize('NFKC').trim().toLowerCase().split(/\s+/);
+    const all=groups[group][2].filter(p=>{
+      if(regular&&topic.value&&p.kind!==topic.value||unlearned.checked&&saved.has(p.id))return false;
+      const text=[p.kind,englishLabel(p.kind),p.expression,p.example,p.meaning,p.translation].join(' ').normalize('NFKC').toLowerCase();
+      return words.every(w=>text.includes(w));
+    });
+    count.textContent='匹配 '+all.length+' 条练习';
+    grid.replaceChildren(...all.slice(0,limit).map(p=>card(p,saved)));
+    pages.replaceChildren();
+    function more(){
+      const start=limit;
+      limit+=pageSize;
+      const added=all.slice(start,limit).map(p=>card(p,storedIds('vocabulary')));
+      grid.append(...added);
+      if(added.length){
+        added[0].tabIndex=-1;
+        added[0].focus({preventScroll:true});
+        added[0].scrollIntoView({block:'start'});
+      }
+      if(limit>=all.length)pages.replaceChildren();
+    }
+    if(limit<all.length)pages.append(button('更多练习','secondary',more));
+    if(!all.length)grid.append(h('div',{class:'empty'},h('p',{},'没有符合条件的练习。'),button('清除筛选','secondary',()=>{
+      unlearned.checked=false;topic.value='';search.value='';refresh();search.focus();
+    })));
   }
-  learnedOnly.addEventListener("change",update);
-  root.replaceChildren(pageHead("面试英语","听例句、看中文对照，再试着把这些表达用在面试回答里。"), count, speech.panel,controls,grid);
-  update();
+  topic.addEventListener('change',refresh);
+  search.addEventListener('input',refresh);
+  unlearned.addEventListener('change',refresh);
+  const sound=speech.panel.querySelector('summary');
+  sound.prepend(icon('voice',19));
+  if(speech.hasAI)sound.append(h('span',{class:'ie-ai'},'AI 对话'));
+  root.replaceChildren(h('section',{class:'ie-studio'},
+    h('div',{class:'ie-top'},firstLine,info),bar,h('div',{class:'ie-results'},count,speech.panel),grid,pages));
+  refresh();
 }
 
 function showProgress(mode, message = "") {

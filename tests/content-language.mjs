@@ -10,6 +10,12 @@ import {attachTutorials} from '../modules/tutorials.js';
 const read=name=>JSON.parse(fs.readFileSync('data/'+name+'.json','utf8'));
 globalThis.document={getElementById:()=>null};
 await loadContent(read);
+assert.equal(postingEnglish('2.至少1年以上Linux/Unix后台开发工作经验，熟悉后台开发流程；','description'),
+  '2. At least 1 year of Linux/Unix backend development experience and familiarity with backend development workflows.');
+assert.equal(postingEnglish('3.本科及以上学历，计算机相关专业毕业；','description'),
+  '3. Bachelor’s degree or higher in computer science or a related field.');
+assert.match(postingEnglish('3年以上相关工作经验者优先','description'),/3 years of relevant experience preferred/);
+assert(!postingEnglish('3年以上相关工作经验，不接受实习经历','description').endsWith('relevant experience.'));
 const han=/[\u3400-\u9fff]/;
 let questions=0, followups=0, roles=0, civil=0;
 const guides=Object.fromEntries(read('guides/index').map(k=>[k,read('guides/'+k)]));

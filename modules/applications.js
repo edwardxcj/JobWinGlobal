@@ -1,5 +1,6 @@
 import { confirmUI } from './language.js';
 import { titleZh } from './titles.js';
+import { postingEnglish, postingChinese } from './contentLanguage.js';
 // “我的申请”只保存主动填写的记录。招聘页的浏览、收藏和查询都不会创建记录。
 const stages = ['准备投递', '已申请', '面试中', '已录用', '未通过', '已撤回'];
 const key = 'applications';
@@ -161,7 +162,12 @@ export function createApplications(state, onChange, tailor) {
     const all = ordered();
     const matching = all.filter(item => {
       if (filter && item.status !== filter) return false;
-      const text = normalize([item.title,titleZh(item.title), item.company, item.location, item.notes, item.resumeTitle].join(' '));
+      const fields=[item.title,titleZh(item.title),item.company,item.location,item.notes,item.resumeTitle];
+      if(!item.manual&&!item.id?.startsWith('manual-')&&typeof postingEnglish==='function'){
+        fields.push(postingEnglish(item.title),postingEnglish(item.company,'company'),
+          postingEnglish(item.location,'location'),item.location&&postingChinese(item.location,'location'));
+      }
+      const text=normalize(fields.join(' '));
       return terms.every(term => text.includes(term));
     });
     for (const {stage, count, pill} of pills) {

@@ -34,24 +34,9 @@ export async function jobDescription(job,signal){
   };
   const included=detail(job?.description);
   if(included)return included;
-  if(typeof job?.id!=='string')return '';
-  const token=job.token||job.id.split('-',1)[0];
-  if(typeof token!=='string'||!job.id.startsWith(token+'-'))return '';
-  const id=job.id.slice(token.length+1);
-  const board=jobBoards.find(b=>b.token===token);
-  const greenhouse=board&&board.token!=='tencent';
-  // Rely exclusively on our board constants and public posting identifier.
-  // Never send the caller's URL, title, location, cookie or any résumé fields.
-  let url;
-  if(greenhouse&&/^[1-9]\d{0,15}$/.test(id)&&Number.isSafeInteger(Number(id))){
-    url='https://boards-api.greenhouse.io/v1/boards/'+board.token+'/jobs/'+id;
-  }else if((token==='tencent'&&/^\d{15,22}$/.test(id))||
-    (token==='rncss'&&/^[a-zA-Z0-9_-]{6,70}$/.test(id))||
-    (/^rm[a-z]{2,16}(?:campus|social)$/.test(token)&&/^[a-f0-9]{24}$/.test(id))||
-    (/^rb[a-z0-9]{2,20}$/.test(token)&&/^\d{6,12}$/.test(id))){
-    url='/jobs/description/'+token+'/'+id;
-  }else return '';
-
+  const request=descriptionSource(job);
+  if(!request)return '';
+  const {token,id,greenhouse,url}=request;
   const controller=new AbortController();
   const abort=()=>controller.abort();
   signal?.addEventListener('abort',abort,{once:true});
@@ -75,4 +60,26 @@ export async function jobDescription(job,signal){
     clearTimeout(limit);
     signal?.removeEventListener('abort',abort);
   }
+}
+
+export function descriptionSource(job){
+  if(typeof job?.id!=='string')return '';
+  const token=job.token||job.id.split('-',1)[0];
+  if(typeof token!=='string'||!job.id.startsWith(token+'-'))return '';
+  const id=job.id.slice(token.length+1);
+  const board=jobBoards.find(b=>b.token===token);
+  const greenhouse=board&&board.token!=='tencent';
+  // Rely exclusively on our board constants and public posting identifier.
+  // Never send the caller's URL, title, location, cookie or any résumé fields.
+  let url;
+  if(greenhouse&&/^[1-9]\d{0,15}$/.test(id)&&Number.isSafeInteger(Number(id))){
+    url='https://boards-api.greenhouse.io/v1/boards/'+board.token+'/jobs/'+id;
+  }else if((token==='tencent'&&/^\d{15,22}$/.test(id))||
+    (token==='rncss'&&/^[a-zA-Z0-9_-]{6,70}$/.test(id))||
+    (/^rm[a-z]{2,16}(?:campus|social)$/.test(token)&&/^[a-f0-9]{24}$/.test(id))||
+    (/^rb[a-z0-9]{2,20}$/.test(token)&&/^\d{6,12}$/.test(id))){
+    url='/jobs/description/'+token+'/'+id;
+  }else return '';
+
+  return {token,id,greenhouse,url};
 }

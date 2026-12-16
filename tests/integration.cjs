@@ -162,7 +162,9 @@ set('#jw-resume-role','数据');set('#jw-resume-text','目标岗位：Data Analy
 await go('#recruitment/chinese');assert.equal(all('.jw-tool-channel').length,require('../data/recruiting.json').channels.filter(c=>c.market==='chinese').length);
 await go('#recruitment/foreign');assert.equal(all('.jw-tool-channel').length,7);
 await go('#english');assert.equal(all('.phrase-card').length,8);
-click('职场词汇');assert.equal(all('.phrase-card').length,12);
+assert.match(qs('.phrase-card h2').textContent,/tell me a little about yourself/i);
+click('.ie-bar button:nth-of-type(2)');assert.equal(all('.phrase-card').length,8);
+click('.ie-bar button:nth-of-type(3)');assert.equal(all('.phrase-card').length,8);click('.ie-pages button');assert.equal(all('.phrase-card').length,12);
 click('标为掌握');assert.equal(all('.phrase-card [aria-pressed=true]').length,1);
 await go('#progress');click('清除学习记录');assert(!w.localStorage.getItem('jobwin.phase1.learned'));assert(w.localStorage.getItem('jobwin.phase1.notes'));click('删除全部练习草稿');assert(!w.localStorage.getItem('jobwin.phase1.notes'));w.close();
 const offline=page('#foreign',{},true,true);await delay();

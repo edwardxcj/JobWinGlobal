@@ -4,6 +4,22 @@ import {localeResume, resumePatterns} from './localeResume.js';
 import {localeJobs, jobsPatterns} from './localeJobs.js';
 
 const common={
+  '练习面试问答，跟读 AI 对话':'Listen and practice with AI voices',
+  'AI 对话 · 美式英语':'AI voices · US English','AI 对话':'AI voices',
+  '面试官和应聘者分别由两种 AI 人声朗读。':'Two AI voices play the interviewer and the candidate.',
+  'AI 语音加载失败，请重试或在朗读设置里选择设备语音。':'Couldn’t load the audio. Try again or choose a device voice in Voice settings.',
+  '面试问答':'Interview Q&A','面试主题':'Topic','全部主题':'All topics',
+  '面试英语掌握进度':'Interview English progress','搜索中英文题目或回答':'Search questions & answers',
+  '搜索面试英语':'Search Interview English','听问题':'Play question','听回答':'Play answer','听发音':'Listen',
+  '示范回答':'Sample answer','例句':'Example','更多练习':'Show more','没有符合条件的练习。':'No exercises match these filters.',
+  '先听问题，自己试答，再听示范回答，练习语气和停顿。':'Listen to the question, try your own answer, then compare your pacing and tone with the sample.',
+  '自我介绍与动机':'Background & motivation','团队与沟通':'Teamwork & communication','项目与管理':'Projects & leadership',
+  '产品与运营':'Product & operations','数据与分析':'Data & analytics','技术与研发':'Engineering',
+  '市场与销售':'Marketing & sales','客户与服务':'Customer service','人力与求职':'HR & job logistics',
+  '岗位要求译文':'Job requirements in English','招聘方原文':'Original posting',
+  '译文仅供参考，分析和编辑仍使用原文。':'For reference only. The editor and matching tools use the original text.',
+  '查看英文译文':'Read in English','收起英文译文':'Hide English translation',
+  '以下是招聘方原文，可在下方查看英文译文。':'The editor contains the original posting. Expand the English translation below.',
   '跳至内容':'Skip to content','JobWin 职得首页':'JobWin home','主导航':'Main navigation',
   '首页':'Home','外企求职':'Global firms','中国企业':'Chinese firms','全球职位':'Global jobs',
   '简历中心':'Resume center','我的进度':'My progress','进度':'Progress','我的':'My',
@@ -73,6 +89,7 @@ const common={
 };
 const entries=Object.assign(Object.create(null),localePractice,localeJobs,localeResume,common);
 const patterns=[
+  [/^匹配 (\d+) 条练习$/,(_,n)=>n+' exercise'+(n==='1'?'':'s')],
   [/^(.+)｜JobWin 职得$/,(_,title)=>(entries[title]||title)+' | JobWin'],
   [/^(\d+) 道双语题$/,'$1 bilingual questions'],[/^(\d+) 道中文题$/,'$1 interview questions'],
   [/^(\d+) 道追问$/,'$1 follow-ups'],[/^已学 (\d+) 题$/,'$1 studied'],
@@ -100,6 +117,9 @@ const pref='jw-ui-language';
 function translate(text,parent,attr){
   const key=text.trim();
   if(!key||key.length>1600)return text;
+  if(attr==='aria-label'&&/ · (查看岗位|查询实时职位|刷新实时职位|重试查询|取消查询)$/.test(key)){
+    return key.split(' · ').map(part=>entries[part]||postingEnglish(part,'company')||part).join(' · ');
+  }
   if(!attr){
     if(key==='为此岗位优化简历'&&parent.closest('.live-row'))return 'Tailor resume';
     if(key==='下载 PDF'&&parent.id==='jw-resume-pdf')return 'PDF';
@@ -159,7 +179,7 @@ export function installLanguage(){
       const label=english?postingEnglish(key,kind):postingChinese(key,kind);
       if(label)return input.replace(key,()=>label);
       const chinese=/[\u3400-\u9fff]/.test(key);
-      if((english&&chinese)||(!english&&kind==='title'&&!chinese&&/[a-z]{3}/i.test(key))){
+      if((english&&chinese)||(!english&&['title','description'].includes(kind)&&!chinese&&/[a-z]{3}/i.test(key))){
         const result=queue.request(node,key,input,english);
         if(result)return input.replace(key,()=>result);
       }

@@ -10,3 +10,15 @@
   .civil-cardhead { flex-wrap:wrap; }
   .civil-cardhead>div { flex:1 1 12rem; }
 }
+
+html:lang(en) .civil-card dd{white-space:pre-line;line-height:1.65}
+html:lang(en) .jw-tool-practice .jw-tool-grid--two{grid-template-columns:minmax(0,1fr)}
+html:lang(en) .jw-tool-practice :is(h3,li,p),html:lang(en) .rc-guide{overflow-wrap:anywhere;min-width:0}
+
+.jw-posting-detail,.rp-translation{min-width:0;overflow-wrap:anywhere}
+.jw-posting-detail summary,.rp-translation summary{color:#2354ba;cursor:pointer;font-size:.91rem;font-weight:600;width:fit-content;padding:.35rem 0}
+.live-row:has(.jw-posting-detail[open]){align-items:start;content-visibility:visible}
+.jw-posting-copy,.rp-translation[open]{padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:#fff;color:#344568;line-height:1.7;font-size:.94rem}
+.jw-posting-copy p,.rp-translation p{margin:.55rem 0;color:inherit;line-height:inherit}
+.jw-posting-source{white-space:pre-line;margin-top:.7rem}
+html:not(:lang(en)) .rp-translation{display:none}

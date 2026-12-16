@@ -1,6 +1,7 @@
-import { confirmUI } from './language.js';
+import { confirmUI, englishLabel } from './language.js';
+import { studyEnglish, postingParagraphs } from './contentLanguage.js';
 import { recognizeResume } from './resumeOCR.js';
-import { jobDescription } from './jobDescription.js';
+import { jobDescription, descriptionSource } from './jobDescription.js';
 import { mountResumeCenter } from './resumeCenter.js';
 import { createCivilPanel } from './civil.js';
 import { titleZh } from './titles.js';
@@ -448,6 +449,45 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     refresh();
   }
   routeSignal?.addEventListener('abort',stop,{once:true});
+  function postingDetail(job){
+    if(!job.description&&!descriptionSource(job))return;
+    const content=el('div',{className:'jw-posting-copy'});
+    const panel=el('details',{className:'jw-posting-detail'},
+      el('summary',{text:'岗位详细说明'}),content);
+    let request,ready=false;
+    panel.addEventListener('toggle',async()=>{
+      if(ready)return;
+      request?.abort();
+      if(!panel.open||routeSignal?.aborted)return;
+      const task=request=new AbortController();
+      const cancel=()=>task.abort();
+      routeSignal?.addEventListener('abort',cancel,{once:true});
+      content.textContent='正在读取岗位说明…';
+      try{
+        const text=await jobDescription(job,task.signal);
+        if(task.signal.aborted||!panel.open)return;
+        if(!text){
+          content.textContent='暂时无法读取岗位说明，请点「查看与申请」查看招聘原文。';
+          return;
+        }
+        ready=true;
+        const translated=el('div',{},...postingParagraphs(text).map(line=>
+          el('p',{text:line,attrs:{'data-jw-job':'description'}})));
+        const source=el('div',{className:'jw-posting-source',text,attrs:{translate:'no',hidden:''}});
+        const swap=action('查看招聘原文','secondary',{'aria-pressed':'false'});
+        swap.onclick=()=>{
+          source.hidden=!source.hidden;
+          translated.hidden=!source.hidden;
+          swap.textContent=source.hidden?'查看招聘原文':'查看译文';
+          swap.setAttribute('aria-pressed',String(!source.hidden));
+        };
+        content.replaceChildren(swap,translated,source);
+      }finally{
+        routeSignal?.removeEventListener('abort',cancel);
+      }
+    });
+    return panel;
+  }
   function row(job) {
     if (rows.has(job.id)) return rows.get(job.id).item;
     const source=byToken.get(job.token);
@@ -497,7 +537,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
           job.deadline?el('time',{attrs:{datetime:job.deadline},text:'截止 '+dateFormat.format(new Date(job.deadline))}):undefined,
           el('span',{text:job.location,attrs:{'data-jw-job':'location'}}),
           job.mode ? el('span',{className:'live-mode', text:WORK_MODES[job.mode][0]}) : undefined,
-          updated)),
+          updated),postingDetail(job)),
       el('div',{className:'jw-tool-actions'}, favorite, record, customize, open));
     rows.set(job.id, {item, sync, style});
     return item;
@@ -1038,7 +1078,8 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
     const targetRegion = region.value || Object.keys(PLACE_OPTIONS[market])
       .find(key => PLACE_OPTIONS[market][key].includes(location));
     const visible = directory.filter(channel => {
-      const text = normalized([channel.name, channel.descriptionZh, ...(channel.regionsZh ?? []), ...(channel.tagsZh ?? []), ...(channel.cities ?? [])].join(' '));
+      const fields=[channel.name, channel.descriptionZh, ...(channel.regionsZh ?? []), ...(channel.tagsZh ?? []), ...(channel.cities ?? [])];
+      const text=normalized([...fields,...(typeof englishLabel==='function'?fields.map(englishLabel):[])].join(' '));
       const regions = channel.regionsZh ?? [];
       const inRegion = !targetRegion || (targetRegion === '港澳台' && regions.includes('海外')) || regions.includes(targetRegion) || regions.includes('国际')
         || (targetRegion === '海外' && !regions.includes('中国大陆'));
@@ -1416,15 +1457,19 @@ function answerCard(selection, facts, language) {
     ? 'I would first check [key fact]. Given [constraint], I would [action] and use [measure] to check the result.'
     : prompt[1] + ' I [action], which led to [verified result].';
   const answerOrder = language === 'en' ? ['en', 'zh'] : ['zh', 'en'];
-  const cards = answerOrder.map(lang => el('div', {},
+  const cards = answerOrder.map(lang => el('div', lang==='zh'?{className:'study-secondary',attrs:{translate:'no',lang:'zh-CN'}}:{},
     el('h4', {text: lang === 'en' ? '英文句式' : '中文句式'}),
     el('p', {text: lang === 'en' ? englishAnswer : zhAnswer, attrs: {lang}}),
   ));
   const source = item.id ? MARKET_LABELS[item.market] + '题库 · ' + item.position : '通用练习 · ' + FACT_FIELDS[fact];
+  const roleEn=item.position&&typeof studyEnglish==='function'?studyEnglish(item.position):'';
+  const bankEn=item.market==='foreign'?'Global companies':'Chinese companies';
+  const promptAttrs={'data-jw-study':''};
+  if(item.questionEn)promptAttrs['data-jw-en']=item.questionEn;
   return el('article', {className: 'jw-tool-practice'},
-    el('p', {className: 'jw-tool-source', text: source}),
-    el('h3', {text: item.questionZh}),
-    item.questionEn ? el('p', {className: 'jw-tool-muted', text: item.questionEn, attrs: {lang: 'en'}}) : undefined,
+    el('p', {className: 'jw-tool-source', text: source,attrs:item.id&&roleEn?{'data-jw-en':bankEn+' · '+roleEn}:{}}),
+    el('h3', {text: item.questionZh,attrs:promptAttrs}),
+    item.questionEn ? el('p', {className: 'jw-tool-muted study-secondary', text: item.questionEn, attrs: {lang: 'en'}}) : undefined,
     el('div', {className: 'jw-tool-evidence'},
       el('h4', {text: '简历依据 · ' + FACT_FIELDS[fact]}),
       el('blockquote', {text: evidence}),
@@ -1432,12 +1477,12 @@ function answerCard(selection, facts, language) {
     ),
     el('p', {text: '围绕「' + facts.target + '」练习，' +
       (item.structureZh?.length ? '可以按以下顺序组织回答。' : '说明这段' + FACT_FIELDS[fact] + '与岗位职责的联系。')}),
-    item.structureZh?.length ? el('ol', {className: 'jw-tool-guide'}, ...item.structureZh.map(text => el('li', {text}))) : undefined,
+    item.structureZh?.length ? el('ol', {className: 'jw-tool-guide',attrs:{'data-jw-study':''}}, ...item.structureZh.map(text => el('li', {text}))) : undefined,
     el('div', {className: 'jw-tool-grid jw-tool-grid--two'}, ...cards),
     item.id ? el('div', {className: 'jw-tool-actions'},
       el('a', {className: 'jw-tool-button', text: '查看参考回答与追问 ↗',
         attrs: {href: '#' + item.market + '/' + item.id, target: '_blank', rel: 'noopener noreferrer',
-          'aria-label': '在新标签页查看' + item.title + '的参考回答与追问'}}),
+          'aria-label': '查看参考回答与追问 ↗'}}),
     ) : undefined,
   );
 }
@@ -1632,11 +1677,13 @@ export function renderResume(container, state, banks = [], defaultMarket, routeS
       const index=profile.language==='en'?1:0;
       const content=ROLE_EXAMPLES[profile.role]||ROLE_EXAMPLES.通用;
       const guide=roleGuidance(profile.language,profile.role,profile.market);
+      const en=roleGuidance('en',profile.role,profile.market);
+      const paired=(text,translation)=>({text,attrs:{'data-jw-en':translation}});
       return el('div',{className:'rc-guide'},
-        el('ul',{className:'jw-tool-guide'},...guide.map(text=>el('li',{text}))),
-        el('blockquote',{className:'jw-tool-guide-example',text:content.sample[index]}),
-        el('p',{text:'关键词 · '+content.keywords[index]}),
-        el('p',{text:'常见误区 · '+content.mistake[index]}));
+        el('ul',{className:'jw-tool-guide'},...guide.map((text,i)=>el('li',paired(text,en[i])))),
+        el('blockquote',{className:'jw-tool-guide-example',...paired(content.sample[index],content.sample[1])}),
+        el('p',paired('关键词 · '+content.keywords[index],'Keywords · '+content.keywords[1])),
+        el('p',paired('常见误区 · '+content.mistake[index],'Common pitfall · '+content.mistake[1])));
     },
     practice(profile,facts){
       return chooseQuestions(banks,profile,facts).map(q=>answerCard(q,facts,profile.language));

@@ -1,5 +1,6 @@
 """校验两套题库，生成含本地文档解析库的单文件体验版。"""
 import base64
+from voice_build import voice_index
 import gzip
 import hashlib
 import json
@@ -180,7 +181,8 @@ def validate(data):
         require(item['questionId'] in {q['id'] for q in data['foreign']['questions']}, '英语词条题号无效')
         for key in ('kind', 'expression', 'example', 'meaning', 'translation'):
             require(item[key].strip(), '英语词条不完整')
-    print(len(english), '条英语词汇和表达')
+    unique(english,'expression')
+    print(len(english), '条面试英语练习')
     channels = data['recruiting']['channels']
     unique(channels, 'id')
     for c in channels:
@@ -194,7 +196,7 @@ def standalone(data):
     html = re.sub(r'<link rel="stylesheet" href="(assets/[\w-]+.css)">',
                   lambda match: '<style>\n' + read(match[1]) + '</style>', html)
     blocks = []
-    for name, obj in data.items():
+    for name, obj in {**data, 'voices':voice_index(data['english'],data['workbook'])}.items():
         js = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
         blocks.append(f'<script type="application/json" id="data-{name}">{js}</script>')
     # Public translations are indexed on first use, separately from account data.
@@ -257,9 +259,9 @@ def standalone(data):
     code = []
     for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
                           ('mainland','mainlandCities'), ('intlCities','intlCities'),
-                          ('localeJobs','localeJobs, jobsPatterns, postingLabel'), ('localeResume','localeResume, resumePatterns'),
-                          ('localeGuides','localeGuides'), ('localePractice','localePractice, practicePatterns'),
-                          ('jobEnglish','jobEnglish'), ('contentLanguage','loadContent, studyEnglish, postingEnglish, postingChinese, contentQueue'),
+                          ('localeJobs','localeJobs, jobsPatterns, postingLabel, civilEnglish'), ('localeResume','localeResume, resumePatterns'),
+                          ('guideCopy','guideCopy'), ('localeGuides','localeGuides'), ('localePractice','localePractice, practicePatterns'),
+                          ('jobEnglish','jobEnglish'), ('contentLanguage','loadContent, studyEnglish, postingEnglish, postingChinese, contentQueue, postingParagraphs'),
                           ('language','installLanguage, englishLabel, confirmUI'),
                           ('cityNames','cityNames, indexedCityMatch, placeArea'), ('countries', 'jobCountries'),
                           ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
@@ -270,7 +272,7 @@ def standalone(data):
                           ('resumeChecks','resumeChecks, resumeKeywords'), ('resumeSignals','resumeSignals'),
                           ('resumePolish','resumePolish, reviewRewrite'), ('resumeTranslate','resumeTranslate'),
                           ('resumeEngine','resumeEngine'), ('resumeBrain','resumeBrain'), ('resumeTarget','resumeTarget'), ('resumeAssistant','resumeAssistant'),
-                          ('resumeImport','parseResume'), ('resumeReview','resumeReview'), ('resumeOCR','recognizeResume'), ('jobDescription','jobDescription'),
+                          ('resumeImport','parseResume'), ('resumeReview','resumeReview'), ('resumeOCR','recognizeResume'), ('jobDescription','jobDescription,descriptionSource'),
                           ('resumePhrasing','resumePhrasing'), ('resumeRelevance','resumeRelevance'), ('resumeTailor','resumeTailor'),
                           ('resumePlan','resumePlan'), ('resumeStyle','resumeStyle'), ('resumeVersions','resumeVersions'), ('resumeMock','resumeMock'),
                           ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),

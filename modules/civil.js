@@ -1,3 +1,4 @@
+import { postingEnglish } from './contentLanguage.js';
 // Official recruitment tables are separate from company vacancies and map totals.
 const number=n=>n.toLocaleString('zh-CN');
 const normalize=s=>String(s||'').normalize('NFKC').toLowerCase();
@@ -235,13 +236,29 @@ export async function createCivilPanel(panel,state,saved,signal,route,tailor){
       input.addEventListener('change',()=>{if(Number.isInteger(input.valueAsNumber))jump(input.valueAsNumber-1);input.value=page+1;});
       pages.append(back,input,item('span','','/ '+total+' 页'),next);
     }
+    // Index only requested fields, once per loaded batch. Never change the
+    // original strings passed to the application tracker or resume editor.
+    const localized=new Map();
+    function displayIndex(raw,field){
+      if(!raw||typeof postingEnglish!=='function')return '';
+      if(!localized.has(field))localized.set(field,new Map());
+      const index=localized.get(field);
+      if(!index.has(raw))index.set(raw,normalize(postingEnglish(raw,field)));
+      return index.get(raw);
+    }
+    function englishJob(r){
+      return r.englishSearch??=[displayIndex(r.name,'title'),displayIndex(r.department,'company'),
+        displayIndex(r.unit,'company'),displayIndex(r.location,'location'),displayIndex(r.kind,'body'),
+        displayIndex(r.description,'body')].join(' ');
+    }
     function filter(){
       clearTimeout(delay);
       const terms=normalize(keyword.value).trim().split(/\s+/).filter(Boolean);
       const major=normalize(degree.value).trim();
       matches=rows.filter(r=>(!only.checked||saved.has(r.id))&&(!region.value||r.region===region.value)&&
         (!education.value||r.education===education.value)&&(!kind.value||r.kind===kind.value)&&
-        (!major||r.study.includes(major))&&terms.every(t=>r.text.includes(t)));
+        (!major||r.study.includes(major)||(/[a-z]/.test(major)&&displayIndex(r.major,'body').includes(major)))&&
+        terms.every(t=>r.text.includes(t)||(/[a-z]/.test(t)&&englishJob(r).includes(t))));
       count.textContent=number(matches.length)+' 个匹配职位'+(active.listings?'':' · 招录 '+number(matches.reduce((n,r)=>n+r.headcount,0))+' 人');
       page=0;render();
     }

@@ -9,3 +9,7 @@
 /data/resume/*
   Access-Control-Allow-Origin: *
   Content-Type: application/octet-stream
+
+/data/voice/*
+  Content-Type: audio/mpeg
+  Cache-Control: public, max-age=604800
