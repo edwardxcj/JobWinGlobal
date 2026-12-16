@@ -245,6 +245,8 @@ def standalone(data):
     code = []
     for name, exports in [('pdf', 'parsePdf'), ('docx', 'parseDocx, parseReceipts'),
                           ('mainland','mainlandCities'), ('intlCities','intlCities'),
+                          ('localeJobs','localeJobs, jobsPatterns'), ('localeResume','localeResume, resumePatterns'),
+                          ('localePractice','localePractice, practicePatterns'), ('language','installLanguage, englishLabel, confirmUI'),
                           ('cityNames','cityNames, indexedCityMatch, placeArea'), ('countries', 'jobCountries'),
                           ('titles','titleZh, setTitles'), ('live', 'jobBoards, fetchBoard, matchesJob'),
                           ('applications', 'createApplications'), ('geolocate', 'locateRegion, mainlandCity'),

@@ -14,6 +14,7 @@ w.Blob = Blob;
 w.URL.createObjectURL = blob => { csv = blob; return 'blob:test'; };
 w.HTMLAnchorElement.prototype.click = function() { name = this.download; };
 w.confirm = () => confirmed;
+w.confirmUI = message => w.confirm(message);
 const store = new Map();
 const state = {
   get(k, fallback) { return structuredClone(store.get(k) ?? fallback); },
@@ -33,7 +34,7 @@ function change(k, value) {
   input.dispatchEvent(new w.Event(input.tagName === 'SELECT' ? 'change' : 'input', {bubbles:true}));
 }
 const boot = () => {
-  w.eval(fs.readFileSync(path.join(__dirname,'../modules/titles.js'),'utf8').replaceAll('export ','')+'\n'+src.replace(/^import .*?;/,'').replace('export function createApplications', 'window.createApplications = function'));
+  w.eval(fs.readFileSync(path.join(__dirname,'../modules/titles.js'),'utf8').replaceAll('export ','')+'\n'+src.replace(/^import .*?;/gm,'').replace('export function createApplications', 'window.createApplications = function'));
   const tracker = w.createApplications(state, info => changes.push(info));
   get('main').replaceChildren(tracker.panel);
   return tracker;

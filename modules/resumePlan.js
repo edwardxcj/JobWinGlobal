@@ -1,3 +1,4 @@
+import { confirmUI } from './language.js';
 import { resumeData } from './resumeData.js';
 import { resumeChecks, resumeKeywords } from './resumeChecks.js';
 import { resumeSignals } from './resumeSignals.js';
@@ -118,7 +119,7 @@ export function resumePlan({node,btn,modal,doc,pages,job=null,saveCopy,focus,lin
   const items=paragraphs(doc);
   let modified=false;
   function go(section,index=0){
-    if(modified&&!confirm('离开后将丢失此窗口的手动修改，继续编辑原稿吗？'))return;
+    if(modified&&!confirmUI('离开后将丢失此窗口的手动修改，继续编辑原稿吗？'))return;
     close();
     focus(section,index);
   }

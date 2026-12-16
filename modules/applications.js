@@ -1,3 +1,4 @@
+import { confirmUI } from './language.js';
 import { titleZh } from './titles.js';
 // “我的申请”只保存主动填写的记录。招聘页的浏览、收藏和查询都不会创建记录。
 const stages = ['准备投递', '已申请', '面试中', '已录用', '未通过', '已撤回'];
@@ -259,7 +260,7 @@ export function createApplications(state, onChange, tailor) {
     if (original) {
       const remove = node('button', {type: 'button', class: 'text-button jw-app-remove'}, '删除记录');
       remove.addEventListener('click', () => {
-        if (!window.confirm('确定删除「' + source.company + ' · ' + source.title + '」的本机记录？此操作不会撤回官网申请。')) return;
+        if (!confirmUI('确定删除「' + source.company + ' · ' + source.title + '」的本机记录？此操作不会撤回官网申请。')) return;
         cleanup();
         commit(original, true);
       });

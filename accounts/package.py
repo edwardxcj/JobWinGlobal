@@ -18,11 +18,11 @@ for a,b in [
   const keep=action('保存到账号'), erase=action('删除账号回执');
   erase.hidden=!storage.get('receipts',null);
   keep.onclick=()=>{
-    if(!previewData||!confirm('将此表中的回执、备注和原信链接保存到当前账号，替换之前的回执？'))return;
+    if(!previewData||!confirmUI('将此表中的回执、备注和原信链接保存到当前账号，替换之前的回执？'))return;
     if(storage.set('receipts',previewData)){erase.hidden=false;info.textContent='已提交保存，请查看顶部同步状态。'}
   };
   erase.onclick=()=>{
-    if(confirm('删除当前账号保存的全部回执？原文件和邮箱不受影响。')&&storage.remove('receipts')){
+    if(confirmUI('删除当前账号保存的全部回执？原文件和邮箱不受影响。')&&storage.remove('receipts')){
       erase.hidden=true;forget();info.textContent='已提交删除，请查看顶部同步状态。';
     }
   };"""),

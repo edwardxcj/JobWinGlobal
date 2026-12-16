@@ -1,3 +1,4 @@
+import { confirmUI } from './language.js';
 // The workbook and the existing question bank share one ID per lesson and follow-up.
 export function workbookQuestions(lessons) {
   return lessons.slice().sort((a,b)=>a.number.localeCompare(b.number)).map(lesson=>{
@@ -396,7 +397,7 @@ export function createWorkbook(items, ui) {
               button(["已掌握",icon("arrow")],"primary",()=>rate("learned")))));
         draw(top("第 "+(i+1)+" 题 / 共 "+qs.length+" 题"),progressBar(i+1,qs.length,"本轮进度"),card,speech.panel,
           i>0&&button("提前结束，复盘已答题目","text-button wb-finish",()=>{
-            if(window.confirm("结束本轮并复盘已答的 "+i+" 题？")){stopClock();speech.stop(false);summary();}
+            if(confirmUI("结束本轮并复盘已答的 "+i+" 题？")){stopClock();speech.stop(false);summary();}
           }));
         if(listening)speech.play(options[index][0],status);
       }

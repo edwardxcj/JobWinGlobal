@@ -1,0 +1,183 @@
+/* Keep the switch in the same place in both languages. */
+.language-switch{
+  display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;
+  min-height:38px;min-width:62px;margin-inline-end:7px;padding:0 9px;
+  font-size:.86rem;line-height:1.3;font-weight:650;letter-spacing:.01em;
+  background:#fff;color:#33496b;border-radius:10px;border:1px solid #dbe4f2;
+  white-space:nowrap;cursor:pointer
+}
+.language-switch:hover{background:#f4f8ff;color:#2057d0;border-color:#afc7ef}
+.language-switch:focus-visible{outline:3px solid #78a3fc;outline-offset:2px}
+.language-switch svg{flex:none;color:#3b67b6}
+.site-header .header-inner .header-actions{flex-wrap:wrap;row-gap:8px;justify-content:flex-end}
+.site-header .header-actions .account-bar{max-width:100%}
+html:lang(en) .brand-cn,html:lang(en) .progress-prefix,html:lang(en) .job-zh{display:none}
+html:lang(en) .site-header .site-nav a{font-size:.93rem}
+html:lang(en) .header-actions .progress-link svg{margin-right:1px}
+@media(max-width:1179px){
+ .site-header .header-inner{gap:12px}
+ .site-header .header-inner .site-nav{gap:clamp(8px,1.3vw,15px)}
+ .site-header .site-nav a,html:lang(en) .site-header .site-nav a{font-size:.9rem;padding-inline:2px}
+ .site-header .header-actions .account-bar :is(.account-login,.account-register){min-width:66px;padding-inline:9px}
+ .site-header .header-actions .account-bar::before{margin-inline:4px}
+ .site-header .header-actions .progress-link{padding-inline:5px}
+ .language-switch{margin-inline-end:4px}
+}
+@media(max-width:1000px){
+ .site-header .header-inner{grid-template-columns:auto minmax(0,1fr);gap:0 6px;padding-top:10px}
+ .site-header .header-inner .site-nav{grid-column:1/-1;grid-row:2;gap:6px;justify-content:space-between;margin-top:4px;align-items:stretch}
+ .site-header .header-inner .site-nav a{min-height:44px;line-height:1.25;height:auto;white-space:normal;text-align:center}
+ .site-header .header-inner .site-nav a::after{max-width:80%}
+ .language-switch{min-height:40px}
+}
+@media(max-width:575px){
+ .site-header .brand-cn,.site-header .header-actions .progress-link>span{display:none}
+ .site-header .header-actions .progress-link{width:36px;min-height:38px}
+ .site-header .header-actions .progress-link svg{width:19px}
+ .site-header .header-actions .account-bar{gap:6px}
+ .site-header .header-actions .account-bar::before{display:none}
+ .site-header .header-actions .account-bar :is(.account-login,.account-register){min-width:53px;min-height:38px;font-size:.84rem;padding-inline:9px}
+ .site-header .header-actions .account-bar:empty{width:126px}
+ .site-header .header-inner .site-nav{gap:4px}
+ .site-header .header-inner .site-nav a{font-size:clamp(.77rem,3.52vw,.91rem);padding-inline:1px}
+ html:lang(en) .site-header .header-inner .site-nav a{font-size:clamp(.75rem,3.26vw,.88rem)}
+ .language-switch{font-size:.81rem;min-width:52px;margin:0;gap:4px;min-height:38px;padding-inline:6px}
+ .language-switch svg{width:15px}
+}
+@media(max-width:398px){
+ .site-header .header-actions .account-bar :is(.account-login,.account-register){padding-inline:7px}
+ .site-header .header-inner .brand{gap:4px}
+ .site-header .header-inner .brand img{width:29px;height:29px}
+ .site-header .header-inner .brand-wordmark{font-size:1.14rem}
+}
+@media(max-width:354px){
+ .site-header .brand-wordmark{display:none}
+ .site-header .header-actions .account-bar:empty{width:109px}
+}
+
+/* Keep words clear of the illustrations. Leave room for longer labels. */
+html:lang(en) .hero-copy{width:61%;padding-right:0}
+html:lang(en) .hero-copy h1{font-size:clamp(1.95rem,3.42vw,2.76rem);line-height:1.15;text-wrap:balance}
+html:lang(en) .hero-copy p{max-width:85%;text-wrap:pretty;line-height:1.5}
+html:lang(en) .hero-copy .button-row{gap:10px}
+html:lang(en) .hero-copy .button-row>*{margin:0;padding-inline:16px;gap:10px}
+html:lang(en) .path-card{padding-right:35%}
+html:lang(en) .path-card .art{width:43%;mask-image:linear-gradient(to right,transparent,#000 35%)}
+html:lang(en) .path-stats,html:lang(en) .path-foot{flex-wrap:wrap;gap:5px 10px}
+html:lang(en) .path-stats,html:lang(en) .path-coverage{font-size:.81rem;line-height:1.5}
+html:lang(en) .path-card h3{font-size:clamp(1.2rem,2.1vw,1.63rem);line-height:1.22}
+html:lang(en) .path-learned{margin:0}
+html:lang(en) .footer-inner{flex-wrap:wrap;gap:8px 20px}
+@media(max-width:980px){
+ html:lang(en) .hero-copy .button-row>*{padding-inline:11px;font-size:.88rem}
+ html:lang(en) .hero-copy h1{max-width:15ch}
+}
+@media(max-width:745px){
+ html:lang(en) .path-card{padding-right:36%}
+ html:lang(en) .hero-copy h1{font-size:1.8rem}
+ html:lang(en) .hero-copy .button-row>*{min-height:41px;padding:8px 10px;font-size:.83rem}
+}
+@media(max-width:570px){
+ html:lang(en) .hero-copy{width:100%;padding-right:16px}
+ html:lang(en) .hero-copy h1,html:lang(en) .hero-copy p{max-width:100%}
+ html:lang(en) .hero-copy h1{font-size:clamp(1.55rem,6.2vw,1.85rem)}
+ html:lang(en) .hero-copy .button-row{gap:7px}
+ html:lang(en) .hero-copy .button-row>*{min-width:145px}
+ html:lang(en) .hero-copy .text-button{min-height:36px}
+ .home-hero .art,html:lang(en) .home-hero .art{
+   width:calc(100% - 170px);height:46%;object-position:80% center;
+   mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,transparent,#000 16%);
+   mask-composite:intersect
+ }
+ html:lang(en) .home-hero .art{width:calc(100% - 186px);height:min(46%,35vw)}
+ html:lang(en) .hero-copy .button-row>*{width:150px;gap:6px;padding-inline:7px}
+ html:lang(en) .home-hero .hero-kicker{font-size:.78rem;letter-spacing:0}
+ html:lang(en) .path-stats span+span::before{display:none}
+ html:lang(en) .path-stats{flex-direction:column;align-items:flex-start;gap:0}
+ html:lang(en) .path-card{padding-right:32%}
+ html:lang(en) .path-card .art{width:39%}
+ html:lang(en) .path-card .path-foot{font-size:.88rem}
+}
+
+/* Toolbars reflow without scaling the document or clipping controls. */
+html:lang(en) #main,html:lang(en) dialog{overflow-wrap:anywhere}
+html:lang(en) :is(button,.secondary,.primary,select){max-width:100%}
+html:lang(en) :is(.rc-top,.rc-actions,.rc-exports,.rc-sectionhead,.rc-recordhead,.rc-picker summary,.rc-options,.rc-nav,.ra-intro,.wb-dir-head,.wb-tabs,.atlas-actions,.atlas-lower,.atlas-side-top,.jw-tool-segment,.live-meta,.jw-app-actions,.access-switch){flex-wrap:wrap}
+html:lang(en) .rc-center .rc-btn,html:lang(en) .jw-tool .jw-tool-button{white-space:normal;line-height:1.38;text-align:center}
+html:lang(en) .rc-center .rc-btn:not(.rc-icon){min-width:0}
+html:lang(en) .rc-center .ri-template{width:151px}
+html:lang(en) .rc-picker{max-width:100%}
+html:lang(en) .rc-document{min-width:0}
+html:lang(en) .rc-section-title,html:lang(en) .rc-template-name strong{white-space:normal;line-height:1.36}
+html:lang(en) .rc-job .rc-actions{gap:7px}
+html:lang(en) .rc-center .rc-extras .rc-btn{padding-inline:10px}
+html:lang(en) .atlas-upper .atlas-counts{flex-wrap:wrap}
+html:lang(en) .atlas-zoom{flex-wrap:wrap}
+html:lang(en) .atlas-country-name{overflow-wrap:normal}
+html:lang(en) .jw-access .access-code input{min-width:0}
+html:lang(en) .account-notice.guest-change{width:max-content;max-width:92vw;text-align:center;white-space:normal}
+.atlas-page .live-row .jw-tool-actions{align-items:stretch}
+html:lang(en) .live-row .jw-tool-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-page .live-row :is(a,button){scroll-margin-top:100px}
+@media(max-width:1080px){
+ html:lang(en) .rc-options .rc-extras{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ html:lang(en) .rc-extras .rc-browse{grid-column:1/-1}
+ html:lang(en) .rc-options .rc-picker{flex-basis:100%}
+ html:lang(en) .rc-center .rc-toolbar{flex-wrap:wrap}
+ html:lang(en) .ra-intro span{display:none}
+}
+@media(max-width:820px){
+ html:lang(en) .rc-center .rc-toolbar{grid-template-columns:minmax(0,1fr) auto}
+ html:lang(en) .atlas-hero .jw-posting-tabs{flex-wrap:wrap}
+}
+@media(max-width:650px){
+ html:lang(en) .rc-center .rc-top{grid-template-columns:minmax(0,1fr);gap:8px}
+ html:lang(en) .rc-top .rc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:lang(en) .rc-center .rc-extras .rc-btn{padding:7px 5px}
+ html:lang(en) .rc-top .rc-actions .rc-btn{min-height:39px}
+ html:lang(en) .rc-center .rc-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+ html:lang(en) .rc-center.rc-importing .rc-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html:lang(en) .rc-center .rc-tab{white-space:normal;line-height:1.28;padding-inline:3px}
+ html:lang(en) .rc-exports .rc-btn{min-width:70px}
+ html:lang(en) .rc-exports .rc-btn svg{display:none}
+ html:lang(en) .rc-picker summary{gap:7px}
+ html:lang(en) .rc-options .rc-extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:lang(en) .rc-previewbar{gap:7px}
+ html:lang(en) .ri-submit .rc-btn{flex:1 1 120px}
+ html:lang(en) .wb-option{flex-wrap:wrap}
+ html:lang(en) .wb-hint{white-space:normal}
+ html:lang(en) .atlas-hero .jw-posting-tabs .jw-tool-button{flex:auto}
+ html:lang(en) .atlas-directory{grid-template-columns:minmax(0,1fr)}
+ html:lang(en) .atlas-lower{gap:8px}
+ html:lang(en) .atlas-actions .jw-tool-segment{flex-wrap:wrap}
+}
+@media(max-width:460px){
+ html:lang(en) .rc-center .rc-tab{min-height:43px;font-size:.78rem}
+ html:lang(en) .bank-actions{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px;align-items:stretch}
+ html:lang(en) .bank-actions .secondary{padding:7px 4px;font-size:.81rem;white-space:normal;text-align:center}
+ html:lang(en) .bank-actions svg{display:none}
+ html:lang(en) .wb-wave{display:none}
+ html:lang(en) .bank-types .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ html:lang(en) .bank-types .mode{flex-direction:row;gap:6px}
+ html:lang(en) .atlas-sectors:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:lang(en) .atlas-ranked{grid-template-columns:minmax(0,1fr)}
+ html:lang(en) .jw-access .access-caption{flex-wrap:wrap}
+ html:lang(en) .jw-access .access-caption .forgot{margin-inline-start:auto}
+}
+
+.rc-title::placeholder{opacity:1;color:var(--rc-muted)}
+@media(max-width:780px){
+ html:lang(en) .atlas-page .atlas-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html:lang(en) .atlas-page .atlas-fields .jw-tool-field:nth-child(4){grid-row:2;grid-column:3}
+ html:lang(en) .atlas-page .atlas-refresh .jw-tool-button{padding-inline:6px}
+}
+@media(max-width:460px){
+ html:lang(en) .atlas-page .atlas-form .atlas-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:lang(en) .atlas-page .atlas-form .atlas-fields .jw-tool-field:first-child{grid-column:1/-1;grid-row:1}
+ html:lang(en) .atlas-page .atlas-fields .jw-tool-field:nth-child(2){grid-row:2;grid-column:1}
+ html:lang(en) .atlas-page .atlas-fields .jw-tool-field:nth-child(3){grid-row:2;grid-column:2}
+ html:lang(en) .atlas-page .atlas-fields .jw-tool-field:nth-child(4){grid-row:3;grid-column:1}
+ html:lang(en) .atlas-page .atlas-form .atlas-refresh{grid-row:3;grid-column:2}
+ html:lang(en) .atlas-page .atlas-refresh:has(button:not([hidden])+button:not([hidden])){grid-row:4;grid-column:1/-1}
+ html:lang(en) .atlas-page .atlas-fields:has(.atlas-refresh button:not([hidden])+button:not([hidden])) .jw-tool-field:nth-child(4){grid-column:1/-1}
+}

@@ -1,3 +1,4 @@
+import { confirmUI } from './language.js';
 import { recognizeResume } from './resumeOCR.js';
 import { jobDescription } from './jobDescription.js';
 import { mountResumeCenter } from './resumeCenter.js';
@@ -360,7 +361,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   const hasCompanySaved=()=>[...saved].some(id=>!id.startsWith('civil:'));
   emptySaved.hidden=!hasCompanySaved();
   emptySaved.addEventListener('click',()=>{
-    if(!window.confirm('确定清空企业职位收藏？公务员职位和招聘平台收藏将保留。')) return;
+    if(!confirmUI('确定清空企业职位收藏？公务员职位和招聘平台收藏将保留。')) return;
     for(const id of saved)if(!id.startsWith('civil:'))saved.delete(id);
     for (const row of rows.values()) row.style();
     const ok=saved.size?state.set(storageKey,[...saved]):state.remove(storageKey);
@@ -1556,7 +1557,7 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
       if (!valid()) return;
       const {text,warning,pages}=result;
       if (resume.value.trim() &&
-          !window.confirm('已读取新文件。替换导入框中的原文？编辑器的栏目会先保留。')) {
+          !confirmUI('已读取新文件。替换导入框中的原文？编辑器的栏目会先保留。')) {
         extractionStatus.dataset.state='';
         extractionStatus.textContent='未替换当前内容。';
         return;

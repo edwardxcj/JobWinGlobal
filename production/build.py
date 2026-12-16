@@ -40,7 +40,7 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
  revision=account.rev;
  const link=button(account.owner?'退出登录':'登录',account.owner?'account-logout':'account-login',async()=>{
    if(!account.owner)return showLogin();
-   if(!confirm('退出当前账号？未同步的内容将丢失。'))return;
+   if(!confirmUI('退出当前账号？未同步的内容将丢失。'))return;
    link.disabled=true;await queue;
    try{await api('logout');if(location.hash.startsWith('#progress'))history.replaceState(null,'','/');notifyChange();failed=false;document.body.replaceChildren();location.reload()}
    catch{bar.classList.add('sync-error');sync.textContent='退出失败，请检查网络后重试';link.disabled=false}

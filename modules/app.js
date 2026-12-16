@@ -4,6 +4,8 @@ import { createWorkbook, workbookQuestions } from "./workbook.js";
 import { attachTutorials } from "./tutorials.js";
 import { renderRecruitment, renderResume } from "./tools.js";
 
+import { installLanguage, englishLabel, confirmUI } from "./language.js";
+
 const routes = {
   home: "首页",
   practice: "面试练习",
@@ -31,6 +33,7 @@ const paths = {
 let phrases = [];
 
 const root = document.querySelector("main");
+installLanguage();
 const memory = new Map();
 const removed = Symbol();
 let persistent = true;
@@ -352,7 +355,7 @@ function showPractice(market, raw, signal) {
         updateFooter();
       });
       const del=button("删除草稿","text-button",()=>{
-        if(!window.confirm("确定删除本题的草稿并清空输入框？"))return;
+        if(!confirmUI("确定删除本题的草稿并清空输入框？"))return;
         const notes={...state.get(key,{})}; delete notes[q.id];
         input.value=""; drafts.set(q.id,"");
         note.textContent=state.set(key,notes)?"已删除本题草稿。":"无法更新本地存储，请检查浏览器权限。";
@@ -715,7 +718,8 @@ function showBank(market, mode, signal) {
   const normalize=(s)=>s.normalize("NFKC").toLowerCase().trim();
   const searchIndex = items.map(question=>({
     question,
-    terms:normalize([question.parent?.title,question.parent?.questionZh,question.parent?.questionEn,
+    terms:normalize([...["companyType","roleFamily","position","module","industry"].map(k=>englishLabel(question[k])),
+      question.parent?.title,question.parent?.questionZh,question.parent?.questionEn,
       question.lesson?.variants.flat().join(" "), question.lesson?.cues.flat().join(" "),
       question.tutorial?.variants.flat().join(" "), question.tutorial?.cues.flat().join(" "),
       ...["title","questionZh","questionEn","assessesZh","companyType","roleFamily","position","module",
@@ -942,7 +946,7 @@ function showProgress(mode, message = "") {
     h("p",{class:"muted"},"可分别清除题目收藏、学习记录和英语词汇进度，或删除本地练习草稿。简历、申请记录和招聘收藏请在相应页面单独管理。"),
     h("div",{class:"button-row"},[["清除学习记录",["favorite","learned","vocabulary","lastQuestion"]],["删除全部练习草稿",["notes"]]].map(([title,keys])=>
       button(title,"secondary",()=>{
-        if (!window.confirm("确定"+title+"？操作无法撤销。")) return;
+        if (!confirmUI("确定"+title+"？操作无法撤销。")) return;
         const ok=keys.map(key=>state.remove(key)).every(Boolean);
         updateFooter();showProgress(mode,ok?"已"+title+"。":"浏览器限制了本地存储，部分记录可能仍在浏览器中。");
         root.querySelector("h1").tabIndex=-1;root.querySelector("h1").focus();

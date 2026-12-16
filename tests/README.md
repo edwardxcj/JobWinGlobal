@@ -55,6 +55,7 @@
 
 在项目根目录运行 python3 netlify_build.py --language-packs，然后执行以下测试。Node 24 需要能加载 jsdom 与 @napi-rs/canvas。测试使用合成简历、隔离账号和模拟请求，OCR 测试直接运行构建后的本地识别引擎。
 
+    node tests/language.cjs
     node tests/resume-jobs.cjs
     node tests/resume-impact.cjs
     node tests/resume-phrasing.mjs

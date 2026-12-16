@@ -1,3 +1,4 @@
+import { confirmUI } from './language.js';
 import { resumeStyle } from './resumeStyle.js';
 import { resumePlan } from './resumePlan.js';
 import { resumeVersions } from './resumeVersions.js';
@@ -138,12 +139,12 @@ export function mountResumeCenter(container,state,market,signal,coach){
   title.type='text';
   title.id=id('title');
   title.setAttribute('aria-label','简历名称');
-  title.placeholder='输入简历名称';
+  title.placeholder='未命名简历';
   title.maxLength=70;
   title.autocomplete='off';
   title.oninput=()=>{doc.title=title.value;mark(false);};
   title.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();saveButton.click();}};
-  title.onfocus=()=>{if(title.value==='未命名简历')title.select();};
+  const showName=()=>{title.value=doc.title==='未命名简历'?'':doc.title;};
   const status=node('span','rc-status');
   status.setAttribute('role','status');
   const libraryButton=btn('我的简历','folder',()=>openList());
@@ -230,7 +231,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     event.preventDefault();
     if(!ready())return;
     if(dirty){
-      if(!confirm('先保存当前简历，再去选择岗位？取消后将留在编辑器中。'))return;
+      if(!confirmUI('先保存当前简历，再去选择岗位？取消后将留在编辑器中。'))return;
       await save();
       if(dirty||signal?.aborted)return;
     }
@@ -332,7 +333,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
       showTab('import');
       alert('请先核对并应用导入内容，避免丢失尚未整理的原文。',true);
       message.append(btn('放弃待导入内容',null,()=>{
-        if(!confirm('放弃尚未应用的导入文字？已编辑的简历内容会保留。'))return;
+        if(!confirmUI('放弃尚未应用的导入文字？已编辑的简历内容会保留。'))return;
         source=original;buildFields();showTab('edit');alert();
       }));
       message.scrollIntoView({block:'nearest'});return false;
@@ -457,7 +458,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
   }
   function mayLeave(){
     if(saving){alert('正在保存，请稍候。');return false;}
-    return (!dirty&&original===source)||window.confirm('当前简历有未保存的更改，放弃更改并继续？');
+    return (!dirty&&original===source)||confirmUI('当前简历有未保存的更改，放弃更改并继续？');
   }
   function warnLeave(e){
     if(dirty||saving||source!==original){e.preventDefault();e.returnValue='';}
@@ -471,7 +472,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
 
   async function download(kind){
     if(downloading||!data.populated(doc))return;
-    if(doc.needsReview&&!confirm('导入的原文还没有核对，只会导出预览中已填写的栏目。继续下载？'))return;
+    if(doc.needsReview&&!confirmUI('导入的原文还没有核对，只会导出预览中已填写的栏目。继续下载？'))return;
     flush();
     const current=data.model(doc);
     const fileName=doc.title.trim()&&doc.title!=='未命名简历'?doc.title:[current.name,current.target].filter(Boolean).join('-')||'个人简历';
@@ -537,7 +538,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     if(!name||name==='未命名简历'){
       doc.title=unique([doc.contact.name,doc.contact.target].map(v=>v.trim()).filter(Boolean).join(' · ').slice(0,65)||'我的简历',doc.id);
     }else doc.title=unique(name,doc.id);
-    title.value=doc.title;
+    showName();
     const copy=data.normalize({...doc,updated:Date.now()});
     copy.history=resumeVersions.remember(library.items.find(d=>d.id===doc.id),copy);
     const before=JSON.stringify(doc);
@@ -606,7 +607,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     original=source=doc.text;
     layoutChoice.value=doc.template;
     dirty=false;page=0;
-    title.value=doc.title;
+    showName();
     syncTemplates();
     alert();
     buildFields();
@@ -646,7 +647,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
           }
         });
         const remove=tool('删除 '+item.title,'remove',async()=>{
-          if(!confirm('删除「'+item.title+'」'+(active&&dirty?'和当前未保存的修改':'')+'？删除后无法恢复，其他简历将保留。'))return;
+          if(!confirmUI('删除「'+item.title+'」'+(active&&dirty?'和当前未保存的修改':'')+'？删除后无法恢复，其他简历将保留。'))return;
           const rest=library.items.filter(d=>d.id!==item.id);
           dialog.close();
           const next=rest.find(d=>d.id===doc.id)||rest[0];
@@ -758,7 +759,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
             const d=tool('下移第 '+(i+1)+' 条'+label,'down',()=>{move(list,i,1);render();});
             u.disabled=i===0;d.disabled=i===list.length-1;
             const remove=tool('删除第 '+(i+1)+' 条'+label,'remove',()=>{
-              if(!data.hasEntry(row)||confirm('删除这一条'+label+'？')){
+              if(!data.hasEntry(row)||confirmUI('删除这一条'+label+'？')){
                 list.splice(i,1);render();mark();
               }
             });
@@ -810,12 +811,12 @@ export function mountResumeCenter(container,state,market,signal,coach){
     if(saving)return;
     const old=doc,wasDirty=dirty,oldSource=original,priorPending=source;
     const {merge,groups,contact,omitted}=proposal;
-    if(merge&&!confirm('用勾选的内容替换当前简历中的对应栏目和基本信息？未选栏目会保留，原文按本次选择处理。'))return;
-    if(!merge&&hasDocument()&&dirty&&!confirm('当前简历有未保存的修改。要放弃这些修改并导入为新简历吗？'))return;
+    if(merge&&!confirmUI('用勾选的内容替换当前简历中的对应栏目和基本信息？未选栏目会保留，原文按本次选择处理。'))return;
+    if(!merge&&hasDocument()&&dirty&&!confirmUI('当前简历有未保存的修改。要放弃这些修改并导入为新简历吗？'))return;
     const next=imported(proposal);
     doc=next;syncJob();
     original=source=proposal.source;
-    title.value=doc.title;
+    showName();
     page=0;syncTemplates();
     buildFields();showTab('edit');mark();flush();
     alert('已导入 '+Object.keys(groups).length+' 个栏目、'+Object.keys(contact).length+' 项基本信息。'+
@@ -823,7 +824,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
     message.append(btn('撤销导入',null,()=>{
       if(doc!==next||saving)return;
       doc=old;syncJob();dirty=wasDirty;original=oldSource;source=priorPending;
-      title.value=doc.title;page=0;syncTemplates();buildFields();showTab('import');
+      showName();page=0;syncTemplates();buildFields();showTab('import');
       alert('已恢复导入前的简历，可重新核对。');
     },'rc-soft'));
     message.scrollIntoView({block:'nearest'});

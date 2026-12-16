@@ -1,3 +1,4 @@
+import { confirmUI } from './language.js';
 import { resumeData } from './resumeData.js';
 
 // A flat, bounded revision list. Never retain an import buffer in a snapshot.
@@ -73,7 +74,7 @@ function compare({node,btn,modal,doc,items,dirty,restore,clear}){
   }
   const actions=node('div','rc-actions',restoreButton);
   if(history.length)actions.append(btn('清空本份历史',null,async()=>{
-    if(confirm('清空这份简历的历史快照？保留当前简历和其他副本，清空后无法恢复。')&&await clear())close();
+    if(confirmUI('清空这份简历的历史快照？保留当前简历和其他副本，清空后无法恢复。')&&await clear())close();
   },'rc-delete'));
   pick.onchange=refresh;
   body.append(pick,result,diff,actions);
