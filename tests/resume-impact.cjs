@@ -41,6 +41,7 @@ async function run(){
   let account={version:2,items:[original],activeId:original.id},rev=0,file;
   const {window:w}=new JSDOM(html,{runScripts:'dangerously',url:'https://www.jobwinglobal.com/#recruitment',
     pretendToBeVisual:true,beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.confirm=()=>true;
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};

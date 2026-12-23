@@ -16,6 +16,7 @@ async function check(account,voice,run){
   let rev=0, id=0, now=Date.now();
   const w=new JSDOM(html,{url:"https://www.jobwinglobal.com/#workbook",pretendToBeVisual:true,runScripts:"dangerously",
     beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.addEventListener("error",e=>errors.push(e.error));
       w.Date.now=()=>now;

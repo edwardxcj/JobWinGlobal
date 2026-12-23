@@ -12,6 +12,7 @@ async function open(owner){
   const prompts=[],writes=[],calls=[],destroyed=[];
   const {window:w}=new JSDOM(html,{url:'https://www.jobwinglobal.com/#resume',
     runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.confirm=()=>true;
       w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
@@ -255,7 +256,7 @@ async function guest(){
   await translate(g,'en');
   await g.until(()=>g.q('.rc-count').textContent==='2');
   assert.equal(g.writes.length,0);
-  assert.equal(g.w.localStorage.length,0);
+  assert.deepEqual({...g.w.localStorage},{'jw-ui-language':'zh-CN'});
   assert.equal(g.w.sessionStorage.length,0);
   g.finish();
 }

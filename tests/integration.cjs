@@ -17,6 +17,7 @@ const size=items=>items.reduce((n,q)=>n+1+(q.followUpsZh?.length||0),0);
 const delay=(n=35)=>new Promise(r=>setTimeout(r,n));
 function page(hash,storage={},local=false,voice=false) {
  const dom=new JSDOM(html,{url:(local?'file:///jobwin.html':'https://localhost/index.html')+hash,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+  if(!local)w.localStorage.setItem('jw-ui-language', 'zh-CN');
   w.addEventListener('error',e=>{errors.push(e.error);console.error(e.error)});
   w.HTMLElement.prototype.scrollIntoView=()=>{};w.scrollTo=()=>{}; w.TextDecoder=TextDecoder;
   w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
@@ -168,6 +169,7 @@ click('.ie-bar button:nth-of-type(3)');assert.equal(all('.phrase-card').length,8
 click('标为掌握');assert.equal(all('.phrase-card [aria-pressed=true]').length,1);
 await go('#progress');click('清除学习记录');assert(!w.localStorage.getItem('jobwin.phase1.learned'));assert(w.localStorage.getItem('jobwin.phase1.notes'));click('删除全部练习草稿');assert(!w.localStorage.getItem('jobwin.phase1.notes'));w.close();
 const offline=page('#foreign',{},true,true);await delay();
+offline.click('#jw-language');await delay();
 assert.equal(offline.all('.speech-fields select option').length,2);offline.set('.speech-fields select','Test UK en-GB');offline.click('.question summary');await delay();
 offline.click('朗读问题');assert.equal(offline.w.speechSynthesis.last.lang,'en-GB');assert(offline.w.speechSynthesis.speaking);offline.click('停止');assert(!offline.w.speechSynthesis.speaking);
 offline.click('收藏');assert(offline.qs('footer').textContent.includes('限制'));offline.click('朗读答案');assert(offline.w.speechSynthesis.speaking);await offline.go('#chinese');assert(!offline.w.speechSynthesis.speaking);offline.w.close();

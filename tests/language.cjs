@@ -38,7 +38,12 @@ async function run(previous){
   try{
     await until(()=>q('.home-hero'));
     if(previous){
-      assert.equal(w.document.documentElement.lang,'en');
+      assert.equal(w.document.documentElement.lang,previous);
+      if(previous==='zh-CN'){
+        assert.equal(q('.account-logout').textContent,'退出登录');
+        assert.equal(w.document.title,'首页｜JobWin 职得');
+        return;
+      }
       assert.equal(q('.account-logout').textContent,'Log out');
       q('.account-logout').click();
       assert.match(confirmations[0],/Log out/);
@@ -46,8 +51,16 @@ async function run(previous){
       assert.equal(q('.account-logout').textContent,'退出登录');
       return;
     }
-    const hero=q('.home-hero'),before=hero.textContent;
+    const hero=q('.home-hero');
+    assert.equal(w.document.documentElement.lang,'en');
+    assert.equal(w.document.title,'Home | JobWin');
+    assert.match(hero.textContent,/Interview with confidence/);
+    assert.equal(q('.account-login').textContent,'Log in');
+    assert.equal(w.localStorage.getItem('jw-ui-language'),null);
+    toggle();
+    const before=hero.textContent;
     assert.equal(w.document.documentElement.lang,'zh-CN');
+    assert.equal(w.localStorage.getItem('jw-ui-language'),'zh-CN');
     assert.equal(q('.account-login').textContent,'登录');
     toggle();
     assert.equal(q('.home-hero'),hero);
@@ -165,5 +178,5 @@ async function run(previous){
     assert.deepEqual(requests,['/api/me']);
   }
 }
-run().then(()=>run('en')).then(()=>console.log('Language toggle, persistence, account controls, filters, practice and unsaved resume passed.'))
+run().then(()=>run('en')).then(()=>run('zh-CN')).then(()=>console.log('Language defaults, toggle, persistence, account controls, filters, practice and unsaved resume passed.'))
   .catch(error=>{console.error(error);process.exitCode=1;});

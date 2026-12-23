@@ -37,6 +37,7 @@ const wait = n=>new Promise(resolve=>setTimeout(resolve,n));
   }
   let csv, name;
   const dom=new JSDOM(html,{url:'https://localhost/index.html#recruitment',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+    w.localStorage.setItem('jw-ui-language', 'zh-CN');
     w.Blob=Blob;
     w.URL.createObjectURL=blob=>{csv=blob;return 'blob:test';};
     w.HTMLAnchorElement.prototype.click=function(){name=this.download;};

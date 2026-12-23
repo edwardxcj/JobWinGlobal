@@ -15,6 +15,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
    const allowed=new Set(selected.flatMap(b=>b.rows.map(r=>b.template.replace('{id}',r[0]))));
    const calls=[],problems=[];
    const {window:w}=new JSDOM(html,{url:'https://localhost/#recruitment/chinese/'+slug,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+     w.localStorage.setItem('jw-ui-language', 'zh-CN');
      w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
      w.addEventListener('error',e=>problems.push(String(e.error)));
      w.fetch=async url=>{

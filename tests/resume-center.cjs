@@ -18,6 +18,7 @@ async function open(owner){
   let rev=0,blob,file;
   const {window:w}=new JSDOM(html,{url:'https://www.jobwinglobal.com/#resume',runScripts:'dangerously',pretendToBeVisual:true,
     beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.confirm=()=>true;
       w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
@@ -138,7 +139,7 @@ async function open(owner){
   b.w.close();
   const g=await open(null),old=attempts.length;
   g.set('name','访客测试');await g.save();assert.equal(g.q('.rc-count').textContent,'1');
-  assert.equal(attempts.length,old);assert.equal(g.w.localStorage.length,0);
+  assert.equal(attempts.length,old);assert.deepEqual({...g.w.localStorage},{'jw-ui-language':'zh-CN'});
   assert.match(g.q('.rc-message').textContent,/本页/);
   g.w.close();assert.deepEqual(errors,[]);
   console.log('Resume center passed. Legacy draft, nine templates, downloads, multi-version edits, isolation, import, practice, pagination, guest and conflict handling.');
