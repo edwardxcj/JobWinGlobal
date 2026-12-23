@@ -16,6 +16,7 @@ const ocean={coords:{latitude:-40,longitude:-130,accuracy:30}};
   const {window:w}=new JSDOM(html,{
     url:'https://localhost/index.html#recruitment',runScripts:'dangerously',pretendToBeVisual:true,
     beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.Blob=Blob;
       w.URL.createObjectURL=blob=>{csv=blob;return 'blob:test';};

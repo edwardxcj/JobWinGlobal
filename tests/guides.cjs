@@ -67,6 +67,7 @@ async function ui(guest=false){
   let rev=0;
   const w=new JSDOM(html,{url:"https://www.jobwinglobal.com/#chinese",runScripts:"dangerously",pretendToBeVisual:true,
     beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.addEventListener("error",e=>errors.push(e.error));
       w.fetch=async(url,init)=>{

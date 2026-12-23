@@ -23,6 +23,7 @@ async function until(test, label) {
 }
 const {window:w} = new JSDOM(source,{url:'https://localhost/preview.html#recruitment',runScripts:'dangerously',pretendToBeVisual:true,
   beforeParse(window) {
+    window.localStorage.setItem('jw-ui-language', 'zh-CN');
     window.addEventListener('error',e=>errors.push(e.error));
     window.scrollTo=()=>{};
     window.HTMLElement.prototype.scrollIntoView=()=>{};

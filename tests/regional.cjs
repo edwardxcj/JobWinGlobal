@@ -35,6 +35,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const {window:w}=new JSDOM(html,{
     url:'https://www.jobwinglobal.com/#recruitment/chinese/regional/潍坊',
     runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
       w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};

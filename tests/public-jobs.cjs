@@ -11,6 +11,7 @@ async function until(check){
 (async()=>{
  const calls=[],errors=[];
  const {window:w}=new JSDOM(html,{url:'https://localhost/#recruitment/chinese/state',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+   w.localStorage.setItem('jw-ui-language', 'zh-CN');
    Object.assign(w,{Blob,Response,DecompressionStream});
    w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
    w.addEventListener('error',e=>errors.push(String(e.error)));

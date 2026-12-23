@@ -11,6 +11,7 @@ const core=require('../data/workbook/01.json')[0];
 const errors=[],played=[],spoken=[];
 const {window:w}=new JSDOM(html,{url:'https://www.jobwinglobal.com/#foreign',
   runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+    w.localStorage.setItem('jw-ui-language', 'zh-CN');
     w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
     w.addEventListener('error',event=>errors.push(event.error));
     w.fetch=async path=>{

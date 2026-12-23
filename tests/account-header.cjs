@@ -12,6 +12,7 @@ async function check(owner, scenario) {
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     beforeParse(w) {
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       w.addEventListener('error', event => errors.push(event.error));
       w.fetch = async path => {
         calls.push(path);

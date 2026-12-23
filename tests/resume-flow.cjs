@@ -6,6 +6,7 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const calls=[],saved=[],errors=[];
 const {window:w}=new JSDOM(html,{url:'https://www.jobwinglobal.com/#resume',runScripts:'dangerously',pretendToBeVisual:true,
   beforeParse(w){
+    w.localStorage.setItem('jw-ui-language', 'zh-CN');
     w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
     w.confirm=()=>true;
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};

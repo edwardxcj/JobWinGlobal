@@ -269,5 +269,5 @@ export function installLanguage(){
   });
   let initial;
   try{const preferences=window.localStorage;initial=preferences.getItem(pref);}catch{}
-  setLanguage(initial==='en');
+  setLanguage(initial!=='zh-CN');
 }

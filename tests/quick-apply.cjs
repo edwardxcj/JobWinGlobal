@@ -13,6 +13,7 @@ const sleep=()=>new Promise(done=>setTimeout(done,25));
 async function run(guest){
   const {window:w}=new JSDOM(html,{url:'https://www.jobwinglobal.com/#recruitment/matches',runScripts:'dangerously',
     pretendToBeVisual:true,beforeParse(w){
+      w.localStorage.setItem('jw-ui-language', 'zh-CN');
       Object.assign(w,{Blob,Response,TextEncoder,TextDecoder,DecompressionStream});
       w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};
       w.confirm=()=>true;
