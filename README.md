@@ -1,6 +1,10 @@
 # JobWin 职得
 
-按国家浏览全球职位、跟进求职申请、制作简历并练习面试。
+[JobWin](https://www.jobwinglobal.com/) helps people find jobs by country, match a résumé to a role, track applications and practise interviews. The interface opens in English on the first visit and remembers the visitor’s language choice.
+
+按国家浏览全球职位、匹配简历、跟进申请并练习面试。首次访问默认显示英文，切换后会记住你的语言选择。
+
+[![JobWin English homepage with options for interview practice](docs/images/home-en.jpg)](https://www.jobwinglobal.com/)
 
 ## 界面语言
 
