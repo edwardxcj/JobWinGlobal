@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210">
+ <style>
+  @media (prefers-color-scheme:dark) {
+   [fill="#cbf2ea"]{fill:#16454c}
+   [fill="#b4ecdf"]{fill:#1e5862}
+   [fill="#80d9c9"]{fill:#246c73}
+   svg>path[fill="white"]{fill:#8ad9d3;opacity:.45}
+   #river stop:first-child{stop-color:#207279}
+   #river stop:last-child{stop-color:#123b47}
+   #windows rect{fill:#8ce3d3}
+  }
+ </style>
  <defs>
   <linearGradient id="tower"><stop stop-color="#1b9e96"/><stop offset=".5" stop-color="#73d5c4"/><stop offset="1" stop-color="#138c88"/></linearGradient>
   <linearGradient id="river" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="#8be0cf"/><stop offset="1" stop-color="#d5f5ed"/></linearGradient>

@@ -158,6 +158,10 @@ async function run(previous){
     input.dispatchEvent(new w.Event('input',{bubbles:true}));
     await until(()=>q('.ri-submit button'));
     toggle();toggle();
+    q('#jw-theme').click();
+    assert.equal(q('#jw-resume-text'),input);
+    assert.equal(input.value,raw);
+    q('#jw-theme').click();
     assert.equal(input.value,raw);
     q('.ri-submit button').click();
     await until(()=>q('#jw-resume-fact-experience')?.value.includes('35'));
@@ -172,7 +176,8 @@ async function run(previous){
     assert.equal(editor.value,'工作经历');
     assert.equal(w.document.title,'Resume center | JobWin');
     assert.equal(w.location.hash,'#resume');
-    assert.equal(w.localStorage.length,1);
+    assert.equal(w.localStorage.getItem('jw-ui-theme'),'light');
+    assert.equal(w.localStorage.length,2);
     assert.equal(confirmations.length,0);
     await pause();
   }finally{

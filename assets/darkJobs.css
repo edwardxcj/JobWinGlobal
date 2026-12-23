@@ -1,0 +1,100 @@
+/* Job search, employer filters and the shared file importer. */
+html[data-theme=dark] :is(.jw-tool-button--primary,.atlas-show,.qa-primary,.qa-settings>.qa-btn,
+  :is(.atlas-employers,.atlas-sectors) .jw-tool-button[aria-pressed=true],.civil-panel .jw-tool-button[aria-pressed=true]){
+  background:var(--solid);border-color:var(--solid);color:white
+}
+html[data-theme=dark] :is(.jw-tool-button--primary,.atlas-show,.qa-primary,.qa-settings>.qa-btn):enabled:hover{background:#2054c4}
+html[data-theme=dark] :is(.jw-posting-tabs,.jw-app-table th,.jw-app-empty,
+  .civil-facts span,.qa-close,.qa-info,.ats-area,.import-box,.nj-mark,.live-row:hover,.jw-app-table tbody tr:hover){
+  background:var(--raised);border-color:var(--line)
+}
+html[data-theme=dark] :is(.jw-posting-tabs .jw-tool-button,.atlas-actions .jw-tool-segment .jw-tool-button,
+  .atlas-actions>button,.atlas-helper button,.atlas-more summary,.live-meta time,.atlas-page .live-summary,
+  .jw-app-filters .jw-tool-button,.jw-app-notes,.jw-resume-ref,.civil-notes,.civil-meta,.civil-status,
+  .civil-codes,.civil-facts span,.civil-more dt,.civil-card>dl dt,.qa-note:not(.qa-warn),.qa-meta,.ats-overview summary span,
+  .ats-review dd,.qa-copy:disabled){color:var(--subtle)}
+html[data-theme=dark] :is(.jw-posting-tabs .jw-tool-button[aria-pressed=true],.jw-app-filters .jw-tool-button[aria-pressed=true],
+  .atlas-actions .jw-tool-segment .jw-tool-button:is(:hover,[aria-pressed=true]),.atlas-progress,.live-meta .atlas-sector-tag,
+  .jw-app-stage[data-stage="已申请"],.jw-tool .jw-tailor,.ats-target,.import-box:is(.over,:focus-within)){
+  background:var(--accent-soft);color:var(--accent);border-color:var(--line)
+}
+html[data-theme=dark] :is(.atlas-more[open],.atlas-page .live-about,.civil-card,.civil-overview,
+  .civil-filters .jw-tool-field :is(input[type=search],select),.qa-card,.qa-settings,.qa-empty,.qa-modal,
+  .qa-head,.qa-footer,.qa-toggle,.qa-label .qa-input,.jw-posting-copy,.import-illustration){
+  background:var(--surface);border-color:var(--line);color:var(--ink)
+}
+html[data-theme=dark] .import-prompt input::file-selector-button{background:var(--surface);border-color:var(--line)}
+html[data-theme=dark] :is(:is(.atlas-employers,.atlas-sectors) .jw-tool-button:not([aria-pressed=true]),.qa-btn:not(.qa-primary,.qa-settings>.qa-btn)){
+  color:var(--ink);background:var(--surface);border-color:var(--line)
+}
+html[data-theme=dark] :is(.atlas-employers,.atlas-sectors) .jw-tool-button:not([aria-pressed=true]) span{color:var(--subtle)}
+html[data-theme=dark] :is(:is(.atlas-employers,.atlas-sectors) .jw-tool-button:not([aria-pressed=true]),.qa-btn:not(.qa-primary,.qa-settings>.qa-btn)):not(:disabled):hover{
+  color:var(--accent);background:var(--accent-soft);border-color:var(--accent)
+}
+html[data-theme=dark] :is(.live-meta .live-link,.live-copy .job-zh,.jw-app-job .job-zh,.jw-app-brief .job-zh,
+  .jw-receipt-job .job-zh,.job-zh,.jw-posting-detail summary,.jw-app-job a,
+  .atlas-more[open] summary,.atlas-notes .atlas-export,.civil-unit,.civil-more summary,.civil-deadline,
+  .qa-meta span:first-child,.qa-summary .qa-note,.qa-link,.qa-copy:enabled,.qa-answers summary,.qa-toggle-label,
+  .ats-overview summary,.import-status:not(:empty)){color:var(--accent)}
+html[data-theme=dark] :is(.civil-meta strong,.civil-filters .jw-tool-field,.qa-label,.qa-close,.ats-channel,
+  .live-row .qa-row-actions .jw-tool-button:nth-child(-n+3)){color:var(--ink)}
+html[data-theme=dark] .live-row .qa-row-actions .jw-tool-button:nth-child(-n+3):is(:hover,[aria-pressed=true],.live-recorded){
+  background:var(--accent-soft);color:var(--accent)
+}
+html[data-theme=dark] :is(.civil-more,.qa-card .qa-actions,.qa-fields,.ats-items li,.ats-review dd){border-color:var(--line)}
+html[data-theme=dark] :is(.qa-card:hover,.qa-label .qa-input:focus){border-color:var(--accent);outline-color:var(--accent-soft)}
+html[data-theme=dark] .jw-tool .jw-tailor:hover{border-color:var(--accent)}
+html[data-theme=dark] .qa-close:hover{background:var(--accent-soft)}
+html[data-theme=dark] :is(.qa-modal,dialog.nj-modal)::backdrop{background:#030911b8}
+
+/* Stages and validation messages retain distinct semantic colours. */
+html[data-theme=dark] :is(.jw-app-stage,.civil-flag){color:var(--subtle);background:var(--raised)}
+html[data-theme=dark] :is(.jw-tool-card--archive .jw-tool-actions button+button,.jw-app-dialog .jw-app-remove){color:var(--danger)}
+html[data-theme=dark] :is(.import-status[data-state=error],.live-errors:not(:empty)){color:var(--danger);background:#402032}
+html[data-theme=dark] :is(.qa-warn,.atlas-location-note.is-error){color:var(--warning)}
+html[data-theme=dark] :is(.qa-duplicate,.ats-required,.jw-tool-warning:not(:empty),.import-status[data-state=warning],
+  .jw-app-stage[data-stage="准备投递"]){color:var(--warning);background:#392c1d}
+html[data-theme=dark] .jw-app-stage[data-stage="面试中"]{color:#cdb9ff;background:#302755}
+html[data-theme=dark] :is(.jw-app-stage[data-stage="已录用"],.live-mode,.civil-flag.civil-open,.import-status[data-state=success],
+  .qa-reasons span,.ats-success,.atlas-n,.atlas-reset){color:var(--success);background:#103832}
+
+/* Jobs by country. The legend and geographic shapes share the same scale. */
+html[data-theme=dark] .atlas-region{border-color:var(--line);background:var(--surface)}
+html[data-theme=dark] .atlas-box{background:linear-gradient(150deg,#132742,#101e34 66%,#13263c)}
+html[data-theme=dark] :is(.atlas-counts,.atlas-age,.atlas-privacy,.atlas-nearby:disabled,.atlas-lower,.atlas-desc,
+  .atlas-quiet,.atlas-post span,.atlas-extras .atlas-country,.atlas-extras b){color:var(--subtle)}
+html[data-theme=dark] :is(.atlas-counts b,.atlas-zoom button,.atlas-post){color:var(--ink)}
+html[data-theme=dark] .atlas-counts>span+span:before{background:var(--line)}
+html[data-theme=dark] :is(.atlas-counts>span:first-child b,.atlas-country b,.atlas-post:hover b){color:var(--accent)}
+html[data-theme=dark] :is(.atlas-zoom,.atlas-locate,.atlas-nearby){color:var(--accent);background:var(--raised);border-color:var(--line)}
+html[data-theme=dark] :is(.atlas-search,.atlas-side,.atlas-extras,.atlas-zoom button+button){border-color:var(--line)}
+html[data-theme=dark] :is(.atlas-locate,.atlas-nearby):enabled:is(:hover,:focus-visible){background:var(--accent-soft);border-color:var(--accent)}
+html[data-theme=dark] :is(.atlas-location,.atlas-locate.is-locating,.atlas-nearby[aria-pressed=true]){color:var(--success)}
+html[data-theme=dark] .atlas-search{background:var(--canvas);color:var(--subtle)}
+html[data-theme=dark] .atlas-search input{background:transparent}
+html[data-theme=dark] .atlas-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+html[data-theme=dark] :is(.atlas-side-top>span,.atlas-code,.atlas-extras .atlas-code,.atlas-country:is(:hover,:focus-visible),
+  .atlas-zoom button:enabled:hover){background:var(--accent-soft);color:var(--accent);border-color:var(--line)}
+html[data-theme=dark] .atlas-country:not(:hover)+.atlas-country:not(:hover){box-shadow:0 -1px 0 var(--line)}
+html[data-theme=dark] :is(.atlas-ranked,.atlas-local){scrollbar-color:var(--line) transparent}
+html[data-theme=dark] .atlas-region [data-tone="0"]{--tint:#283c56}
+html[data-theme=dark] .atlas-region [data-tone="1"]{--tint:#284d82}
+html[data-theme=dark] .atlas-region [data-tone="2"]{--tint:#3066a9}
+html[data-theme=dark] .atlas-region [data-tone="3"]{--tint:#407fce}
+html[data-theme=dark] .atlas-region [data-tone="4"]{--tint:#60a2f7}
+html[data-theme=dark] .atlas-region [data-tone="5"]{--tint:#98c6ff}
+html[data-theme=dark] .atlas-key i.atlas-none{background:#283c56}
+html[data-theme=dark] .atlas-svg path:not(.is-selected,.is-hover){stroke:#101e34}
+html[data-theme=dark] .atlas-label:not(:hover,.is-current,.is-city){background:#10213af5;color:var(--ink);box-shadow:0 1px 5px #0004,0 0 0 1px #c2dcff35}
+html[data-theme=dark] .atlas-label:not(:hover,.is-current,.is-city) b{color:var(--accent)}
+
+/* Full map and city labels. */
+html[data-theme=dark] .nwm{--deep:#0e1c31;--sea:#65a5ff}
+html[data-theme=dark] .nwm .nwm-land path{fill:#223e62;stroke:#101f36}
+html[data-theme=dark] .nwm:not(.nwm-hero) .nwm-land path:hover{fill:#315988;stroke:#102748}
+html[data-theme=dark] .nwm:not(.nwm-hero) .nwm-land path.nwm-active{fill:#3b6eb2;stroke:#70adff}
+html[data-theme=dark] .nwm .nwm-routes path:nth-child(odd){stroke:#86b5ee}
+html[data-theme=dark] .nwm .nwm-pin b{text-shadow:0 0 3px #081323,0 0 8px #081323}
+html[data-theme=dark] .nwm .nwm-card,html[data-theme=dark] .nwm .nwm-card::after{background:var(--raised)}
+html[data-theme=dark] .nwm .nwm-card{filter:drop-shadow(0 8px 18px #0006)}
+html[data-theme=dark] .nwm .nwm-controls{background:#14233af2}

@@ -1,0 +1,86 @@
+/* Keep the language and theme controls together without moving the navigation. */
+.theme-switch {
+  display:inline-flex;flex:none;align-items:center;justify-content:center;
+  width:38px;height:38px;padding:0;margin-inline-end:7px;
+  background:var(--surface);border:1px solid #dbe4f2;border-radius:10px;color:#33496b;
+}
+.theme-switch:hover {color:var(--accent);background:var(--accent-soft);border-color:#afc7ef}
+.theme-switch:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:1179px){
+  .theme-switch{margin-inline-end:4px}
+}
+@media(min-width:1001px) and (max-width:1099px), (min-width:576px) and (max-width:680px){
+  .site-header .header-actions .progress-link>span,.site-header .brand-cn{display:none}
+  .site-header .header-actions .progress-link{width:36px}
+}
+@media(max-width:575px){
+  .theme-switch{margin:0 0 0 4px}
+}
+@media(max-width:440px){
+  .language-switch{min-width:38px;padding-inline:4px}
+  .language-switch svg{display:none}
+  .site-header .header-actions .account-bar :is(.account-login,.account-register){min-width:50px;padding-inline:6px}
+}
+@media(max-width:359px){
+  .site-header .brand-wordmark{display:none}
+  .site-header .header-actions .account-bar:empty{width:113px}
+}
+
+/* Night palette for the same paper-plane layout, including embedded SVGs. */
+html[data-theme=dark] {
+  color-scheme:dark;
+  --canvas:#0c1424;--surface:#141f33;--raised:#1b2a43;
+  --ink:#eef4ff;--subtle:#acbed9;--line:#314361;
+  --accent:#8bb6ff;--accent-soft:#1a335b;--solid:#2964db;
+  --chinese:#65deca;--foreign:var(--accent);--success:#65deca;
+  --warning:#ffcc84;--danger:#ff9baf;--focus:#a5caff;
+  --shadow:0 4px 18px #02091926;
+}
+html[data-theme=dark] .foreign{--tint:#172e51;--stroke:#2c4870}
+html[data-theme=dark] .chinese{--tint:#0f333d;--stroke:#21515a}
+html[data-theme=dark] ::selection{background:#355f9c;color:#fff}
+html[data-theme=dark] :is(.site-header,.skip-link,.quick,.language-switch,.theme-switch,dialog){
+  background:var(--surface);color:var(--ink);border-color:var(--line)
+}
+html[data-theme=dark] :is(.site-nav a,.header-actions .progress-link,.header-actions .progress-link svg,.language-switch svg){color:#c2d0e6}
+html[data-theme=dark] .site-nav a:is(:hover,[aria-current]){color:var(--accent)}
+html[data-theme=dark] .theme-switch{color:#ffd38b}
+html[data-theme=dark] .header-actions :is(.language-switch,.theme-switch,.progress-link):hover,
+html[data-theme=dark] .header-actions .progress-link[aria-current]{background:var(--accent-soft);border-color:#426595;color:var(--ink)}
+html[data-theme=dark] .header-actions .progress-link{background:transparent;border-color:transparent}
+html[data-theme=dark] .header-actions .account-bar::before{background:var(--line)}
+html[data-theme=dark] .header-actions .account-bar :is(.account-login,.account-logout){color:var(--accent);background:var(--surface);border-color:#577fbf}
+html[data-theme=dark] .header-actions .account-bar :is(.account-login,.account-logout):hover{background:var(--accent-soft);color:var(--ink)}
+html[data-theme=dark] .home-hero{background:linear-gradient(112deg,#142440,#182e52 55%,#214782);box-shadow:inset 0 0 0 1px #91baff20}
+html[data-theme=dark] .hero-copy h1{color:var(--ink)}
+html[data-theme=dark] .hero-copy h1 span{color:var(--accent)}
+html[data-theme=dark] :is(.hero-copy p,.path-stats,.path-coverage){color:#bccce5}
+html[data-theme=dark] .path-card{background:linear-gradient(109deg,var(--surface) 12%,var(--tint) 95%)}
+html[data-theme=dark] .path-card:hover,html[data-theme=dark] .quick:hover{border-color:var(--theme,var(--accent));box-shadow:0 8px 26px #0002}
+html[data-theme=dark] .path-stats span+span:before{background:var(--line)}
+html[data-theme=dark] .quick.english .quick-icon{background:#302950;color:#cbb6ff}
+html[data-theme=dark] .quick.resume .quick-icon{background:#392e28;color:var(--warning)}
+html[data-theme=dark] .quick.recruitment .quick-icon{background:var(--accent-soft);color:var(--accent)}
+html[data-theme=dark] .quick>.chevron{color:var(--subtle)}
+html[data-theme=dark] .primary,html[data-theme=dark] .header-actions .account-bar .account-register{background:var(--solid);border-color:var(--solid);color:#fff}
+html[data-theme=dark] .primary:hover:not(:disabled),html[data-theme=dark] .header-actions .account-bar .account-register:hover{background:#2054c4;border-color:#437ce6}
+html[data-theme=dark] .secondary{background:var(--raised);border-color:#3d5375;color:#d5e3fb}
+html[data-theme=dark] .secondary:is(:hover,[aria-pressed=true]){color:var(--accent);background:var(--accent-soft);border-color:#587dba}
+html[data-theme=dark] :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),textarea,select){
+  color:var(--ink);background-color:var(--canvas);border-color:#405576
+}
+html[data-theme=dark] :is(input,textarea)::placeholder{color:#97aac6}
+html[data-theme=dark] :is(input,textarea,select):focus{border-color:var(--focus)}
+html[data-theme=dark] option{color:var(--ink);background-color:var(--surface)}
+html[data-theme=dark] [data-jw-translation]::after{color:var(--subtle)}
+html[data-theme=dark] dialog::backdrop{background:#030916b3;backdrop-filter:blur(4px)}
+html[data-theme=dark] .jw-access{background:var(--surface);border-color:var(--line);box-shadow:0 22px 95px #0006}
+html[data-theme=dark] .jw-access :is(p,.access-switch,small,[role=status],.access-reveal,.close){color:var(--subtle)}
+html[data-theme=dark] .jw-access label{color:var(--ink)}
+html[data-theme=dark] .jw-access .plain{color:var(--accent)}
+html[data-theme=dark] .jw-access .plain:not(:disabled):hover{color:#cde1ff}
+html[data-theme=dark] .jw-access :is(.close,.access-reveal):not(:disabled):hover,
+html[data-theme=dark] .jw-access .access-code .request{background:var(--accent-soft);border-color:var(--line)}
+html[data-theme=dark] .jw-access input::placeholder{color:#97aac6}
+html[data-theme=dark] .jw-access [role=status]:not(:empty){color:var(--success)}
+html[data-theme=dark] .jw-access [role=alert],html[data-theme=dark] .account-notice.sync-error{color:var(--danger);background:#432534}

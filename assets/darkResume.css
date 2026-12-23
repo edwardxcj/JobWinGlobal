@@ -1,0 +1,76 @@
+/* Theme only the workspace. Keep the paper, template thumbnails and swatches
+   in their original print colors, including inside the two preview dialogs. */
+@media screen {
+  html[data-theme=dark] .rc-center.jw-tool {
+    --rc-border:var(--line);
+    --rc-muted:var(--subtle);
+    --rc-positive:#103b3d;
+    --rc-caution:#392d21;
+    --rc-negative:#422534;
+  }
+  html[data-theme=dark] .rc-center :is(.rc-toolbar,.rc-editor,.rc-preview,.rc-options,.rc-dialog,.rc-dialoghead,.rs-pager,.rs-actions,.rp-footer),
+  html[data-theme=dark] .rc-center .ra-progress:not(:has(button[hidden])) {
+    background:var(--surface);
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  html[data-theme=dark] .rc-center .rc-dialog {box-shadow:0 20px 70px #02071699,0 0 0 1px var(--line)}
+  html[data-theme=dark] .rc-center .rc-dialog::backdrop {background:#020817a8}
+  html[data-theme=dark] .rc-center :is(.rc-section,.rc-listitem,.ri-select,.rm-card,.rp-panel,.rp-preview,.rp-card[open],.rp-stepper .rc-icon,.rc-record+.rc-record,.ra-check+.ra-check) {border-color:var(--line)}
+  html[data-theme=dark] .rc-center :is(.rc-status,.rc-heading p,.rc-template-name>span,.rc-pages,.rc-caption,.rc-opening span,.rc-job-hint,.ri-ocr p,.ri-tip,.ri-count,.ri-select small,.rs-count,.rs-message,.rs-note,.rm-note,.rm-check,.rm-translation,.ra-help,.ra-intro span,.rt-match .ra-pills,.rp-stepper,.rp-pair b,.rp-role .ra-heading,.rv-pair small) {color:var(--subtle)}
+  html[data-theme=dark] .rc-center :is(.rc-heading h1,.rc-opening strong,.rc-field label,.rc-picker summary,.ri-select strong,.ri-ocr label,.ri-check,.rs-dialog h3,.rs-slider>span,.rm-dialog h3,.rm-card summary,.rm-answer,.rm-field,.rm-item,.ra-field,.ra-agree,.ra-details pre,.ra-dialog blockquote,.rt-source h3,.rt-compare>.ra-field span,.rp-signal q) {color:var(--ink)}
+  html[data-theme=dark] .rc-center :is(.rc-document>svg,.rc-previewbar strong svg,.rc-extras .rc-btn svg,.rc-picker summary strong,.rc-opening small,.rs-value,.ra-details summary,.rp-translation summary,.ra-live,.rm-top,.ra-score b,.ra-tool svg) {color:var(--accent)}
+  html[data-theme=dark] .rc-center .rc-status::before {background:var(--success)}
+  html[data-theme=dark] .rc-center .rc-status.rc-dirty::before {background:var(--warning)}
+  html[data-theme=dark] .rc-center .rc-job {background:linear-gradient(105deg,#172f50,#14303b);border-color:var(--line);color:var(--ink)}
+  html[data-theme=dark] .rc-center .ra-bar {background:linear-gradient(105deg,#232846,#192c49 55%,#15313b);border-color:var(--line)}
+  html[data-theme=dark] .rc-center .ra-intro {color:var(--ink)}
+  html[data-theme=dark] .rc-center .ra-intro span {border-color:var(--line)}
+  html[data-theme=dark] .rc-center :is(.ra-intro svg,.ra-tool[data-assistant=polish] svg) {color:#bdabff}
+  html[data-theme=dark] .rc-center :is(.ra-tool[data-assistant=ats] svg,.ra-check>svg,.rp-hits,.rm-hit .rm-item span) {color:var(--success)}
+
+  /* Editor controls and template chooser. */
+  html[data-theme=dark] .rc-center .rc-btn {color:var(--ink);background:var(--raised);border-color:var(--line)}
+  html[data-theme=dark] .rc-center :is(.rc-icon,.rc-tab,.rc-inline,.rc-toggle) {background:transparent;color:var(--subtle)}
+  html[data-theme=dark] .rc-center .rc-toggle {color:var(--ink)}
+  html[data-theme=dark] .rc-center :is(.rc-inline,.rc-tab[aria-pressed=true],.ri-write .jw-tool-button) {color:var(--accent)}
+  html[data-theme=dark] .rc-center :is(.rc-extras .rc-btn.rc-matches,.rc-soft,.rc-count,.rc-active,.rc-add,.rc-polish,.rc-source-button,.rp-state.rp-changed) {background:var(--accent-soft);color:var(--accent);border-color:#355581}
+  html[data-theme=dark] .rc-center .rc-btn:not(:disabled,[data-accent]):hover,
+  html[data-theme=dark] .rc-center .rs-option .rc-btn[aria-pressed=true],
+  html[data-theme=dark] .rc-center .rc-template[aria-pressed=true] {background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  html[data-theme=dark] .rc-center .rc-template[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--accent)}
+  html[data-theme=dark] .rc-center .rc-btn.rc-delete:not(:disabled):hover {background:var(--rc-negative);color:var(--danger)}
+  html[data-theme=dark] .rc-center :is(.rc-primary,.rc-tick,.import-prompt .ri-file) {background:var(--solid);border-color:var(--solid);color:#fff}
+  html[data-theme=dark] .rc-center .rc-btn.rc-primary:not(:disabled):hover,
+  html[data-theme=dark] .rc-center .import-prompt .ri-file:hover {background:#2457c2;border-color:var(--accent);color:#fff}
+  html[data-theme=dark] .rc-center :is(input[type=text],select,textarea,.rp-fact,.rv-select,.ri-template) {background-color:var(--canvas);color:var(--ink);border-color:var(--line)}
+  html[data-theme=dark] .rc-center .rc-document input.rc-title:not(:hover,:focus) {background:transparent;border-color:transparent}
+  html[data-theme=dark] .rc-center :is(input[type=text],textarea)::placeholder {color:var(--subtle);opacity:.84}
+  html[data-theme=dark] .rc-center :is(input[type=text],select,textarea):focus {outline:2px solid var(--focus);outline-offset:1px;box-shadow:none}
+  html[data-theme=dark] .rc-center :is(.ri-file:focus-within,.rc-btn:focus-visible) {outline-color:var(--focus)}
+  html[data-theme=dark] .rc-center :is(input[type=range],input[type=checkbox]) {accent-color:var(--accent)}
+  html[data-theme=dark] .rc-center .rc-import .import-box {background:var(--raised);border-color:#5473a3}
+  html[data-theme=dark] .rc-center .rc-import :is(.import-box.over,.import-box:focus-within,.ri-select:has(input:checked)) {background:var(--accent-soft);border-color:var(--accent)}
+  html[data-theme=dark] .rc-center .rc-import .import-illustration {background:var(--surface);color:var(--accent);border-color:var(--line)}
+  html[data-theme=dark] .rc-center :is(.rc-stage,.rc-zoom .rc-dialogbody,.rs-dialog .rs-preview) {
+    border-color:var(--line);
+    background:radial-gradient(#263751 .75px,transparent .95px) 0 0 / 13px 13px var(--canvas);
+  }
+  html[data-theme=dark] .rc-center svg:is(.rc-sheet,.rc-mini) {color-scheme:light;color:#182338;background:#fff;box-shadow:0 5px 22px #0003}
+  html[data-theme=dark] .rc-center .rs-accent .rc-btn[data-accent]:not([data-accent=""]) {background:#fff;border-color:#d8e4f8}
+  html[data-theme=dark] .rc-center .rs-accent .rc-btn[data-accent]:not([data-accent=""]):is([aria-pressed=true],:hover) {outline:2px solid var(--focus);outline-offset:2px}
+
+  /* Import checks, version comparisons, diagnostics and mock interviews. */
+  html[data-theme=dark] .rc-center :is(.rc-message,.ra-answer,.rm-intro,.rm-source,.rm-follow,.ra-score,.rp-supplement) {color:var(--ink);background:var(--accent-soft)}
+  html[data-theme=dark] .rc-center :is(.rc-caption,.rp-translation[open],.rm-clock,.rp-state,.rp-panel,.rp-signal,.rp-preview.rp-none,.ra-dialog blockquote,.rt-box textarea[readonly],.rp-pair section,.rv-pair>div) {background:var(--raised);color:var(--ink)}
+  html[data-theme=dark] .rc-center :is(.ra-dialog blockquote,.rm-answer) {border-color:#537bb3}
+  html[data-theme=dark] .rc-center .rm-steps span {background:var(--line)}
+  html[data-theme=dark] .rc-center .rm-steps .rm-past {background:var(--accent)}
+  html[data-theme=dark] .rc-center :is(.rp-pair section+section,.rv-pair>div+div) {background:var(--rc-positive);color:var(--ink)}
+  html[data-theme=dark] .rc-center :is(.rp-pair section+section b,.rv-pair div+div small) {color:var(--success)}
+  html[data-theme=dark] .rc-center .rp-pair section+section mark {background:#155649;color:#cefff3}
+  html[data-theme=dark] .rc-center :is(.ra-pills span,.rc-btn.rp-evidence,.import-status[data-state=success]) {background:var(--rc-positive);color:var(--success);border-color:#2a655f}
+  html[data-theme=dark] .rc-center :is(.rm-item span,.rs-message.rs-warning,.ri-remap select,.rp-footer .ra-live) {color:var(--warning)}
+  html[data-theme=dark] .rc-center :is(.rc-warning,.ri-remaining,.ra-risk,.ra-pills.ra-missing span,.rp-outcome,.rm-clock.rm-ending,.import-status[data-state=warning]) {color:var(--warning);background:var(--rc-caution)}
+  html[data-theme=dark] .rc-center :is(.rc-message.rc-error,.ra-live.rc-error,.import-status[data-state=error]) {color:var(--danger);background:var(--rc-negative)}
+}

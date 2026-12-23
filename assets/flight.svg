@@ -1,4 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="750" height="320" viewBox="0 0 750 320">
+ <style>
+  @media (prefers-color-scheme:dark) {
+   #wash stop:first-child{stop-color:#172e52}
+   #wash stop:nth-child(2){stop-color:#1d417c}
+   #wash stop:last-child{stop-color:#122d59}
+   #sun stop{stop-color:#3166b8}
+   #sun stop:first-child{stop-opacity:.65}
+   #far stop{stop-color:#4678bd}
+   #far stop:last-child{stop-color:#2a4b83}
+   #cloud stop:first-child{stop-color:#3663a4}
+   #cloud stop:nth-child(2){stop-color:#254a85}
+   #cloud stop:last-child{stop-color:#11284b}
+   #wing stop:first-child{stop-color:#568dff}
+   #wing stop:nth-child(2){stop-color:#8ec5ff}
+   #face stop:first-child{stop-color:#2863ea}
+   #face stop:nth-child(2){stop-color:#458bff}
+   [fill="#a0caff"]{fill:#4070b0}
+   [stroke="#508afb"]{stroke:#94c4ff}
+   [stroke="#fff"]{opacity:.23}
+  }
+ </style>
  <defs>
   <linearGradient id="wash" x2=".85" y2="1">
    <stop stop-color="#eaf3ff"/><stop offset=".64" stop-color="#acd4ff"/><stop offset="1" stop-color="#dbf5ff"/>

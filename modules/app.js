@@ -205,6 +205,39 @@ function icon(id, size = 18) {
   svg.append(path);
   return svg;
 }
+function installTheme() {
+  const control = document.getElementById("jw-theme");
+  const root = document.documentElement;
+  const color = document.querySelector('meta[name="theme-color"]');
+  function render() {
+    const dark = root.dataset.theme === "dark";
+    const en = root.lang === "en";
+    const label = dark
+      ? (en ? "Switch to light mode" : "切换到浅色模式")
+      : (en ? "Switch to dark mode" : "切换到深色模式");
+    control.title = label;
+    control.setAttribute("aria-label", label);
+    control.replaceChildren(icon(dark ? "sun" : "moon", 19));
+    color.content = dark ? "#0c1424" : "#f6f8fc";
+  }
+  control.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    render();
+    try {
+      const preferences = window.localStorage;
+      preferences.setItem("jw-ui-theme", root.dataset.theme);
+    } catch {}
+  });
+  window.addEventListener("storage", event => {
+    if (event.key !== "jw-ui-theme" && event.key !== null) return;
+    root.dataset.theme = event.newValue === "dark" ? "dark" : "light";
+    render();
+  });
+  document.getElementById("jw-language").addEventListener("click", render);
+  render();
+}
+installTheme();
+
 const h = renderNode;
 function duo(c,e,node='span',cls=''){
   return h(node, {'data-jw-zh':c,'data-jw-en':e,class:cls}, c);

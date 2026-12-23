@@ -1,0 +1,55 @@
+/* Question banks, practice and saved progress */
+html[data-theme=dark] :is(.bank-controls,.progress-card,.phrase-card,.practice-body,.review-list,.question,.speech-settings,.empty,.ie-bar,.wb-stat,.wb-option,.wb-paper,.wb-directory){
+  background:var(--surface);border-color:var(--line)
+}
+html[data-theme=dark] :is(.search-field .icon,.mode,.more-filters>summary,.speech-settings>summary,.question-chevron){color:var(--subtle)}
+html[data-theme=dark] :is(.mode[aria-pressed=true],.more-filters[open]>summary,.speech-settings[open]>summary,.question[open] .question-chevron){color:var(--accent)}
+html[data-theme=dark] .question:hover{border-color:#536e99}
+html[data-theme=dark] .question[open]{border-color:var(--accent);box-shadow:var(--shadow)}
+html[data-theme=dark] .question-meta>span:first-child{background:var(--accent-soft);color:var(--accent)}
+html[data-theme=dark] :is(.answer-block,.case-context,.review-row,.wb-guide .answer-block,.wb-guide .answer-extra details,.ie-example .phrase-example){background:var(--raised)}
+html[data-theme=dark] .review-row:hover{background:var(--accent-soft)}
+html[data-theme=dark] .status-tag{color:var(--success)}
+html[data-theme=dark] .more-results input{background:var(--surface);color:var(--ink)}
+html[data-theme=dark] progress{background:var(--line)}
+html[data-theme=dark] progress::-webkit-progress-bar{background:var(--line)}
+html[data-theme=dark] .guide-start.secondary{color:var(--theme);border-color:var(--stroke)}
+html[data-theme=dark] .guide-start.secondary:hover{background:var(--tint)}
+
+/* Guided lessons, timed practice and review */
+html[data-theme=dark] .wb-entry{background:linear-gradient(105deg,var(--accent-soft),var(--surface));border-color:var(--line)}
+html[data-theme=dark] :is(.wb-entry strong,.wb-option strong,.wb-stat strong,.wb-reader h1,.wb-guide){color:var(--ink)}
+html[data-theme=dark] :is(.wb-entry small,.wb-option small,.wb-stat,.wb-tab,.wb-row [lang=en],.wb-pair p+p,.wb-table span,
+  .wb-cues dd,.wb-follow-answer p:last-child,.wb-setup label span,.wb-round-line){color:var(--subtle)}
+html[data-theme=dark] :is(.wb-entry>span:last-child,.wb-no,.wb-hint,.wb-title-en,.wb-label,.wb-kicker,.wb-jump .text-button,
+  .wb-guide h3,.wb-guide .answer-extra h3,.wb-guide .answer-block h4,.wb-cues dt,.wb-formula,.wb-follow-answer h4,
+  .wb-more>summary,.wb-note:not(.wb-avoid) strong,.wb-table tbody th){color:var(--theme,var(--accent))}
+html[data-theme=dark] .wb-guide li::marker{color:var(--theme,var(--accent))}
+html[data-theme=dark] :is(.wb-row+.wb-row,.wb-guide h3,.wb-guide .answer-extra h3,.wb-table tr+tr>:is(th,td),.chinese .wb-pair+.wb-pair,.ie-example){border-color:var(--line)}
+html[data-theme=dark] .wb-feature{background:linear-gradient(116deg,#243b86,#284fab 60%,#3669c5);box-shadow:var(--shadow)}
+html[data-theme=dark] :is(.wb-glyph,.wb-option:last-child .wb-glyph,.wb-sound,.wb-audio .action-status,.wb-tab:is(:hover,[aria-pressed=true]),.wb-stat[aria-pressed=true],
+  .wb-setup input:checked+span,.wb-prompt .button-row .secondary:first-child,.question-actions .secondary.voice-playing){
+  background:var(--accent-soft);color:var(--accent);border-color:#45679c
+}
+html[data-theme=dark] .wb-tabs{background:var(--canvas)}
+html[data-theme=dark] :is(.wb-entry:hover,.wb-option:hover,.wb-stat:hover,.wb-setup input:checked+span,.wb-sound:hover){border-color:var(--accent)}
+html[data-theme=dark] .wb-sound:hover{background:#294879}
+html[data-theme=dark] .wb-table thead th{background:#244277}
+html[data-theme=dark] .chinese .wb-table thead th{background:#16544e}
+html[data-theme=dark] :is(.wb-note:not(.wb-avoid),.wb-table tbody th){background:var(--tint,var(--accent-soft))}
+html[data-theme=dark] .wb-note:not(.wb-avoid){border-color:var(--theme,var(--accent))}
+html[data-theme=dark] .wb-timer{color:var(--accent)}
+html[data-theme=dark] :is(.wb-note.wb-avoid,.wb-rate .secondary){background:#372c22;border-color:#ad7841}
+html[data-theme=dark] :is(.wb-guide .wb-note.wb-avoid strong,.wb-rate .secondary,.wb-time-low,.wb-needs){color:var(--warning)}
+html[data-theme=dark] .wb-summary>details>summary::after{border-color:var(--subtle)}
+
+/* Interview English and audio controls */
+html[data-theme=dark] .ie-studio{--ie-accent:var(--accent)}
+html[data-theme=dark] :is(.ie-score,.ie-bar .mode b,.ie-mark,.ie-meta,.ie-studio .study-secondary,.ie-studio .phrase-card>.ie-more.mini-link){color:var(--subtle)}
+html[data-theme=dark] :is(.ie-meta>span,.ie-bar .mode[aria-pressed=true] b,.ie-results .speech-settings>summary){color:var(--accent)}
+html[data-theme=dark] :is(.ie-studio .phrase-card h2,.ie-example>summary,.ie-example [lang=en]){color:var(--ink)}
+html[data-theme=dark] .ie-results .speech-settings:not([open]){background:none}
+html[data-theme=dark] .ie-results .speech-settings[open]{background:var(--surface)}
+html[data-theme=dark] :is(.ie-ai,.ie-mark:hover,.ie-mark[aria-pressed=true]){background:#153c40;color:var(--success)}
+html[data-theme=dark] .ie-secondary{background:var(--raised);border-color:var(--line)}
+html[data-theme=dark] .ie-secondary:hover{background:var(--accent-soft);border-color:var(--accent)}

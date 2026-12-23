@@ -13,6 +13,9 @@ async function check(owner, scenario) {
     pretendToBeVisual: true,
     beforeParse(w) {
       w.localStorage.setItem('jw-ui-language', 'zh-CN');
+      // Old Night Flight settings must not change the new default.
+      w.localStorage.setItem('jw-ui-tone', 'dark');
+      if (owner) w.localStorage.setItem('jw-ui-theme', 'dark');
       w.addEventListener('error', event => errors.push(event.error));
       w.fetch = async path => {
         calls.push(path);
@@ -124,7 +127,22 @@ async function guest({ w, q, progress, button, labels, until }) {
   assert(!q('.progress-grid'));
   const html=w.document.documentElement;
   assert.equal(q('meta[name="theme-color"]').content,'#f6f8fc');
-  assert(!q('#np-tone'));
+  const theme=q('.header-actions #jw-theme');
+  assert(theme && theme.type==='button' && theme.querySelector('.moon'));
+  assert.equal(html.dataset.theme,'light');
+  assert.equal(theme.getAttribute('aria-label'),'切换到深色模式');
+  assert.equal(w.localStorage.getItem('jw-ui-theme'),null);
+  const home=q('.home-hero');
+  theme.click();
+  assert.equal(q('.home-hero'),home);
+  assert.equal(html.dataset.theme,'dark');
+  assert.equal(w.localStorage.getItem('jw-ui-theme'),'dark');
+  assert.equal(q('meta[name="theme-color"]').content,'#0c1424');
+  assert(theme.querySelector('.sun'));
+  q('#jw-language').click();
+  await until(()=>theme.title==='Switch to light mode');
+  q('#jw-language').click();
+  await until(()=>theme.title==='切换到浅色模式');
   assert(q('.home-hero img.art').src.startsWith('data:image/svg+xml'));
   q('.quick[href="#recruitment"]').click();
   await until(()=>q('.atlas-hero .nj-to-map') && !q('.nj'));
@@ -143,6 +161,17 @@ async function guest({ w, q, progress, button, labels, until }) {
   assert.equal(q('.nj-search input'),search);
   assert.equal(search.value,'腾讯');
   const cityURL=w.location.hash;
+  assert.equal(html.dataset.theme,'dark');
+  theme.click();
+  assert.equal(w.localStorage.getItem('jw-ui-theme'),'light');
+  assert.equal(html.dataset.theme,'light');
+  assert.equal(q('.nj-search input'),search);
+  assert.equal(search.value,'腾讯');
+  assert.equal(w.location.hash,cityURL);
+  w.dispatchEvent(new w.StorageEvent('storage',{key:'jw-ui-theme',newValue:'dark'}));
+  assert.equal(html.dataset.theme,'dark');
+  w.dispatchEvent(new w.StorageEvent('storage',{key:'jw-ui-theme',newValue:null}));
+  assert.equal(html.dataset.theme,'light');
   q('.nj-foot button').click();
   await until(()=>w.location.hash==='#recruitment/matches' && !q('.nj'));
   assert.match(w.document.title,/匹配职位/);
@@ -173,6 +202,8 @@ async function guest({ w, q, progress, button, labels, until }) {
 
 async function signedIn({ q, progress, button, labels, until, confirmations }) {
   assert.deepEqual(labels, ['退出登录']);
+  assert.equal(q('html').dataset.theme,'dark');
+  assert(q('#jw-theme .sun'));
   progress.click();
   await until(() => q('.progress-grid'));
   assert(!q('dialog[open]'));
@@ -184,5 +215,5 @@ async function signedIn({ q, progress, button, labels, until, confirmations }) {
 (async () => {
   await check(null, guest);
   await check('mock-owner', signedIn);
-  console.log('Account header passed for guest and signed-in states, auth dialogs and progress access.');
+  console.log('Theme, navigation, job filters, auth dialogs and progress passed for guests and signed-in users.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
