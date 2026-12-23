@@ -12,17 +12,45 @@ bar.className='account-bar';
 const sync=document.createElement('span');sync.role='status';
 function save(key,value){
   if(failed||!account)return false;
+  if(key==='applyProfile'&&value!==undefined&&!validApplyProfile(value))return false;
   const snapshot=value===undefined?undefined:JSON.parse(JSON.stringify(value));
+  let write={key,value:snapshot};
+  if(account.owner&&!account.applyProfileV1&&(key==='applyProfile'||key==='notes')){
+    const drafts=key==='notes'?snapshot:account.data.notes;
+    const profile=key==='applyProfile'?snapshot:account.data.applyProfile;
+    if(drafts!==undefined&&(!drafts||typeof drafts!=='object'||Array.isArray(drafts)))return false;
+    const notes={...drafts};
+    delete notes[legacyApplyKey];
+    // Include an explicit empty value on clear, including when the Worker
+    // has been upgraded since this tab opened.
+    if(profile&&(key==='applyProfile'||Object.keys(profile).length))notes[legacyApplyKey]=profile;
+    write={key:'notes',value:Object.keys(notes).length?notes:undefined};
+  }
+  if(key==='applyProfile'&&account.owner){
+    const next={...account.data,[write.key]:write.value};
+    if(write.key==='notes')delete next.applyProfile;
+    if(new Blob([JSON.stringify(next)]).size>1800000)return false;
+  }
   if(snapshot===undefined)delete account.data[key];else account.data[key]=snapshot;
   busy++;sync.textContent='正在同步…';
   queue=queue.then(async()=>{
     if(failed)return;
-    revision=(await api('save',{key,value:snapshot,rev:revision})).rev;
+    revision=(await api('save',{...write,rev:revision})).rev;
   }).catch(e=>{
     failed=true;sync.textContent=(e.code?e.message:'连接中断')+' · 修改未同步，请保留输入并刷新';
     bar.classList.add('sync-error');
   }).finally(()=>{if(!--busy&&!failed)sync.textContent='已同步'});
   return true;
+}
+async function writeAccountValue(key,value){
+  const previous=account.data[key];
+  if(!save(key,value))return false;
+  if(state.resumeScope==='guest')return true;
+  await queue;
+  if(!failed)return true;
+  if(previous===undefined)delete account.data[key];
+  else account.data[key]=previous;
+  return false;
 }
 const state={
   get resumeScope(){return account.owner||account.name?'account':'guest';},
@@ -31,16 +59,8 @@ const state={
     // write would otherwise stop all subsequent saves, including cleanup.
     return !account.owner||new Blob([JSON.stringify({...account.data,resumeDraft:value})]).size<=1800000;
   },
-  async writeResumes(value){
-    const previous=account.data.resumeDraft;
-    if(!save('resumeDraft',value))return false;
-    if(this.resumeScope==='guest')return true;
-    await queue;
-    if(!failed)return true;
-    if(previous===undefined)delete account.data.resumeDraft;
-    else account.data.resumeDraft=previous;
-    return false;
-  },
+  writeResumes:value=>writeAccountValue('resumeDraft',value),
+  writeApplyProfile:value=>writeAccountValue('applyProfile',value),
   get:(k,f)=>Object.hasOwn(account.data,k)?account.data[k]:f,set:save,remove:k=>save(k)};
 let persistent=true;
 window.addEventListener('beforeunload',e=>{if(busy||failed){e.preventDefault();e.returnValue=''}});

@@ -43,6 +43,20 @@ function boardId(url) {
   return match ? match[1].toLowerCase() + '-' + match[2] : '';
 }
 
+// Keep posting IDs (including query and hash routes), ignore campaign tags.
+function postingKey(raw) {
+  const url=safeUrl(clean(raw));
+  if(!url)return '';
+  const page=new URL(url);
+  for(const key of [...page.searchParams.keys()]){
+    if(/^(utm_.*|gh_src|gclid|fbclid|trk)$/i.test(key))page.searchParams.delete(key);
+  }
+  page.searchParams.sort();
+  page.pathname=page.pathname.replace(/\/+$/,'');
+  if(/^#(?:apply|application)$/i.test(page.hash))page.hash='';
+  return page.href;
+}
+
 function localDay() {
   const now = new Date();
   return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -78,7 +92,8 @@ function toCsv(records) {
 }
 
 export function createApplications(state, onChange, tailor) {
-  let records = readRecords(state);
+  const records = readRecords(state);
+  let posted;
   let filter = '', dialog = null;
   const add = button('补录申请', 'primary');
   const download = button('导出全部 CSV');
@@ -197,6 +212,7 @@ export function createApplications(state, onChange, tailor) {
   function commit(item, remove = false, previousId) {
     if (remove) records.delete(item.id);
     else records.set(item.id, item);
+    posted=null;
     const stored = state.set(key, [...records.values()]);
     const message = stored === false
       ? '浏览器未能保存本次更改，关闭页面后可能丢失。请先导出申请清单。'
@@ -216,9 +232,16 @@ export function createApplications(state, onChange, tailor) {
     active.remove();
   }
 
-  function open(job = {}, resume = null) {
+  function findFor(job) {
+    if(records.has(job.id))return records.get(job.id);
+    if(!records.size||!job.url)return;
+    if(!posted)posted=new Map([...records.values()].filter(item=>item.url).map(item=>[postingKey(item.url),item]));
+    return posted.get(postingKey(job.url));
+  }
+
+  function open(job = {}, resume = null, applied = false) {
     cleanup();
-    const original = records.get(job.id);
+    const original = findFor(job);
     const source = original || job;
     const manual = original ? original.manual || original.id.startsWith('manual-') : !job.id;
     const form = node('form', {autocomplete: 'off'});
@@ -260,9 +283,10 @@ export function createApplications(state, onChange, tailor) {
     const resumeTitle=resume?.title||original?.resumeTitle||'';
     if(resumeTitle)form.append(node('p',{class:'jw-resume-ref'},'关联简历 · '+resumeTitle));
     const status = node('select', {}, ...stages.map(stage => node('option', {value: stage}, stage)));
-    status.value = original?.status || stages[0];
+    const confirmNew=applied&&(!original||original.status===stages[0]);
+    status.value = confirmNew ? stages[1] : original?.status || stages[0];
     const date = node('input', {type: 'date', max: localDay()});
-    date.value = original?.appliedOn || '';
+    date.value = original?.appliedOn || (confirmNew ? localDay() : '');
     const updateDate = () => { date.disabled = status.value === stages[0]; };
     status.addEventListener('change', updateDate);
     updateDate();
@@ -309,7 +333,7 @@ export function createApplications(state, onChange, tailor) {
         status: status.value, notes: clean(notes.value), resumeId, resumeTitle, appliedOn: date.disabled ? '' : date.value, updatedAt: Date.now(),
       };
       const duplicate = [...records.values()].some(other => other.id !== original?.id &&
-        (item.id === other.id || (url && url === other.url) ||
+        (item.id === other.id || (url && postingKey(url) === postingKey(other.url)) ||
           (!url && !other.url && item.appliedOn === other.appliedOn && ['company','title','location']
             .every(name => normalize(item[name]) === normalize(other[name])))));
       if (duplicate) {
@@ -341,5 +365,5 @@ export function createApplications(state, onChange, tailor) {
     alert.textContent = '已请求下载全部 ' + records.size + ' 条记录，文件包含备注，请妥善保管。';
   });
   render();
-  return {panel, open, cleanup, count: () => records.size, get: id => records.get(id)};
+  return {panel, open, findFor, cleanup, count: () => records.size, get: id => records.get(id)};
 }

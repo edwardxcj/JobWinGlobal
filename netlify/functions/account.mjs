@@ -1,3 +1,4 @@
+import {validApplyWrite} from '../../accounts/applyProfile.mjs';
 // Keep the production account store authoritative across both front ends.
 const backend='https://jobwin-global.edwardxcj.chatgpt.site';
 const paths=new Set(['me','save','login','register','logout','verify','request','reset'].map(x=>'/api/'+x));
@@ -13,6 +14,12 @@ export default async function account(req){
  if(Number(req.headers.get('content-length'))>limit)return error(413,'提交内容过大');
  const body=await req.arrayBuffer();
  if(body.byteLength>limit)return error(413,'提交内容过大');
+ if(url.pathname==='/api/save'){
+   let write;
+   try{write=JSON.parse(new TextDecoder().decode(body))}
+   catch{return error(400,'提交内容无效')}
+   if(!write||!validApplyWrite(write))return error(400,'投递资料格式无效');
+ }
  const headers={'Content-Type':'application/json',Origin:backend};
  const cookie=req.headers.get('cookie')?.match(/(?:^|;\s*)(__Host-jobwin=[a-f0-9]{64})(?:;|$)/)?.[1];
  if(cookie)headers.Cookie=cookie;

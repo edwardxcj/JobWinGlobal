@@ -2,7 +2,8 @@ from pathlib import Path
 base=Path(__file__).resolve().parent
 s=(base.parent/'preview.html').read_text()
 s=s[:s.index('<!-- offline-access -->')]+s[s.index('<!-- end-access -->')+len('<!-- end-access -->'):]
-s=s[:s.index('const memory = new Map();')]+(base/'client.js').read_text()+s[s.index('function renderNode('):]
+profile=(base/'applyProfile.mjs').read_text().replace('export ','')
+s=s[:s.index('const memory = new Map();')]+profile+'\n'+(base/'client.js').read_text()+s[s.index('function renderNode('):]
 s=s[:s.rindex('\ninit();')]+'\nstartAccount();'+s[s.rindex('\ninit();')+8:]
 s=s.replace('</head>','<style>'+(base/'style.css').read_text()+'</style></head>')
 for a,b in [

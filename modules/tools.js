@@ -2,6 +2,7 @@ import { confirmUI, englishLabel } from './language.js';
 import { studyEnglish, postingParagraphs } from './contentLanguage.js';
 import { recognizeResume } from './resumeOCR.js';
 import { jobDescription, descriptionSource } from './jobDescription.js';
+import { createQuickApply } from './quickApply.js';
 import { mountResumeCenter } from './resumeCenter.js';
 import { createCivilPanel } from './civil.js';
 import { titleZh } from './titles.js';
@@ -232,9 +233,9 @@ function makeChannelCard(channel, saved, toggle, vacancies) {
 
 // 只有用户主动查询时才联网。只请求公开列表，岗位、城市和关键词在内存中匹配。
 // Hand off a single opening in memory. No CV, job text or account ID in the route.
-let resumeIntent=null,selectedResumeId=null;
-function tailor(job,market){
-  resumeIntent={job,market,back:location.hash,selectedResumeId};
+let resumeIntent=null,selectedResumeId=null,returnOpening=null;
+function tailor(job,market,resumeId=selectedResumeId,quickBack=''){
+  resumeIntent={job,market,back:quickBack||location.hash,selectedResumeId:resumeId,quick:!!quickBack};
   location.hash='#resume/target';
 }
 function createLiveResults(getFilters, state, routeSignal, applications, world, snapshot, clearPlaceFilters) {
@@ -488,6 +489,12 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     });
     return panel;
   }
+  const quick=createQuickApply({
+    state,applications,signal:routeSignal,selectedResumeId,
+    openings:()=>[...cache.values()].flatMap(entry=>entry.jobs||[]),
+    tailor:(job,id)=>tailor(job,byToken.get(job.token)?.market,id,quick.panel.hidden?'#recruitment':'#recruitment/matches'),
+    detail:postingDetail,
+  });
   function row(job) {
     if (rows.has(job.id)) return rows.get(job.id).item;
     const source=byToken.get(job.token);
@@ -521,7 +528,12 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     sync();
     const updated=job.updatedAt?el('time',{attrs:{datetime:job.updatedAt},text:'更新于 '+(job.updatedAt.length===10?job.updatedAt:dateFormat.format(new Date(job.updatedAt)))}):
       el('span',{text:'来源未提供更新时间'});
-    const open=external(job.url,'查看与申请 ↗','jw-tool-button jw-tool-button--primary');
+    const open=external(job.url,'查看与申请 ↗','jw-tool-button jw-tool-button--secondary');
+    const prepare=action('快速投递','primary',{'aria-haspopup':'dialog','data-jw-en':'Quick apply'});
+    prepare.classList.add('qa-launch');
+    prepare.onclick=()=>quick.open(job);
+    customize.textContent='优化简历';
+    customize.dataset.jwEn='Tailor resume';
     open.setAttribute('aria-label',(source.regional?'在职位详情页':'在招聘官网')+'查看与申请 '+job.title+'（新标签页）');
     const title=el('h3',{text:job.title,attrs:{'data-jw-job':'title'}});
     const zh=titleZh(job.title);
@@ -538,11 +550,12 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
           el('span',{text:job.location,attrs:{'data-jw-job':'location'}}),
           job.mode ? el('span',{className:'live-mode', text:WORK_MODES[job.mode][0]}) : undefined,
           updated),postingDetail(job)),
-      el('div',{className:'jw-tool-actions'}, favorite, record, customize, open));
+      el('div',{className:'jw-tool-actions qa-row-actions'}, favorite, record, customize, open, prepare));
     rows.set(job.id, {item, sync, style});
     return item;
   }
   function applicationChanged({message, id, previousId}) {
+    quick.changed();
     rows.get(id)?.sync();
     if (previousId) rows.get(previousId)?.sync();
     feedback.textContent = message;
@@ -717,7 +730,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     for(const [token,entry] of received)cache.set(token,entry);
     previousIndex=null;rows.clear();stop();refresh();
   }
-  return {saved,board,panel,help,about,companyStrip,sectorStrip,selectSector,selectCompany,employers,scope,submit,cancel,progress,setSources,query,onFilter,applicationChanged,
+  return {quick,saved,board,panel,help,about,companyStrip,sectorStrip,selectSector,selectCompany,employers,scope,submit,cancel,progress,setSources,query,onFilter,applicationChanged,
     atlas:atlas.shell,cancelLocation:atlas.cancelLocation,dropLocation:atlas.dropLocation,
     resetCountry:()=>{savedOnly.checked=false;atlas.reset();}};
 }
@@ -873,6 +886,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   const bookmarks = new Set(Array.isArray(knownBookmarks) ? knownBookmarks : []);
   let market = Object.hasOwn(MARKET_LABELS,defaultMarket) ? defaultMarket : 'all';
   const available = action('可申请职位', 'secondary', {id:'jw-available','aria-controls':'jw-vacancies'});
+  const matches = action('匹配职位','secondary',{id:'jw-matches','aria-controls':'jw-match-panel','data-jw-en':'Job matches'});
   const mine = action('我的申请', 'secondary', {id:'jw-my-applications','aria-controls':'jw-application-list'});
   const receipts = action('邮箱回执', 'secondary', {id:'jw-receipts','aria-controls':'jw-receipt-panel'});
   const receiptPanel = createReceiptPanel(routeSignal);
@@ -880,7 +894,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   const civilPanel=el('section',{className:'civil-panel',attrs:{id:'jw-civil-panel','aria-label':'公务员招录职位'}});
   let civilReady=false;
   const switcher = el('div', {className:'jw-posting-tabs',attrs:{role:'group','aria-label':'职位和申请记录'}},
-    available, civilButton, mine, receipts);
+    available, matches, civilButton, mine, receipts);
   function setCount() {
     mine.textContent = '我的申请 (' + applications.count() + ')';
   }
@@ -1190,7 +1204,7 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   });
 
   const vacancies = el('div', {className:'jw-vacancies',attrs:{id:'jw-vacancies'}}, searchCard, live.atlas, live.panel, live.about, directoryCard);
-  const views = [[available,vacancies], [civilButton,civilPanel], [mine,applications.panel], [receipts,receiptPanel]];
+  const views = [[available,vacancies], [matches,live.quick.panel], [civilButton,civilPanel], [mine,applications.panel], [receipts,receiptPanel]];
   function showView(active) {
     if (active !== available) live.cancelLocation();
     if(active===civilButton&&!civilReady){
@@ -1198,17 +1212,22 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
       createCivilPanel(civilPanel,state,live.saved,routeSignal,employerRoute,job=>tailor(job,'chinese'));
     }
     const title=container.querySelector('.atlas-hero h1');
-    if(title)title.textContent=active===civilButton?'公务员招录':'全球职位地图';
+    if(title){
+      if(active===matches)title.dataset.jwEn='Job matches';
+      else delete title.dataset.jwEn;
+      title.textContent=active===matches?'匹配职位':active===civilButton?'公务员招录':'全球职位地图';
+    }
     for (const [button, page] of views) {
       page.hidden = active !== button;
       button.setAttribute('aria-pressed', String(active === button));
     }
+    live.quick.active(active===matches);
   }
   for (const [button] of views) button.addEventListener('click', () => showView(button));
   container.replaceChildren(el('div', {className: 'jw-tool atlas-page'},
     el('div', {className:'jw-tool-search-head atlas-hero'},
       el('header',{className:'jw-tool-heading'},el('h1',{text:'全球职位地图'})),switcher),
-    vacancies, civilPanel, applications.panel, receiptPanel,
+    vacancies, live.quick.panel, civilPanel, applications.panel, receiptPanel,
   ));
   setMarket(market);
   const companies=new Map([['alibaba','阿里巴巴'],['bytedance','字节跳动'],['huaweicn','华为国内']]);
@@ -1227,7 +1246,12 @@ export function renderRecruitment(container, channels, state, defaultMarket = 'a
   }
   if(market==='chinese'&&['central','local','state','regional'].includes(employerRoute))live.selectSector('sector:'+employerRoute);
   if(market==='chinese'&&live.employers.has(selected))live.selectCompany(selected);
-  showView(defaultMarket === 'civil' ? civilButton : defaultMarket === 'applications' ? mine : defaultMarket === 'receipts' ? receipts : available);
+  if(returnOpening){
+    const pending=returnOpening;
+    returnOpening=null;
+    if(pending.back===location.hash)queueMicrotask(()=>{if(!routeSignal?.aborted)live.quick.open(pending.job);});
+  }
+  showView(defaultMarket === 'matches' ? matches : defaultMarket === 'civil' ? civilButton : defaultMarket === 'applications' ? mine : defaultMarket === 'receipts' ? receipts : available);
 }
 
 function roleGuidance(language, role, market) {
@@ -1669,9 +1693,9 @@ function resumeImporter(container, routeSignal, original, review, onText, toEdit
 
 export function renderResume(container, state, banks = [], defaultMarket, routeSignal) {
   const intent=location.hash==='#resume/target'?resumeIntent:null;
-  resumeIntent=null;selectedResumeId=null;
+  resumeIntent=null;selectedResumeId=null;returnOpening=null;
   return mountResumeCenter(container,state,intent?.market||defaultMarket,routeSignal,{
-    intent,jobDescription,rememberSelection:id=>{selectedResumeId=id;},applications:notify=>createApplications(state,notify),
+    intent,jobDescription,rememberSelection:(id,resumeApply)=>{selectedResumeId=id;if(resumeApply&&intent?.quick)returnOpening=intent;},applications:notify=>createApplications(state,notify),
     importPanel:resumeImporter,roles:ROLE_OPTIONS,markets:MARKET_LABELS,
     guide(profile){
       const index=profile.language==='en'?1:0;

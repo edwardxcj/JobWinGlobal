@@ -276,7 +276,8 @@ def standalone(data):
                           ('resumeImport','parseResume'), ('resumeReview','resumeReview'), ('resumeOCR','recognizeResume'), ('jobDescription','jobDescription,descriptionSource'),
                           ('resumePhrasing','resumePhrasing'), ('resumeRelevance','resumeRelevance'), ('resumeTailor','resumeTailor'),
                           ('resumePlan','resumePlan'), ('resumeStyle','resumeStyle'), ('resumeVersions','resumeVersions'), ('resumeMock','resumeMock'),
-                          ('resumeCenter','mountResumeCenter'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
+                          ('resumeCenter','mountResumeCenter, downloadResume'),
+                          ('quickMatch','makeQuickMatcher'), ('quickApply','createQuickApply'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
                           ('roleExamples','roleExamples'), ('tutorials','attachTutorials'), ('foreignSpeech','foreignSpeech'),
                           ('workbook', 'createWorkbook, workbookQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)

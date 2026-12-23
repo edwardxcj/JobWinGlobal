@@ -37,6 +37,7 @@ s=s.replace("  busy++;sync", """  if(!account.owner){guestNotice();return true}
   busy++;sync""")
 s=s[:s.index('function resetSession()')]+"""async function startAccount(){
  try{account=await api('me')}catch{root.textContent='暂时无法读取账号，请刷新重试。';return}
+ unpackApplyProfile(account.data);
  revision=account.rev;
  const link=button(account.owner?'退出登录':'登录',account.owner?'account-logout':'account-login',async()=>{
    if(!account.owner)return showLogin();
@@ -65,4 +66,5 @@ s=s.replace('  if (route === "progress") showProgress(mode);','''  if (route ===
     if(account.configured&&!account.verified)root.append(button('验证邮箱，方便找回密码','secondary',()=>showLogin('verify')));
   }''')
 assert '127.0.0.1:8765' not in s and '/Users/changjianxiong' not in s
-Path('worker/index.js').write_text("const page="+json.dumps(s,ensure_ascii=False)+";\n"+Path('handler.js').read_text())
+profile=Path('../accounts/applyProfile.mjs').read_text().replace('export ','')
+Path('worker/index.js').write_text("const page="+json.dumps(s,ensure_ascii=False)+";\n"+profile+"\n"+Path('handler.js').read_text())

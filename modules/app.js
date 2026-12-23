@@ -46,6 +46,7 @@ const state = {
       const value = memory.get(key);
       return value === removed ? fallback : value;
     }
+    if (key === 'applyProfile') return fallback;
     try {
       const value = localStorage.getItem(storagePrefix + key);
       return value === null ? fallback : JSON.parse(value);
@@ -54,7 +55,9 @@ const state = {
       return fallback;
     }
   },
+  async writeApplyProfile(value) { return this.set('applyProfile', value); },
   set(key, value) {
+    if (key === 'applyProfile') { memory.set(key, value); return true; }
     try {
       localStorage.setItem(storagePrefix + key, JSON.stringify(value));
       memory.delete(key);

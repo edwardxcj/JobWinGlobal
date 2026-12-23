@@ -20,12 +20,29 @@ async function call(path,obj={},status=200,origin=url){
  assert(owner);
  const record={owner,key:'savedJobs',value:['job'],rev:0};
  await call('save',record);await call('save',record,409);
+ const profile={owner,key:'applyProfile',value:{resumeId:'selected',city:'上海',mode:'hybrid'},rev:1};
+ for(const value of [null,[],{mode:'all'},{web:3},{extra:true},{intro:'x'.repeat(1201)}])
+   await call('save',{...profile,value},400);
+ await call('save',profile);await call('save',profile,409);
  await call('logout');cookie=old;assert(!(await call('me')).owner);
+ await call('save',profile,401);
  await call('register',a,409);
  await call('register',b);assert.deepEqual((await call('me')).data,{});
- await call('save',record,403);await call('logout');
+ await call('save',record,403);await call('save',profile,403);await call('logout');
  await call('login',{...a,password:'wrong-password'},401);
  await call('login',a);assert.deepEqual((await call('me')).data.savedJobs,['job']);
+ assert.deepEqual((await call('me')).data.applyProfile,profile.value);
+ await call('save',{...profile,rev:2,value:{}});
+ assert.deepEqual((await call('me')).data.applyProfile,{});
+ // Simulate a profile saved to the legacy store before the Worker update.
+ const slot='$jobwin.applyProfile.v1';
+ const legacy={savedJobs:['job'],notes:{q:'Answer',[slot]:profile.value}};
+ db.prepare('UPDATE profiles SET payload=? WHERE owner=?').run(JSON.stringify(legacy),owner);
+ assert.deepEqual((await call('me')).data,{savedJobs:['job'],notes:{q:'Answer'},applyProfile:profile.value});
+ await call('save',{owner,key:'notes',rev:3});
+ assert.deepEqual((await call('me')).data,{savedJobs:['job'],applyProfile:profile.value});
+ await call('save',{owner,key:'notes',rev:4,value:{[slot]:{}}});
+ assert.deepEqual((await call('me')).data,{savedJobs:['job'],applyProfile:{}});
  await call('logout');
  const active=await call('login',a);assert(!active.recovery);
  const email='tester@example.org';

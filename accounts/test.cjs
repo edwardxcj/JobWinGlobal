@@ -7,7 +7,7 @@ async function api(path,body,token=''){
 (async()=>{
  const html=await (await fetch(url)).text();
  const errors=[];
- const {window:w}=new JSDOM(html,{url,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+ const {window:w}=new JSDOM(html,{url:url+'/#recruitment',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
  w.fetch=(route,o)=>fetch(url+route,{...o,headers:{...o.headers,Origin:url}});w.AbortSignal=AbortSignal;
  w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true;w.addEventListener('error',e=>errors.push(e.message));
  }});
@@ -18,7 +18,7 @@ async function api(path,body,token=''){
  const one={name:'测试甲',password:'synthetic-only-1223'},two={...one,name:'测试乙'};
  const inputs=q('form').querySelectorAll('input');inputs[0].value=one.name;inputs[1].value=inputs[2].value=one.password;
  q('form button').click();await wait(()=>q('.live-row'));
- q('.live-row button').click();await wait(()=>q('.account-bar span').textContent==='已同步');
+ q('.live-row button[aria-pressed]').click();await wait(()=>q('.account-bar span').textContent==='已同步');
  const a=await api('login',one);assert.equal(a.data.savedJobs.length,1);
  const b=await api('register',two);assert.deepEqual(b.data,{});
  assert.equal((await api('login',{...one,password:'wrong123456789'})).status,401);
@@ -31,6 +31,14 @@ async function api(path,body,token=''){
  assert.equal((await api('save',{rev:0,key:'notes'},a.token)).status,409);
  assert.deepEqual((await api('me',{},b.token)).data,{});
  assert.equal(Object.keys((await api('login',one)).data).length,10);
+ const profile={city:'上海',mode:'remote',intro:'Sample introduction'};
+ for(const value of [[],null,{mode:'all'},{unknown:'x'},{name:1},{email:'e'.repeat(181)}])
+   assert.equal((await api('save',{key:'applyProfile',rev,value},a.token)).status,400);
+ assert.equal((await api('save',{key:'applyProfile',rev,value:profile},a.token)).rev,++rev);
+ assert.deepEqual((await api('me',{},a.token)).data.applyProfile,profile);
+ assert.deepEqual((await api('me',{},b.token)).data,{});
+ assert.equal((await api('save',{key:'applyProfile',rev,value:{}},a.token)).rev,++rev);
+ assert.deepEqual((await api('me',{},a.token)).data.applyProfile,{});
  await api('logout',{},a.token);assert.equal((await api('me',{},a.token)).status,401);
  assert.deepEqual(errors,[]);w.close();console.log('account UI, login, ownership, saves, conflict handling, logout passed');
 })().catch(e=>{console.error(e);process.exit(1)});

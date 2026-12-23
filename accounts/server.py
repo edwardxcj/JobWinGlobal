@@ -18,7 +18,13 @@ CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY,name TEXT,expiry INTEG
 lock=threading.Lock()
 attempts=[]
 html=(base/'account.html').read_bytes()
-keys=set('savedJobs recruitingBookmarks applications notes favorite learned lastQuestion vocabulary speechRate speechVoice resumeDraft receipts'.split())
+keys=set('savedJobs recruitingBookmarks applications notes favorite learned lastQuestion vocabulary speechRate speechVoice resumeDraft applyProfile receipts'.split())
+profile_limits=dict(resumeId=160, role=100, city=100, mode=6, name=120, email=180,
+                    phone=60, web=300, availability=120, salary=120, authorization=180, intro=1200)
+def valid_apply_profile(value):
+    return (isinstance(value,dict) and value.get('mode','') in ('','remote','hybrid','onsite')
+            and all(k in profile_limits and isinstance(v,str) and len(v.encode('utf-16-le','surrogatepass'))<=2*profile_limits[k]
+                    for k,v in value.items()))
 def issue(name):
     token=secrets.token_urlsafe(32)
     db.execute('INSERT INTO sessions VALUES(?,?,?)',(hashlib.sha256(token.encode()).hexdigest(),name,time.time()+43200))
@@ -58,6 +64,8 @@ def process(route,x,token):
             if x.get('rev')!=rev:return 409,{'error':'其他窗口已修改记录，请刷新后重试'}
             key=x.get('key')
             if not isinstance(key,str) or key not in keys:return 400,{'error':'记录类型无效'}
+            if key=='applyProfile' and 'value' in x and not valid_apply_profile(x['value']):
+                return 400,{'error':'投递资料格式无效'}
             data=json.loads(raw)
             if 'value' in x:data[key]=x['value']
             else:data.pop(key,None)

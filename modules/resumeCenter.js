@@ -116,6 +116,15 @@ function saveFile(bytes,type,title,ext){
   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
 }
 
+export async function downloadResume(doc,kind,measure=measureText()){
+  const current=data.model(doc);
+  const fileName=doc.title.trim()&&doc.title!=='未命名简历'?doc.title:[current.name,current.target].filter(Boolean).join('-')||'个人简历';
+  const bytes=kind==='pdf'?await resumePdf(resumeLayout(current,measure)):await resumeWord(current);
+  const type=kind==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  saveFile(bytes,type,fileName,kind);
+  return fileName;
+}
+
 export function mountResumeCenter(container,state,market,signal,coach){
   const scope=state.resumeScope||'local';
   const scopeNote=scope==='guest'?'访客简历仅留在当前页面，刷新或登录前请先下载。':
@@ -228,6 +237,7 @@ export function mountResumeCenter(container,state,market,signal,coach){
   async function chooseJob(event){
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     const hash=event.currentTarget.hash;
+    const resumeApply=event.currentTarget.classList.contains('rc-return-apply');
     event.preventDefault();
     if(!ready())return;
     if(dirty){
@@ -235,11 +245,15 @@ export function mountResumeCenter(container,state,market,signal,coach){
       await save();
       if(dirty||signal?.aborted)return;
     }
-    coach.rememberSelection?.(doc.id);
+    coach.rememberSelection?.(doc.id,resumeApply);
     location.hash=hash;
   }
   browse.onclick=chooseJob;
-  const extra=node('div','rc-extras',planButton,styleButton,versions,mock,browse);
+  const match=node('a','rc-btn rc-matches','匹配职位');
+  match.dataset.jwEn='Find matches';
+  match.href='#recruitment/matches';
+  match.onclick=chooseJob;
+  const extra=node('div','rc-extras',planButton,styleButton,versions,mock,browse,match);
   const templates=node('details','rc-picker');
   const chosen=node('strong','');
   templates.append(node('summary','',node('span','',icon('file'),'简历模板',chosen),node('span','',data.templates.length+' 款可选',icon('down'))),strip);
@@ -258,6 +272,11 @@ export function mountResumeCenter(container,state,market,signal,coach){
     browse.hidden=!!job;
     jobbar.replaceChildren();
     const returnLink=jobLink(coach.intent?.back||'#recruitment',coach.intent?.back?.includes('applications')?'返回我的申请':'全球职位');
+    if(coach.intent?.quick&&job?.id===coach.intent.job.id){
+      returnLink.classList.add('rc-return-apply');
+      returnLink.textContent='继续投递';
+      returnLink.dataset.jwEn='Continue application';
+    }
     returnLink.onclick=chooseJob;
     if(!job){
       jobbar.hidden=tab!=='import';
@@ -481,15 +500,11 @@ export function mountResumeCenter(container,state,market,signal,coach){
     if(downloading||!data.populated(doc))return;
     if(doc.needsReview&&!confirmUI('导入的原文还没有核对，只会导出预览中已填写的栏目。继续下载？'))return;
     flush();
-    const current=data.model(doc);
-    const fileName=doc.title.trim()&&doc.title!=='未命名简历'?doc.title:[current.name,current.target].filter(Boolean).join('-')||'个人简历';
     downloading=true;
     controls();
     alert('正在生成 '+(kind==='pdf'?'PDF':'Word')+'…');
     try{
-      const bytes=kind==='pdf'?await resumePdf(resumeLayout(current,measure)):await resumeWord(current);
-      const type=kind==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-      saveFile(bytes,type,fileName,kind);
+      const fileName=await downloadResume(doc,kind,measure);
       alert('已生成 '+fileName+'.'+kind+'，请在浏览器下载列表中查看。');
     }catch{
       alert('生成文件失败。请检查浏览器下载权限，或尝试另一种格式。',true);
