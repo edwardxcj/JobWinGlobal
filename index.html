@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f8fc">
+  <meta name="theme-color" content="#04110e">
   <meta name="description" content="Practice interviews in English and Chinese, explore global job openings, and tailor your resume to each role with JobWin.">
   <title>JobWin | Job search and interview practice</title>
   <link rel="icon" href="assets/brand.svg">
@@ -20,6 +20,12 @@
   <link rel="stylesheet" href="assets/interviewEnglish.css">
   <link rel="stylesheet" href="assets/postingLanguage.css">
   <link rel="stylesheet" href="assets/quickApply.css">
+  <link rel="stylesheet" href="assets/nightArt.css">
+  <link rel="stylesheet" href="assets/nightMap.css">
+  <link rel="stylesheet" href="assets/nightUI.css">
+  <link rel="stylesheet" href="assets/nightJobs.css">
+  <link rel="stylesheet" href="assets/nightStudy.css">
+  <link rel="stylesheet" href="assets/nightResume.css">
   <script type="module" src="modules/app.js"></script>
 </head>
 <body>
@@ -32,9 +38,8 @@
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="#home" data-route="home">首页</a>
-        <a href="#foreign" data-route="foreign">外企求职</a>
-        <a href="#chinese" data-route="chinese">中国企业</a>
         <a href="#recruitment" data-route="recruitment">全球职位</a>
+        <a href="#interviews" data-route="interviews">面试练习</a>
         <a href="#resume" data-route="resume">简历中心</a>
       </nav>
       <div class="header-actions">
@@ -42,7 +47,8 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
           <span>EN</span>
         </button>
-        <a class="progress-link" href="#progress" data-route="progress" aria-label="我的进度">
+        <button id="np-tone" type="button" translate="no" aria-label="Switch theme"></button>
+        <a title="我的进度" class="progress-link" href="#progress" data-route="progress" aria-label="我的进度">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" aria-hidden="true"><path d="M5 19v-5m7 5V5m7 14V9"/></svg><span><span class="progress-prefix">我的</span>进度</span>
         </a>
         <!-- account-actions -->

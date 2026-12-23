@@ -38,7 +38,7 @@ async function check(owner, scenario) {
     assert.fail('Timed out waiting for ' + condition);
   }
   try {
-    await until(() => q('.home-hero'));
+    await until(() => q('.np-hero'));
     assert.equal(w.document.querySelectorAll('.account-bar').length, 1);
     const actions = q('.header-inner .account-bar');
     assert(actions, 'Account actions must live in the main header');
@@ -120,8 +120,51 @@ async function guest({ w, q, progress, button, labels, until }) {
   expectForm('login');
   assert(!q('.progress-grid'));
   await close();
-  await until(() => w.location.hash === '#home' && q('.home-hero'));
+  await until(() => w.location.hash === '#home' && q('.np-hero'));
   assert(!q('.progress-grid'));
+  const html=w.document.documentElement;
+  assert.equal(html.dataset.tone,'dark');
+  q('#np-tone').click();
+  assert.equal(w.localStorage.getItem('jw-ui-tone'),'light');
+  q('.np-hero .nwm-pin[data-port="2"]').click();
+  await until(()=>q('.nj-card') && decodeURIComponent(w.location.hash)==='#recruitment/city/上海');
+  assert.match(q('.nj-tag').textContent,/上海/);
+  const search=q('.nj-search input');
+  search.value='腾讯';
+  search.dispatchEvent(new w.Event('input'));
+  await until(()=>w.history.state?.jwJobs?.filters.keyword==='腾讯');
+  progress.click();
+  await until(panel);
+  await close();
+  assert.equal(q('.nj-search input'),search);
+  assert.equal(search.value,'腾讯');
+  const cityURL=w.location.hash;
+  q('.nj-foot button').click();
+  await until(()=>w.location.hash==='#recruitment/matches' && !q('.nj'));
+  assert.match(w.document.title,/匹配职位/);
+  q('#jw-language').click();
+  await until(()=>w.document.title.includes('Job matches'));
+  q('#jw-language').click();
+  await until(()=>w.document.title.includes('匹配职位'));
+  w.history.back();
+  await until(()=>w.location.hash===cityURL && q('.nj-search input'));
+  assert.equal(q('.nj-search input').value,'腾讯');
+  assert.match(q('.nj-tag').textContent,/上海/);
+  w.history.forward();
+  await until(()=>w.location.hash==='#recruitment/matches' && !q('.nj'));
+  q('.nj-to-map').click();
+  await until(()=>q('.nj-search input'));
+  assert.equal(q('.nj-search input').value,'腾讯');
+  q('.site-nav a[href="#interviews"]').click();
+  await until(()=>q('.np-intro'));
+  q('.np-path[href="#foreign"]').click();
+  await until(()=>html.dataset.view==='foreign');
+  assert(q('.site-nav [data-route=interviews][aria-current=page]'));
+  assert.equal(html.dataset.tone,'light');
+  w.location.hash='#resume/target';
+  await until(()=>w.location.hash==='#resume' && q('#jw-resume-text'));
+  q('.brand').click();
+  await until(()=>w.location.hash==='#home' && q('.np-hero'));
 }
 
 async function signedIn({ q, progress, button, labels, until, confirmations }) {

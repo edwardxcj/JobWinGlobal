@@ -1,11 +1,17 @@
 function notifyChange(){try{localStorage.setItem('jw-auth-change',String(Date.now()))}catch{}}
-function showLogin(mode='login'){
+function showLogin(mode='login',destination=''){
+ if(document.querySelector('.jw-access[open]'))return;
  const panel=document.createElement('dialog');
  panel.className='jw-access';
  panel.setAttribute('aria-describedby','access-hint');
  panel.setAttribute('aria-labelledby','access-title');
  let name='',pending=false;
- const finish=()=>{panel.remove();notifyChange();location.reload()};
+ const finish=()=>{
+   panel.remove();
+   if(destination==='#progress'||destination==='#progress/favorite')history.pushState(null,'',destination);
+   notifyChange();
+   location.reload();
+ };
  panel.oncancel=e=>{if(pending)e.preventDefault()};
  panel.onclose=()=>{
    panel.remove();
@@ -102,5 +108,9 @@ function showLogin(mode='login'){
      }
    };
  }
+ const routeSignal=openRoute.controller?.signal;
+ const leave=()=>panel.remove();
+ routeSignal?.addEventListener('abort',leave,{once:true});
+ panel.addEventListener('close',()=>routeSignal?.removeEventListener('abort',leave),{once:true});
  document.body.append(panel);draw(mode);panel.showModal();
 }

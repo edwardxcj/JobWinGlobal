@@ -1,0 +1,82 @@
+/* Coordinates are shared by the texture, transparent hit paths and route arcs. */
+.nwm {
+  --lit:#dcff55; --deep:#021817; --sea:#39f4b7;
+  width:100%; height:100%; position:relative; overflow:hidden; isolation:isolate;
+  background:var(--deep); color:#fff; user-select:none; -webkit-user-select:none;
+  touch-action:none; cursor:grab; container:nightmap / size;
+}
+.nwm.nwm-hero { background:transparent; touch-action:auto; cursor:default }
+.nwm .nwm-plane { position:absolute; left:0; top:0; background-image:var(--nightTexture); background-size:100% 100%; background-repeat:no-repeat; }
+.nwm .nwm-plane>svg { display:block; width:100%; height:100%; overflow:visible; }
+.nwm .nwm-land path { vector-effect:non-scaling-stroke; fill:transparent; stroke:rgba(239,220,130,.28); stroke-width:.56; stroke-linejoin:round; }
+.nwm:not(.nwm-hero) .nwm-land path { cursor:pointer; transition:fill .22s; }
+.nwm:not(.nwm-hero) .nwm-land path:hover { fill:rgba(156,255,191,.095); stroke:#d3e6b8; stroke-width:.8; }
+.nwm:not(.nwm-hero) .nwm-land path.nwm-active { fill:rgba(207,255,100,.17); stroke:#dfff7e; stroke-width:1; }
+.nwm.nwm-grab,.nwm.nwm-grab * { cursor:grabbing!important; }
+.nwm.nwm-grab .nwm-land, .nwm.nwm-hero .nwm-plane, .nwm .nwm-routes { pointer-events:none; }
+.nwm.nwm-linked .nwm-land path { pointer-events:visiblePainted; cursor:pointer; }
+.nwm.nwm-linked .nwm-land path:hover { fill:#afffc511; }
+.nwm .nwm-routes path { fill:none; stroke:#fcfff8; stroke-width:1.1; stroke-opacity:.89; vector-effect:non-scaling-stroke; }
+.nwm .nwm-routes path:nth-child(even) { stroke:var(--lit); stroke-opacity:0; stroke-width:2.1; stroke-linecap:round; stroke-dasharray:.035 1; animation:nwm-flight 8s infinite linear; }
+@keyframes nwm-flight { 0% { stroke-dashoffset:.055; stroke-opacity:0 } 4%,46% { stroke-opacity:.7 } 51%,100% { stroke-dashoffset:-1; stroke-opacity:0 } }
+.nwm button { box-sizing:border-box; padding:0; margin:0; background:none; border:0; border-radius:0; box-shadow:none; color:inherit; font:inherit; cursor:pointer; touch-action:manipulation; transition:none; }
+.nwm button:focus-visible,.nwm:focus-visible { outline:2px solid var(--lit); outline-offset:-2px; }
+.nwm [hidden], .nwm .nwm-en, html[lang^="en"] .nwm .nwm-zh { display:none!important; }
+html[lang^="en"] .nwm .nwm-en { display:inline!important; }
+.nwm .nwm-pin {
+  position:absolute; display:grid; place-items:center; width:40px; height:40px; z-index:2;
+  border-radius:50%; transform:translate(-50%,-50%); color:#fff; white-space:nowrap;
+}
+.nwm .nwm-pin b { position:absolute; font-size:clamp(14px,1.87cqw,21px); font-weight:620; line-height:1.15; text-shadow:0 1px 3px #000,0 0 9px #000,0 0 15px #000; pointer-events:none; }
+.nwm .nwm-pin[data-port="0"] b { left:calc(100% + 8px); }
+.nwm .nwm-pin[data-port="1"] b { left:77%; bottom:81%; }
+.nwm .nwm-pin[data-port="2"] b { right:85%; bottom:55%; }
+.nwm .nwm-pin[data-port="3"] b { left:84%; top:55%; }
+.nwm .nwm-pin.nwm-inward b { left:auto; right:85%; top:auto; bottom:88%; }
+.nwm .nwm-pin.nwm-compact b { display:none; }
+.nwm .nwm-pin i { display:block; position:relative; box-sizing:border-box; width:clamp(11px,1.38cqw,16px); aspect-ratio:1; border-radius:50%; background:#fafdf3; border:2px solid var(--sea); box-shadow:0 0 10px #00edaa91; transition:box-shadow .21s, transform .21s; }
+.nwm .nwm-pin i::before,.nwm .nwm-pin i::after { content:''; position:absolute; inset:-100%; border:3px solid var(--lit); border-radius:50%; opacity:0; }
+.nwm .nwm-pin[aria-pressed="true"] { z-index:3; }
+.nwm .nwm-pin[aria-pressed="true"] i { border-color:var(--lit); border-width:3px; width:clamp(14px,1.8cqw,20px); box-shadow:0 0 16px #c6fb4f69; }
+.nwm .nwm-pin[aria-pressed="true"] i::before { opacity:.54; }
+.nwm .nwm-pin[aria-pressed="true"] i::after { opacity:.27; transform:scale(1.55); animation:nwm-ring 3.8s infinite ease-in-out; }
+@keyframes nwm-ring { 0%,100% { opacity:.13; transform:scale(1.32) } 50% { opacity:.31; transform:scale(1.62) } }
+.nwm .nwm-pin:is(:hover,:focus-visible) i { transform:scale(1.13); box-shadow:0 0 0 6px #7bf8d341,0 0 24px #b1f98a; }
+.nwm .nwm-card {
+  z-index:4; position:absolute; display:block; width:clamp(148px,19.5cqw,230px); border-radius:13px; padding:clamp(8px,1cqw,13px);
+  background:linear-gradient(120deg,#faf8f3,#eeeae2); color:#111613; text-align:left; filter:drop-shadow(0 4px 12px #00121158);
+  transition:filter .28s; --tip:41%;
+}
+.nwm .nwm-card::after { content:''; position:absolute; left:calc(var(--tip) - 10px); top:calc(100% - 1px); width:20px; height:clamp(17px,3.1cqw,32px); background:#f2eee8; clip-path:polygon(0 0,100% 0,11% 100%,9% 14%); }
+.nwm .nwm-card.nwm-below::after { top:auto; bottom:calc(100% - 1px); transform:scaleY(-1); }
+.nwm .nwm-card b { display:flex; align-items:center; gap:.6em; font-size:clamp(16px,2cqw,24px); font-weight:650; line-height:1.2; padding:0 .24em .38em; }
+.nwm .nwm-card svg { width:.9em; height:.9em; transition:transform .2s; }
+.nwm .nwm-card .nwc-postcard { display:block; width:100%; border-radius:6px; aspect-ratio:1.87; background-color:#adb4b1; background-size:cover; background-position:50% 50%; filter:grayscale(.92) contrast(.94); transition:filter .3s; }
+.nwm .nwm-card:hover .nwc-postcard { filter:grayscale(.42); }
+.nwm .nwm-card:hover svg { transform:translate(13%,-13%); }
+.nwm .nwm-controls { display:flex; flex-direction:column; z-index:5; position:absolute; bottom:clamp(15px,4cqh,44px); right:clamp(12px,2.8cqw,32px); border:1px solid #e9f1e877; border-radius:8px; background:#000a09ba; backdrop-filter:blur(8px); overflow:hidden; }
+.nwm .nwm-controls button { width:43px; height:42px; display:grid; place-items:center; color:#fff; }
+.nwm .nwm-controls button+button { border-top:1px solid #d8ffff23; }
+.nwm .nwm-controls button:enabled:hover { background:#e5fff727; }
+.nwm .nwm-controls button:disabled { opacity:.45; cursor:default; }
+.nwm .nwm-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.nwm.nwm-hero .nwm-card { width:clamp(125px,17.7cqw,179px); padding:8px; }
+.nwm.nwm-hero .nwm-card b { font-size:clamp(15px,1.8cqw,19px); }
+.nwm.nwm-hero .nwm-pin b { font-size:clamp(13px,1.75cqw,17px); }
+.nwm.nwm-compact .nwm-card { width:125px; padding:7px; border-radius:10px; }
+.nwm.nwm-compact .nwm-card b { font-size:15px; }
+.nwm.nwm-compact .nwm-controls { bottom:12px; }
+.nwm.nwm-compact .nwm-controls button { width:38px; height:37px; }
+.nwm.nwm-compact .nwm-pin { width:32px; height:32px; }
+.nwm.nwm-compact .nwm-pin[data-port="0"]:not(.nwm-inward) b { left:100%; }
+.nwm.nwm-compact .nwm-pin[data-port="0"].nwm-inward b { left:15%; top:90%; bottom:auto; right:auto; }
+.nwm.nwm-compact .nwm-pin[data-port="3"] b { left:auto; right:50%; top:90%; transform:translateX(50%); }
+.nwm.nwm-small.nwm-hero .nwm-card { display:none; }
+.nwm.nwm-small .nwm-card { width:106px; padding:6px; }
+.nwm.nwm-small .nwm-card b { font-size:14px; }
+.nwm.nwm-small .nwm-pin b { font-size:13px; }
+.nwm.nwm-small .nwm-pin i::after { display:none; }
+@media (prefers-reduced-motion:reduce) {
+  .nwm .nwm-routes path:nth-child(even), .nwm .nwm-pin[aria-pressed="true"] i::after { animation:none; }
+  .nwm * { transition:none!important; }
+}

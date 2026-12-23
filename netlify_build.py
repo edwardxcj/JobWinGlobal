@@ -1,5 +1,5 @@
 """Build the same HTML as the published Worker, excluding all server code."""
-import base64, gzip, json, re, shutil, subprocess, sys
+import base64, gzip, hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 subprocess.run([sys.executable, 'production/build.py'], check=True)
 source = Path('production/worker/index.js').read_text()
@@ -10,6 +10,15 @@ out = Path('dist')
 if out.exists():
     shutil.rmtree(out)
 out.mkdir()
+(out/'night').mkdir()
+for image in sorted(Path('assets/night').glob('*.webp')):
+    data=image.read_bytes()
+    name=image.stem+'-'+hashlib.sha256(data).hexdigest()[:12]+'.webp'
+    src='url(data:image/webp;base64,'+base64.b64encode(data).decode('ascii')+')'
+    assert page.count(src)==1, image
+    page=page.replace(src,'url(/night/'+name+')')
+    (out/'night'/name).write_bytes(data)
+
 # Load one public recruitment table on demand. The single-file preview stays offline.
 (out/'data/civil').mkdir(parents=True)
 for batch in json.loads(Path('data/civil/index.json').read_text()):

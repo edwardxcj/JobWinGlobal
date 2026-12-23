@@ -61,7 +61,7 @@ async function call(path,obj={},status=200,origin=url){
  const {JSDOM}=require('jsdom');
  const html=await (await site.fetch(new Request(url),{DB})).text();
  assert(!html.includes('signin-with-chatgpt'));
- const w=new JSDOM(html.replace('panel.remove();notifyChange();location.reload()','panel.remove();notifyChange();window.testReload=true'),{url,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+ const w=new JSDOM(html.replace(/notifyChange\(\);\s*location\.reload\(\);/,'notifyChange();window.testReload=true;'),{url,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
  w.fetch=async(route,o)=>Response.json(await call(route.slice(5),JSON.parse(o.body)));
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
  w.scrollTo=w.HTMLElement.prototype.scrollIntoView=()=>{};

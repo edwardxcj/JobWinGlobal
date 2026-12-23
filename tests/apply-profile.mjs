@@ -29,7 +29,7 @@ assert(start>0&&end>start);
 const client=Function('document','window','button','init','fetch','setTimeout',
   html.slice(start,end)+'\nreturn startAccount().then(()=>({state,flush:()=>queue}));');
 const node={classList:{add(){},remove(){}},setAttribute(){},after(){},append(){}};
-const document={createElement:()=>node,querySelector:()=>node};
+const document={addEventListener(){},createElement:()=>node,querySelector:()=>node};
 const window={addEventListener(){}};
 async function open(owner,data,applyProfileV1){
   let rev=0;

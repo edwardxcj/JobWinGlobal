@@ -16,13 +16,13 @@
   font-weight: 560;
   font-size: .9rem;
   border-color: transparent;
-  color: #465c7c;
+  color: var(--dim);
   background: var(--canvas);
 }
 .jw-app-filters .jw-tool-button[aria-pressed="true"] {
-  border-color: #b6ccf8;
+  border-color: var(--line);
   background: var(--accent-soft);
-  color: #154fc6;
+  color: var(--lime);
 }
 .jw-app-filters span, .jw-app-date {
   font-variant-numeric: tabular-nums;
@@ -45,7 +45,7 @@
   border-bottom: 1px solid var(--line);
 }
 .jw-app-table th {
-  background: #f4f7fc;
+  background: var(--sub);
   color: var(--subtle);
   font-weight: 550;
   font-size: .87rem;
@@ -60,14 +60,14 @@
 .jw-app-table th:last-child { width: 5.4rem; border-radius: 0 10px 0 0; }
 .jw-app-table th:last-child, .jw-app-edit { text-align: center; }
 .jw-app-table tr:last-child td { border-bottom: none; }
-.jw-app-table tbody tr:hover { background: #fbfcff; }
+.jw-app-table tbody tr:hover { background: var(--paper); }
 .jw-app-job a, .jw-app-job strong {
   font-size: 1rem;
   font-weight: 650;
   line-height: 1.5;
   text-decoration: none;
 }
-.jw-app-job a { color: #2056c6; }
+.jw-app-job a { color: var(--lime); }
 .jw-app-job a:hover { text-decoration: underline; }
 .jw-app-company, .jw-app-date, .jw-app-notes {
   font-size: .88rem;
@@ -75,7 +75,7 @@
 }
 .jw-app-company { margin-top: .2rem; }
 .jw-app-date span { display: none; }
-.jw-app-notes { white-space: pre-wrap; color: #435675; }
+.jw-app-notes { white-space: pre-wrap; color: var(--dim); }
 .jw-app-stage {
   display: inline-flex;
   line-height: 1.4;
@@ -83,18 +83,18 @@
   border-radius: 6px;
   font-weight: 610;
   font-size: .84rem;
-  color: #50627b;
-  background: #f0f3f8;
+  color: var(--dim);
+  background: var(--sub);
 }
-.jw-app-stage[data-stage="准备投递"] { background: #fff5da; color: #835207; }
-.jw-app-stage[data-stage="已申请"] { background: #edf4ff; color: #215ac6; }
-.jw-app-stage[data-stage="面试中"] { background: #f3efff; color: #6942b6; }
-.jw-app-stage[data-stage="已录用"] { background: #e3f6ef; color: #076b57; }
+.jw-app-stage[data-stage="准备投递"] { background: var(--warmsoft); color: var(--warn08); }
+.jw-app-stage[data-stage="已申请"] { background: var(--sub); color: var(--lime); }
+.jw-app-stage[data-stage="面试中"] { background: var(--sub); color: var(--lime); }
+.jw-app-stage[data-stage="已录用"] { background: var(--tint08); color: var(--ink); }
 .jw-app-empty {
   text-align: center;
   display: grid;
   justify-items: center;
-  background: #f7faff;
+  background: var(--sub);
   border-radius: 12px;
   padding: clamp(1.25rem, 5vw, 3.5rem) 1rem;
   gap: .45rem;
@@ -128,7 +128,7 @@
 }
 .jw-app-dialog input[type="date"]:disabled { opacity: .6; background: var(--canvas); }
 .jw-app-dialog .jw-app-actions { justify-content: flex-end; }
-.jw-app-dialog .jw-app-remove { color: #a3363a; margin-inline-end: auto; }
+.jw-app-dialog .jw-app-remove { color: var(--warn08); margin-inline-end: auto; }
 
 @media (max-width: 820px) {
   .jw-app-table, .jw-app-table tbody { display: block; }

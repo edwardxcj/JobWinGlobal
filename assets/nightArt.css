@@ -1,0 +1,5 @@
+:root{--nightTexture:url(night/map.webp)}
+.nwc-postcard[data-place="东京"],.np-art[data-place="东京"]{background-image:url(night/tokyo.webp)}
+.nwc-postcard[data-place="伦敦"],.np-art[data-place="伦敦"]{background-image:url(night/london.webp)}
+.nwc-postcard[data-place="上海"],.np-art[data-place="上海"]{background-image:url(night/shanghai.webp)}
+.nwc-postcard[data-place="新加坡"],.np-art[data-place="新加坡"]{background-image:url(night/singapore.webp)}

@@ -37,6 +37,7 @@ const common={
   '求职工具':'Career tools','面试英语':'Interview English','跟读例句，积累常用表达':'Practice useful phrases out loud',
   '制作简历，导出 PDF 和 Word':'Build and export a PDF or Word resume',
   '按国家找工作，跟进申请进度':'Explore jobs and track applications',
+  '匹配职位':'Job matches','公务员招录':'Civil service jobs','我的申请':'My applications','邮箱回执':'Email receipts',
   '全球职位地图':'Global job map','岗位面试精讲':'Interview guide','面试练习':'Interview practice',
   '账号操作':'Account','登录':'Log in','注册':'Sign up','退出登录':'Log out','关闭':'Close',
   '访客记录仅保留在本页，登录后才可同步。':'Guest activity stays on this page. Log in to sync your progress.',
@@ -104,7 +105,7 @@ export function englishLabel(key){
   return typeof key==='string'?entries[key]||key:'';
 }
 
-const nav={home:'Home',foreign:'Global firms',chinese:'Chinese firms',recruitment:'Jobs',resume:'Resume'};
+const nav={home:'Home',interviews:'Interviews',foreign:'Global firms',chinese:'Chinese firms',recruitment:'Jobs',resume:'Resume'};
 const excluded=[
   'script','style','noscript','textarea','[translate=no]','[contenteditable=true]',
   '.job-zh','.jw-app-notes','.jw-receipt-note','.rc-sheet','.rc-entry-info strong',
@@ -228,6 +229,7 @@ export function installLanguage(){
   }
   const title=document.querySelector('title');
   const watcher=new MutationObserver(records=>{
+    if(!control.isConnected)return;
     const changed=new Set();
     for(const {target,type,addedNodes} of records){
       if(!target.isConnected)continue;

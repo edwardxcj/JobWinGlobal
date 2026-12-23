@@ -298,11 +298,11 @@ export function createJobAtlas(world, onChange, browse, signal, clearPlaceFilter
     dropLocation();
     selectCountry(next);
   }
-  function selectCountry(id) {
+  function selectCountry(id,scroll=true) {
     chosen=id;
     changeHover(null);search.value='';
     onChange();
-    if (!fix && chosen && window.matchMedia?.('(max-width: 780px)').matches) {
+    if (scroll && !fix && chosen && window.matchMedia?.('(max-width: 780px)').matches) {
       detail.scrollIntoView({block:'nearest',behavior:'auto'});
     }
   }
@@ -407,7 +407,7 @@ export function createJobAtlas(world, onChange, browse, signal, clearPlaceFilter
   function countries(job) {
     return jobCountries(job).map(label).join(' / ') || label('ZZ');
   }
-  return {shell,update,countries,name:placeName,cancelLocation,dropLocation,reset:()=>{
+  return {shell,update,countries,name:placeName,selectCountry,current:()=>chosen,located:()=>!!fix,cancelLocation,dropLocation,reset:()=>{
     dropLocation();
     chosen='';search.value='';captions.hidden=false;visibility.textContent='隐藏标签';scaleTo(1);
   }};

@@ -49,17 +49,30 @@ s=s[:s.index('function resetSession()')]+"""async function startAccount(){
  window.addEventListener('storage',e=>{if(e.key==='jw-auth-change'&&!busy&&!failed)location.reload()});
  actions.append(link);
  if(!account.owner)actions.append(button('注册','primary account-register',()=>showLogin('register')));
+ if(!account.owner){
+   // Don't throw away a guest's search or unsaved work just to open sign-in.
+   document.addEventListener('click',event=>{
+     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+     const target=event.target.closest('a[href="#progress"],a[href="#progress/favorite"]');
+     if(!target||target.target==='_blank')return;
+     event.preventDefault();
+     showLogin('login',target.hash);
+   });
+ }
  await init();
  if(!account.owner)document.querySelector('.footer-inner span:last-child').textContent='访客记录仅保留在本页，登录后才可同步。';
 }
 """+Path("login.js").read_text()+s[s.index('function renderNode(',a):]
 s=s.replace('草稿已保存到当前账号。','草稿已更新。')
 s=s.replace('  footer.textContent = persistent','  if(!account.owner){footer.textContent="访客记录仅保留在本页，登录后才可同步。";return}\n  footer.textContent = persistent')
-s=s.replace('</head>','<style>'+Path('login.css').read_text()+'</style></head>')
-s=s.replace('  if (route === "progress") showProgress(mode);','''  if (route === "progress") {
+s=s.replace('</head>','<style>'+Path('login.css').read_text()+'\n'+Path('../assets/nightAccount.css').read_text()+'</style></head>')
+gate='  if (route === "progress") showProgress(mode);'
+assert s.count(gate)==1
+s=s.replace(gate,'''  if (route === "progress") {
     if(!account.owner){
+      selectSection("home");
       showHome();
-      if(!document.querySelector('.jw-access'))showLogin();
+      showLogin();
       return;
     }
     showProgress(mode);

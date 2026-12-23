@@ -3,12 +3,12 @@
   display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;
   min-height:38px;min-width:62px;margin-inline-end:7px;padding:0 9px;
   font-size:.86rem;line-height:1.3;font-weight:650;letter-spacing:.01em;
-  background:#fff;color:#33496b;border-radius:10px;border:1px solid #dbe4f2;
+  background:var(--paper);color:var(--ink);border-radius:10px;border:1px solid var(--line);
   white-space:nowrap;cursor:pointer
 }
-.language-switch:hover{background:#f4f8ff;color:#2057d0;border-color:#afc7ef}
-.language-switch:focus-visible{outline:3px solid #78a3fc;outline-offset:2px}
-.language-switch svg{flex:none;color:#3b67b6}
+.language-switch:hover{background:var(--sub);color:var(--lime);border-color:var(--line)}
+.language-switch:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+.language-switch svg{flex:none;color:var(--lime)}
 .site-header .header-inner .header-actions{flex-wrap:wrap;row-gap:8px;justify-content:flex-end}
 .site-header .header-actions .account-bar{max-width:100%}
 html:lang(en) .brand-cn,html:lang(en) .progress-prefix,html:lang(en) .job-zh{display:none}
@@ -182,7 +182,7 @@ html:lang(en) .live-row .jw-tool-actions{grid-template-columns:repeat(2,minmax(0
  html:lang(en) .atlas-page .atlas-fields:has(.atlas-refresh button:not([hidden])+button:not([hidden])) .jw-tool-field:nth-child(4){grid-column:1/-1}
 }
 
-[data-jw-translation]::after{display:inline-block;font:500 .74rem/1.4 system-ui;color:#50678c;margin-inline-start:.5rem}
+[data-jw-translation]::after{display:inline-block;font:500 .74rem/1.4 system-ui;color:var(--dim);margin-inline-start:.5rem}
 [data-jw-translation=loading]::after{content:'翻译中…'}
 [data-jw-translation=original]::after{content:'原文'}
 html:lang(en) [data-jw-translation=loading]::after{content:'Translating…'}

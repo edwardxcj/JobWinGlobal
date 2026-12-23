@@ -39,15 +39,15 @@ function page(hash,storage={},local=false,voice=false) {
 (async()=>{
 const {w,doc,qs,all,click,go,set,button}=page('#home');
 await delay();
-assert.equal(all('.path-card').length,2);
+assert.equal(all('.np-path').length,2);
 for(const [market,{questions}] of Object.entries(banks)){
- const stats=all('.path-card.'+market+' .path-stats span');
- assert.equal(parseInt(stats[0].textContent),questions.length);
- assert.equal(parseInt(stats[1].textContent),size(questions)-questions.length);
+ const stats=qs('.np-path[href="#'+market+'"] p');
+ assert.equal(parseInt(stats.textContent.replaceAll(',','')),questions.length);
+ assert(stats.textContent.includes(new Set(questions.map(q=>q.roleFamily)).size+' 个岗位方向'));
 }
 assert(all('img').every(i=>i.src.startsWith('data:image/svg+xml')));
 
-click('.start');assert.equal(qs('dialog select[name=role]').children.length,new Set(banks.foreign.questions.map(q=>q.roleFamily)).size+1); set('dialog select[name=kind]','follow');assert(qs('dialog [role=status]').textContent.includes(String(size(banks.foreign.questions)-banks.foreign.questions.length)));
+click('.np-launch button');assert.equal(qs('dialog select[name=role]').children.length,new Set(banks.foreign.questions.map(q=>q.roleFamily)).size+1); set('dialog select[name=kind]','follow');assert(qs('dialog [role=status]').textContent.includes(String(size(banks.foreign.questions)-banks.foreign.questions.length)));
 set('dialog select[name=kind]','');
 click('input[value=chinese]');
 set('dialog select[name=role]','公共服务');

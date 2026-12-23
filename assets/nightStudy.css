@@ -1,0 +1,274 @@
+/* 08 · Question bank and interview room */
+#main :is(.bank-head,.question,.practice-body,.wb,.ie-studio,.bank-controls,.chooser,.result-head) {
+  --ie-accent:var(--lime); --theme:var(--lime); --stroke:var(--line); --tint:var(--sub);
+  --subtle:var(--dim); --accent:var(--lime); --accent-soft:var(--sub);
+  --risk:#ffc887;
+}
+html[data-tone=light] #main :is(.question,.practice-body,.wb) {--risk:#975018}
+#main :is(.bank-head,.wb-intro,.ie-top) h1 {
+  color:var(--ink); font-weight:670; font-size:clamp(1.8rem,3vw,2.45rem);
+  line-height:1.27; letter-spacing:-.035em; margin:6px 0 9px;
+}
+#main .bank-head {margin-block:clamp(22px,3.2vw,43px) clamp(18px,2.6vw,33px)}
+#main .bank-head .path-type,.wb-dashboard .wb-kicker {
+  color:var(--lime); font-size:.74rem; letter-spacing:.11em; text-transform:uppercase;
+}
+#main .bank-head .path-type svg {width:17px;height:17px}
+#main .bank-actions .secondary {background:transparent;border-color:var(--line);color:var(--ink)}
+#main .bank-actions .secondary:hover {background:var(--paper);border-color:var(--lime)}
+#main :is(.bank-head,.question,.practice-frame,.wb,.chooser,.ie-studio,.result-head) :is(.secondary,.primary,.text-button,.mini-link) {
+  border-radius:7px;
+}
+#main :is(.result-head,.practice-frame,.wb,.chooser,.ie-studio,.question-list) :is(.primary,.wb-cta,.ie-audio:not(.ie-secondary)) {
+  background:var(--cta); border-color:var(--cta); color:#10150a; font-weight:650;
+  box-shadow:none; border-radius:7px;
+}
+#main :is(.result-head,.practice-frame,.wb,.chooser,.ie-studio,.question-list) :is(.primary,.ie-audio:not(.ie-secondary)):hover:not(:disabled),
+#main .wb-feature:hover .wb-cta {background:#e5ff91;color:#0a170b;border-color:#e5ff91}
+#main :is(.question,.practice-frame,.wb,.chooser,.ie-studio,.result-head) :is(.secondary,.wb-sound,.ie-secondary) {
+  color:var(--ink);background:transparent;border-color:var(--line);
+}
+#main :is(.question,.practice-frame,.wb,.chooser,.ie-studio,.result-head) :is(.secondary,.ie-secondary,.wb-sound):is(:hover,[aria-pressed=true],.voice-playing) {
+  color:var(--lime);background:var(--sub);border-color:color-mix(in srgb,var(--lime) 46%,var(--line));
+}
+#main :is(.question-list,.bank-controls,.wb,.practice-frame,.result-head,.ie-studio,.chooser) :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) {
+  background-color:var(--base); border-color:var(--line); border-radius:7px; color:var(--ink);
+}
+#main :is(.bank-controls,.wb,.practice-frame,.ie-studio) :is(input,textarea)::placeholder {color:var(--dim)}
+#main :is(.bank-controls,.wb,.ie-studio) .search-field svg {color:var(--dim)}
+#main .chooser {background:var(--paper);border:1px solid var(--line);border-radius:13px}
+#main .chooser::backdrop {background:#0009;backdrop-filter:blur(4px)}
+#main :is(.bank-controls,.ie-bar,.wb-directory,.wb-paper,.practice-body,.review-list,.speech-settings[open]) {
+  border:1px solid var(--line);background:var(--paper);border-radius:11px;box-shadow:none;
+}
+#main .bank-controls .mode,.ie-studio .ie-bar .mode {
+  border:none;border-radius:6px;color:var(--dim);font-weight:530;line-height:1.45;
+}
+#main :is(.bank-controls,.ie-bar) .mode:hover {color:var(--ink);background:var(--sub)}
+#main :is(.bank-controls,.ie-bar) .mode[aria-pressed=true] {
+  color:var(--lime);background:var(--sub);font-weight:650;
+}
+#main .bank-types .mode span,.ie-bar .mode b {font:500 .77rem/1.6 ui-monospace,monospace;color:inherit}
+#main .bank-controls .vocabulary-filter {gap:8px;color:var(--dim);font-size:.85rem}
+#main :is(.bank-controls,.ie-controls) input[type=checkbox] {accent-color:var(--lime);width:16px;height:16px;margin:0}
+#main .result-head:has(.guide-start) {margin-block:20px 14px}
+#main .result-head .title-count p {font-variant-numeric:tabular-nums;color:var(--dim)}
+#main .result-head .guide-start {color:var(--lime)}
+#main :is(.question,.practice-frame,.wb,.chooser,.ie-studio,.result-head) .speech-settings > summary {
+  color:var(--dim);
+}
+#main .wb-entry {
+  background:linear-gradient(92deg,#061412 2%,#081715eb 37%,#04171314 78%,#02130fc4),
+    var(--nightTexture,none) 49% 36% / 134% auto;
+  background-color:#051311;
+  border-radius:9px;border:1px solid #314c40;color:#fafbf5;gap:13px;
+  padding:16px clamp(12px,1.9vw,23px);margin:0 0 12px;min-width:0;
+}
+#main .wb-entry:hover {border-color:#97bc76;box-shadow:none}
+#main .wb-entry strong {color:#fafbf5;letter-spacing:.01em}
+#main .wb-entry small {color:#c6d4cf;line-height:1.55;text-wrap:pretty}
+#main .wb-entry .wb-glyph {background:transparent;color:var(--cta);width:30px}
+#main .wb-entry > span:last-child {color:var(--cta);font-weight:620}
+#main .wb-entry .arrow,.wb-cta .arrow {transition:transform .2s}
+#main .wb-entry:hover .arrow,.wb-feature:hover .arrow {transform:translateX(4px)}
+/* Room for a stable search rail next to the long-form entries. */
+@media(min-width:1030px) {
+  #main:has(>.bank-head) {
+    display:grid;grid-template-columns:clamp(278px,24vw,327px) minmax(0,1fr);
+    grid-template-areas:"heading heading" "filters promo" "filters toolbar" "filters questions" "filters pages";
+    align-items:start;align-content:start;column-gap:clamp(25px,3.1vw,44px);
+  }
+  #main>.bank-head {grid-area:heading}
+  #main>.bank-controls {
+    grid-area:filters;position:sticky;top:16px;max-height:calc(100dvh - 32px);
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+    border-radius:0;padding:0 clamp(20px,2.2vw,33px) 4px 0;
+    border:none;border-right:1px solid var(--line);background:transparent;
+  }
+  #main>.wb-entry {grid-area:promo;margin:0 0 20px}
+  #main>.bank-controls~.result-head {grid-area:toolbar;margin:0 0 14px;gap:11px}
+  #main>.question-list {grid-area:questions;min-width:0}
+  #main>.bank-controls~.more-results {grid-area:pages}
+  #main .bank-types {margin:0 0 14px;gap:6px}
+  #main .bank-controls .modes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:4px}
+  #main .bank-controls .mode {padding:8px 10px;justify-content:flex-start;min-height:41px;font-size:.88rem;text-align:left}
+  #main .bank-controls .mode[aria-pressed=true] {box-shadow:inset 3px 0 0 var(--lime)}
+  #main .bank-types .mode {justify-content:space-between;gap:4px}
+  #main .bank-types .vocabulary-filter {min-height:32px;padding-left:10px}
+  #main .bank-controls .filter-grid {grid-template-columns:minmax(0,1fr);gap:9px}
+  #main .bank-controls .main-filters,.bank-controls .filter-row {border-top:1px solid var(--line);padding-top:19px}
+  #main .bank-controls .main-filters :is(input,select) {min-height:43px;font-size:.9rem}
+  #main .bank-controls .filter-row {margin-top:20px}
+  #main .bank-controls .filter-actions {width:100%;justify-content:space-between;margin-top:6px}
+  #main .bank-controls .more-filters>summary {padding-inline:10px;color:var(--ink)}
+  #main .bank-controls .more-filters[open] .filter-grid {margin-bottom:13px}
+  #main .bank-controls .filter-actions:has([open]) .text-button {position:static}
+  #main .bank-controls .filter-actions:has([open]) {align-items:start;flex-direction:column-reverse}
+  #main .bank-controls :focus-visible {outline-offset:-2px;outline-width:2px}
+  html:lang(en) #main .bank-controls .mode {font-size:.83rem;line-height:1.3}
+  #main .bank-controls input[type=search] {font-size:clamp(.8rem,1.2vw,.9rem)}
+  html:lang(en) #main .bank-controls .bank-types .mode {flex-direction:column;align-items:flex-start;gap:2px}
+}
+#main .question-list {gap:0;border-top:1px solid var(--line)}
+#main .question-list .question {
+  background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  box-shadow:none;transition:background-color .2s;
+}
+#main .question-list .question:hover {background:var(--paper)}
+#main .question-list .question[open] {background:var(--paper);box-shadow:inset 3px 0 0 var(--lime)}
+#main .question>summary {padding:clamp(16px,1.6vw,24px) clamp(12px,1.65vw,21px)}
+#main .question-summary-copy {gap:7px}
+#main .question-summary-copy strong {color:var(--ink);font-weight:650;line-height:1.5;letter-spacing:.005em}
+#main .question-summary-copy .subtle {color:var(--dim);max-width:72ch;line-height:1.53}
+#main .question .question-chevron {color:var(--dim);transition:transform .2s}
+#main .question:is([open],:hover) .question-chevron {color:var(--lime)}
+#main .question .question-meta {color:var(--dim)}
+#main .question .question-meta>span:first-child {background:var(--sub);color:var(--ink);border-radius:4px}
+#main .question .guide-label,#main .question .status-tag {color:var(--lime)}
+#main .question .question-body {margin-inline:clamp(13px,1.8vw,22px)}
+#main .question-actions .button-row {gap:7px}
+#main .practice-frame progress {height:4px}
+#main .practice-body h1 {letter-spacing:-.02em;line-height:1.43;text-wrap:pretty}
+
+/* Bilingual interview room */
+#main .wb-intro p,#main .wb-option small,#main .wb-row .study-secondary {color:var(--dim)}
+#main .wb-dashboard .wb-stats {gap:0;align-self:center}
+#main .wb-stat {
+  color:var(--dim);border:none;background:transparent;box-shadow:none;border-radius:0;
+  font-size:.86rem;font-weight:550;padding-block:4px;
+}
+#main .wb-stat+.wb-stat {border-left:1px solid var(--line)}
+#main .wb-stat strong {font-size:1.8rem;font-weight:610;letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
+#main .wb-stat:is(:hover,[aria-pressed=true]) strong {color:var(--lime)}
+#main .wb-stat[aria-pressed=true] {color:var(--lime)}
+#main .wb-modes .wb-feature {
+  border:1px solid #304b3e; border-radius:12px; color:#f8faf2; box-shadow:none;
+  background:linear-gradient(96deg,#031410 18%,#00100ef2 45%,#00141170 90%),
+    var(--nightTexture,none) 64% 36% / 192% auto;
+  background-color:#041714;
+}
+#main .wb-modes .wb-feature:hover {border-color:#789353}
+#main .wb-feature .wb-eyebrow {color:var(--cta)}
+@media(min-width:941px) {
+  #main .wb-feature>strong,#main .wb-feature .wb-description {max-width:71%;text-wrap:balance}
+  html:lang(en) #main .wb-feature>strong {font-size:clamp(1.42rem,2.1vw,1.9rem)}
+}
+@media(min-width:461px) and (max-width:940px) {
+  #main .wb-feature>strong,#main .wb-feature .wb-description {max-width:80%}
+}
+#main .wb-feature .wb-description {color:#d4ded8}
+#main .wb-feature .wb-cta {font-weight:680}
+#main .wb-wave {
+  background:#0413109c;border:1px solid #c2f8a866;box-shadow:none;
+  width:21%;right:5%;transform:translateY(-50%);pointer-events:none;
+}
+#main .wb-wave::before,#main .wb-wave::after {
+  content:"";position:absolute;inset:-24%;border-radius:50%;border:1px solid #aecda436;
+}
+#main .wb-wave::after {inset:-53%;border-color:#aecda426}
+#main .wb-wave i {
+  background:var(--cta);width:2%;max-height:57%;transition:transform .22s;
+}
+@media (hover:hover) and (min-width:940px) {
+  #main .wb-feature:hover .wb-wave i:nth-child(odd) {transform:scaleY(1.28)}
+  #main .wb-feature:hover .wb-wave i:nth-child(even) {transform:scaleY(.72)}
+}
+#main .wb-option {background:var(--paper);border:1px solid var(--line);box-shadow:none;border-radius:11px}
+#main .wb-option strong {color:var(--ink)}
+#main .wb-option:hover {background:var(--sub);border-color:color-mix(in srgb,var(--lime) 38%,var(--line))}
+#main .wb-option .wb-glyph {color:var(--lime);background:var(--sub);border-radius:8px}
+#main .wb-directory {border-radius:10px}
+#main .wb-tabs {background:var(--base);border-radius:7px}
+#main .wb-tabs .wb-tab {color:var(--dim);border-radius:5px}
+#main .wb-tabs .wb-tab:is(:hover,[aria-pressed=true]) {color:var(--lime);background:var(--sub);box-shadow:none}
+#main .wb-directory .wb-row+.wb-row {border-color:var(--line)}
+#main .wb-row :is(.wb-no,.wb-hint),#main .wb-row:hover strong {color:var(--lime)}
+#main .wb-row .wb-no {font-size:.88rem;font-weight:520}
+#main .wb-reader .wb-paper>header h1 {color:var(--ink);line-height:1.4}
+#main .wb-reader .wb-title-en p {
+  font-size:clamp(1rem,1.9vw,1.21rem);font-style:normal;font-weight:470;line-height:1.52;color:var(--dim);
+}
+#main .wb-reader .wb-kicker,#main .wb-timer {color:var(--lime)}
+#main .wb-reader .wb-jump .text-button {color:var(--dim)}
+#main .wb-reader .wb-jump .text-button:hover {color:var(--lime)}
+#main .wb-guide {color:var(--ink)}
+#main .wb-guide :is(h3,h4) {font-weight:650;color:var(--ink);border-color:var(--line)}
+#main .wb-guide :is(.wb-formula,.wb-more>summary) {color:var(--ink)}
+#main .wb-guide :is(.wb-cues dt,.wb-note strong),#main .wb-guide li::marker {color:var(--lime)}
+#main .wb-guide .wb-note {
+  background:var(--sub);border-color:var(--lime);border-width:3px;border-radius:0 6px 6px 0;
+}
+#main .wb-guide .wb-note.wb-avoid {
+  background:color-mix(in srgb,var(--risk) 6%,var(--paper));border-color:var(--risk);
+}
+#main .wb-guide .wb-note.wb-avoid strong,
+#main .wb-train :is(.wb-needs,.wb-time-low),#main .wb-rate .secondary {color:var(--risk)}
+#main .wb-guide :is(.answer-block,.answer-extra details,.wb-follow-answer),#main .wb-original {
+  color:var(--ink);background:var(--sub);border-radius:6px;
+}
+#main .wb-guide .wb-follow-answer {background:transparent}
+#main .wb-guide .wb-pair p+p,#main .wb-guide .wb-follow-answer p:last-child {color:var(--dim)}
+#main .wb-guide .wb-table {border-radius:7px}
+#main .wb-guide .wb-table th {background:var(--sub);color:var(--ink)}
+#main .wb-guide .wb-table thead th {background:#143128;color:#f1f6ed}
+#main .wb-guide .wb-table tr+tr>:is(th,td) {border-color:var(--line)}
+#main .wb-train .wb-setup label span {background:transparent;color:var(--dim);border-radius:7px}
+#main .wb-train .wb-setup input:checked+span {background:var(--sub);color:var(--lime);border-color:var(--lime)}
+#main .wb-guide .wb-audio .action-status,#main .wb-title-en .wb-audio .action-status {
+  color:var(--ink);background:var(--sub);box-shadow:none;
+}
+
+/* Interview English */
+#main .ie-studio {margin-top:clamp(22px,3.2vw,43px)}
+#main .ie-studio .ie-top {margin-bottom:24px}
+#main .ie-studio .ie-score {color:var(--dim)}
+#main .ie-studio .ie-score progress {height:4px}
+#main .ie-studio .phrase-grid {gap:15px;align-items:stretch}
+#main .ie-studio .phrase-card {
+  color:var(--ink);border:1px solid var(--line);background:var(--paper);
+  border-radius:10px;box-shadow:none;display:flex;flex-direction:column;
+}
+#main .ie-studio .phrase-card h2 {color:var(--ink);font-weight:640;text-wrap:pretty;line-height:1.41}
+#main .ie-studio .ie-meta {gap:6px;flex-wrap:wrap}
+#main .ie-studio .ie-meta>span {color:var(--lime)}
+#main .ie-studio .ie-mark {color:var(--dim);border-radius:5px}
+#main .ie-studio .ie-mark:is(:hover,[aria-pressed=true]) {color:var(--lime);background:var(--sub)}
+#main .ie-studio .ie-example {border-color:var(--line)}
+#main .ie-studio .ie-example>summary {color:var(--ink)}
+#main .ie-studio .ie-example .phrase-example {color:var(--ink);background:var(--sub)}
+#main .ie-studio .ie-example .phrase-example p[lang=en] {color:var(--ink)}
+#main .ie-studio .ie-more {margin-top:auto;color:var(--dim);text-decoration:none}
+#main .ie-studio .ie-more:hover {color:var(--lime)}
+#main .ie-studio .study-secondary {color:var(--dim)}
+#main .ie-studio .ie-audio {border-radius:7px}
+#main :is(.ie-results,.result-head,.wb,.practice-frame) .ie-ai {color:var(--lime);background:var(--sub)}
+@media(max-width:940px) {
+  #main .wb-wave {right:1%;opacity:.42}
+}
+@media(max-width:760px) {
+  #main .wb-dashboard .wb-stats {width:100%}
+  #main .wb-stat strong {font-size:1.45rem}
+  #main .wb-entry {
+    background-image:linear-gradient(90deg,#041510f0 21%,#041510a8),var(--nightTexture,none);
+    gap:10px;
+  }
+  #main .wb-entry strong {font-size:1rem}
+  #main .wb-entry small {font-size:.78rem}
+  #main .wb-entry>span:nth-child(2) {min-width:0;overflow-wrap:anywhere}
+  #main .wb-feature .wb-wave {opacity:.28}
+  #main .bank-controls .filter-row>.modes {gap:3px}
+  #main .question-actions .button-row {gap:6px}
+  #main .question-actions .secondary {font-size:.86rem;padding-inline:10px}
+  #main .wb-guide .answer-block {padding-inline:12px}
+}
+@media(max-width:570px) {
+  #main .bank-controls {padding:12px}
+  #main .bank-controls .filter-row>.modes {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;
+  }
+  #main .bank-controls .mode {padding-inline:3px}
+  #main .bank-controls .vocabulary-filter {font-size:.8rem}
+  #main .result-head .button-row {justify-content:flex-start}
+  #main .wb-modes .wb-feature {background-size:cover,cover}
+  #main .ie-controls .vocabulary-filter {white-space:normal}
+}

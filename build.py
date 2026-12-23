@@ -195,6 +195,13 @@ def standalone(data):
     html = read('index.html')
     html = re.sub(r'<link rel="stylesheet" href="(assets/[\w-]+.css)">',
                   lambda match: '<style>\n' + read(match[1]) + '</style>', html)
+    # Keep the offline bundle self-contained. The Netlify build extracts
+    # these same illustrations to independent cacheable files.
+    for image in sorted((ROOT/'assets/night').glob('*.webp')):
+        encoded = base64.b64encode(image.read_bytes()).decode('ascii')
+        ref = f'url(night/{image.name})'
+        require(html.count(ref) == 1, 'Missing night illustration ' + image.name)
+        html = html.replace(ref, f'url(data:image/webp;base64,{encoded})')
     blocks = []
     for name, obj in {**data, 'voices':voice_index(data['english'],data['workbook']),
                       'bank-voices':''.join(bank_clips().values())}.items():
@@ -232,12 +239,8 @@ def standalone(data):
         i=record['fields'].index('headcount')
         require(len(record['rows'])==batch['count'] and sum(r[i] for r in record['rows'])==batch['seats'],'招录统计不符')
         blocks.append(f'<script type="text/plain" id="civil-{key}">{raw}</script>')
-    for path in sorted((ROOT / 'assets').glob('*.svg')):
-        src = 'data:image/svg+xml;base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
-        if path.stem == 'brand':
-            html = html.replace('assets/brand.svg', src)
-        else:
-            blocks.append(f'<script type="text/plain" data-art="{path.stem}">{src}</script>')
+    brand=base64.b64encode((ROOT/'assets/brand.svg').read_bytes()).decode('ascii')
+    html = html.replace('assets/brand.svg', 'data:image/svg+xml;base64,' + brand)
     # 只有用户打开 PDF 时才会解码程序及字符映射，离线版不使用 CDN。
     folder = ROOT / 'vendor' / 'pdfjs'
     for kind, filename in [('library','pdf.min.mjs'), ('worker','pdf.worker.min.mjs')]:
@@ -278,7 +281,9 @@ def standalone(data):
                           ('resumePlan','resumePlan'), ('resumeStyle','resumeStyle'), ('resumeVersions','resumeVersions'), ('resumeMock','resumeMock'),
                           ('resumeCenter','mountResumeCenter, downloadResume, applicationPDF'),
                           ('greenhouseForm','greenhouseAnswers'), ('officialApply','officialApply'),
-                          ('quickMatch','makeQuickMatcher'), ('quickApply','createQuickApply'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
+                          ('quickMatch','makeQuickMatcher'), ('quickApply','createQuickApply'),
+                          ('nightMap','nightMap'), ('nightJobs','nightJobs'),
+                          ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
                           ('roleExamples','roleExamples'), ('tutorials','attachTutorials'), ('foreignSpeech','foreignSpeech'),
                           ('workbook', 'createWorkbook, workbookQuestions')]:
         module = re.sub(r'^export\s+', '', read(f'modules/{name}.js'), flags=re.M)
