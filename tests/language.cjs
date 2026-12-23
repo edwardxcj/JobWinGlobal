@@ -36,7 +36,7 @@ async function run(previous){
     await pause();
   };
   try{
-    await until(()=>q('.np-hero'));
+    await until(()=>q('.home-hero'));
     if(previous){
       assert.equal(w.document.documentElement.lang,previous);
       if(previous==='zh-CN'){
@@ -51,10 +51,10 @@ async function run(previous){
       assert.equal(q('.account-logout').textContent,'退出登录');
       return;
     }
-    const hero=q('.np-hero');
+    const hero=q('.home-hero');
     assert.equal(w.document.documentElement.lang,'en');
     assert.equal(w.document.title,'Home | JobWin');
-    assert.match(hero.textContent,/Where will you go next\?/);
+    assert.match(hero.textContent,/Interview with confidence/);
     assert.equal(q('.account-login').textContent,'Log in');
     assert.equal(w.localStorage.getItem('jw-ui-language'),null);
     toggle();
@@ -63,14 +63,13 @@ async function run(previous){
     assert.equal(w.localStorage.getItem('jw-ui-language'),'zh-CN');
     assert.equal(q('.account-login').textContent,'登录');
     toggle();
-    assert.equal(q('.np-hero'),hero);
+    assert.equal(q('.home-hero'),hero);
     assert.equal(w.document.documentElement.lang,'en');
     assert.equal(w.localStorage.getItem('jw-ui-language'),'en');
     assert.equal(w.document.title,'Home | JobWin');
-    assert.match(hero.textContent,/Where will you go next\?/);
+    assert.match(hero.textContent,/Interview with confidence/);
     assert.equal(q('.account-login').textContent,'Log in');
-    assert.doesNotMatch(q('.np-copy').textContent+q('.np-section').textContent,/[一-鿿]/);
-    assert.match(q('.nwm .nwm-en').textContent,/Tokyo/);
+    assert.doesNotMatch(q('main').textContent,/[\u3400-\u9fff]/);
     toggle();
     assert.equal(hero.textContent,before);
     assert.equal(w.document.title,'首页｜JobWin 职得');
@@ -135,7 +134,6 @@ async function run(previous){
     toggle();
     assert.equal(title.textContent,label);
     assert.equal(q('.live-row .jw-tool-actions a').href,href);
-    assert.equal(q('.nj-title h1').textContent,'Global jobs');
     assert.equal(q('.atlas-hero h1').textContent,'Global job map');
     const keyword=q('#jw-jobs-keyword');
     keyword.value='数据分析';
@@ -145,6 +143,9 @@ async function run(previous){
     assert.equal(keyword.value,'数据分析');
     assert.deepEqual(Array.from(board.options,o=>o.value),labels);
     assert.equal(board,q('#jw-jobs-board'));
+    await go('recruitment/map','.nj-title h1');
+    assert.equal(q('.nj-title h1').textContent,'Global jobs');
+    assert.match(q('.nwm .nwm-en').textContent,/Tokyo/);
     await go('resume','#jw-resume-text');
     await until(()=>q('.rc-sheet'));
     assert.match(q('.rc-sheet').textContent,/Product Analyst/);

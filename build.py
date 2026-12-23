@@ -239,8 +239,12 @@ def standalone(data):
         i=record['fields'].index('headcount')
         require(len(record['rows'])==batch['count'] and sum(r[i] for r in record['rows'])==batch['seats'],'招录统计不符')
         blocks.append(f'<script type="text/plain" id="civil-{key}">{raw}</script>')
-    brand=base64.b64encode((ROOT/'assets/brand.svg').read_bytes()).decode('ascii')
-    html = html.replace('assets/brand.svg', 'data:image/svg+xml;base64,' + brand)
+    for path in sorted((ROOT / 'assets').glob('*.svg')):
+        src = 'data:image/svg+xml;base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+        if path.stem == 'brand':
+            html = html.replace('assets/brand.svg', src)
+        else:
+            blocks.append(f'<script type="text/plain" data-art="{path.stem}">{src}</script>')
     # 只有用户打开 PDF 时才会解码程序及字符映射，离线版不使用 CDN。
     folder = ROOT / 'vendor' / 'pdfjs'
     for kind, filename in [('library','pdf.min.mjs'), ('worker','pdf.worker.min.mjs')]:

@@ -28,8 +28,11 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
   const map=nightMap({world,signal,onCity:chooseCity,onCountry:chooseRegion});
   const heading=h('h1',{},pair('全球职位','Global jobs'));
   const menu=h('details',{class:'nj-menu'},h('summary',{},pair('更多','More'),icon('chevron',15)));
-  const go=control=>switchTo(control,false);
-  const classic=()=>switchTo(available,true);
+  const go=control=>switchTo(control,control===available);
+  const classic=()=>{
+    extraFilters.open=true;
+    go(available);
+  };
   menu.append(h('div',{},
     button([pair('全部筛选','All filters'),icon('filter')],'nj-text',classic),
     button([pair('公务员招录','Civil service'),icon('chevron',15)],'nj-text',()=>go(civilButton)),
@@ -46,7 +49,7 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
   const newDialog=(label,cl='')=>{
     const close=button(icon('close',20),'icon-button',()=>d.close());
     close.setAttribute('aria-label',english()?'Close':'关闭');
-    const d=h('dialog',{class:'np-modal jw-tool nj-modal '+cl},h('div',{class:'dialog-title'},h('h2',{},label),close));
+    const d=h('dialog',{class:'jw-tool nj-modal '+cl},h('div',{class:'dialog-title'},h('h2',{},label),close));
     d.querySelector('h2').id='nj-dialog-title';d.setAttribute('aria-labelledby','nj-dialog-title');
     document.body.append(d);
     d.onclose=()=>d.remove();
@@ -82,7 +85,7 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
   const chips=h('div',{class:'nj-tags'});
   const listing=h('div',{class:'nj-list'});
   const tabs=h('div',{class:'nj-tabs'},allBtn,favBtn,total);
-  const match=button([pair('匹配我的简历','Match my resume'),icon('upRight',21)],'np-cta',()=>go(matches));
+  const match=button([pair('匹配我的简历','Match my resume'),icon('upRight',21)],'primary',()=>go(matches));
   const top=h('div',{class:'nj-top'},h('div',{class:'nj-title'},heading,menu),h('label',{class:'nj-search'},icon('search',22),search),filters,chips,tabs);
   const rail=h('section',{class:'nj-rail'},top,listing,h('div',{class:'nj-foot'},match));
   const root=h('div',{class:'nj'},rail,map);
@@ -195,10 +198,12 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
   const routes=new Map([[available,base],[matches,base+'/matches'],[mine,base+'/applications'],
     [civilButton,base+'/civil'],[receipts,base+'/receipts']]);
   const advanced=base+'/filters';
-  const back=button([icon('globe',19),pair('返回职位地图','Back to map')],'secondary nj-to-map',()=>go(available));
+  const back=button([icon('globe',19),pair('全屏地图','Full map')],'secondary nj-to-map',()=>switchTo(available,false));
   page.querySelector('.atlas-hero .jw-tool-heading').append(back);
-  const initialAdvanced=defaultMarket==='filters'||(defaultMarket==='chinese'&&!!employerRoute);
-  let current=initial,expanded=initialAdvanced;
+  // Use the original atlas for the jobs tab. Shared city and region links still
+  // open the full map, which owns a distinct URL even without a place selected.
+  let current=initial,expanded=initial===available&&!['map','city','region'].includes(defaultMarket);
+  if(defaultMarket==='filters'||(defaultMarket==='chinese'&&employerRoute))extraFilters.open=true;
   function filterState(){
     return {market:getMarket(),board:live.board.value,keyword:keyword.value,
       region:region.value,city:city.value,custom:city.value==='other'?otherCity.value:'',
@@ -220,12 +225,12 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
           return base+'/chinese/'+sector+(sector==='regional'&&region.value==='中国大陆'&&city.value&&city.value!=='other'?'/'+encodeURIComponent(city.value):'');
         }
       }
-      return advanced;
+      if(extraFilters.open)return advanced;
+      return getMarket()==='all'?base:base+'/'+getMarket();
     }
     if(!geo.located()&&geo.current()&&geo.current()!=='ZZ')return base+'/region/'+geo.current();
     if(Object.hasOwn(cityNames,getCity()))return base+'/city/'+encodeURIComponent(getCity());
-    if(getMarket()!=='all')return base+'/'+getMarket();
-    return base;
+    return base+'/map';
   }
   function remember(push=false){
     if(signal.aborted||location.hash.split('/')[0]!==base)return;
@@ -260,7 +265,7 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
     page.classList.toggle('is-night',visible);
     if(visible)page.prepend(root);else root.remove();
     if(expanded){
-      extraFilters.open=true;
+      if(getCity()||region.value)extraFilters.open=true;
       syncOptions();
     }
     showView(current);

@@ -1,4 +1,3 @@
-import { nightMap } from "./nightMap.js";
 import { foreignSpeech } from "./foreignSpeech.js";
 import { setTitles } from "./titles.js";
 import { publicQuestions } from "./access.js";
@@ -167,7 +166,7 @@ async function getData(name) {
 }
 
 const openRoute = { controller: null };
-let data, workbook;
+let data, workbook, art;
 
 // 矢量图标仅用于装饰，操作按钮始终保留可访问名称。
 const symbols = {
@@ -210,79 +209,55 @@ const h = renderNode;
 function duo(c,e,node='span',cls=''){
   return h(node, {'data-jw-zh':c,'data-jw-en':e,class:cls}, c);
 }
-function themeControls(){
-  const html=document.documentElement;
-  const tone=document.querySelector('#np-tone');
-  function display(t){
-    html.dataset.tone=t;
-    document.querySelector('meta[name="theme-color"]').content=t==='light'?'#fcfdf9':'#04110e';
-    tone.replaceChildren(icon(t==='light'?'moon':'sun',23));
-    const name = html.lang==='en' ? (t==='light'?'Use dark mode':'Use light mode'):(t==='light'?'切换到深色':'切换到浅色');
-    tone.setAttribute('aria-label',name);
-    tone.title=name;
-  }
-  // Only the appearance preference is device-local. Personal records
-  // continue to use the existing signed-in account store.
-  const key='jw-ui-tone';
-  let pref='dark';
-  try { const storage=window.localStorage; if(storage.getItem(key)==='light')pref='light'; } catch {}
-  display(pref);
-  new MutationObserver(()=>{if(tone.isConnected)display(html.dataset.tone)}).observe(html,{attributes:true,attributeFilter:['lang']});
-  tone.onclick=()=>{
-    display(html.dataset.tone==='light'?'dark':'light');
-    try { const storage=window.localStorage; storage.setItem(key,html.dataset.tone); } catch {}
-  };
+function picture(name) {
+  return h("img", { class: "art", alt: "", src: art[name] || ("assets/" + name + ".svg"), draggable: false });
 }
-themeControls();
-function showHome(route="home") {
-  const hub=route==='interviews';
-  const start=button([icon('voice',21),duo('模拟面试','Mock interview')],hub?'primary':'np-outline',()=>choosePractice());
-  const last=state.get("lastQuestion","");
-  const recent=data.questions.find(q=>q.id===last);
-  const now=Date.now();
-  const totalJobs=hub?0:Object.values(data.positions.groups).reduce((n,rows)=>n+rows.reduce((k,j)=>k+Number(!j[6]||Date.parse(j[6])>now),0),0);
-  const count=x=>x.toLocaleString('en-US');
-  const totalQs=data.banks.foreign.primary.length+data.banks.chinese.primary.length;
-  const intro=hub?h('section',{class:'np-intro'},h('div',{},duo('面试练习','Interview practice','h1'),
-      duo('按企业类型和岗位选题，先试答，再读精讲。','Pick a role, try a question, then compare your answer with the walkthrough.','p','muted')),
-      h('div',{class:'button-row'},start,link([icon('book'),duo('双语面试精练','Bilingual drills')],'workbook','secondary'),
-        recent&&link('查看上次的题',questionRoute(recent),'text-button'))):
-    h('section',{class:'np-hero'},
-      h('div',{class:'np-world'},nightMap({world:data.world,hero:true,signal:openRoute.controller.signal,
-        onCity:name=>{location.hash='recruitment/city/'+encodeURIComponent(name)},
-        onCountry:iso=>{location.hash='recruitment/region/'+iso}})),
-      h('div',{class:'np-copy'},
-        h('h1',{},duo('下一站，','Where will '),duo('你想去哪里？','you go next?')),
-        duo('找全球职位，打磨简历，练习中英文面试。','Explore jobs worldwide, tailor your resume and practice interviews in English or Chinese.','p'),
-        h('div',{class:'np-launch'},link([duo('探索全球职位','Explore jobs'),icon('upRight',21)],'recruitment','np-cta'),start),
-        h('div',{class:'np-stats'},
-          link([h('strong',{},count(totalJobs)),duo('个职位','jobs')],'recruitment','np-figure'),
-          link([h('strong',{},count(totalQs)),duo('道面试题','questions')],'interviews','np-figure'))));
-  const cards=Object.keys(paths).map(market=>{
-    const international=market==='foreign';
-    const {primary,questions}=data.banks[market];
-    const n=totalLearned(questions);
-    const roles=sortedValues(primary,'roleFamily').length;
-    return h('a',{href:'#'+market,class:'np-path'},
-     h('span',{class:'np-art','data-place':international?'伦敦':'上海','aria-hidden':'true'}),
-     h('div',{class:'np-path-text'},
-      h('h3',{},international?duo('外企求职','Global companies'):duo('中国企业','Chinese companies')),
-      duo(count(primary.length)+(international?' 道双语题':' 道中文题')+' · '+roles+' 个岗位方向',count(primary.length)+(international?' bilingual':' Chinese')+' questions · '+roles+' roles','p'),
-      h('span',{class:'np-entry'},duo('进入题库','Browse questions'),icon('arrow',19),n>0&&duo('已学 '+n,n+' studied','small'))));
+
+function showHome(route = "home") {
+  const start = button(["开始准备", icon("arrow", 21)], "primary start", () => choosePractice());
+  const last = state.get("lastQuestion", "");
+  const recent = data.questions.find(q => q.id === last);
+  const hero = h("section", {class: "home-hero"}, picture("flight"),
+    h("div", {class: "hero-copy"},
+      h("div", {class: "hero-kicker"}, icon("cap", 21), "中英双语面试训练"),
+      route === "interviews"
+        ? h("h1", {}, duo("面试练习", "Interview practice"))
+        : h("h1", {}, "下一场面试，", h("span", {}, "从容开口")),
+      h("p", {}, "按目标企业和岗位选题，练习回答，打磨你的面试表达。"),
+      h("div", {class: "button-row"}, start,
+        link([icon("book"), "双语面试精练"], "workbook", "secondary wb-home"),
+        recent && link("查看上次的题", questionRoute(recent), "text-button"))));
+  const cards = Object.entries(paths).map(([market, path]) => {
+    const {questions:items,primary} = data.banks[market];
+    const learned = totalLearned(items);
+    return h("a", {href: "#" + market, class: "path-card " + market},
+      picture(market),
+      h("span", {class: "path-type", lang: "en"}, icon(path.icon, 20), path.english),
+      h("h3", {}, routes[market]),
+      h("div", {class: "path-stats"},
+        h("span", {}, primary.length + (market === "foreign" ? " 道双语题" : " 道中文题")),
+        h("span", {}, (items.length-primary.length) + " 道追问")),
+      h("div",{class:"path-coverage"},sortedValues(primary,"roleFamily").length+" 个岗位方向 · 主问题均含精讲"),
+      h("div", {class:"path-foot"}, "进入题库", icon("arrow", 19),
+        learned && h("span", {class:"path-learned"}, "已学 " + learned + " 题") || null)
+    );
   });
-  const items=[
-    hub?['review','我的进度','My progress','progress']:['book','双语面试精练','Bilingual drills','workbook'],
-    ['voice','面试英语','Interview English','english'],
-    ['note','简历中心','Resume center','resume'],
-    ['bag','我的申请','My applications','recruitment/applications']
-  ];
-  root.replaceChildren(intro,
-    h('section',{class:'np-section'},
-      h('div',{class:'section-title'},hub?duo('选择题库','Question banks','h2'):duo('面试练习','Interview practice','h2'),
-      link([icon('bookmark',17),duo('我的收藏','Saved questions')],'progress/favorite','mini-link')),
-      h('div',{class:'np-paths'},cards),
-      h('div',{class:'np-tools'},items.map(([i,c,e,href])=>link([icon(i,22),duo(c,e),icon('upRight',16)],href,'np-tool'))),
-      !hub&&recent&&link([icon('review'),duo('继续上次练习','Resume practice')],questionRoute(recent),'mini-link')));
+  const tools = [
+    ["voice", "面试英语", "练习面试问答，跟读 AI 对话", "english"],
+    ["note", "简历中心", "制作简历，导出 PDF 和 Word", "resume"],
+    ["compass", "全球职位", "按国家找工作，跟进申请进度", "recruitment"],
+  ].map(([symbol, title, description, route]) => h("a", {href: "#" + route, class: "quick " + route},
+    h("span", {class: "quick-icon"}, icon(symbol, 24)),
+    h("div", {}, h("h3", {}, title), h("span", {}, description)), icon("chevron")));
+  root.replaceChildren(hero,
+    h("section", {class: "home-section"},
+      h("div", {class: "section-title"}, h("h2", {}, "选择求职方向"),
+        link([icon("bookmark",17), "我的收藏"], "progress/favorite", "mini-link")),
+      h("div", {class: "path-grid"}, cards)),
+    h("section", {class: "home-section tools"}, h("div", {class: "section-title"},
+        h("h2", {}, "求职工具"),
+        link([icon("bag", 17), duo("我的申请", "My applications")], "recruitment/applications", "mini-link")),
+      h("div", {class: "quick-grid"}, tools)));
 }
 
 // 按用户选择的题库抽题，优先未学，保留当前组的顺序，刷新也能回到同一组。
@@ -1176,8 +1151,10 @@ function showProgress(mode, message = "") {
       link("面试英语 · 已掌握 "+phrases.filter(p=>storedIds("vocabulary").has(p.id)).length+" / "+phrases.length,"english")),clear);
 }
 
-function selectSection(route) {
-  const section=["guide","practice","workbook","english","foreign","chinese"].includes(route) ? "interviews" : route;
+function selectSection(route, mode) {
+  const section = ["guide", "practice"].includes(route) ? mode
+    : ["workbook", "english"].includes(route) ? "foreign"
+    : route === "interviews" ? "home" : route;
   document.documentElement.dataset.view=route;
   for(const tab of document.querySelectorAll("[data-route]")){
     if(tab.dataset.route===section)tab.setAttribute("aria-current","page");
@@ -1200,7 +1177,7 @@ function navigate(focus = true) {
   openRoute.controller?.abort();
   if(!["guide","practice","workbook","chinese","foreign"].includes(route))openRoute.reading=null;
   openRoute.controller = new AbortController();
-  selectSection(route);
+  selectSection(route, mode);
   if (route === "home" || route === "interviews") showHome(route);
   if (route === "chinese" || route === "foreign") showBank(route, mode, openRoute.controller.signal);
   if (route === "progress") showProgress(mode);
@@ -1264,6 +1241,7 @@ async function init() {
       h, root, button, icon, link, storedIds, toggleId, state, makeSpeech, progressBar, updateFooter, storageStatus, statusLine
     });
     data = { banks, questions: [...banks.chinese.questions, ...banks.foreign.questions], channels: recruiting.channels, world, positions };
+    art = Object.fromEntries(Array.from(document.querySelectorAll("script[data-art]"), node=>[node.dataset.art, node.textContent]));
     navigate(false);
     window.addEventListener("hashchange", () => navigate());
     document.querySelector(".skip-link").addEventListener("click", (event) => {

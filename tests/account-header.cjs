@@ -38,7 +38,7 @@ async function check(owner, scenario) {
     assert.fail('Timed out waiting for ' + condition);
   }
   try {
-    await until(() => q('.np-hero'));
+    await until(() => q('.home-hero'));
     assert.equal(w.document.querySelectorAll('.account-bar').length, 1);
     const actions = q('.header-inner .account-bar');
     assert(actions, 'Account actions must live in the main header');
@@ -120,13 +120,17 @@ async function guest({ w, q, progress, button, labels, until }) {
   expectForm('login');
   assert(!q('.progress-grid'));
   await close();
-  await until(() => w.location.hash === '#home' && q('.np-hero'));
+  await until(() => w.location.hash === '#home' && q('.home-hero'));
   assert(!q('.progress-grid'));
   const html=w.document.documentElement;
-  assert.equal(html.dataset.tone,'dark');
-  q('#np-tone').click();
-  assert.equal(w.localStorage.getItem('jw-ui-tone'),'light');
-  q('.np-hero .nwm-pin[data-port="2"]').click();
+  assert.equal(q('meta[name="theme-color"]').content,'#f6f8fc');
+  assert(!q('#np-tone'));
+  assert(q('.home-hero img.art').src.startsWith('data:image/svg+xml'));
+  q('.quick[href="#recruitment"]').click();
+  await until(()=>q('.atlas-hero .nj-to-map') && !q('.nj'));
+  q('.nj-to-map').click();
+  await until(()=>w.location.hash==='#recruitment/map' && q('.nj .nwm-pin'));
+  q('.nj .nwm-pin[data-port="2"]').click();
   await until(()=>q('.nj-card') && decodeURIComponent(w.location.hash)==='#recruitment/city/上海');
   assert.match(q('.nj-tag').textContent,/上海/);
   const search=q('.nj-search input');
@@ -155,16 +159,16 @@ async function guest({ w, q, progress, button, labels, until }) {
   q('.nj-to-map').click();
   await until(()=>q('.nj-search input'));
   assert.equal(q('.nj-search input').value,'腾讯');
-  q('.site-nav a[href="#interviews"]').click();
-  await until(()=>q('.np-intro'));
-  q('.np-path[href="#foreign"]').click();
+  w.location.hash='#interviews';
+  await until(()=>html.dataset.view==='interviews' && q('.path-card'));
+  q('.path-card[href="#foreign"]').click();
   await until(()=>html.dataset.view==='foreign');
-  assert(q('.site-nav [data-route=interviews][aria-current=page]'));
-  assert.equal(html.dataset.tone,'light');
+  assert(q('.site-nav [data-route=foreign][aria-current=page]'));
+  assert(!q('#np-tone'));
   w.location.hash='#resume/target';
   await until(()=>w.location.hash==='#resume' && q('#jw-resume-text'));
   q('.brand').click();
-  await until(()=>w.location.hash==='#home' && q('.np-hero'));
+  await until(()=>w.location.hash==='#home' && q('.home-hero'));
 }
 
 async function signedIn({ q, progress, button, labels, until, confirmations }) {
