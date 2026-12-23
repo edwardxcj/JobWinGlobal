@@ -1,0 +1,9 @@
+{
+  "name": "jobwin-global",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  }
+}

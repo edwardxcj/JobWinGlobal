@@ -116,6 +116,11 @@ function saveFile(bytes,type,title,ext){
   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
 }
 
+export async function applicationPDF(doc){
+  if(!doc||doc.needsReview||!data.populated(doc))throw Error('Review the resume first');
+  return resumePdf(resumeLayout(data.model(doc),measureText()));
+}
+
 export async function downloadResume(doc,kind,measure=measureText()){
   const current=data.model(doc);
   const fileName=doc.title.trim()&&doc.title!=='未命名简历'?doc.title:[current.name,current.target].filter(Boolean).join('-')||'个人简历';

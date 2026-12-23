@@ -1,7 +1,7 @@
 import { confirmUI } from './language.js';
 import { titleZh } from './titles.js';
 import { postingEnglish, postingChinese } from './contentLanguage.js';
-// “我的申请”只保存主动填写的记录。招聘页的浏览、收藏和查询都不会创建记录。
+// “我的申请”只保存本人确认的记录和招聘系统已接收的申请。招聘页的浏览、收藏和查询都不会创建记录。
 const stages = ['准备投递', '已申请', '面试中', '已录用', '未通过', '已撤回'];
 const key = 'applications';
 
@@ -57,8 +57,8 @@ function postingKey(raw) {
   return page.href;
 }
 
-function localDay() {
-  const now = new Date();
+function localDay(time=Date.now()) {
+  const now = new Date(time);
   return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
@@ -222,6 +222,7 @@ export function createApplications(state, onChange, tailor) {
     if (!records.size) filter = search.value = '';
     render();
     onChange?.({message, id: item.id, previousId});
+    return stored!==false;
   }
 
   function cleanup() {
@@ -365,5 +366,14 @@ export function createApplications(state, onChange, tailor) {
     alert.textContent = '已请求下载全部 ' + records.size + ' 条记录，文件包含备注，请妥善保管。';
   });
   render();
-  return {panel, open, findFor, cleanup, count: () => records.size, get: id => records.get(id)};
+  // Only the confirmed, non-replayed ATS receipt can advance the record.
+  function accepted(job,doc,receipt){
+    if(receipt?.status!=='accepted'||receipt.prior||!Number.isFinite(receipt.time))return false;
+    const previous=findFor(job);
+    if(previous&&previous.status!=='准备投递')return true;
+    return commit({id:previous?.id||job.id,manual:!!previous?.manual,company:job.company,
+      title:job.title,location:job.location||'',url:safeUrl(job.url),notes:previous?.notes||'',
+      status:stages[1],appliedOn:localDay(receipt.time),updatedAt:receipt.time,resumeId:doc.id,resumeTitle:doc.title});
+  }
+  return {panel, open, findFor, accepted, cleanup, count: () => records.size, get: id => records.get(id)};
 }

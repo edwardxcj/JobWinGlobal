@@ -276,7 +276,8 @@ def standalone(data):
                           ('resumeImport','parseResume'), ('resumeReview','resumeReview'), ('resumeOCR','recognizeResume'), ('jobDescription','jobDescription,descriptionSource'),
                           ('resumePhrasing','resumePhrasing'), ('resumeRelevance','resumeRelevance'), ('resumeTailor','resumeTailor'),
                           ('resumePlan','resumePlan'), ('resumeStyle','resumeStyle'), ('resumeVersions','resumeVersions'), ('resumeMock','resumeMock'),
-                          ('resumeCenter','mountResumeCenter, downloadResume'),
+                          ('resumeCenter','mountResumeCenter, downloadResume, applicationPDF'),
+                          ('greenhouseForm','greenhouseAnswers'), ('officialApply','officialApply'),
                           ('quickMatch','makeQuickMatcher'), ('quickApply','createQuickApply'), ('tools', 'renderRecruitment, renderResume'), ('access', 'publicQuestions'),
                           ('roleExamples','roleExamples'), ('tutorials','attachTutorials'), ('foreignSpeech','foreignSpeech'),
                           ('workbook', 'createWorkbook, workbookQuestions')]:

@@ -53,6 +53,7 @@ async function writeAccountValue(key,value){
   return false;
 }
 const state={
+  get applicationOwner(){return account.owner&&account.verified?account.owner:'';},
   get resumeScope(){return account.owner||account.name?'account':'guest';},
   canStoreResumes(value){
     // Mirror the hosted profile limit before enqueuing a write. A rejected

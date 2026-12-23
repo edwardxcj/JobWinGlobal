@@ -16,9 +16,21 @@
 
 「快速投递」可切换简历、下载 PDF 或 Word、补齐和复制常用资料。投递资料与简历独立，修改或清除资料不影响简历文件。登录用户可以主动保存到当前账号，访客仅限本页使用。投递前请核对联系方式、工作许可、薪资和申请截止日期。
 
-打开职位链接不会代填或提交表单。完成投递后回到 JobWin，点「我已在官网投递」并保存。已记录的职位按岗位编号或招聘链接识别，匹配时忽略常见广告跟踪参数，保留岗位编号。没有接入企业回执的自动确认。
+打开职位链接不会代填或提交表单。完成投递后回到 JobWin，点「我已在官网投递」并保存。已记录的职位按岗位编号或招聘链接识别，匹配时忽略常见广告跟踪参数，保留岗位编号。仅获得招聘系统明确成功回执的站内投递会自动新增或更新记录。
 
 构建后运行 `node tests/quick-match.mjs`、`node tests/apply-profile.mjs` 和 `node tests/quick-apply.cjs`。测试使用模拟账号和本地职位数据，不发送真实申请。
+
+### 招聘系统接入
+
+[Greenhouse 官方接口](https://docs.greenhouse.io/job-board)允许公开查看岗位问题。打开「快速投递」后，页面只用招聘站点标识和岗位编号请求表单，不传简历、账号或回答。读取失败、岗位变更、招聘方未授权或表单含额外声明等限制时，保留原有官网入口。招聘问题保留招聘方原文，必填数仅统计读到的部分。
+
+站内提交默认关闭。须先取得对应雇主对 JobWin 的明确授权及专用 Job Board API Key。仅在 Netlify 正式环境的 Functions 范围配置保密变量，名称为 `JOBWIN_GH_` 加 `modules/live.js` 里的大写站点标识。例如 Clara 对应 `JOBWIN_GH_CLARA`。每家单独配置，重新部署生效。请勿将密钥写进代码、前端、日志或聊天。撤销时移除变量、重新部署并让招聘方撤销密钥。
+
+仅限正式域名和邮箱已验证的登录用户。用户选定简历、填写问题，核对接收方、PDF 和所有回答，点击「确认投递」才会提交一次。服务端重新检查会话、岗位、最新表单、必填项和申请记录。Netlify Blobs 用账号和职位组合的摘要保存防重复标记及成功时间，不存简历或回答。结果不明时保留标记，禁止自动重试。先与招聘方确认结果，再决定是否手工补录。如需测试真实提交，必须由企业提供专用测试岗位及授权。
+
+本地先按 `package.json` 的版本安装 pnpm 依赖，执行 `pnpm install --frozen-lockfile` 和正式站构建。运行 `node tests/greenhouse-form.mjs`、`node tests/official-apply-server.mjs`、`node tests/official-apply.cjs`。最后一项沿用简历测试环境的 jsdom 和 @napi-rs/canvas。测试均拦截网络，不向企业发申请。
+
+[阿里巴巴社招](https://developer.alibaba.com/docs/api.htm?apiId=38380)需平台应用授权及官方职位编码。[Lever](https://github.com/lever/postings-api#apply-to-a-job-posting)需企业密钥。[Teamtailor](https://partner.teamtailor.com/job_boards/direct_apply/)需开通合作伙伴及企业授权。上述渠道继续使用原官网流程，未启用邮件代投。
 
 ## 简历中心
 

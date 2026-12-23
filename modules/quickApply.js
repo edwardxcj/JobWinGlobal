@@ -2,9 +2,10 @@ import { resumeData } from './resumeData.js';
 import { downloadResume } from './resumeCenter.js';
 import { makeQuickMatcher } from './quickMatch.js';
 import { jobDescription } from './jobDescription.js';
+import { officialApply } from './officialApply.js';
 
-// All matching and form preparation happen in the current tab. The only
-// employer handoff is an ordinary link to the original public posting.
+// Matching and preparation stay in the current tab. A separate review
+// step handles submissions for employers that authorized JobWin.
 const english=()=>document.documentElement.lang==='en';
 const t=(zh,en)=>english()?en:zh;
 function node(tag,cls,...children){
@@ -385,7 +386,8 @@ export function createQuickApply({state,applications,signal,openings,tailor,deta
       update();
     }
     prepare();
-    body.append(info,matching,fields);
+    const outlet=node('div','ats-outlet');
+    body.append(info,matching,outlet,fields);
     const notice=node('p','qa-note',t('请在招聘网站完成提交。打开链接不会发送资料或记录为已申请。','Submit on the job site. Opening it won’t send your details or log an application.'));
     const actions=node('div','qa-actions');
     if(!submitted){
@@ -401,6 +403,10 @@ export function createQuickApply({state,applications,signal,openings,tailor,deta
       actions.append(go);
     }else notice.textContent=t('此职位已截止或没有有效链接。','This job has closed or has no valid link.');
     footer.append(notice,actions);
+    if(!submitted&&target&&!expired(job))officialApply({
+      state,applications,job,dialog,body,footer,dismiss,heading,close,outlet,signal:controller.signal,
+      documentForJob:()=>cv,contact:()=>({email:fields.querySelector('#qa-email')?.value,phone:fields.querySelector('#qa-phone')?.value}),
+    });
     document.body.append(dialog);
     if(dialog.showModal)dialog.showModal();else dialog.open=true;
     jobDescription(job,controller.signal).then(text=>{
