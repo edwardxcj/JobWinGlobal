@@ -19,6 +19,23 @@ for image in sorted(Path('assets/night').glob('*.webp')):
     page=page.replace(src,'url(/night/'+name+')')
     (out/'night'/name).write_bytes(data)
 
+# Split the offline catalog into immutable images. Only visible job cards
+# need to download the artwork, and identical logos share a single URL.
+(out/'logos').mkdir()
+tag = '<script type="application/json" id="data-employerLogos">'
+start = page.index(tag) + len(tag)
+end = page.index('</script>', start)
+logos = json.loads(page[start:end])
+for mark in logos:
+    mime, payload = mark['icon'].split(',', 1)
+    image = base64.b64decode(payload, validate=True)
+    ext = {'data:image/png;base64': '.png', 'data:image/webp;base64': '.webp'}[mime]
+    path = 'logos/' + hashlib.sha256(image).hexdigest()[:20] + ext
+    (out/path).write_bytes(image)
+    mark['icon'] = '/' + path
+catalog = json.dumps(logos, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+page = page[:start] + catalog + page[end:]
+
 # Load one public recruitment table on demand. The single-file preview stays offline.
 (out/'data/civil').mkdir(parents=True)
 for batch in json.loads(Path('data/civil/index.json').read_text()):

@@ -1224,7 +1224,7 @@ function navigate(focus = true) {
     else root.replaceChildren(pageHead("没有找到这道题","请回到题库选择题目。"),link("返回题库",bank?mode:"home"));
   }
   if (route === "english") showEnglish(openRoute.controller.signal);
-  if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group, city, {h,duo,button,icon});
+  if (route === "recruitment") renderRecruitment(root, data.channels, state, mode, openRoute.controller.signal, data.world, data.positions, group, city, {h,duo,button,icon,employerLogos:data.employerLogos});
   if (route === "resume") openRoute.leave = renderResume(root, state, data.questions.filter(q=>!q.parent), Object.hasOwn(paths,mode)?mode:undefined, openRoute.controller.signal);
   openRoute.hash = location.hash;
   if (focus) {
@@ -1241,9 +1241,9 @@ function navigate(focus = true) {
 async function init() {
   try {
     await loadContent(getData);
-    const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies, regional, lessons, tutorials] = await Promise.all([
+    const [chinese, foreign, recruiting, english, world, positions, translations, tencent, companies, regional, lessons, tutorials, employerLogos] = await Promise.all([
       getData("chinese"), getData("foreign"), getData("recruiting"), getData("english"), getData("world"), getData("positions"), getData("titles"), getData("tencent"), getData("companies"), getData("regional"),
-      getData("workbook"),getData("guides"),
+      getData("workbook"),getData("guides"),getData("employerLogos").catch(()=>[]),
     ]);
     setTitles(translations);
     setTitles(companies.titles);
@@ -1273,7 +1273,7 @@ async function init() {
     workbook = createWorkbook(banks.foreign.primary.filter(q=>q.lesson), {
       h, root, button, icon, link, storedIds, toggleId, state, makeSpeech, progressBar, updateFooter, storageStatus, statusLine
     });
-    data = { banks, questions: [...banks.chinese.questions, ...banks.foreign.questions], channels: recruiting.channels, world, positions };
+    data = { banks, questions: [...banks.chinese.questions, ...banks.foreign.questions], channels: recruiting.channels, world, positions, employerLogos };
     art = Object.fromEntries(Array.from(document.querySelectorAll("script[data-art]"), node=>[node.dataset.art, node.textContent]));
     navigate(false);
     window.addEventListener("hashchange", () => navigate());

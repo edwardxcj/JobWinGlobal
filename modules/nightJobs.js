@@ -109,11 +109,31 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
     ['alibaba',/产品|设计|技术/,/杭州/],['airbnb',/Engineer/,/United States|Remote/i],['riotgames',/Brand Manager/,/Shanghai/i]
   ];
   const features=()=>feature.map(([t,p,c])=>jobs.find(j=>j.token===t&&p.test(j.title)&&c.test(j.location))).filter(Boolean);
+  // Only use curated employer feeds. Some group feeds also name an independent
+  // hiring entity, so require a recognised employer name on those feeds.
+  const logos=new Map(), byEmployer=new Map();
+  for(const entry of ui.employerLogos||[]){
+    for(const token of entry.tokens)logos.set(token,entry);
+    for(const name of entry.aliases||[])byEmployer.set(name,entry);
+  }
   function logo(job){
-    const brand=h('span',{class:'nj-mark','aria-hidden':true,translate:'no','data-company':job.token});
-    if(job.token==='figma')brand.innerHTML='<svg width="55%" viewBox="0 0 24 34" fill="currentColor"><rect x="1" y="1" width="10.4" height="10.4" rx="5.2"/><path d="M6 1H11.4V11.4H6ZM12.6 1H18a5.2 5.2 0 0 1 0 10.4H12.6ZM6 12H11.4V22.4H6A5.2 5.2 0 0 1 6 12ZM6 23H11.4V28.2A5.2 5.2 0 1 1 6 23"/><circle cx="17.8" cy="17.2" r="5.2"/></svg>';
-    else brand.textContent=({wolt:'W',stripe:'S',pinterest:'P',tencent:'T',alibaba:'a',riotgames:'R'})[job.token]||Array.from(job.company)[0]?.toUpperCase();
-    return brand;
+    const tile=h('span',{class:'nj-mark','aria-hidden':'true',translate:'no','data-company':job.token});
+    // Mixed job boards may only use an exact, verified legal name.
+    const entry=byEmployer.get(job.company)||logos.get(job.token);
+    const fallback=()=>{
+      tile.classList.remove('nj-brand');
+      tile.replaceChildren(icon('city',22));
+    };
+    if(!entry || (entry.match && !entry.match.some(name=>job.company.includes(name)))){
+      fallback();
+      return tile;
+    }
+    const image=h('img',{alt:'',loading:'lazy',decoding:'async',draggable:'false',class:entry.wide?'nj-wordmark':null});
+    image.addEventListener('error',fallback,{once:true});
+    tile.classList.add('nj-brand');
+    tile.append(image);
+    image.src=entry.icon;
+    return tile;
   }
   function openJob(j,card){
     selectedId=j.id;

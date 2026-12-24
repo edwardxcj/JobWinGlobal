@@ -5,7 +5,7 @@ html[data-theme=dark] :is(.jw-tool-button--primary,.atlas-show,.qa-primary,.qa-s
 }
 html[data-theme=dark] :is(.jw-tool-button--primary,.atlas-show,.qa-primary,.qa-settings>.qa-btn):enabled:hover{background:#2054c4}
 html[data-theme=dark] :is(.jw-posting-tabs,.jw-app-table th,.jw-app-empty,
-  .civil-facts span,.qa-close,.qa-info,.ats-area,.import-box,.nj-mark,.live-row:hover,.jw-app-table tbody tr:hover){
+  .civil-facts span,.qa-close,.qa-info,.ats-area,.import-box,.live-row:hover,.jw-app-table tbody tr:hover){
   background:var(--raised);border-color:var(--line)
 }
 html[data-theme=dark] :is(.jw-posting-tabs .jw-tool-button,.atlas-actions .jw-tool-segment .jw-tool-button,

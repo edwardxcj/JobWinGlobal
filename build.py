@@ -191,6 +191,33 @@ def validate(data):
     print('共', len(all_items) + len(data['workbook']), '道主问题，', len(channels), '个招聘入口')
 
 
+def employer_logos(tokens):
+    # Retain provenance in the source catalog only. The page never hotlinks logos.
+    result, seen, names = [], set(), set()
+    for mark in json.loads(read('data/employerLogos.json')):
+        check_url(mark['source'])
+        keys = mark['tokens']
+        aliases = mark.get('aliases', [])
+        require((keys or aliases) and set(keys) <= tokens and not seen.intersection(keys)
+                and len(keys) == len(set(keys)), 'Invalid employer feeds: ' + mark['name'])
+        seen.update(keys)
+        require(not names.intersection(aliases) and len(set(aliases)) == len(aliases)
+                and all(isinstance(s, str) and s.strip() for s in aliases),
+                'Invalid employer aliases: ' + mark['name'])
+        names.update(aliases)
+        prefix, payload = mark['icon'].split(',', 1)
+        image = base64.b64decode(payload, validate=True)
+        require(len(image) <= 16384 and (
+            (prefix == 'data:image/png;base64' and image.startswith(b'\x89PNG\r\n\x1a\n')) or
+            (prefix == 'data:image/webp;base64' and image.startswith(b'RIFF') and image[8:12] == b'WEBP')
+        ), 'Invalid employer artwork: ' + mark['name'])
+        if 'match' in mark:
+            require(mark['match'] and all(isinstance(s, str) and s.strip() for s in mark['match']),
+                    'Invalid employer names: ' + mark['name'])
+        result.append({k: mark[k] for k in ('tokens', 'icon', 'match', 'aliases', 'wide') if k in mark})
+    return result
+
+
 def standalone(data):
     html = read('index.html')
     html = re.sub(r'<link rel="stylesheet" href="(assets/[\w-]+.css)">',
@@ -341,5 +368,6 @@ if __name__ == '__main__':
         require(all((len(r)==6 or ((sector or board.get('regional')) and len(r)==7 and datetime.fromisoformat(r[6]).tzinfo))
                     and isinstance(r[5],str) and re.fullmatch('[A-Za-z0-9_-]{1,180}',r[0]) and r[1] and r[2] for r in rows), '职位字段无效')
         total+=len(rows)
+    data['employerLogos'] = employer_logos(tokens)
     print(len(tokens), '个招聘站点，',total,'条职位信息')
     (ROOT / 'preview.html').write_text(standalone(data), encoding='utf-8')

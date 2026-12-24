@@ -39,8 +39,11 @@ body:has(.atlas-page.is-night) .site-footer,.atlas-page.is-night>:not(.nj),.atla
 .nj-content{flex:1;min-width:0;display:grid;gap:5px}
 .nj-content strong{font-size:clamp(16px,1.2vw,21px);font-weight:640;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nj-meta{font-size:clamp(14px,1.02vw,17px);color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.nj-mark{display:grid;place-items:center;flex:none;color:var(--accent);width:clamp(42px,3.55vw,58px);aspect-ratio:1;font:700 clamp(22px,1.9vw,32px)/1 "Helvetica Neue",Arial;border-radius:9px;background:linear-gradient(130deg,#f5f9ff,#dceaff);box-shadow:inset 0 0 0 1px #0001}
-.nj-mark[data-company=wolt],.nj-mark[data-company=tencent]{font-style:italic;font-weight:850}
+.nj-mark{display:grid;place-items:center;flex:none;position:relative;overflow:hidden;color:var(--subtle);width:clamp(42px,3.55vw,58px);aspect-ratio:1;border-radius:23%;background:var(--raised,var(--canvas));box-shadow:inset 0 0 0 1px var(--line)}
+.nj-mark .city{width:49%;height:49%;stroke-width:1.65}
+.nj-mark.nj-brand{background:white;box-shadow:inset 0 0 0 1px #152a4817,0 1px 2px #152a4808}
+.nj-mark img{display:block;position:absolute;inset:0;margin:auto;width:68%;height:68%;object-fit:contain;border-radius:18%;pointer-events:none}
+.nj-mark img.nj-wordmark{width:84%;border-radius:0}
 .nj-fav{flex:none;justify-content:center;width:36px;height:42px}
 .nj-fav svg{stroke-width:1.5}
 .nj-fav[aria-pressed=true] svg{color:var(--accent);fill:var(--accent)}
