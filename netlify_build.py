@@ -49,6 +49,37 @@ for batch in json.loads(Path('data/civil/index.json').read_text()):
     (out/'data/civil'/name).write_bytes(gzip.decompress(base64.b64decode(match[1])))
     page=page[:match.start()]+f'<script type="text/plain" id="civil-{key}" data-file="{name}"></script>'+page[match.end():]
 (out/'index.html').write_text(page)
+
+def portfolio_view(html):
+    """Reuse the shipped UI and job data, with a read-only entry point."""
+    # No account bootstrap, preferences, or visitor-controlled navigation.
+    head, script = html.rsplit('<script>', 1)
+    start = head.index('<script>')
+    end = head.index('</script>', start) + len('</script>')
+    head = head[:start] + """<style>
+    :root[data-paused] *, :root[data-paused] *::before, :root[data-paused] *::after {
+      animation-play-state: paused !important;
+    }
+    </style>""" + head[end:]
+    head = head.replace('<body>', '<body inert>')
+    start = script.index('installLanguage();')
+    end = script.index('function renderNode(', start)
+    script = script[:start] + Path('production/portfolio.js').read_text() + '\n' + script[end:]
+    script = script.replace('window.localStorage', 'previewPreferences')
+    script = script.replace('window.addEventListener("hashchange", () => navigate());', '')
+    script = script.replace('startAccount();', 'startPortfolio();')
+    assert 'startPortfolio();' in script and 'showLogin(' not in script.split('function navigate(')[0]
+    # These three views never open the PDF reader, translation worker or
+    # interview audio. Keep the bundled dictionary marker for loadContent().
+    for name in ('pdf-library', 'pdf-worker', 'pdf-tables', 'resume-worker', 'resume-packs',
+                 'data-voices', 'data-bank-voices', 'content-study', 'content-civil'):
+        start = head.index('>', head.index(f'id="{name}"')) + 1
+        end = head.index('</script>', start)
+        head = head[:start] + '{}' + head[end:]
+    return head + '<script>' + script
+
+(out/'portfolio').mkdir()
+(out/'portfolio/index.html').write_text(portfolio_view(page))
 shutil.copy('_headers', out/'_headers')
 from voice_build import publish_audio
 publish_audio(out/'data/voice')

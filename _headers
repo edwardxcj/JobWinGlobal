@@ -2,9 +2,32 @@
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(self)
   X-Content-Type-Options: nosniff
+  Cache-Control: no-cache
+
+# Keep the interactive site separate from its read-only portfolio view.
+/
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
-  Cache-Control: no-cache
+
+/index
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+/index.html
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+/portfolio
+  Content-Security-Policy: frame-ancestors https://changjianxiong.com https://www.changjianxiong.com; base-uri 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; media-src 'none'
+  X-Robots-Tag: noindex
+
+/portfolio/*
+  Content-Security-Policy: frame-ancestors https://changjianxiong.com https://www.changjianxiong.com; base-uri 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; media-src 'none'
+  X-Robots-Tag: noindex
+
+/data/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 /data/resume/*
   Access-Control-Allow-Origin: *
@@ -15,7 +38,11 @@
   Cache-Control: public, max-age=604800
 
 /night/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
   Cache-Control: public, max-age=31536000, immutable
 
 /logos/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
   Cache-Control: public, max-age=31536000, immutable
