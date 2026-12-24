@@ -22,10 +22,16 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
     geo.selectCountry('',false);
   }
   function chooseRegion(id){
-    const next=geo.current()===id?'':id;
-    clearPlaceFilters();live.dropLocation();geo.selectCountry(next,false);
+    clearPlaceFilters();live.dropLocation();geo.selectCountry(id,false);
   }
-  const map=nightMap({world,signal,onCity:chooseCity,onCountry:chooseRegion});
+  function fromGlobe(fn,value){
+    compact.setAttribute('aria-expanded','false');
+    top.classList.remove('nj-expanded');
+    if(search.value!==keyword.value){clearTimeout(timer);keyword.value=search.value}
+    fn(value);
+  }
+  const map=nightMap({world,signal,onCity:name=>fromGlobe(chooseCity,name),onCountry:id=>fromGlobe(chooseRegion,id),
+    onExit:()=>{switchTo(available,true);back.focus({preventScroll:true})}});
   const heading=h('h1',{},pair('全球职位','Global jobs'));
   const menu=h('details',{class:'nj-menu'},h('summary',{},pair('更多','More'),icon('chevron',15)));
   const go=control=>switchTo(control,control===available);
@@ -86,7 +92,14 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
   const listing=h('div',{class:'nj-list'});
   const tabs=h('div',{class:'nj-tabs'},allBtn,favBtn,total);
   const match=button([pair('匹配我的简历','Match my resume'),icon('upRight',21)],'primary',()=>go(matches));
-  const top=h('div',{class:'nj-top'},h('div',{class:'nj-title'},heading,menu),h('label',{class:'nj-search'},icon('search',22),search),filters,chips,tabs);
+  const compact=button([icon('filter',16),pair('筛选','Filters')],'nj-compact',()=>{
+    const show=compact.getAttribute('aria-expanded')!=='true';
+    compact.setAttribute('aria-expanded',String(show));
+    top.classList.toggle('nj-expanded',show);
+  });
+  compact.setAttribute('aria-expanded','false');
+  const top=h('div',{class:'nj-top'},h('div',{class:'nj-title'},heading,compact,menu),h('label',{class:'nj-search'},icon('search',22),search),filters,chips,tabs);
+  menu.querySelector('div').prepend(button([pair('匹配我的简历','Match my resume'),icon('upRight',16)],'nj-text nj-mobile-match',()=>go(matches)));
   const rail=h('section',{class:'nj-rail'},top,listing,h('div',{class:'nj-foot'},match));
   const root=h('div',{class:'nj'},rail,map);
 
@@ -155,12 +168,18 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
     const star=live.savedOnly.checked;
     allBtn.setAttribute('aria-pressed',String(!star));favBtn.setAttribute('aria-pressed',String(star));
     total.textContent=jobs.length.toLocaleString('en-US');
+    compact.classList.toggle('nj-filtered',!!(keyword.value||role.value||mode.value));
     chips.replaceChildren();
     function tag(label,fn){chips.append(button([label,icon('close',14)],'nj-tag',fn))}
-    if(getCity())tag(pair(getCity(),cityNames[getCity()]||englishLabel(getCity())),()=>chooseCity(''));
+    if(getCity())tag(pair(getCity(),map.cityName(getCity())||cityNames[getCity()]||englishLabel(getCity())),()=>chooseCity(''));
     if(geo.current()){
       const label=geo.current()==='ZZ'?'Other':new Intl.DisplayNames('en',{type:'region'}).of(geo.current());
-      tag(pair(geo.name(),geo.located()?'My location':label),()=>chooseRegion(geo.current()));
+      tag(pair(geo.name(),geo.located()?'My location':label),()=>chooseRegion(''));
+    }
+    if(keyword.value){
+      const q=h('span',{translate:'no'},keyword.value);
+      tag(q,()=>{clearTimeout(timer);search.value=keyword.value='';live.refresh()});
+      chips.lastChild.classList.add('nj-compact-query');
     }
     if(role.value)tag(role.selectedOptions[0].textContent,()=>{role.value='';live.refresh()});
     if(mode.value)tag(mode.selectedOptions[0].textContent,()=>{mode.value='';live.refresh()});
@@ -172,7 +191,7 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
       live.savedOnly.checked=saved;
       if(previous)chooseCity(previous);else live.refresh();
     });
-    map.select(getCity(),geo.current());
+    map.select(geo.located()?geo.currentCity():getCity(),geo.current(),jobs.length,live.globeJobs());
     const pins=star||keyword.value||role.value||mode.value?[]:features();
     results=pins.length?[...pins,...jobs.filter(j=>!pins.includes(j))]:jobs;
     const target=reset?1:amount;
@@ -229,7 +248,7 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
       return getMarket()==='all'?base:base+'/'+getMarket();
     }
     if(!geo.located()&&geo.current()&&geo.current()!=='ZZ')return base+'/region/'+geo.current();
-    if(Object.hasOwn(cityNames,getCity()))return base+'/city/'+encodeURIComponent(getCity());
+    if(!geo.located()&&(map.cityName(getCity())||Object.hasOwn(cityNames,getCity())))return base+'/city/'+encodeURIComponent(getCity());
     return base+'/map';
   }
   function remember(push=false){
@@ -263,7 +282,7 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
   function display(){
     const visible=current===available&&!expanded;
     page.classList.toggle('is-night',visible);
-    if(visible)page.prepend(root);else root.remove();
+    if(visible)page.prepend(root);else if(root.isConnected){map.suspend();root.remove();}
     if(expanded){
       if(getCity()||region.value)extraFilters.open=true;
       syncOptions();
@@ -278,7 +297,7 @@ export function nightJobs({ui,page,world,signal,live,keyword,region,city,otherCi
     }
     menu.open=false;
     current=control;expanded=advancedView;display();remember(true);
-    if(page.classList.contains('is-night'))paint(false);
+    if(page.classList.contains('is-night'))paint(!amount);
     window.scrollTo(0,0);
     const title=page.querySelector('h1');
     title.tabIndex=-1;title.focus({preventScroll:true});

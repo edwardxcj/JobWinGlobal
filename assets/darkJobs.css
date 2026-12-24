@@ -89,12 +89,3 @@ html[data-theme=dark] .atlas-label:not(:hover,.is-current,.is-city){background:#
 html[data-theme=dark] .atlas-label:not(:hover,.is-current,.is-city) b{color:var(--accent)}
 
 /* Full map and city labels. */
-html[data-theme=dark] .nwm{--deep:#0e1c31;--sea:#65a5ff}
-html[data-theme=dark] .nwm .nwm-land path{fill:#223e62;stroke:#101f36}
-html[data-theme=dark] .nwm:not(.nwm-hero) .nwm-land path:hover{fill:#315988;stroke:#102748}
-html[data-theme=dark] .nwm:not(.nwm-hero) .nwm-land path.nwm-active{fill:#3b6eb2;stroke:#70adff}
-html[data-theme=dark] .nwm .nwm-routes path:nth-child(odd){stroke:#86b5ee}
-html[data-theme=dark] .nwm .nwm-pin b{text-shadow:0 0 3px #081323,0 0 8px #081323}
-html[data-theme=dark] .nwm .nwm-card,html[data-theme=dark] .nwm .nwm-card::after{background:var(--raised)}
-html[data-theme=dark] .nwm .nwm-card{filter:drop-shadow(0 8px 18px #0006)}
-html[data-theme=dark] .nwm .nwm-controls{background:#14233af2}

@@ -7,7 +7,7 @@ import { intlCities } from './intlCities.js';
 // Five additions from Wikidata (CC0) — Guildford Q213465, Santa Clara Q159260,
 // Mountain View Q486860 (downtown ZIP 94041), Sunnyvale Q208459, Cupertino Q189471.
 // [name, latitude, longitude, optional smaller radius in km for close Silicon Valley towns]
-const nearbyCenters = {
+export const nearbyCenters = {
   AU: [
     ['悉尼',-33.918,151.183], ['墨尔本',-37.818,144.973], ['布里斯班',-27.453,153.033],
     ['珀斯',-31.953,115.838], ['阿德莱德',-34.933,138.598], ['堪培拉',-35.283,149.129],

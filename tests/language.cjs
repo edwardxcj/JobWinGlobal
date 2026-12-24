@@ -145,7 +145,9 @@ async function run(previous){
     assert.equal(board,q('#jw-jobs-board'));
     await go('recruitment/map','.nj-title h1');
     assert.equal(q('.nj-title h1').textContent,'Global jobs');
-    assert.match(q('.nwm .nwm-en').textContent,/Tokyo/);
+    q('.jg-input').focus();
+    assert.match(q('.jg-option[data-place="东京"]').textContent,/Tokyo/);
+    assert.equal(q('.jg-exit').title,'Exit full map');
     await go('resume','#jw-resume-text');
     await until(()=>q('.rc-sheet'));
     assert.match(q('.rc-sheet').textContent,/Product Analyst/);

@@ -70,17 +70,21 @@ function parseLocation(location) {
   }
   return result;
 }
+// The returned set is shared with the city filter. Treat it as read-only.
+export function indexedCities(location) {
+  if(!locationIndex.has(location)){
+    if(locationIndex.size>=12000)locationIndex.clear();
+    locationIndex.set(location,parseLocation(location));
+  }
+  return locationIndex.get(location);
+}
 // Undefined means that this is a free-text search or a legacy city alias.
 export function indexedCityMatch(location, city) {
   const key=lookup.has(city)?city:city.replace(/市$/,'');
   if(!lookup.has(key))return undefined;
   // A narrower manual search for a county or district must stay narrow.
   if(!official.has(key) && /[\u3400-\u9fff]/.test(key))return undefined;
-  if(!locationIndex.has(location)){
-    if(locationIndex.size>=12000)locationIndex.clear();
-    locationIndex.set(location,parseLocation(location));
-  }
-  const names=locationIndex.get(location);
+  const names=indexedCities(location);
   if(Object.hasOwn(homonyms,key))return homonyms[key].some(([name])=>names.has(name))||new RegExp('\\b'+key+'\\b').test(location);
   return names.has(lookup.get(key));
 }

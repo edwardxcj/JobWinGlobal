@@ -3,7 +3,7 @@ import { mainlandCities } from './mainland.js';
 // Same Natural Earth I projection and viewport as data/world.json.
 // Rotation places the longitude seam at 168.5° W, not the date line.
 const DEGREE = Math.PI / 180;
-function project(latitude, longitude) {
+export function projectAtlas(latitude, longitude) {
   const angle = longitude - 11.5;
   const lambda = (angle < -180 ? angle + 360 : angle) * DEGREE;
   const phi = latitude * DEGREE, p = phi * phi, p2 = p * p;
@@ -86,12 +86,12 @@ export function locateRegion(world, coords) {
   if (!Array.isArray(world) || !world.length ||
       ![latitude,longitude,accuracy].every(Number.isFinite) ||
       Math.abs(latitude)>=90 || Math.abs(longitude)>180 || accuracy<0 || accuracy>25000) return null;
-  const [x,y] = project(latitude,longitude);
+  const [x,y] = projectAtlas(latitude,longitude);
   if (x<0 || x>1000 || y<0 || y>490) return null;
   const step = .0001;
   // Evaluate horizontal scale beside the central meridian to avoid a jump at the seam.
-  const widthPerDegree = project(latitude,12.5)[0] - 494;
-  const [nx,ny] = project(latitude+step,longitude);
+  const widthPerDegree = projectAtlas(latitude,12.5)[0] - 494;
+  const [nx,ny] = projectAtlas(latitude+step,longitude);
   const scaleX = 111.2*Math.cos(latitude*DEGREE)/widthPerDegree;
   const scaleY = 111.2*step/(ny-y);
   const skew = (nx-x)/(ny-y);

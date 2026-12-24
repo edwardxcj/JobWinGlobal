@@ -1,7 +1,7 @@
 import { titleZh } from './titles.js';
 import { postingEnglish } from './contentLanguage.js';
 import { postingLabel } from './localeJobs.js';
-import { indexedCityMatch, placeArea } from './cityNames.js';
+import { indexedCities, indexedCityMatch, placeArea } from './cityNames.js';
 import { jobCountries } from './countries.js';
 // Greenhouse Job Board API — https://docs.greenhouse.io/job-board
 // 网页只在用户刷新时请求公开列表，表单和地点筛选留在本机。
@@ -339,10 +339,12 @@ const regions = {
 
 const cities = new Map();
 const cityRegions = {};
+const legacyCities = [];
 for (const [area, entries] of Object.entries(areas)) {
   cityRegions[area] = entries.map(entry => {
     const [zh, en] = entry.split(/ (.+)/);
     const pattern = new RegExp(zh + '|\\b' + en + '\\b');
+    legacyCities.push([zh, pattern]);
     cities.set(zh, pattern);
     cities.set(en, pattern);
     return pattern;
@@ -371,12 +373,31 @@ function inRegion(location, area) {
     (regions[area].test(location) || cityRegions[area].some(pattern => pattern.test(location)));
 }
 
+function legacyCityMatch(location, city, pattern) {
+  if(city==='台北'||city==='taipei')return /台北|臺北|\btaipei\b/.test(location.replace(/\bnew taipei\b/g,''));
+  return pattern ? pattern.test(location) : location.includes(city);
+}
+
 function cityMatches(location, city) {
   const mapped=indexedCityMatch(location,city);
   if(mapped!==undefined)return mapped;
-  if(city==='台北'||city==='taipei')return /台北|臺北|\btaipei\b/.test(location.replace(/\bnew taipei\b/g,''));
-  const pattern = cities.get(city.replace(/市$/, ''));
-  return pattern ? pattern.test(location) : location.includes(city);
+  return legacyCityMatch(location, city, cities.get(city.replace(/市$/, '')));
+}
+
+// A single city list per employer location, shared across postings and filter
+// changes. Keep legacy names on the normal filter path (e.g. Taipei vs New Taipei).
+const jobCityCache = new Map();
+export function jobCities(job) {
+  const raw = job?.location;
+  if (typeof raw !== 'string' || !raw) return [];
+  if (!jobCityCache.has(raw)) {
+    const location = normalizeLocation(raw);
+    const names = [...indexedCities(location)];
+    for (const [zh, pattern] of legacyCities) if (legacyCityMatch(location, zh, pattern)) names.push(zh);
+    if (jobCityCache.size >= 12000) jobCityCache.clear();
+    jobCityCache.set(raw, Object.freeze(names));
+  }
+  return jobCityCache.get(raw);
 }
 
 // Search the same translated labels that a candidate can see. Only build a

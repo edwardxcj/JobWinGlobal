@@ -297,7 +297,7 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
   const cache=new Map();
   const restore=action('查看失败站点的快照');
   const progress=statusLine('atlas-progress');progress.hidden=true;
-  let onResults;
+  let onResults, globePool;
   let controller,sources=[],sorted=[],matching=[],previousIndex=null,currentPage=0;
   const browse=()=>{panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});};
   const atlas=createJobAtlas(world,refresh,browse,routeSignal,clearPlaceFilters);
@@ -588,6 +588,9 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     const hasFilters=Object.values(filters).some(v=>!!v);
     const available=missingCity?[]:!hasFilters&&!savedOnly.checked ? sorted :
       sorted.filter(j=>(!savedOnly.checked||saved.has(j.id)) && (!hasFilters||matchesJob(j,filters)));
+    // Pins represent destinations available after the non-geographic filters.
+    // Keeping this lazy avoids indexing cities when only the flat atlas is open.
+    globePool=filters.region||filters.city?null:available;
     const times=good.filter(b=>cache.get(b.token).snapshot).map(b=>Date.parse(capturedAt(b))).filter(Number.isFinite);
     const snapshotTime=times.length?[...new Set([Math.min(...times),Math.max(...times)].map(t=>dateFormat.format(t)))].join(' 至 '):'';
     const age = stored ? (online ? '混合来源 · 含快照 ' : '职位快照 · ')+snapshotTime :
@@ -734,6 +737,12 @@ function createLiveResults(getFilters, state, routeSignal, applications, world, 
     previousIndex=null;rows.clear();stop();refresh();
   }
   return {quick,saved,board,panel,help,about,companyStrip,sectorStrip,selectSector,selectCompany,employers,scope,submit,cancel,progress,setSources,query,onFilter,applicationChanged,
+    globeJobs(){
+      if(globePool)return globePool;
+      const {role,mode,keyword}=getFilters(),filters={role,mode,keyword};
+      if(!role&&!mode&&!keyword&&!savedOnly.checked)return sorted;
+      return globePool=sorted.filter(j=>(!savedOnly.checked||saved.has(j.id))&&matchesJob(j,filters));
+    },
     observe(fn){onResults=fn;fn(matching)},row,geo:atlas,savedOnly,refresh,
     atlas:atlas.shell,cancelLocation:atlas.cancelLocation,dropLocation:atlas.dropLocation,
     resetCountry:()=>{savedOnly.checked=false;atlas.reset();}};

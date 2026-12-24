@@ -147,8 +147,16 @@ async function guest({ w, q, progress, button, labels, until }) {
   q('.quick[href="#recruitment"]').click();
   await until(()=>q('.atlas-hero .nj-to-map') && !q('.nj'));
   q('.nj-to-map').click();
-  await until(()=>w.location.hash==='#recruitment/map' && q('.nj .nwm-pin'));
-  q('.nj .nwm-pin[data-port="2"]').click();
+  await until(()=>w.location.hash==='#recruitment/map' && q('.nj .jg-earth'));
+  const place=q('.jg-input');
+  place.focus();
+  place.value='Shanghai';
+  place.dispatchEvent(new w.Event('input'));
+  const shanghai=q('.jg-option[data-place="上海"]');
+  const vacancies=shanghai.querySelector('b').textContent;
+  shanghai.click();
+  assert.equal(q('.nj-count').textContent,vacancies);
+  assert.equal(q('.jg-summary b').textContent,'上海');
   await until(()=>q('.nj-card') && decodeURIComponent(w.location.hash)==='#recruitment/city/上海');
   assert.match(q('.nj-tag').textContent,/上海/);
   const search=q('.nj-search input');

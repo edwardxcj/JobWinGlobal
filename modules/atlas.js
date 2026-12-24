@@ -407,7 +407,7 @@ export function createJobAtlas(world, onChange, browse, signal, clearPlaceFilter
   function countries(job) {
     return jobCountries(job).map(label).join(' / ') || label('ZZ');
   }
-  return {shell,update,countries,name:placeName,selectCountry,current:()=>chosen,located:()=>!!fix,cancelLocation,dropLocation,reset:()=>{
+  return {shell,update,countries,name:placeName,selectCountry,current:()=>chosen,currentCity:()=>fix?.cityOnly?fix.city:'',located:()=>!!fix,cancelLocation,dropLocation,reset:()=>{
     dropLocation();
     chosen='';search.value='';captions.hidden=false;visibility.textContent='隐藏标签';scaleTo(1);
   }};
